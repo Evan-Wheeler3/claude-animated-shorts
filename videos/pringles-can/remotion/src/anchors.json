@@ -1,7 +1,7 @@
 {
  "_": "Each picture starts LEAD frames before word `w` (0-based) of script line `line` in ../../voice/words.json.",
  "lead": 2,
- "tail": 0.8,
+ "tail": 0.6,
  "pics": [
   {
    "pic": 1,

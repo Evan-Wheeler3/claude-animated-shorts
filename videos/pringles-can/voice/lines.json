@@ -1,0 +1,95 @@
+[
+ {
+  "line": "L01",
+  "text": "Why is every Pringle shaped like a saddle?",
+  "emph": [
+   7
+  ],
+  "start": 0,
+  "end": 1.98,
+  "take": "L01_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "In 1956, a chemist named Fred Baur was told to fix potato chips.",
+  "emph": [],
+  "start": 1.98,
+  "end": 6.703,
+  "take": "L02_t2.wav",
+  "heard_miss": 1
+ },
+ {
+  "line": "L03",
+  "text": "Bags were half air, and the chips came out broken, greasy, and stale.",
+  "emph": [
+   3
+  ],
+  "start": 6.71,
+  "end": 10.743,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "So he made chips out of potato dough, every one the exact same curve, so they stack.",
+  "emph": [
+   16
+  ],
+  "start": 10.78,
+  "end": 16.083,
+  "take": "L04_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Then he stacked them in a tube. No air, no broken chips.",
+  "emph": [],
+  "start": 16.143,
+  "end": 19.612,
+  "take": "L05_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "One problem: they tasted terrible. He got taken off the project.",
+  "emph": [
+   4
+  ],
+  "start": 19.64,
+  "end": 23.033,
+  "take": "L06_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "Another chemist fixed the taste, and in 1968, Pringles went on sale.",
+  "emph": [],
+  "start": 23.05,
+  "end": 27.523,
+  "take": "L07_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "But Fred was so proud of that can, he asked to be buried in one.",
+  "emph": [
+   12
+  ],
+  "start": 27.583,
+  "end": 31.653,
+  "take": "L08_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "And when he died, his kids put some of his ashes in a Pringles can. Original flavor.",
+  "emph": [
+   16
+  ],
+  "start": 32.053,
+  "end": 36.513,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ }
+]
