@@ -81,6 +81,13 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     Changed at once: plain flat sets, one prop per shot, ~2.2 s pictures, a "person beats a system" story with a maths
     explanation in L02-L05. One video, so it can't say which change hurt; the retention curve (where people left) is needed.
 
+12. **jeans-rivets (6 h): body works, opening doesn't.** ~950 views and flat (the usual seed-batch stall), **55 % stayed
+    to watch**, AVD 0:34 of a 37.8 s Short (≈ 90 %). Title "How Blue Jeans Were Invented"; look v2 textured sets;
+    hook line "Blue jeans were invented for one woodcutter." over a stick man chopping a log, read-along caption only.
+    Every Short so far stalls at ~1–1.4K with 44–61 % stayed; none has reached the ~65–70 % that outside guides name
+    as the first gate. The "hook as big on-screen text on frame 1" experiment (row 1 of Experiments) has never actually
+    been run: jeans' frame 1 showed a woodcutter, not jeans, and no question.
+
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
   but their sets are rich (painted desert office, real 3D grocery aisles); ours were flat colour walls. The playbook 1b
