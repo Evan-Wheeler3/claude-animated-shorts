@@ -1,0 +1,710 @@
+[
+{
+"word": "Why",
+"line": "L01",
+"start": 0.0,
+"end": 0.28
+},
+{
+"word": "is",
+"line": "L01",
+"start": 0.323,
+"end": 0.603
+},
+{
+"word": "every",
+"line": "L01",
+"start": 0.645,
+"end": 0.925
+},
+{
+"word": "Pringle",
+"line": "L01",
+"start": 0.968,
+"end": 1.248
+},
+{
+"word": "shaped",
+"line": "L01",
+"start": 1.29,
+"end": 1.57
+},
+{
+"word": "like",
+"line": "L01",
+"start": 1.613,
+"end": 1.893
+},
+{
+"word": "a",
+"line": "L01",
+"start": 1.935,
+"end": 2.215
+},
+{
+"word": "saddle?",
+"line": "L01",
+"start": 2.258,
+"end": 2.538
+},
+{
+"word": "In",
+"line": "L02",
+"start": 2.881,
+"end": 3.161
+},
+{
+"word": "1956,",
+"line": "L02",
+"start": 3.203,
+"end": 3.483
+},
+{
+"word": "a",
+"line": "L02",
+"start": 3.526,
+"end": 3.806
+},
+{
+"word": "chemist",
+"line": "L02",
+"start": 3.848,
+"end": 4.128
+},
+{
+"word": "named",
+"line": "L02",
+"start": 4.171,
+"end": 4.451
+},
+{
+"word": "Fred",
+"line": "L02",
+"start": 4.494,
+"end": 4.774
+},
+{
+"word": "Baur",
+"line": "L02",
+"start": 4.816,
+"end": 5.096
+},
+{
+"word": "was",
+"line": "L02",
+"start": 5.139,
+"end": 5.419
+},
+{
+"word": "told",
+"line": "L02",
+"start": 5.461,
+"end": 5.741
+},
+{
+"word": "to",
+"line": "L02",
+"start": 5.784,
+"end": 6.064
+},
+{
+"word": "fix",
+"line": "L02",
+"start": 6.106,
+"end": 6.386
+},
+{
+"word": "potato",
+"line": "L02",
+"start": 6.429,
+"end": 6.709
+},
+{
+"word": "chips.",
+"line": "L02",
+"start": 6.752,
+"end": 7.032
+},
+{
+"word": "Bags",
+"line": "L03",
+"start": 7.374,
+"end": 7.654
+},
+{
+"word": "were",
+"line": "L03",
+"start": 7.697,
+"end": 7.977
+},
+{
+"word": "half",
+"line": "L03",
+"start": 8.019,
+"end": 8.299
+},
+{
+"word": "air,",
+"line": "L03",
+"start": 8.342,
+"end": 8.622
+},
+{
+"word": "and",
+"line": "L03",
+"start": 8.665,
+"end": 8.945
+},
+{
+"word": "the",
+"line": "L03",
+"start": 8.987,
+"end": 9.267
+},
+{
+"word": "chips",
+"line": "L03",
+"start": 9.31,
+"end": 9.59
+},
+{
+"word": "came",
+"line": "L03",
+"start": 9.632,
+"end": 9.912
+},
+{
+"word": "out",
+"line": "L03",
+"start": 9.955,
+"end": 10.235
+},
+{
+"word": "broken,",
+"line": "L03",
+"start": 10.277,
+"end": 10.557
+},
+{
+"word": "greasy,",
+"line": "L03",
+"start": 10.6,
+"end": 10.88
+},
+{
+"word": "and",
+"line": "L03",
+"start": 10.923,
+"end": 11.203
+},
+{
+"word": "stale.",
+"line": "L03",
+"start": 11.245,
+"end": 11.525
+},
+{
+"word": "So",
+"line": "L04",
+"start": 11.868,
+"end": 12.148
+},
+{
+"word": "he",
+"line": "L04",
+"start": 12.19,
+"end": 12.47
+},
+{
+"word": "made",
+"line": "L04",
+"start": 12.513,
+"end": 12.793
+},
+{
+"word": "chips",
+"line": "L04",
+"start": 12.835,
+"end": 13.115
+},
+{
+"word": "out",
+"line": "L04",
+"start": 13.158,
+"end": 13.438
+},
+{
+"word": "of",
+"line": "L04",
+"start": 13.481,
+"end": 13.761
+},
+{
+"word": "potato",
+"line": "L04",
+"start": 13.803,
+"end": 14.083
+},
+{
+"word": "dough,",
+"line": "L04",
+"start": 14.126,
+"end": 14.406
+},
+{
+"word": "every",
+"line": "L04",
+"start": 14.448,
+"end": 14.728
+},
+{
+"word": "one",
+"line": "L04",
+"start": 14.771,
+"end": 15.051
+},
+{
+"word": "the",
+"line": "L04",
+"start": 15.094,
+"end": 15.374
+},
+{
+"word": "exact",
+"line": "L04",
+"start": 15.416,
+"end": 15.696
+},
+{
+"word": "same",
+"line": "L04",
+"start": 15.739,
+"end": 16.019
+},
+{
+"word": "curve,",
+"line": "L04",
+"start": 16.061,
+"end": 16.341
+},
+{
+"word": "so",
+"line": "L04",
+"start": 16.384,
+"end": 16.664
+},
+{
+"word": "they",
+"line": "L04",
+"start": 16.706,
+"end": 16.986
+},
+{
+"word": "stack.",
+"line": "L04",
+"start": 17.029,
+"end": 17.309
+},
+{
+"word": "Then",
+"line": "L05",
+"start": 17.652,
+"end": 17.932
+},
+{
+"word": "he",
+"line": "L05",
+"start": 17.974,
+"end": 18.254
+},
+{
+"word": "stacked",
+"line": "L05",
+"start": 18.297,
+"end": 18.577
+},
+{
+"word": "them",
+"line": "L05",
+"start": 18.619,
+"end": 18.899
+},
+{
+"word": "in",
+"line": "L05",
+"start": 18.942,
+"end": 19.222
+},
+{
+"word": "a",
+"line": "L05",
+"start": 19.265,
+"end": 19.545
+},
+{
+"word": "tube.",
+"line": "L05",
+"start": 19.587,
+"end": 19.867
+},
+{
+"word": "No",
+"line": "L05",
+"start": 19.91,
+"end": 20.19
+},
+{
+"word": "air,",
+"line": "L05",
+"start": 20.232,
+"end": 20.512
+},
+{
+"word": "no",
+"line": "L05",
+"start": 20.555,
+"end": 20.835
+},
+{
+"word": "broken",
+"line": "L05",
+"start": 20.877,
+"end": 21.157
+},
+{
+"word": "chips.",
+"line": "L05",
+"start": 21.2,
+"end": 21.48
+},
+{
+"word": "One",
+"line": "L06",
+"start": 21.823,
+"end": 22.103
+},
+{
+"word": "problem:",
+"line": "L06",
+"start": 22.145,
+"end": 22.425
+},
+{
+"word": "they",
+"line": "L06",
+"start": 22.468,
+"end": 22.748
+},
+{
+"word": "tasted",
+"line": "L06",
+"start": 22.79,
+"end": 23.07
+},
+{
+"word": "terrible.",
+"line": "L06",
+"start": 23.113,
+"end": 23.393
+},
+{
+"word": "He",
+"line": "L06",
+"start": 23.435,
+"end": 23.715
+},
+{
+"word": "got",
+"line": "L06",
+"start": 23.758,
+"end": 24.038
+},
+{
+"word": "taken",
+"line": "L06",
+"start": 24.081,
+"end": 24.361
+},
+{
+"word": "off",
+"line": "L06",
+"start": 24.403,
+"end": 24.683
+},
+{
+"word": "the",
+"line": "L06",
+"start": 24.726,
+"end": 25.006
+},
+{
+"word": "project.",
+"line": "L06",
+"start": 25.048,
+"end": 25.328
+},
+{
+"word": "Another",
+"line": "L07",
+"start": 25.671,
+"end": 25.951
+},
+{
+"word": "chemist",
+"line": "L07",
+"start": 25.994,
+"end": 26.274
+},
+{
+"word": "fixed",
+"line": "L07",
+"start": 26.316,
+"end": 26.596
+},
+{
+"word": "the",
+"line": "L07",
+"start": 26.639,
+"end": 26.919
+},
+{
+"word": "taste,",
+"line": "L07",
+"start": 26.961,
+"end": 27.241
+},
+{
+"word": "and",
+"line": "L07",
+"start": 27.284,
+"end": 27.564
+},
+{
+"word": "in",
+"line": "L07",
+"start": 27.606,
+"end": 27.886
+},
+{
+"word": "1968,",
+"line": "L07",
+"start": 27.929,
+"end": 28.209
+},
+{
+"word": "Pringles",
+"line": "L07",
+"start": 28.252,
+"end": 28.532
+},
+{
+"word": "went",
+"line": "L07",
+"start": 28.574,
+"end": 28.854
+},
+{
+"word": "on",
+"line": "L07",
+"start": 28.897,
+"end": 29.177
+},
+{
+"word": "sale.",
+"line": "L07",
+"start": 29.219,
+"end": 29.499
+},
+{
+"word": "But",
+"line": "L08",
+"start": 29.842,
+"end": 30.122
+},
+{
+"word": "Fred",
+"line": "L08",
+"start": 30.165,
+"end": 30.445
+},
+{
+"word": "was",
+"line": "L08",
+"start": 30.487,
+"end": 30.767
+},
+{
+"word": "so",
+"line": "L08",
+"start": 30.81,
+"end": 31.09
+},
+{
+"word": "proud",
+"line": "L08",
+"start": 31.132,
+"end": 31.412
+},
+{
+"word": "of",
+"line": "L08",
+"start": 31.455,
+"end": 31.735
+},
+{
+"word": "that",
+"line": "L08",
+"start": 31.777,
+"end": 32.057
+},
+{
+"word": "can,",
+"line": "L08",
+"start": 32.1,
+"end": 32.38
+},
+{
+"word": "he",
+"line": "L08",
+"start": 32.423,
+"end": 32.703
+},
+{
+"word": "asked",
+"line": "L08",
+"start": 32.745,
+"end": 33.025
+},
+{
+"word": "to",
+"line": "L08",
+"start": 33.068,
+"end": 33.348
+},
+{
+"word": "be",
+"line": "L08",
+"start": 33.39,
+"end": 33.67
+},
+{
+"word": "buried",
+"line": "L08",
+"start": 33.713,
+"end": 33.993
+},
+{
+"word": "in",
+"line": "L08",
+"start": 34.035,
+"end": 34.315
+},
+{
+"word": "one.",
+"line": "L08",
+"start": 34.358,
+"end": 34.638
+},
+{
+"word": "And",
+"line": "L09",
+"start": 34.981,
+"end": 35.261
+},
+{
+"word": "when",
+"line": "L09",
+"start": 35.303,
+"end": 35.583
+},
+{
+"word": "he",
+"line": "L09",
+"start": 35.626,
+"end": 35.906
+},
+{
+"word": "died,",
+"line": "L09",
+"start": 35.948,
+"end": 36.228
+},
+{
+"word": "his",
+"line": "L09",
+"start": 36.271,
+"end": 36.551
+},
+{
+"word": "kids",
+"line": "L09",
+"start": 36.594,
+"end": 36.874
+},
+{
+"word": "put",
+"line": "L09",
+"start": 36.916,
+"end": 37.196
+},
+{
+"word": "some",
+"line": "L09",
+"start": 37.239,
+"end": 37.519
+},
+{
+"word": "of",
+"line": "L09",
+"start": 37.561,
+"end": 37.841
+},
+{
+"word": "his",
+"line": "L09",
+"start": 37.884,
+"end": 38.164
+},
+{
+"word": "ashes",
+"line": "L09",
+"start": 38.206,
+"end": 38.486
+},
+{
+"word": "in",
+"line": "L09",
+"start": 38.529,
+"end": 38.809
+},
+{
+"word": "a",
+"line": "L09",
+"start": 38.852,
+"end": 39.132
+},
+{
+"word": "Pringles",
+"line": "L09",
+"start": 39.174,
+"end": 39.454
+},
+{
+"word": "can.",
+"line": "L09",
+"start": 39.497,
+"end": 39.777
+},
+{
+"word": "Original",
+"line": "L09",
+"start": 39.819,
+"end": 40.099
+},
+{
+"word": "flavor.",
+"line": "L09",
+"start": 40.142,
+"end": 40.422
+}
+]
