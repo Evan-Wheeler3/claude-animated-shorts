@@ -1,0 +1,95 @@
+[
+ {
+  "line": "L01",
+  "text": "How does a Tesla steer itself down the highway?",
+  "emph": [
+   4
+  ],
+  "start": 0,
+  "end": 2.33,
+  "take": "L01_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "There's no robot in the driver's seat. Just eight cameras, all the way around the car.",
+  "emph": [
+   8
+  ],
+  "start": 2.33,
+  "end": 6.88,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "Newer ones don't even use radar. Only cameras, like your eyes.",
+  "emph": [
+   10
+  ],
+  "start": 6.94,
+  "end": 10.519,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "Every picture goes into a computer brain called a neural network.",
+  "emph": [],
+  "start": 10.579,
+  "end": 14.179,
+  "take": "L04_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "It spots the lane lines, the signs, and the other cars, and steers to stay in its lane.",
+  "emph": [],
+  "start": 14.21,
+  "end": 19.149,
+  "take": "L05_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "And how did it learn? Hundreds of workers watched video clips and labeled every sign and car, by hand.",
+  "emph": [
+   18
+  ],
+  "start": 19.209,
+  "end": 24.639,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "Now it's trained on billions of miles from real Tesla drivers.",
+  "emph": [
+   4
+  ],
+  "start": 24.699,
+  "end": 28.63,
+  "take": "L07_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "But you still have to watch the road. And a camera inside watches you, to make sure.",
+  "emph": [
+   13
+  ],
+  "start": 28.63,
+  "end": 33.092,
+  "take": "L08_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "So really, it's a car that watches you watch it drive.",
+  "emph": [],
+  "start": 33.212,
+  "end": 36.222,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ }
+]

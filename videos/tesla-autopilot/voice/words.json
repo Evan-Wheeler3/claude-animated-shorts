@@ -2,739 +2,739 @@
 {
 "word": "How",
 "line": "L01",
-"start": 0.0,
-"end": 0.28
+"start": 0,
+"end": 0.12
 },
 {
 "word": "does",
 "line": "L01",
-"start": 0.303,
-"end": 0.583
+"start": 0.12,
+"end": 0.3
 },
 {
 "word": "a",
 "line": "L01",
-"start": 0.606,
-"end": 0.886
+"start": 0.3,
+"end": 0.48
 },
 {
 "word": "Tesla",
 "line": "L01",
-"start": 0.909,
-"end": 1.189
+"start": 0.48,
+"end": 0.74
 },
 {
 "word": "steer",
 "line": "L01",
-"start": 1.212,
-"end": 1.492
+"start": 0.74,
+"end": 1.06
 },
 {
 "word": "itself",
 "line": "L01",
-"start": 1.515,
-"end": 1.795
+"start": 1.06,
+"end": 1.44
 },
 {
 "word": "down",
 "line": "L01",
-"start": 1.818,
-"end": 2.098
+"start": 1.44,
+"end": 1.7
 },
 {
 "word": "the",
 "line": "L01",
-"start": 2.121,
-"end": 2.401
+"start": 1.7,
+"end": 1.9
 },
 {
 "word": "highway?",
 "line": "L01",
-"start": 2.424,
-"end": 2.704
+"start": 1.9,
+"end": 2.18
 },
 {
 "word": "There's",
 "line": "L02",
-"start": 3.027,
-"end": 3.307
+"start": 2.48,
+"end": 2.74
 },
 {
 "word": "no",
 "line": "L02",
-"start": 3.33,
-"end": 3.61
+"start": 2.74,
+"end": 2.92
 },
 {
 "word": "robot",
 "line": "L02",
-"start": 3.633,
-"end": 3.913
+"start": 2.92,
+"end": 3.32
 },
 {
 "word": "in",
 "line": "L02",
-"start": 3.936,
-"end": 4.216
+"start": 3.32,
+"end": 3.5
 },
 {
 "word": "the",
 "line": "L02",
-"start": 4.239,
-"end": 4.519
+"start": 3.5,
+"end": 3.68
 },
 {
 "word": "driver's",
 "line": "L02",
-"start": 4.542,
-"end": 4.822
+"start": 3.68,
+"end": 4.16
 },
 {
 "word": "seat.",
 "line": "L02",
-"start": 4.845,
-"end": 5.125
+"start": 4.16,
+"end": 4.32
 },
 {
 "word": "Just",
 "line": "L02",
-"start": 5.148,
-"end": 5.428
+"start": 4.47,
+"end": 4.61
 },
 {
 "word": "eight",
 "line": "L02",
-"start": 5.452,
-"end": 5.732
+"start": 4.61,
+"end": 4.91
 },
 {
 "word": "cameras,",
 "line": "L02",
-"start": 5.755,
-"end": 6.035
+"start": 4.91,
+"end": 5.39
 },
 {
 "word": "all",
 "line": "L02",
-"start": 6.058,
-"end": 6.338
+"start": 5.39,
+"end": 5.71
 },
 {
 "word": "the",
 "line": "L02",
-"start": 6.361,
-"end": 6.641
+"start": 5.71,
+"end": 5.89
 },
 {
 "word": "way",
 "line": "L02",
-"start": 6.664,
-"end": 6.944
+"start": 5.89,
+"end": 6.01
 },
 {
 "word": "around",
 "line": "L02",
-"start": 6.967,
-"end": 7.247
+"start": 6.01,
+"end": 6.31
 },
 {
 "word": "the",
 "line": "L02",
-"start": 7.27,
-"end": 7.55
+"start": 6.31,
+"end": 6.49
 },
 {
 "word": "car.",
 "line": "L02",
-"start": 7.573,
-"end": 7.853
+"start": 6.49,
+"end": 6.79
 },
 {
 "word": "Newer",
 "line": "L03",
-"start": 8.176,
-"end": 8.456
+"start": 7.09,
+"end": 7.41
 },
 {
 "word": "ones",
 "line": "L03",
-"start": 8.479,
-"end": 8.759
+"start": 7.41,
+"end": 7.63
 },
 {
 "word": "don't",
 "line": "L03",
-"start": 8.782,
-"end": 9.062
+"start": 7.63,
+"end": 7.87
 },
 {
 "word": "even",
 "line": "L03",
-"start": 9.085,
-"end": 9.365
+"start": 7.87,
+"end": 8.01
 },
 {
 "word": "use",
 "line": "L03",
-"start": 9.388,
-"end": 9.668
+"start": 8.01,
+"end": 8.29
 },
 {
 "word": "radar.",
 "line": "L03",
-"start": 9.691,
-"end": 9.971
+"start": 8.29,
+"end": 8.69
 },
 {
 "word": "Only",
 "line": "L03",
-"start": 9.994,
-"end": 10.274
+"start": 8.84,
+"end": 9.06
 },
 {
 "word": "cameras,",
 "line": "L03",
-"start": 10.297,
-"end": 10.577
+"start": 9.06,
+"end": 9.58
 },
 {
 "word": "like",
 "line": "L03",
-"start": 10.6,
-"end": 10.88
+"start": 9.58,
+"end": 9.86
 },
 {
 "word": "your",
 "line": "L03",
-"start": 10.903,
-"end": 11.183
+"start": 9.86,
+"end": 10.06
 },
 {
 "word": "eyes.",
 "line": "L03",
-"start": 11.206,
-"end": 11.486
+"start": 10.06,
+"end": 10.44
 },
 {
 "word": "Every",
 "line": "L04",
-"start": 11.809,
-"end": 12.089
+"start": 10.74,
+"end": 11.0
 },
 {
 "word": "picture",
 "line": "L04",
-"start": 12.112,
-"end": 12.392
+"start": 11.0,
+"end": 11.36
 },
 {
 "word": "goes",
 "line": "L04",
-"start": 12.415,
-"end": 12.695
+"start": 11.36,
+"end": 11.66
 },
 {
 "word": "into",
 "line": "L04",
-"start": 12.718,
-"end": 12.998
+"start": 11.66,
+"end": 11.9
 },
 {
 "word": "a",
 "line": "L04",
-"start": 13.021,
-"end": 13.301
+"start": 11.9,
+"end": 12.08
 },
 {
 "word": "computer",
 "line": "L04",
-"start": 13.324,
-"end": 13.604
+"start": 12.08,
+"end": 12.4
 },
 {
 "word": "brain",
 "line": "L04",
-"start": 13.627,
-"end": 13.907
+"start": 12.4,
+"end": 12.8
 },
 {
 "word": "called",
 "line": "L04",
-"start": 13.93,
-"end": 14.21
+"start": 12.8,
+"end": 13.16
 },
 {
 "word": "a",
 "line": "L04",
-"start": 14.233,
-"end": 14.513
+"start": 13.16,
+"end": 13.36
 },
 {
 "word": "neural",
 "line": "L04",
-"start": 14.536,
-"end": 14.816
+"start": 13.36,
+"end": 13.56
 },
 {
 "word": "network.",
 "line": "L04",
-"start": 14.839,
-"end": 15.119
+"start": 13.56,
+"end": 14.06
 },
 {
 "word": "It",
 "line": "L05",
-"start": 15.442,
-"end": 15.722
+"start": 14.36,
+"end": 14.58
 },
 {
 "word": "spots",
 "line": "L05",
-"start": 15.745,
-"end": 16.025
+"start": 14.58,
+"end": 14.9
 },
 {
 "word": "the",
 "line": "L05",
-"start": 16.048,
-"end": 16.328
+"start": 14.9,
+"end": 15.16
 },
 {
 "word": "lane",
 "line": "L05",
-"start": 16.352,
-"end": 16.632
+"start": 15.16,
+"end": 15.36
 },
 {
 "word": "lines,",
 "line": "L05",
-"start": 16.655,
-"end": 16.935
+"start": 15.36,
+"end": 15.76
 },
 {
 "word": "the",
 "line": "L05",
-"start": 16.958,
-"end": 17.238
+"start": 15.91,
+"end": 16.01
 },
 {
 "word": "signs,",
 "line": "L05",
-"start": 17.261,
-"end": 17.541
+"start": 16.01,
+"end": 16.35
 },
 {
 "word": "and",
 "line": "L05",
-"start": 17.564,
-"end": 17.844
+"start": 16.47,
+"end": 16.59
 },
 {
 "word": "the",
 "line": "L05",
-"start": 17.867,
-"end": 18.147
+"start": 16.59,
+"end": 16.67
 },
 {
 "word": "other",
 "line": "L05",
-"start": 18.17,
-"end": 18.45
+"start": 16.67,
+"end": 16.85
 },
 {
 "word": "cars,",
 "line": "L05",
-"start": 18.473,
-"end": 18.753
+"start": 16.85,
+"end": 17.25
 },
 {
 "word": "and",
 "line": "L05",
-"start": 18.776,
-"end": 19.056
+"start": 17.29,
+"end": 17.65
 },
 {
 "word": "steers",
 "line": "L05",
-"start": 19.079,
-"end": 19.359
+"start": 17.65,
+"end": 18.03
 },
 {
 "word": "to",
 "line": "L05",
-"start": 19.382,
-"end": 19.662
+"start": 18.03,
+"end": 18.25
 },
 {
 "word": "stay",
 "line": "L05",
-"start": 19.685,
-"end": 19.965
+"start": 18.25,
+"end": 18.43
 },
 {
 "word": "in",
 "line": "L05",
-"start": 19.988,
-"end": 20.268
+"start": 18.43,
+"end": 18.53
 },
 {
 "word": "its",
 "line": "L05",
-"start": 20.291,
-"end": 20.571
+"start": 18.53,
+"end": 18.71
 },
 {
 "word": "lane.",
 "line": "L05",
-"start": 20.594,
-"end": 20.874
+"start": 18.71,
+"end": 18.99
 },
 {
 "word": "And",
 "line": "L06",
-"start": 21.197,
-"end": 21.477
+"start": 19.29,
+"end": 19.69
 },
 {
 "word": "how",
 "line": "L06",
-"start": 21.5,
-"end": 21.78
+"start": 19.69,
+"end": 19.83
 },
 {
 "word": "did",
 "line": "L06",
-"start": 21.803,
-"end": 22.083
+"start": 19.83,
+"end": 19.97
 },
 {
 "word": "it",
 "line": "L06",
-"start": 22.106,
-"end": 22.386
+"start": 19.97,
+"end": 20.09
 },
 {
 "word": "learn?",
 "line": "L06",
-"start": 22.409,
-"end": 22.689
+"start": 20.09,
+"end": 20.43
 },
 {
 "word": "Hundreds",
 "line": "L06",
-"start": 22.712,
-"end": 22.992
+"start": 20.58,
+"end": 20.86
 },
 {
 "word": "of",
 "line": "L06",
-"start": 23.015,
-"end": 23.295
+"start": 20.86,
+"end": 21.12
 },
 {
 "word": "workers",
 "line": "L06",
-"start": 23.318,
-"end": 23.598
+"start": 21.12,
+"end": 21.38
 },
 {
 "word": "watched",
 "line": "L06",
-"start": 23.621,
-"end": 23.901
+"start": 21.38,
+"end": 21.72
 },
 {
 "word": "video",
 "line": "L06",
-"start": 23.924,
-"end": 24.204
+"start": 21.72,
+"end": 22.06
 },
 {
 "word": "clips",
 "line": "L06",
-"start": 24.227,
-"end": 24.507
+"start": 22.06,
+"end": 22.36
 },
 {
 "word": "and",
 "line": "L06",
-"start": 24.53,
-"end": 24.81
+"start": 22.36,
+"end": 22.58
 },
 {
 "word": "labeled",
 "line": "L06",
-"start": 24.833,
-"end": 25.113
+"start": 22.58,
+"end": 22.8
 },
 {
 "word": "every",
 "line": "L06",
-"start": 25.136,
-"end": 25.416
+"start": 22.8,
+"end": 23.1
 },
 {
 "word": "sign",
 "line": "L06",
-"start": 25.439,
-"end": 25.719
+"start": 23.1,
+"end": 23.5
 },
 {
 "word": "and",
 "line": "L06",
-"start": 25.742,
-"end": 26.022
+"start": 23.5,
+"end": 23.68
 },
 {
 "word": "car,",
 "line": "L06",
-"start": 26.045,
-"end": 26.325
+"start": 23.68,
+"end": 23.94
 },
 {
 "word": "by",
 "line": "L06",
-"start": 26.348,
-"end": 26.628
+"start": 23.94,
+"end": 24.18
 },
 {
 "word": "hand.",
 "line": "L06",
-"start": 26.652,
-"end": 26.932
+"start": 24.18,
+"end": 24.56
 },
 {
 "word": "Now",
 "line": "L07",
-"start": 27.255,
-"end": 27.535
+"start": 24.56,
+"end": 25.1
 },
 {
 "word": "it's",
 "line": "L07",
-"start": 27.558,
-"end": 27.838
+"start": 25.1,
+"end": 25.44
 },
 {
 "word": "trained",
 "line": "L07",
-"start": 27.861,
-"end": 28.141
+"start": 25.44,
+"end": 25.66
 },
 {
 "word": "on",
 "line": "L07",
-"start": 28.164,
-"end": 28.444
+"start": 25.66,
+"end": 25.9
 },
 {
 "word": "billions",
 "line": "L07",
-"start": 28.467,
-"end": 28.747
+"start": 25.9,
+"end": 26.22
 },
 {
 "word": "of",
 "line": "L07",
-"start": 28.77,
-"end": 29.05
+"start": 26.22,
+"end": 26.56
 },
 {
 "word": "miles",
 "line": "L07",
-"start": 29.073,
-"end": 29.353
+"start": 26.56,
+"end": 26.88
 },
 {
 "word": "from",
 "line": "L07",
-"start": 29.376,
-"end": 29.656
+"start": 26.88,
+"end": 27.16
 },
 {
 "word": "real",
 "line": "L07",
-"start": 29.679,
-"end": 29.959
+"start": 27.16,
+"end": 27.46
 },
 {
 "word": "Tesla",
 "line": "L07",
-"start": 29.982,
-"end": 30.262
+"start": 27.46,
+"end": 27.92
 },
 {
 "word": "drivers.",
 "line": "L07",
-"start": 30.285,
-"end": 30.565
+"start": 27.92,
+"end": 28.48
 },
 {
 "word": "But",
 "line": "L08",
-"start": 30.888,
-"end": 31.168
+"start": 28.78,
+"end": 28.88
 },
 {
 "word": "you",
 "line": "L08",
-"start": 31.191,
-"end": 31.471
+"start": 28.88,
+"end": 29.02
 },
 {
 "word": "still",
 "line": "L08",
-"start": 31.494,
-"end": 31.774
+"start": 29.02,
+"end": 29.28
 },
 {
 "word": "have",
 "line": "L08",
-"start": 31.797,
-"end": 32.077
+"start": 29.28,
+"end": 29.46
 },
 {
 "word": "to",
 "line": "L08",
-"start": 32.1,
-"end": 32.38
+"start": 29.46,
+"end": 29.66
 },
 {
 "word": "watch",
 "line": "L08",
-"start": 32.403,
-"end": 32.683
+"start": 29.66,
+"end": 29.82
 },
 {
 "word": "the",
 "line": "L08",
-"start": 32.706,
-"end": 32.986
+"start": 29.82,
+"end": 30.04
 },
 {
 "word": "road.",
 "line": "L08",
-"start": 33.009,
-"end": 33.289
+"start": 30.04,
+"end": 30.36
 },
 {
 "word": "And",
 "line": "L08",
-"start": 33.312,
-"end": 33.592
+"start": 30.52,
+"end": 30.62
 },
 {
 "word": "a",
 "line": "L08",
-"start": 33.615,
-"end": 33.895
+"start": 30.62,
+"end": 30.76
 },
 {
 "word": "camera",
 "line": "L08",
-"start": 33.918,
-"end": 34.198
+"start": 30.76,
+"end": 31.04
 },
 {
 "word": "inside",
 "line": "L08",
-"start": 34.221,
-"end": 34.501
+"start": 31.04,
+"end": 31.46
 },
 {
 "word": "watches",
 "line": "L08",
-"start": 34.524,
-"end": 34.804
+"start": 31.46,
+"end": 31.86
 },
 {
 "word": "you,",
 "line": "L08",
-"start": 34.827,
-"end": 35.107
+"start": 31.86,
+"end": 32.12
 },
 {
 "word": "to",
 "line": "L08",
-"start": 35.13,
-"end": 35.41
+"start": 32.12,
+"end": 32.38
 },
 {
 "word": "make",
 "line": "L08",
-"start": 35.433,
-"end": 35.713
+"start": 32.38,
+"end": 32.54
 },
 {
 "word": "sure.",
 "line": "L08",
-"start": 35.736,
-"end": 36.016
+"start": 32.54,
+"end": 32.98
 },
 {
 "word": "So",
 "line": "L09",
-"start": 36.339,
-"end": 36.619
+"start": 33.43,
+"end": 33.61
 },
 {
 "word": "really,",
 "line": "L09",
-"start": 36.642,
-"end": 36.922
+"start": 33.61,
+"end": 33.95
 },
 {
 "word": "it's",
 "line": "L09",
-"start": 36.945,
-"end": 37.225
+"start": 34.1,
+"end": 34.18
 },
 {
 "word": "a",
 "line": "L09",
-"start": 37.248,
-"end": 37.528
+"start": 34.18,
+"end": 34.3
 },
 {
 "word": "car",
 "line": "L09",
-"start": 37.552,
-"end": 37.832
+"start": 34.3,
+"end": 34.52
 },
 {
 "word": "that",
 "line": "L09",
-"start": 37.855,
-"end": 38.135
+"start": 34.52,
+"end": 34.68
 },
 {
 "word": "watches",
 "line": "L09",
-"start": 38.158,
-"end": 38.438
+"start": 34.68,
+"end": 35.04
 },
 {
 "word": "you",
 "line": "L09",
-"start": 38.461,
-"end": 38.741
+"start": 35.04,
+"end": 35.32
 },
 {
 "word": "watch",
 "line": "L09",
-"start": 38.764,
-"end": 39.044
+"start": 35.32,
+"end": 35.52
 },
 {
 "word": "it",
 "line": "L09",
-"start": 39.067,
-"end": 39.347
+"start": 35.52,
+"end": 35.66
 },
 {
 "word": "drive.",
 "line": "L09",
-"start": 39.37,
-"end": 39.65
+"start": 35.66,
+"end": 36.0
 }
 ]

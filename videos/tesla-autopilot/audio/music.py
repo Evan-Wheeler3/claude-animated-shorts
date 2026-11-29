@@ -121,7 +121,7 @@ for word in ('sign', 'car', 'hand'):
 rise(W_('L07', 'billions'), (72, 76, 79, 81, 84))
 # you still have to watch: softer, a suspicious two-note figure on "you"
 broken(S('L08'), E('L08'), ['Dm', 'Gm', 'Dm', 'A'], vel=.22, step=Q)
-note(62, W_('L08', 'you'), .18, .8, pan=-.2); note(61, W_('L08', 'you') + .2, .16, 1.0, pan=-.2)
+note(62, wi('L08', 13), .18, .8, pan=-.2); note(61, wi('L08', 13) + .2, .16, 1.0, pan=-.2)
 # the joke: held chord in the beat, then a little tag on "drive", resolving home
 chord('Bb', E('L08') - .02, vel=.14, dur=S('L09') - E('L08') + .5)
 broken(S('L09'), W_('L09', 'drive'), ['F', 'C', 'Bb', 'C'], vel=.2, step=Q / 2)
