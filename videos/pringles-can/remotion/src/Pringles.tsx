@@ -92,14 +92,30 @@ const makeCan = (lidOn = true): Can => { const g = new THREE.Group() as Can;
   lid.position.y = CAN_H + .006; lid.visible = lidOn; g.add(lid);
   Object.assign(g, {lid, top}); return shadows(g); };
 
-// ---------- the bag (1950s chip bag: puffy pillow, yellow with a red band) ----------
-const bagTex = () => canvasTex(1024, 512, g => { g.fillStyle = '#f2c230'; g.fillRect(0, 0, 1024, 512);
-  for (const cx of [256, 768]) { g.fillStyle = '#c8202a'; g.fillRect(cx - 200, 170, 400, 150); text(g, 'CHIPS', cx, 248, 120, '#ffffff', 16);
-    for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(cx - 90 + i * 90, 400, 38, 24, i * .5, 0, 7); g.fillStyle = CHIP; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1a1a1a'; g.stroke(); } } }).t;
-const makeBag = () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshStandardMaterial({map: bagTex(), roughness: .35, metalness: .15}));
-  m.scale.set(.13, .17, .05); m.castShadow = m.receiveShadow = true;
-  for (const y of [-.97, .97]) { const cr = new THREE.Mesh(new THREE.BoxGeometry(1.25, .14, .55), std('#e0b020', .4, .2)); cr.position.y = y; cr.castShadow = true; m.add(cr); }   // crimped seams
-  return m; };   // label centres at u = .25 / .75 (front / back)
+// ---------- the bag: a foil chip bag, 20 x 28 cm, puffed like a pillow, crimped seams top and bottom ----------
+const BAG_W = .2, BAG_H = .28, CRIMP = .022;
+const bagTex = () => canvasTex(512, 720, g => { const gr = g.createLinearGradient(0, 0, 512, 0);
+  gr.addColorStop(0, '#d9a41c'); gr.addColorStop(.45, '#f6cf3a'); gr.addColorStop(.6, '#ffe27a'); gr.addColorStop(1, '#d9a41c'); g.fillStyle = gr; g.fillRect(0, 0, 512, 720);
+  const cy = CRIMP / BAG_H * 720; g.fillStyle = '#c99418'; g.fillRect(0, 0, 512, cy); g.fillRect(0, 720 - cy, 512, cy);
+  g.strokeStyle = 'rgba(90,60,0,.55)'; g.lineWidth = 3; for (let x = 4; x < 512; x += 9) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, cy); g.moveTo(x, 720 - cy); g.lineTo(x, 720); g.stroke(); }
+  g.fillStyle = '#c8202a'; g.beginPath(); g.moveTo(0, 210); g.lineTo(512, 180); g.lineTo(512, 360); g.lineTo(0, 390); g.closePath(); g.fill();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.beginPath(); g.moveTo(0, 222); g.lineTo(512, 192); g.moveTo(0, 378); g.lineTo(512, 348); g.stroke();
+  text(g, 'POTATO', 256, 140, 58, '#8a1418'); text(g, 'CHIPS', 256, 285, 128, '#ffffff', 14);
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(150 + i * 106, 500 + (i % 2) * 20, 52, 32, -.3 + i * .3, 0, 7); g.fillStyle = CHIP; g.fill(); g.lineWidth = 5; g.strokeStyle = '#7a5410'; g.stroke(); }
+  text(g, 'NET WT 4 OZ', 256, 620, 30, '#7a5410'); }).t;
+type Bag = THREE.Group & {set: (puff: number, xray?: number) => void};
+/** the bag, origin at its bottom centre. set(puff 0..1, xray 0..1): puff = how full of air; xray = see-through (shows what's inside) */
+const makeBag = (): Bag => { const g = new THREE.Group() as Bag, nx = 30, ny = 44, tex = bagTex();
+  const mats = [0, 1].map(i => new THREE.MeshStandardMaterial({map: i ? null : tex, color: i ? '#d9a41c' : '#ffffff', roughness: .32, metalness: .35, side: THREE.DoubleSide, transparent: true}));   // back: plain foil
+  const faces = [1, -1].map((s, i) => { const geo = new THREE.PlaneGeometry(BAG_W, BAG_H, nx, ny); const m = new THREE.Mesh(geo, mats[i]); if (s < 0) m.rotation.y = Math.PI; m.position.y = BAG_H / 2; m.castShadow = m.receiveShadow = true; g.add(m);
+    return {geo, base: Float32Array.from(geo.attributes.position.array as Float32Array), s}; });
+  g.set = (puff, xray = 0) => { for (const {geo, base} of faces) { const pa = geo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pa.count; i++) { const x = base[i * 3], y = base[i * 3 + 1], ax = Math.abs(2 * x / BAG_W), ay = Math.abs(y) / (BAG_H / 2 - CRIMP);
+        const body = ay >= 1 ? 0 : Math.sqrt(Math.max(0, 1 - Math.pow(ax, 4))) * Math.pow(Math.max(0, 1 - Math.pow(ay, 3)), .6), wr = (1 - puff) * .004 * Math.sin(x * 260 + y * 90) * Math.sin(y * 140 - x * 50);
+        pa.setXYZ(i, x * (1 - .05 * puff * body), y, (.042 * puff + .006) * body + wr * body); }
+      pa.needsUpdate = true; geo.computeVertexNormals(); }
+    mats.forEach(m => { m.opacity = 1 - .72 * xray; m.depthWrite = xray < .05; }); };
+  g.set(1); return g; };
 
 // ---------- cast (reference style) ----------
 const BAUR = refStyle({jacket: '#eef2f4', pants: '#3a3a48', boots: '#1a1a1a', hat: 'hair', hair: '#4a3424', buttons: '#9aa0a8'});
@@ -197,16 +213,18 @@ const B: Record<number, (c: Ctx) => Upd> = {
         text(g, 'FIX', w / 2, h * .5, w * .2, '#c8202a', 10); text(g, 'POTATO CHIPS!', w / 2, h * .68, w * .13, '#c8202a', 8);
         if (f >= fix) { const k = smooth((f - fix) / 6); g.strokeStyle = '#c8202a'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(w * .12, h * .79); g.lineTo(w * (.12 + .76 * k), h * .79 + 6 * Math.sin(k * 9)); g.stroke(); } });
       c.dof = 1; cam(c, [kick(f - land, .006), top + .62, .62 - .03 * u], [0, top, .28], 40); }; },
-  // 4 L03 "Bags were half air": a puffy chip bag; on "air" it deflates to half its height with a puff of air.
-  4: c => { const top = lab(c); const bag = makeBag(); c.scene.add(bag); const air = T('L03', 3);
-    const puff = Array.from({length: 10}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true})); m.layers.set(NOINK); c.scene.add(m); return {m, i}; });
-    return (f, l, u) => { const k = smooth((f - air) / 7), w = 1 + .1 * Math.sin(Math.max(0, f - air) * .9) * Math.exp(-Math.max(0, f - air) / 8);
-      bag.scale.set(.13 * w * (1 + .06 * k), .17 * (1 - .48 * k), .05 * (1 - .2 * k)); bag.position.set(0, top + .17 * (1 - .48 * k), .3);
-      const e = (f - air) / FPS; puff.forEach(({m, i}) => { m.visible = e > 0 && e < .6; const a = i * .63; m.position.set(Math.cos(a) * .25 * e, top + .34 + .3 * e, .3 + Math.sin(a) * .12 * e); (m.material as THREE.MeshBasicMaterial).opacity = 1 - e / .6; });
-      c.dof = 3; cam(c, [0, top + .3, .3 + .75 - .05 * u], [0, top + .16, .3], 40); }; },
+  // 4 L03 "Bags were half air": a puffed foil chip bag stands on the bench; on "half" it goes see-through: the chips only fill
+  //   the bottom half, the rest is air (a dashed line marks the top of the chips).
+  4: c => { const top = lab(c); const bag = makeBag(); bag.position.set(0, top, .3); bag.rotation.y = -.35; c.scene.add(bag); const half = T('L03', 2);
+    const inside = Array.from({length: 26}, (_, i) => { const m = new THREE.Mesh(chipGeo(rnd(i, 1) * 6, rnd(i, 1) * 6 + 2 + rnd(i, 2) * 3, 6, 14), chipMat()); m.position.set((rnd(i, 3) - .5) * .11, .03 + rnd(i, 4) * .08, (rnd(i, 5) - .5) * .03);
+      m.rotation.set(rnd(i, 6) * 3, rnd(i, 7) * 6, rnd(i, 8) * 3); m.scale.setScalar(1.3); bag.add(m); return m; });
+    const line = sheet(.17, .02, 400, (g, w, h) => { g.setLineDash([22, 14]); g.strokeStyle = '#ffffff'; g.lineWidth = h * .45; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); }, true);
+    line.position.set(0, .125, .05); bag.add(line);
+    return (f, l, u) => { const x = smooth((f - half) / 6); bag.set(1 - .03 * Math.sin(l * .3), x); inside.forEach(m => { m.visible = x > .02; }); line.visible = x > .5;
+      c.dof = 3; cam(c, [.05, top + .22, .3 + .62 - .04 * u], [0, top + .14, .3], 40); }; },
   // 5 L03 "...and the chips came out broken, greasy, and stale": shards pour from the bag; on "greasy" they go shiny and drip;
   //   on "stale" they go grey and three flies arrive.
-  5: c => { const top = lab(c); const bag = makeBag(); bag.scale.set(.13, .09, .045); bag.rotation.set(0, 0, 1.3); bag.position.set(-.2, top + .05, .25); c.scene.add(bag);
+  5: c => { const top = lab(c); const bag = makeBag(); bag.set(.55); bag.rotation.set(0, -.2, -1.35); bag.position.set(-.3, top + .03, .22); c.scene.add(bag);
     const shards = Array.from({length: 14}, (_, i) => { const a = rnd(i, 1) * 6.28, m = new THREE.Mesh(chipGeo(a, a + .9 + rnd(i, 2) * 1.2, 6, 14), chipMat()); m.castShadow = true; c.scene.add(m); return {m, i}; });
     const drops = Array.from({length: 6}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.006, 10, 8), new THREE.MeshStandardMaterial({color: '#f2c94a', roughness: .05, metalness: .2})); c.scene.add(m); return {m, i}; });
     const flies = Array.from({length: 3}, () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.007, 8, 6), std('#1a1a1a', .5)));
