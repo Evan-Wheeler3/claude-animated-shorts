@@ -1,6 +1,6 @@
 # Why Jeans Have Metal Studs On The Pockets: script v2 (for the script gate)
 
-Narrator voice B. ~106 words (~34 s). Title: **"Why Jeans Have Metal Studs On The Pockets"** (alt: "The Woodcutter Who Invented Jeans").
+Narrator voice B. ~104 words (~34 s). Title: **"Why Jeans Have Metal Studs On The Pockets"** (alt: "The Woodcutter Who Invented Jeans").
 
 L01 See the little metal studs on the corners of your jeans pockets? They were invented for one woodcutter.
 L02 In 1870, his wife asked a tailor in Reno for work pants he couldn't destroy.
