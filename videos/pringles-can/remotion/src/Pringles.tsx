@@ -97,7 +97,9 @@ const bagTex = () => canvasTex(1024, 512, g => { g.fillStyle = '#f2c230'; g.fill
   for (const cx of [256, 768]) { g.fillStyle = '#c8202a'; g.fillRect(cx - 200, 170, 400, 150); text(g, 'CHIPS', cx, 248, 120, '#ffffff', 16);
     for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(cx - 90 + i * 90, 400, 38, 24, i * .5, 0, 7); g.fillStyle = CHIP; g.fill(); g.lineWidth = 5; g.strokeStyle = '#1a1a1a'; g.stroke(); } } }).t;
 const makeBag = () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshStandardMaterial({map: bagTex(), roughness: .35, metalness: .15}));
-  m.scale.set(.13, .17, .05); m.castShadow = m.receiveShadow = true; return m; };   // label centres at u = .25 / .75 (front / back)
+  m.scale.set(.13, .17, .05); m.castShadow = m.receiveShadow = true;
+  for (const y of [-.97, .97]) { const cr = new THREE.Mesh(new THREE.BoxGeometry(1.25, .14, .55), std('#e0b020', .4, .2)); cr.position.y = y; cr.castShadow = true; m.add(cr); }   // crimped seams
+  return m; };   // label centres at u = .25 / .75 (front / back)
 
 // ---------- cast (reference style) ----------
 const BAUR = refStyle({jacket: '#eef2f4', pants: '#3a3a48', boots: '#1a1a1a', hat: 'hair', hair: '#4a3424', buttons: '#9aa0a8'});
@@ -199,12 +201,12 @@ const B: Record<number, (c: Ctx) => Upd> = {
   4: c => { const top = lab(c); const bag = makeBag(); c.scene.add(bag); const air = T('L03', 3);
     const puff = Array.from({length: 10}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.012, 8, 6), new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true})); m.layers.set(NOINK); c.scene.add(m); return {m, i}; });
     return (f, l, u) => { const k = smooth((f - air) / 7), w = 1 + .1 * Math.sin(Math.max(0, f - air) * .9) * Math.exp(-Math.max(0, f - air) / 8);
-      bag.scale.set(.13 * w * (1 + .06 * k), .17 * (1 - .48 * k), .05 * (1 - .2 * k)); bag.position.set(0, top + .17 * (1 - .48 * k), .3); bag.rotation.y = -Math.PI / 2;
+      bag.scale.set(.13 * w * (1 + .06 * k), .17 * (1 - .48 * k), .05 * (1 - .2 * k)); bag.position.set(0, top + .17 * (1 - .48 * k), .3);
       const e = (f - air) / FPS; puff.forEach(({m, i}) => { m.visible = e > 0 && e < .6; const a = i * .63; m.position.set(Math.cos(a) * .25 * e, top + .34 + .3 * e, .3 + Math.sin(a) * .12 * e); (m.material as THREE.MeshBasicMaterial).opacity = 1 - e / .6; });
       c.dof = 3; cam(c, [0, top + .3, .3 + .75 - .05 * u], [0, top + .16, .3], 40); }; },
   // 5 L03 "...and the chips came out broken, greasy, and stale": shards pour from the bag; on "greasy" they go shiny and drip;
   //   on "stale" they go grey and three flies arrive.
-  5: c => { const top = lab(c); const bag = makeBag(); bag.scale.set(.13, .09, .045); bag.rotation.set(0, -Math.PI / 2, 1.3); bag.position.set(-.2, top + .05, .25); c.scene.add(bag);
+  5: c => { const top = lab(c); const bag = makeBag(); bag.scale.set(.13, .09, .045); bag.rotation.set(0, 0, 1.3); bag.position.set(-.2, top + .05, .25); c.scene.add(bag);
     const shards = Array.from({length: 14}, (_, i) => { const a = rnd(i, 1) * 6.28, m = new THREE.Mesh(chipGeo(a, a + .9 + rnd(i, 2) * 1.2, 6, 14), chipMat()); m.castShadow = true; c.scene.add(m); return {m, i}; });
     const drops = Array.from({length: 6}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.006, 10, 8), new THREE.MeshStandardMaterial({color: '#f2c94a', roughness: .05, metalness: .2})); c.scene.add(m); return {m, i}; });
     const flies = Array.from({length: 3}, () => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.007, 8, 6), std('#1a1a1a', .5)));
@@ -220,13 +222,13 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 2; cam(c, [0, top + .5, .25 + .55 - .04 * u], [0, top + .02, .25], 40); }; },
   // 6 L04 "So he made chips out of potato dough": a rolling pin flattens a lump of potato dough on the bench.
   6: c => { const top = lab(c); const dough = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), std('#f0d79a', .7)); dough.castShadow = dough.receiveShadow = true; c.scene.add(dough);
-    const pin = new THREE.Group(); const wood = std('#c89a62', .6); const body = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .34, 24), wood); body.rotation.z = Math.PI / 2; pin.add(body);
-    for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .1, 12), wood); h.rotation.z = Math.PI / 2; h.position.x = s * .22; pin.add(h); } c.scene.add(shadows(pin));
+    const pin = new THREE.Group(); const wood = std('#c89a62', .6); const body = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, .26, 24), wood); body.rotation.z = Math.PI / 2; pin.add(body);
+    for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .1, 12), wood); h.rotation.z = Math.PI / 2; h.position.x = s * .17; pin.add(h); } c.scene.add(shadows(pin));
     const dg = T('L04', 7);
-    return (f, l, u) => { const t = l / FPS, flat = smooth(t / 1.6), r = lerp(.08, .17, flat), h = lerp(.05, .008, flat), zz = Math.sin(t * 7) * r * .8;
+    return (f, l, u) => { const t = l / FPS, flat = smooth(t / 1.6), r = lerp(.05, .1, flat), h = lerp(.035, .007, flat), zz = Math.sin(t * 7) * r * .8;
       dough.scale.set(r, h, r * 1.15); dough.position.set(0, top + h / 2, .25);
       pin.position.set(0, top + h + .03, .25 + zz); pin.children[0].rotation.x = -zz / .03;
-      c.dof = 2; cam(c, [0, top + .45, .25 + .5 - .05 * u], [0, top + .02, .22], 40); void dg; }; },
+      c.dof = 2; cam(c, [0, top + .55, .25 + .72 - .05 * u], [0, top + .02, .22], 40); void dg; }; },
   // 7 L04 "...every one the exact same curve, so they stack": identical chips drop one by one onto a neat stack; the last lands on "stack".
   7: c => { const top = lab(c); const N = 12, st = T('L04', 16), a0 = A(7) + 3, step = Math.max(1, (st - a0) / (N - 1));
     const cs = Array.from({length: N}, () => { const m = chip(1.4); c.scene.add(m); return m; });
@@ -255,7 +257,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       closeUp(c, a, u, 1.9, 1.5); }; },
   // 11 L06 "He got taken off the project": Fred carries a box of his things out of the lab, glum.
   11: c => { lab(c, {beakers: true}); const a = actor(c, [.3, 0, -.1], 1.76, 7, BAUR); const go = T('L06', 6);
-    return (f, l, u) => { const t = l / FPS, w = Math.max(0, (f - go) / FPS); a.k.mesh.position.set(.3 - .7 * w, .02 * Math.abs(Math.sin(w * 9)), -.1);
+    return (f, l, u) => { const t = l / FPS, w = Math.max(0, (f - go) / FPS); a.k.mesh.position.set(.35 - .4 * w, .02 * Math.abs(Math.sin(w * 9)), -.1);
       act(a, BAUR, t, 'exhausted', {costume: dress(glasses, boxHold), armFront: true, armPose: hold(.35, 34), tilt: -2 + 2 * Math.sin(w * 9)});
       c.dof = 2; cam(c, [0, 1.55, 3.0 - .1 * u], [0, 1.2, -.2], 40); }; },
   // 12 L07 "Another chemist fixed the taste": a new chemist shakes seasoning onto a bowl of chips, tastes one on "taste": delighted.
@@ -270,13 +272,13 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 2; cam(c, [0, 1.45, 2.4 - .15 * u], [0, 1.15, -.1], 40); }; },
   // 13 L07 "...and in 1968, Pringles went on sale": a grocery aisle of red cans, a 1968 sign; a NEW! starburst pops on "sale".
   13: c => { store(c); const sale = T('L07', 11);
-    const sign = sheet(.9, .34, 900, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1a1a1a'; g.lineWidth = 14; g.strokeRect(7, 7, w - 14, h - 14); text(g, 'NEW FOR 1968', w / 2, h / 2 + 4, h * .5, '#c8202a'); }, true);
+    const sign = sheet(.9, .34, 900, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1a1a1a'; g.lineWidth = 14; g.strokeRect(7, 7, w - 14, h - 14); text(g, 'NEW FOR 1968', w / 2, h / 2 + 4, h * .36, '#c8202a'); }, true);
     sign.position.set(0, 1.62, -1.6); c.scene.add(sign);
     const star = sheet(.34, .34, 400, (g, w, h) => { g.beginPath(); for (let i = 0; i < 24; i++) { const r = (i % 2 ? .36 : .5) * w, a = i * Math.PI / 12; g.lineTo(w / 2 + r * Math.cos(a), h / 2 + r * Math.sin(a)); } g.closePath();
       g.fillStyle = '#f2c94a'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#1a1a1a'; g.stroke(); text(g, 'NEW!', w / 2, h / 2 + 4, w * .26, '#c8202a'); }, true);
-    star.position.set(.45, 1.02, -1.25); c.scene.add(star);
+    star.position.set(.3, 1.0, -1.25); c.scene.add(star);
     return (f, l, u) => { star.visible = f >= sale - 3; star.scale.setScalar(Math.max(.01, pop(f, sale - 3))); star.rotation.z = .15 * Math.sin(l * .2);
-      c.dof = 1; cam(c, [lerp(-.5, .3, smooth(u)), 1.05, .9], [lerp(-.3, .25, smooth(u)), .95, -1.5], 40); }; },
+      c.dof = 1; cam(c, [lerp(-.35, .25, smooth(u)), 1.1, 1.75], [lerp(-.2, .2, smooth(u)), 1.0, -1.5], 40); }; },
   // 14 L08 "But Fred was so proud of that can": Fred, now grey-haired, hugs a can, beaming; it bounces on "proud".
   14: c => { lab(c); const a = actor(c, [0, 0, -.35], 1.74, 7, OLD_BAUR); const pr = T('L08', 4);
     return (f, l, u) => { const t = l / FPS, b = f >= pr ? .06 * Math.sin((f - pr) * .5) * Math.exp(-(f - pr) / 14) : 0;
@@ -288,14 +290,14 @@ const B: Record<number, (c: Ctx) => Upd> = {
       text(g, 'WHEN I GO,', w / 2, h * .2, w * .1, '#2a2a2a'); text(g, 'BURY ME', w / 2, h * .44, w * .15, '#c8202a'); text(g, 'IN THIS.', w / 2, h * .66, w * .15, '#c8202a'); text(g, '- FRED', w * .72, h * .87, w * .08, '#2a2a2a'); }, true);
     c.scene.add(note);
     return (f, l, u) => { const k = smooth((f - land) / 5); note.position.set(.075, top + .07 + .15 * (1 - k), .3 + CAN_R + .005); note.rotation.set(-.12, 0, lerp(.6, -.08, k)); note.scale.setScalar(f >= bur ? 1 + .06 * Math.max(0, pop(f, bur) - .8) : 1);
-      c.dof = 3; cam(c, [kick(f - land, .003) + .02, top + .16, .3 + .42 - .05 * u], [.02, top + .1, .3], 40); }; },
+      c.dof = 3; cam(c, [kick(f - land, .003) + .02, top + .2, .3 + .62 - .05 * u], [.02, top + .11, .3], 40); }; },
   // 16 L09 "And when he died, his kids put some of his ashes in a Pringles can": his three grown kids at the headstone; the middle one
   //   holds the can and sets it down at the stone on "can"; they smile.
-  16: c => { grave(c); const ks = KIDS.map((o, i) => ({o, a: actor(c, [(i - 1) * .62, 0, .75 + (i === 1 ? .1 : 0)], 1.7 + (i === 1 ? .05 : 0), 31 + i, o)}));
-    const can = makeCan(true); can.position.set(.12, 0, .14); c.scene.add(can); const put = T('L09', 14);
+  16: c => { grave(c); const ks = KIDS.map((o, i) => ({o, a: actor(c, [[-.6, .6, 1.0][i], 0, [.7, .7, .35][i]], [1.72, 1.66, 1.7][i], 31 + i, o)}));
+    const can = makeCan(true); can.position.set(-.2, 0, .14); c.scene.add(can); const put = T('L09', 14);
     return (f, l, u) => { const t = l / FPS; can.visible = f >= put; ks.forEach(({o, a}, i) => act(a, o, t, f >= put + 4 ? 'smile_closed' : 'neutral',
-      i === 1 && f < put ? {costume: canHug, armFront: true, armPose: hold(.5, 22)} : {}));
-      c.dof = 1; cam(c, [0, 1.25, 3.4 - .25 * u], [0, .75, .2], 40); }; },
+      i === 0 && f < put ? {costume: canHug, armFront: true, armPose: hold(.5, 22)} : {}));
+      c.dof = 1; cam(c, [.1, 1.3, 4.9 - .25 * u], [.1, .8, .2], 40); }; },
   // 17 L09 "Original flavor.": the can at the headstone; a ring on its ORIGINAL band on "Original"; then the lid pops, a chip floats
   //   up spinning and the camera rises to it: the same picture as frame 0, so the replay loops.
   17: c => { const hs = grave(c); void hs; const can = makeCan(true); can.position.set(.12, 0, .14); can.rotation.y = -.2; c.scene.add(can); const ch = chip(1.6); c.scene.add(ch);
@@ -352,7 +354,7 @@ export const PringlesShort: React.FC = () => {
   return <AbsoluteFill>
     <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block'}} />
     {hook && <AbsoluteFill style={{alignItems: 'center', paddingTop: '12%'}}><div style={{transform: `scale(${width / 1080 * (1 + .025 * Math.sin(frame * .3))})`, transformOrigin: '50% 0',
-      fontFamily: FONT, fontSize: 124, lineHeight: 1.02, color: '#ffffff', WebkitTextStroke: '15px #111', paintOrder: 'stroke fill', textAlign: 'center', textShadow: '0 9px 0 rgba(0,0,0,.35)'}}>
+      fontFamily: FONT, fontSize: 108, lineHeight: 1.02, color: '#ffffff', WebkitTextStroke: '15px #111', paintOrder: 'stroke fill', textAlign: 'center', textShadow: '0 9px 0 rgba(0,0,0,.35)'}}>
       WHY ARE PRINGLES<br /><span style={{color: '#ffd23a'}}>THIS SHAPE?</span></div></AbsoluteFill>}
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: CAPTION_BOTTOM}}><div style={{transform: `scale(${width / 1080})`, transformOrigin: '50% 100%', display: 'flex', justifyContent: 'center', width: '100%'}}><div style={captionCss(capText)}>
       {cap.words.map((w, i) => <span key={i} style={i === cap.active ? {...captionWord, ...captionActive} : captionWord}>{w}</span>)}</div></div></AbsoluteFill>
