@@ -1,0 +1,722 @@
+[
+{
+"word": "Blue",
+"line": "L01",
+"start": 0.05,
+"end": 0.33
+},
+{
+"word": "jeans",
+"line": "L01",
+"start": 0.37,
+"end": 0.65
+},
+{
+"word": "were",
+"line": "L01",
+"start": 0.69,
+"end": 0.97
+},
+{
+"word": "invented",
+"line": "L01",
+"start": 1.01,
+"end": 1.29
+},
+{
+"word": "for",
+"line": "L01",
+"start": 1.33,
+"end": 1.61
+},
+{
+"word": "one",
+"line": "L01",
+"start": 1.65,
+"end": 1.93
+},
+{
+"word": "woodcutter.",
+"line": "L01",
+"start": 1.97,
+"end": 2.25
+},
+{
+"word": "In",
+"line": "L02",
+"start": 2.54,
+"end": 2.82
+},
+{
+"word": "1870,",
+"line": "L02",
+"start": 2.86,
+"end": 3.14
+},
+{
+"word": "his",
+"line": "L02",
+"start": 3.18,
+"end": 3.46
+},
+{
+"word": "wife",
+"line": "L02",
+"start": 3.5,
+"end": 3.78
+},
+{
+"word": "asked",
+"line": "L02",
+"start": 3.82,
+"end": 4.1
+},
+{
+"word": "a",
+"line": "L02",
+"start": 4.14,
+"end": 4.42
+},
+{
+"word": "tailor",
+"line": "L02",
+"start": 4.46,
+"end": 4.74
+},
+{
+"word": "in",
+"line": "L02",
+"start": 4.78,
+"end": 5.06
+},
+{
+"word": "Reno,",
+"line": "L02",
+"start": 5.1,
+"end": 5.38
+},
+{
+"word": "Nevada,",
+"line": "L02",
+"start": 5.42,
+"end": 5.7
+},
+{
+"word": "for",
+"line": "L02",
+"start": 5.74,
+"end": 6.02
+},
+{
+"word": "work",
+"line": "L02",
+"start": 6.06,
+"end": 6.34
+},
+{
+"word": "pants",
+"line": "L02",
+"start": 6.38,
+"end": 6.66
+},
+{
+"word": "he",
+"line": "L02",
+"start": 6.7,
+"end": 6.98
+},
+{
+"word": "couldn't",
+"line": "L02",
+"start": 7.02,
+"end": 7.3
+},
+{
+"word": "destroy.",
+"line": "L02",
+"start": 7.34,
+"end": 7.62
+},
+{
+"word": "The",
+"line": "L03",
+"start": 7.91,
+"end": 8.19
+},
+{
+"word": "weak",
+"line": "L03",
+"start": 8.23,
+"end": 8.51
+},
+{
+"word": "spots",
+"line": "L03",
+"start": 8.55,
+"end": 8.83
+},
+{
+"word": "on",
+"line": "L03",
+"start": 8.87,
+"end": 9.15
+},
+{
+"word": "work",
+"line": "L03",
+"start": 9.19,
+"end": 9.47
+},
+{
+"word": "pants",
+"line": "L03",
+"start": 9.51,
+"end": 9.79
+},
+{
+"word": "were",
+"line": "L03",
+"start": 9.83,
+"end": 10.11
+},
+{
+"word": "the",
+"line": "L03",
+"start": 10.15,
+"end": 10.43
+},
+{
+"word": "pocket",
+"line": "L03",
+"start": 10.47,
+"end": 10.75
+},
+{
+"word": "corners,",
+"line": "L03",
+"start": 10.79,
+"end": 11.07
+},
+{
+"word": "where",
+"line": "L03",
+"start": 11.11,
+"end": 11.39
+},
+{
+"word": "the",
+"line": "L03",
+"start": 11.43,
+"end": 11.71
+},
+{
+"word": "seams",
+"line": "L03",
+"start": 11.75,
+"end": 12.03
+},
+{
+"word": "pull",
+"line": "L03",
+"start": 12.07,
+"end": 12.35
+},
+{
+"word": "apart.",
+"line": "L03",
+"start": 12.39,
+"end": 12.67
+},
+{
+"word": "So",
+"line": "L04",
+"start": 12.96,
+"end": 13.24
+},
+{
+"word": "the",
+"line": "L04",
+"start": 13.28,
+"end": 13.56
+},
+{
+"word": "tailor,",
+"line": "L04",
+"start": 13.6,
+"end": 13.88
+},
+{
+"word": "Jacob",
+"line": "L04",
+"start": 13.92,
+"end": 14.2
+},
+{
+"word": "Davis,",
+"line": "L04",
+"start": 14.24,
+"end": 14.52
+},
+{
+"word": "hammered",
+"line": "L04",
+"start": 14.56,
+"end": 14.84
+},
+{
+"word": "copper",
+"line": "L04",
+"start": 14.88,
+"end": 15.16
+},
+{
+"word": "rivets",
+"line": "L04",
+"start": 15.2,
+"end": 15.48
+},
+{
+"word": "right",
+"line": "L04",
+"start": 15.52,
+"end": 15.8
+},
+{
+"word": "into",
+"line": "L04",
+"start": 15.84,
+"end": 16.12
+},
+{
+"word": "them.",
+"line": "L04",
+"start": 16.16,
+"end": 16.44
+},
+{
+"word": "But",
+"line": "L05",
+"start": 16.73,
+"end": 17.01
+},
+{
+"word": "the",
+"line": "L05",
+"start": 17.05,
+"end": 17.33
+},
+{
+"word": "first",
+"line": "L05",
+"start": 17.37,
+"end": 17.65
+},
+{
+"word": "pairs",
+"line": "L05",
+"start": 17.69,
+"end": 17.97
+},
+{
+"word": "weren't",
+"line": "L05",
+"start": 18.01,
+"end": 18.29
+},
+{
+"word": "even",
+"line": "L05",
+"start": 18.33,
+"end": 18.61
+},
+{
+"word": "blue.",
+"line": "L05",
+"start": 18.65,
+"end": 18.93
+},
+{
+"word": "They",
+"line": "L05",
+"start": 18.97,
+"end": 19.25
+},
+{
+"word": "were",
+"line": "L05",
+"start": 19.29,
+"end": 19.57
+},
+{
+"word": "tough",
+"line": "L05",
+"start": 19.61,
+"end": 19.89
+},
+{
+"word": "canvas.",
+"line": "L05",
+"start": 19.93,
+"end": 20.21
+},
+{
+"word": "Then",
+"line": "L06",
+"start": 20.5,
+"end": 20.78
+},
+{
+"word": "he",
+"line": "L06",
+"start": 20.82,
+"end": 21.1
+},
+{
+"word": "switched",
+"line": "L06",
+"start": 21.14,
+"end": 21.42
+},
+{
+"word": "to",
+"line": "L06",
+"start": 21.46,
+"end": 21.74
+},
+{
+"word": "blue",
+"line": "L06",
+"start": 21.78,
+"end": 22.06
+},
+{
+"word": "denim.",
+"line": "L06",
+"start": 22.1,
+"end": 22.38
+},
+{
+"word": "Now",
+"line": "L06",
+"start": 22.42,
+"end": 22.7
+},
+{
+"word": "they",
+"line": "L06",
+"start": 22.74,
+"end": 23.02
+},
+{
+"word": "were",
+"line": "L06",
+"start": 23.06,
+"end": 23.34
+},
+{
+"word": "blue",
+"line": "L06",
+"start": 23.38,
+"end": 23.66
+},
+{
+"word": "jeans.",
+"line": "L06",
+"start": 23.7,
+"end": 23.98
+},
+{
+"word": "Railroad",
+"line": "L07",
+"start": 24.27,
+"end": 24.55
+},
+{
+"word": "workers",
+"line": "L07",
+"start": 24.59,
+"end": 24.87
+},
+{
+"word": "all",
+"line": "L07",
+"start": 24.91,
+"end": 25.19
+},
+{
+"word": "wanted",
+"line": "L07",
+"start": 25.23,
+"end": 25.51
+},
+{
+"word": "a",
+"line": "L07",
+"start": 25.55,
+"end": 25.83
+},
+{
+"word": "pair,",
+"line": "L07",
+"start": 25.87,
+"end": 26.15
+},
+{
+"word": "and",
+"line": "L07",
+"start": 26.19,
+"end": 26.47
+},
+{
+"word": "soon",
+"line": "L07",
+"start": 26.51,
+"end": 26.79
+},
+{
+"word": "he",
+"line": "L07",
+"start": 26.83,
+"end": 27.11
+},
+{
+"word": "couldn't",
+"line": "L07",
+"start": 27.15,
+"end": 27.43
+},
+{
+"word": "keep",
+"line": "L07",
+"start": 27.47,
+"end": 27.75
+},
+{
+"word": "up.",
+"line": "L07",
+"start": 27.79,
+"end": 28.07
+},
+{
+"word": "So",
+"line": "L08",
+"start": 28.36,
+"end": 28.64
+},
+{
+"word": "he",
+"line": "L08",
+"start": 28.68,
+"end": 28.96
+},
+{
+"word": "asked",
+"line": "L08",
+"start": 29.0,
+"end": 29.28
+},
+{
+"word": "the",
+"line": "L08",
+"start": 29.32,
+"end": 29.6
+},
+{
+"word": "man",
+"line": "L08",
+"start": 29.64,
+"end": 29.92
+},
+{
+"word": "who",
+"line": "L08",
+"start": 29.96,
+"end": 30.24
+},
+{
+"word": "sold",
+"line": "L08",
+"start": 30.28,
+"end": 30.56
+},
+{
+"word": "him",
+"line": "L08",
+"start": 30.6,
+"end": 30.88
+},
+{
+"word": "his",
+"line": "L08",
+"start": 30.92,
+"end": 31.2
+},
+{
+"word": "cloth",
+"line": "L08",
+"start": 31.24,
+"end": 31.52
+},
+{
+"word": "for",
+"line": "L08",
+"start": 31.56,
+"end": 31.84
+},
+{
+"word": "help:",
+"line": "L08",
+"start": 31.88,
+"end": 32.16
+},
+{
+"word": "Levi",
+"line": "L08",
+"start": 32.2,
+"end": 32.48
+},
+{
+"word": "Strauss.",
+"line": "L08",
+"start": 32.52,
+"end": 32.8
+},
+{
+"word": "In",
+"line": "L09",
+"start": 33.09,
+"end": 33.37
+},
+{
+"word": "1873,",
+"line": "L09",
+"start": 33.41,
+"end": 33.69
+},
+{
+"word": "they",
+"line": "L09",
+"start": 33.73,
+"end": 34.01
+},
+{
+"word": "patented",
+"line": "L09",
+"start": 34.05,
+"end": 34.33
+},
+{
+"word": "it.",
+"line": "L09",
+"start": 34.37,
+"end": 34.65
+},
+{
+"word": "And",
+"line": "L09",
+"start": 34.69,
+"end": 34.97
+},
+{
+"word": "Levi's",
+"line": "L09",
+"start": 35.01,
+"end": 35.29
+},
+{
+"word": "still",
+"line": "L09",
+"start": 35.33,
+"end": 35.61
+},
+{
+"word": "sells",
+"line": "L09",
+"start": 35.65,
+"end": 35.93
+},
+{
+"word": "them",
+"line": "L09",
+"start": 35.97,
+"end": 36.25
+},
+{
+"word": "today.",
+"line": "L09",
+"start": 36.29,
+"end": 36.57
+},
+{
+"word": "Oh,",
+"line": "L10",
+"start": 37.31,
+"end": 37.59
+},
+{
+"word": "and",
+"line": "L10",
+"start": 37.63,
+"end": 37.91
+},
+{
+"word": "that",
+"line": "L10",
+"start": 37.95,
+"end": 38.23
+},
+{
+"word": "tiny",
+"line": "L10",
+"start": 38.27,
+"end": 38.55
+},
+{
+"word": "front",
+"line": "L10",
+"start": 38.59,
+"end": 38.87
+},
+{
+"word": "pocket?",
+"line": "L10",
+"start": 38.91,
+"end": 39.19
+},
+{
+"word": "It",
+"line": "L10",
+"start": 39.23,
+"end": 39.51
+},
+{
+"word": "was",
+"line": "L10",
+"start": 39.55,
+"end": 39.83
+},
+{
+"word": "for",
+"line": "L10",
+"start": 39.87,
+"end": 40.15
+},
+{
+"word": "a",
+"line": "L10",
+"start": 40.19,
+"end": 40.47
+},
+{
+"word": "pocket",
+"line": "L10",
+"start": 40.51,
+"end": 40.79
+},
+{
+"word": "watch.",
+"line": "L10",
+"start": 40.83,
+"end": 41.11
+}
+]
