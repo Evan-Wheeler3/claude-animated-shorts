@@ -2,7 +2,7 @@
 story_id: jeans-rivets
 title_working: How Blue Jeans Were Invented
 format: everyday-object "why" (the format of our two best holds: Barrels 95 %, School Buses 100 %), ~30 s, look v2 textured sets + acting. Target 10K (SCRIPT.md "10K plan")
-script_status: draft
+script_status: approved
 ---
 
 # How blue jeans were invented: fact sheet (Wikipedia read 2026-11-29; quotes verbatim unless marked)

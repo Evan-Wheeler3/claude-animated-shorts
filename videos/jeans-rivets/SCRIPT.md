@@ -1,4 +1,4 @@
-# How Blue Jeans Were Invented: script v3 (for the script gate)
+# How Blue Jeans Were Invented: script v3 (owner approved 2026-11-29: "Go for it")
 
 Narrator voice B. ~120 words (~39 s). Title: **"How Blue Jeans Were Invented"** (alt: "Jeans Were Invented For One Woodcutter").
 
