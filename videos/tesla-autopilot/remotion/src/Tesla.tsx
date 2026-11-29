@@ -64,8 +64,8 @@ const car = (c: Ctx, id = 'cars/normalcar1', paint: string | null = WHITE, glass
   const w = new THREE.Group(); w.add(g); return w; };
 /** where things sit on the white car (CAR_K scale) */
 const WIND = [0, 1.25, .5];                 // the 3-camera module at the top of the windshield
-const SEAT = [.38, .3, -.35];               // driver's seat (left-hand drive: the driver sits at +x when the car faces +z)
-const WHEEL = [.38, .98, .22];
+const SEAT = [.38, .36, -.35];               // driver's seat (left-hand drive: the driver sits at +x when the car faces +z)
+const WHEEL = [.38, .8, .12];
 /** the forward camera module: black housing + three lenses looking +z */
 const camModule = () => { const g = new THREE.Group(); g.add(box(.2, .06, .07, std('#151618', .4)));
   const lenses = [-.055, 0, .055].map(x => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .012, 24), new THREE.MeshStandardMaterial({color: '#0c1830', roughness: .05, metalness: .6, emissive: '#1a4a9a', emissiveIntensity: .2}));
@@ -74,9 +74,9 @@ const camModule = () => { const g = new THREE.Group(); g.add(box(.2, .06, .07, s
 /** a seat + a steering wheel inside the car */
 const interior = (cr: THREE.Group) => { const seat = new THREE.Group(), dark = std('#2a2c30', .8);
   seat.add(box(.5, .12, .5, dark, [0, .38, 0]), box(.5, .62, .12, dark, [0, .72, -.25])); seat.position.set(SEAT[0], 0, SEAT[2]); cr.add(seat);
-  const wh = new THREE.Mesh(new THREE.TorusGeometry(.17, .025, 10, 32), std('#1a1a1c', .5)); wh.position.set(WHEEL[0], WHEEL[1], WHEEL[2]); wh.rotation.x = -.35; cr.add(wh);
-  const col = box(.05, .05, .3, dark, [WHEEL[0], WHEEL[1] - .08, WHEEL[2] + .15]); col.rotation.x = -.35; cr.add(col);
-  const dash = box(1.6, .2, .3, std('#1e2024', .7), [0, .85, .55]); cr.add(dash); return wh; };
+  const wh = new THREE.Mesh(new THREE.TorusGeometry(.17, .025, 10, 32), std('#1a1a1c', .5)); wh.position.set(WHEEL[0], WHEEL[1], WHEEL[2]); wh.rotation.x = -1.0; cr.add(wh);
+  const col = box(.05, .05, .3, dark, [WHEEL[0], WHEEL[1] - .08, WHEEL[2] + .15]); col.rotation.x = -1.0; cr.add(col);
+  const dash = box(1.6, .14, .3, std('#1e2024', .7), [0, .7, .6]); cr.add(dash); return wh; };
 
 // ---------- the highway (heads +z). Our car stays at the origin in the right lane; the world scrolls toward -z. ----------
 const LANE = 3.6;
@@ -148,14 +148,14 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = lerp(8, 1, k); cam(c, p, tg, 40); }; },
   // 2 L02 "There's no robot in the driver's seat": through the windshield, a robot sits at the wheel; on "no" it poofs away and
   //   there's the human driver behind it, who gives a little wave.
-  2: c => { const {road, cr} = drive(c, {glass: .18}); interior(cr); const h = SIT(1.62);
-    const d = actor(c, [SEAT[0], .28, SEAT[2]], h, 4, DRIVER), r = actor(c, [SEAT[0], .3, SEAT[2] + .12], h, 9, ROBOT); const no = T('L02', 1) + 3;
+  2: c => { const {road, cr} = drive(c, {glass: .18}); interior(cr); const h = SIT(1.45);
+    const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], h, 4, DRIVER), r = actor(c, [SEAT[0], SEAT[1] + .02, SEAT[2] + .12], h, 9, ROBOT); const no = T('L02', 1) + 3;
     const puff = Array.from({length: 10}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.08, 10, 8), new THREE.MeshStandardMaterial({color: '#f2f2f2', transparent: true})); m.layers.set(NOINK); c.scene.add(m); return {m, i}; });
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); const gone = f >= no;
       r.k.mesh.visible = !gone; if (!gone) act(r, ROBOT, t, 'proud', {mode: 'sit', costume: antenna, armFront: true, armPose: onWheel});
       act(d, DRIVER, t, gone ? 'smile' : 'neutral', {mode: 'sit', armFront: true, armPose: (side, S, g) => side > 0 && gone ? [S, [S[0] + 40 * g.u, S[1] - .1 * g.HH], [S[0] + 36 * g.u, S[1] - (.55 + .08 * Math.sin(t * 14)) * g.HH]] as P[] : onWheel(side, S, g)});
       const e = (f - no) / FPS; puff.forEach(({m, i}) => { m.visible = e > 0 && e < .5; const a = i * .63; m.position.set(SEAT[0] + Math.cos(a) * .5 * e, 1.0 + Math.sin(a) * .4 * e, SEAT[2] + .3); (m.material as THREE.MeshStandardMaterial).opacity = 1 - e / .5; m.scale.setScalar(1 + 2 * e); });
-      c.dof = 2; cam(c, [SEAT[0] - .1, 1.25, 3.1 - .2 * u], [SEAT[0], .95, SEAT[2]], 40); }; },
+      c.dof = 3; cam(c, [SEAT[0] - .05, 1.3, 2.1 - .15 * u], [SEAT[0], 1.08, SEAT[2]], 40); }; },
   // 3 L02 "...Just eight cameras, all the way around the car": top-down; the eight cameras light up one by one (three at the windshield,
   //   two in the side pillars, two in the front fenders, one at the back), each throwing its view cone, until they cover 360 degrees.
   3: c => { const {road, cr} = drive(c); void cr; const e8 = T('L02', 8), end = T('L02', 15);
@@ -165,7 +165,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       new THREE.MeshBasicMaterial({color: ['#3ad0ff', '#7ae0ff', '#5ab8ff'][i % 3], transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}));
       m.rotation.x = -Math.PI / 2; m.position.set(p[0], .06 + i * .002, p[2]); m.layers.set(NOINK); c.scene.add(m);
       const dot = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 8), new THREE.MeshBasicMaterial({color: '#ffe04a'})); dot.position.set(p[0], 1.45, p[2]); dot.layers.set(NOINK); c.scene.add(dot); return {m, dot}; });
-    const big = sheet(1.6, 1.6, 400, (g, w, h) => { text(g, '8', w / 2, h / 2 + 10, h * .9, '#ffd23a', 26); }); big.position.set(-3.4, 1.6, .5); c.scene.add(big);
+    const big = sheet(1.6, 1.6, 400, (g, w, h) => { text(g, '8', w / 2, h / 2 + 10, h * .9, '#ffd23a', 26); }); big.position.set(0, 1.6, 5.6); big.rotation.z = Math.PI; c.scene.add(big);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); const step = Math.max(2, (end - e8) / 8);
       cones.forEach(({m, dot}, i) => { const on = smooth((f - e8 - i * step) / 4); (m.material as THREE.MeshBasicMaterial).opacity = .32 * on; dot.visible = on > .01; dot.scale.setScalar(Math.max(.01, pop(f, e8 + i * step))); });
       big.visible = f >= e8; big.scale.setScalar(Math.max(.01, Math.min(1.2, pop(f, e8))));
@@ -183,7 +183,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       rad.position.set(0, .42 - (e > 0 ? 4.9 * e * e : 0), 2.5 - (e > 0 ? SPEED * .25 * e : 0)); rad.rotation.x = e > 0 ? e * 6 : 0;
       c.dof = 3; cam(c, [.5, .75, 4.4 - .15 * u], [0, .5, 2.4], 40); }; },
   // 5 L03 "Only cameras, like your eyes": the driver through the windshield, eyes darting left, right, then ahead.
-  5: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], .28, SEAT[2]], SIT(1.62), 4, DRIVER);
+  5: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); const lk = u < .3 ? -1 : u < .6 ? 1 : 0;
       act(d, DRIVER, t, 'neutral', {mode: 'sit', look: lk, armFront: true, armPose: onWheel}); c.dof = 3; cam(c, [SEAT[0], 1.3, 2.0 - .15 * u], [SEAT[0], 1.12, SEAT[2]], 40); }; },
   // 6 L04 "Every picture goes into a computer brain": camera pictures of the road fly in from all sides into a glowing chip, which
@@ -203,7 +203,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const fr = cars.map(({g}) => { const b = frame(2.3, 1.8, '#ff9a1a', .08); c.scene.add(b); const tg = tag('CAR', '#ff9a1a', 1.0); c.scene.add(tg); return {g, b, tg}; });
     const sf = frame(1.0, 1.25, '#3ad06a', .07), stg = tag('SIGN', '#2aa04a', 1.0); c.scene.add(sf, stg);
     const ln = T('L05', 3), sg = T('L05', 6), cs = T('L05', 10);
-    return (f, l, u) => { const t = l / FPS, d = t * SPEED + 30; road.move(d); road.lines.emissiveIntensity = f >= ln ? 1.6 * smooth((f - ln) / 4) : 0;
+    return (f, l, u) => { const t = l / FPS, d = t * SPEED + 30; road.move(d); { const k = f >= ln ? smooth((f - ln) / 4) : 0; road.lines.emissiveIntensity = 1.2 * k; road.lines.color.set('#f4f4f0').lerp(new THREE.Color('#3aa0ff'), k); }
       cars.forEach(({g, z}, i) => { g.position.z = z - t * 1.2 * (i + 1) * .5; });
       fr.forEach(({g, b, tg}) => { const on = f >= cs; b.visible = tg.visible = on; const s = Math.max(.01, Math.min(1.2, pop(f, cs))); b.position.set(g.position.x, .95, g.position.z - 2.2); b.scale.setScalar(s); tg.position.set(g.position.x - .65, 2.05, g.position.z - 2.2); tg.scale.setScalar(s); });
       const sp = road.sign.position; sf.visible = stg.visible = f >= sg; sf.position.set(sp.x, 2.2, sp.z + .1); stg.position.set(sp.x, 2.95, sp.z + .1); const ss = Math.max(.01, Math.min(1.2, pop(f, sg))); sf.scale.setScalar(ss); stg.scale.setScalar(ss);
@@ -214,48 +214,48 @@ const B: Record<number, (c: Ctx) => Upd> = {
     path.rotation.x = -Math.PI / 2; path.position.set(0, .02, 30); path.layers.set(NOINK); c.scene.add(path); const st = T('L05', 12);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); const drift = f < st ? .75 * smooth((f - A(9)) / (st - A(9))) : .75 * (1 - smooth((f - st) / 14));
       const steer = f < st ? .06 : -.12 * Math.sin(Math.PI * Math.min(1, (f - st) / 14)); cr.position.x = drift; cr.rotation.y = steer;
-      road.lines.emissiveIntensity = f < st && drift > .5 ? 1.2 : 0; c.dof = 1; cam(c, [.3, 2.6, -7.5], [0, 1.0, 6], 40); void u; }; },
+      { const k = f < st && drift > .5 ? 1 : 0; road.lines.emissiveIntensity = 1.2 * k; road.lines.color.set(k ? '#ff5a3a' : '#f4f4f0'); } c.dof = 1; cam(c, [.3, 2.6, -7.5], [0, 1.0, 6], 40); void u; }; },
   // 10 L06 "And how did it learn?": the car rolls by and a big question mark pops up over it.
   10: c => { const {road} = drive(c); const q = sheet(1.4, 1.8, 400, (g, w, h) => { text(g, '?', w / 2, h / 2 + 10, h * .9, '#ffd23a', 24); }, true); q.position.set(0, 3.0, 0); c.scene.add(q); const at = A(10) + 5;
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); q.visible = f >= at; q.scale.setScalar(Math.max(.01, pop(f, at))); q.rotation.z = .1 * Math.sin(t * 5);
       c.dof = 1; cam(c, [5.5, 2.2, 3.5 - .3 * u], [0, 1.4, 0], 40); }; },
   // 11 L06 "Hundreds of workers watched video clips": an office packed with workers at screens, all staring at road clips.
   11: c => { office(c); const ws: {a: Actor; o: Outfit}[] = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 4; i++) { const o = WORKERS[(r * 4 + i) % WORKERS.length];
-      const x = -2.1 + i * 1.4 + (r % 2) * .3, z = -r * 1.7; ws.push({a: actor(c, [x, 0, z], SIT(1.7), 40 + r * 4 + i, o), o}); const m = monitor(c, false); m.position.set(x, .78, z + .55); }
+      const x = -2.1 + i * 1.4 + (r % 2) * .3, z = -r * 1.7; ws.push({a: actor(c, [x, 0, z], SIT(1.7), 40 + r * 4 + i, o), o}); const m = monitor(c, false); m.scale.setScalar(.7); m.position.set(x + .55, .62, z + .35); m.rotation.y = Math.PI - .7; }
     return (f, l, u) => { const t = l / FPS; ws.forEach(({a, o}, i) => act(a, o, t, i % 3 ? 'neutral' : 'dazed', {mode: 'sit', armFront: true, armPose: onWheel, headTilt: 3 * Math.sin(t * 2 + i)}));
-      c.dof = 1; cam(c, [0, 2.4, 5.2 - .3 * u], [0, .8, -1.5], 40); }; },
+      c.dof = 1; cam(c, [0, 2.9, 5.6 - .3 * u], [0, .7, -1.6], 40); }; },
   // 12 L06 "...and labeled every sign and car, by hand": one screen up close: the clip freezes; a cursor drags a green box round the stop
   //   sign on "sign", an orange box round the car on "car", and a hand-shaped cursor clicks on "hand".
   12: c => { office(c); const m = monitor(c, true); m.position.set(0, .9, 0); const sg = T('L06', 14), cr = T('L06', 16), hd = T('L06', 18);
-    return (f, l, u) => { m.screen!.redraw((g, w, h) => drawLabel(g, w, h, f, sg, cr, hd)); c.dof = 2; cam(c, [0, 1.12, 1.05 - .06 * u], [0, 1.12, 0], 40); }; },
+    return (f, l, u) => { m.screen!.redraw((g, w, h) => drawLabel(g, w, h, f, sg, cr, hd)); c.dof = 2; cam(c, [0, .9, .92 - .06 * u], [0, .88, 0], 40); }; },
   // 13 L07 "Now it's trained on billions of miles from real Tesla drivers": high above a four-lane highway full of white cars; glowing
   //   data dots rise from every car; an odometer rolls up its digits.
   13: c => { const road = highway(c, {lanes: 4}); const cs = Array.from({length: 14}, (_, i) => { const g = car(c, 'cars/normalcar1', WHITE, .5); const z = -30 + i * 7 + (i % 4) * 2; g.position.set(-(i % 4) * LANE, 0, z); c.scene.add(g); return {g, z, i}; });
     const dots = Array.from({length: 60}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.18, 8, 6), new THREE.MeshBasicMaterial({color: '#7ae0ff'})); m.layers.set(NOINK); c.scene.add(m); return {m, i}; });
-    const odo = sheet(9, 2.2, 1200, () => {}); odo.position.set(-LANE * 1.5, 14, 6); c.scene.add(odo);
+    const odo = sheet(9, 2.2, 1200, () => {}); odo.position.set(-LANE * 1.5, 14, 6); odo.rotation.z = Math.PI; c.scene.add(odo);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cs.forEach(({g, z, i}) => { g.position.z = ((z - t * (i % 3) * .8 + 40) % 80) - 40; });
       dots.forEach(({m, i}) => { const src = cs[i % cs.length].g.position, e = (t * .9 + i / 60) % 1; m.position.set(src.x, 1.5 + e * 12, src.z); m.scale.setScalar(1 - e * .7); });
       odo.redraw((g, w, h) => drawOdo(g, w, h, Math.min(1, u * 1.3))); c.dof = 0; cam(c, [-LANE * 1.5, 34 - 3 * u, -14], [-LANE * 1.5, 0, 8], 40); }; },
   // 14 L08 "But you still have to watch the road": the driver through the windshield, both hands on the wheel, eyes on the road.
-  14: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], .28, SEAT[2]], SIT(1.62), 4, DRIVER); const w = T('L08', 5);
+  14: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER); const w = T('L08', 5);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); act(d, DRIVER, t, f < w ? 'neutral' : 'stern', {mode: 'sit', armFront: true, armPose: onWheel});
       c.dof = 3; cam(c, [SEAT[0] - .05, 1.3, 2.3 - .25 * u], [SEAT[0], 1.08, SEAT[2]], 40); }; },
   // 15 L08 "And a camera inside watches you, to make sure": inside the car, the little cabin camera above the mirror; its red light comes
   //   on and it turns to the driver on "watches"; he glances at it, nervous, on "you".
-  15: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], .28, SEAT[2]], SIT(1.62), 4, DRIVER);
+  15: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
     const cab = new THREE.Group(); cab.add(box(.12, .07, .07, std('#151618', .4))); const lens = new THREE.Mesh(new THREE.SphereGeometry(.026, 16, 12), new THREE.MeshStandardMaterial({color: '#0c1830', roughness: .05, metalness: .6})); lens.position.z = -.04; cab.add(lens);
     const led = new THREE.Mesh(new THREE.SphereGeometry(.01, 8, 6), new THREE.MeshBasicMaterial({color: '#ff2a2a'})); led.position.set(.04, .02, -.036); led.layers.set(NOINK); cab.add(led);
     const mirror = box(.26, .08, .02, std('#2a2c30', .4), [0, -.08, 0]); cab.add(mirror); cab.position.set(0, 1.28, .35); cr.add(cab); const wa = T('L08', 12), yu = T('L08', 13);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cab.rotation.y = f < wa ? .3 * Math.sin(t * 1.5) : lerp(0, -.5, smooth((f - wa) / 6)); led.visible = f >= wa && Math.floor(l / 6) % 2 === 0;
       act(d, DRIVER, t, f < yu ? 'neutral' : 'nervous', {mode: 'sit', look: f >= yu ? -.8 : 0, armFront: true, armPose: onWheel});
-      c.dof = 3; cam(c, [-.35, 1.3, .7], [.15, 1.12, -.1], 46); void u; }; },
+      c.dof = 3; cam(c, [-.25, 1.22, 1.25], [.2, 1.15, -.1], 40); void u; }; },
   // 16 L09 "So really, it's a car that watches you": in front of the car: dotted sight lines: the car's cameras watch the road, the
   //   driver watches the road, and the cabin camera watches the driver (red).
-  16: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], .28, SEAT[2]], SIT(1.62), 4, DRIVER);
+  16: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
     const s1 = sight(c, '#3ad0ff'), s2 = sight(c, '#ffd23a'), s3 = sight(c, '#ff3a3a', 8);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); act(d, DRIVER, t, 'nervous', {mode: 'sit', look: -.4, armFront: true, armPose: onWheel});
       s1([WIND[0], WIND[1], WIND[2] + .1], [-.4, .2, 9], t, smooth(u * 3)); s2([SEAT[0], 1.15, SEAT[2] + .1], [.6, .2, 9], t, smooth(u * 3 - .3)); s3([0, 1.28, .35], [SEAT[0], 1.15, SEAT[2] + .1], t, smooth(u * 3 - .9));
-      c.dof = 1; cam(c, [1.6, 2.1, 5.2 - .3 * u], [.1, 1.0, .5], 40); }; },
+      c.dof = 1; cam(c, [1.2, 2.5, 5.4 - .3 * u], [.15, 1.0, .2], 40); }; },
   // 17 L09 "...you watch it drive": the camera pushes back into the windshield camera's lenses: the same picture as frame 0 (loop).
   17: c => { const {road, mod} = drive(c);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); mod.lenses.forEach((ln, i) => { (ln.material as THREE.MeshStandardMaterial).emissiveIntensity = .25 + .35 * Math.max(0, Math.sin(t * 5 - i)); });
@@ -289,8 +289,7 @@ const office = (c: Ctx) => { lightRig(c.renderer, c.scene, c.env); const s = c.s
   const sunIn = new THREE.DirectionalLight('#fff4e0', 1.6); sunIn.position.set(-2, 6, 6); sunIn.castShadow = true; s.add(sunIn); };
 /** a desk monitor; front = true faces the camera (+z) with a drawable screen, else its back faces the camera */
 const monitor = (c: Ctx, front: boolean) => { const g = new THREE.Group(); g.add(box(.62, .4, .04, std('#1a1c20', .5)), box(.06, .2, .06, std('#2a2c30', .5), [0, -.28, 0]), box(.9, .04, .5, std('#b08a5a', .7), [0, -.4, .1]));
-  let screen: ReturnType<typeof sheet> | null = null; if (front) { screen = sheet(.56, .34, 900, () => {}, true); screen.position.z = .022; (screen.material as THREE.MeshStandardMaterial).emissive = new THREE.Color('#ffffff');
-    (screen.material as THREE.MeshStandardMaterial).emissiveIntensity = .5; g.add(screen); } else g.rotation.y = Math.PI;
+  let screen: ReturnType<typeof sheet> | null = null; if (front) { screen = sheet(.56, .34, 900, () => {}, true); screen.position.z = .022; screen.material = new THREE.MeshBasicMaterial({map: (screen.material as THREE.MeshStandardMaterial).map}); screen.layers.set(NOINK); g.add(screen); } else g.rotation.y = Math.PI;
   c.scene.add(shadows(g)); return Object.assign(g, {screen}); };
 /** the labelling screen: a road frame; boxes drawn round the stop sign (sign) and the car (car); a hand cursor clicks (hand) */
 const drawLabel = (g: CanvasRenderingContext2D, w: number, h: number, f: number, sg: number, cr: number, hd: number) => {

@@ -1,4 +1,4 @@
-# pringles-can: solo piano bed (from lottery-couple/audio/music.py; owner rule: piano only, no percussion, quiet).
+# tesla-autopilot: solo piano bed (from lottery-couple/audio/music.py; owner rule: piano only, no percussion, quiet).
 # F major, 92 bpm. Cues follow voice/lines.json + words.json (see the comments on each cue below).
 # The bed sits ~20 LU under the voice and ducks a further 4 dB while words are spoken.
 # Usage: python music.py <voice_dir> <out_dir>
@@ -100,38 +100,33 @@ wi = lambda line, i: [x for x in words if x['line'] == line][i]['start']
 def uhoh(t): note(38, t, .26, 1.6, pan=-.2); note(45, t + .02, .2, 1.4, pan=-.2)
 def rise(t, notes=(72, 76, 79, 84), vel=.22): [note(m, t - .25 + j * .09, vel, 2.0, pan=.3) for j, m in enumerate(notes)]
 
-# the hook: a curious rising question from frame 0, left hanging on "saddle"
-for j, m in enumerate((72, 74, 76, 77, 79)):
+# the hook: a curious rising question from frame 0, left hanging on "highway"
+for j, m in enumerate((72, 74, 76, 79, 81)):
     note(m, .02 + j * .16, .2, 1.4, pan=.3)
-chord('C', W_('L01', 'saddle') - .02, vel=.2, dur=1.6)
-# Fred and the memo: bouncy major
-broken(S('L02'), S('L03'), ['F', 'C', 'Bb', 'C'], vel=.28, pattern=(0, 2, 1, 3))
-motif(S('L02'), S('L03'), WARM, vel=.17)
-# the bag problems: minor; a sagging two-note slide on "air", low thuds on broken, greasy, stale
-broken(S('L03'), S('L04'), ['Dm', 'A'], vel=.24)
-note(57, W_('L03', 'air'), .18, 1.0, pan=-.2); note(52, W_('L03', 'air') + .22, .16, 1.4, pan=-.2)
-for word in ('broken', 'greasy', 'stale'):
-    note(38, W_('L03', word), .2, 1.0, pan=-.2)
-# dough and the stack: bright, a rising plink figure that lands on "stack"
-broken(S('L04'), S('L06'), ['F', 'C', 'Dm', 'Bb'], vel=.26)
-rise(W_('L04', 'stack'), (72, 74, 76, 77, 79, 84))
-chord('F', W_('L05', 'tube') - .02, vel=.2, dur=1.8)                # the lid snaps on
-for j, m in enumerate((84, 88, 91)):                                  # sparkle on the perfect chip
-    note(m, W_('L05', 'chips') + j * .08, .12, 1.0, pan=.35)
-# they tasted terrible: uh-oh, then a deflated bar
-broken(S('L06'), S('L07'), ['Dm', 'Gm'], vel=.22)
-uhoh(W_('L06', 'terrible'))
-# another chemist fixes it: warm, rising into "sale"
-broken(S('L07'), S('L08'), ['F', 'C', 'Bb', 'F'], vel=.28)
-rise(W_('L07', 'sale'), (72, 76, 79, 81, 84))
-# Fred's pride and the request: tender, softer
-broken(S('L08'), E('L08'), ['Bb', 'F', 'Gm', 'C'], vel=.22, step=Q)
-motif(S('L08'), E('L08'), WARM, vel=.15)
-# the pause, then the kids: one soft held chord; a little two-note tag on "flavor", resolving home
+chord('C', W_('L01', 'highway') - .02, vel=.2, dur=1.6)
+# no robot / eight cameras: bouncy; eight quick plinks as the cameras light up on "eight ... car"
+broken(S('L02'), S('L04'), ['F', 'C', 'Bb', 'C'], vel=.27, pattern=(0, 2, 1, 3))
+t8, t9 = W_('L02', 'eight'), W_('L02', 'car')
+for j in range(8):
+    note((72, 74, 76, 77, 79, 81, 83, 84)[j], t8 + j * (t9 - t8) / 8, .17, .9, pan=.35)
+note(41, W_('L03', 'radar'), .2, 1.4, pan=-.2)                       # radar drops off: low thud
+# the brain: lighter, a sparkle as the network lights up
+broken(S('L04'), S('L06'), ['Dm', 'Bb', 'F', 'C'], vel=.24)
+rise(W_('L04', 'network'), (72, 76, 79, 84, 88))
+chord('F', W_('L05', 'lane'), vel=.16, dur=1.4)
+# learning: warm, a click plink on every label (sign, car, hand)
+broken(S('L06'), S('L08'), ['F', 'C', 'Bb', 'F'], vel=.27)
+for word in ('sign', 'car', 'hand'):
+    note(84, W_('L06', word), .16, .7, pan=.35)
+rise(W_('L07', 'billions'), (72, 76, 79, 81, 84))
+# you still have to watch: softer, a suspicious two-note figure on "you"
+broken(S('L08'), E('L08'), ['Dm', 'Gm', 'Dm', 'A'], vel=.22, step=Q)
+note(62, W_('L08', 'you'), .18, .8, pan=-.2); note(61, W_('L08', 'you') + .2, .16, 1.0, pan=-.2)
+# the joke: held chord in the beat, then a little tag on "drive", resolving home
 chord('Bb', E('L08') - .02, vel=.14, dur=S('L09') - E('L08') + .5)
-broken(S('L09'), W_('L09', 'original'), ['F', 'Bb', 'F', 'C'], vel=.2, step=Q)
-note(79, W_('L09', 'original'), .16, .8, pan=.3); note(84, W_('L09', 'flavor'), .18, 1.2, pan=.3)
-chord('F', W_('L09', 'flavor') + .25, vel=.22, dur=3.0)
+broken(S('L09'), W_('L09', 'drive'), ['F', 'C', 'Bb', 'C'], vel=.2, step=Q / 2)
+note(79, W_('L09', 'watch'), .15, .7, pan=.3); note(84, W_('L09', 'drive'), .18, 1.2, pan=.3)
+chord('F', W_('L09', 'drive') + .25, vel=.22, dur=3.0)
 
 # ---------- mix ----------
 hall = make_ir(1.8, 5, pre=.02, hf=1.4)
