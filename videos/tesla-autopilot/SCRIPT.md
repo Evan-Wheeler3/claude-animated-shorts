@@ -1,4 +1,4 @@
-# How Does A Tesla Steer Itself? script v1 (DRAFT, for owner approval)
+# How Does A Tesla Steer Itself? script v1 (owner approved 2026-11-29: "Go for it")
 
 Voice B, ~115 words (~37 s). Title: "How Does A Tesla Steer Itself?"
 Opening: frame 0 = close-up of a camera lens on the car's windshield, already zooming, with "HOW DOES A TESLA SEE?" in big text;

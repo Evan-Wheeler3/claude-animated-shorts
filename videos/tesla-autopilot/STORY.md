@@ -2,7 +2,7 @@
 story_id: tesla-autopilot
 title_working: How Does A Tesla Steer Itself?
 format: everyday-tech "how" explained through what the car sees; ~37 s; look v2 + acting; opening = pringles-can experiment (object close-up + on-screen question from frame 0, voice on frame 0, loop ending)
-script_status: draft
+script_status: approved   # owner 2026-11-29: "Go for it"
 ---
 
 # Tesla Autopilot: fact sheet (Wikipedia "Tesla Autopilot" (A) + "Tesla Autopilot hardware" (H), read 2026-11-29)

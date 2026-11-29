@@ -1,0 +1,740 @@
+[
+{
+"word": "How",
+"line": "L01",
+"start": 0.0,
+"end": 0.28
+},
+{
+"word": "does",
+"line": "L01",
+"start": 0.303,
+"end": 0.583
+},
+{
+"word": "a",
+"line": "L01",
+"start": 0.606,
+"end": 0.886
+},
+{
+"word": "Tesla",
+"line": "L01",
+"start": 0.909,
+"end": 1.189
+},
+{
+"word": "steer",
+"line": "L01",
+"start": 1.212,
+"end": 1.492
+},
+{
+"word": "itself",
+"line": "L01",
+"start": 1.515,
+"end": 1.795
+},
+{
+"word": "down",
+"line": "L01",
+"start": 1.818,
+"end": 2.098
+},
+{
+"word": "the",
+"line": "L01",
+"start": 2.121,
+"end": 2.401
+},
+{
+"word": "highway?",
+"line": "L01",
+"start": 2.424,
+"end": 2.704
+},
+{
+"word": "There's",
+"line": "L02",
+"start": 3.027,
+"end": 3.307
+},
+{
+"word": "no",
+"line": "L02",
+"start": 3.33,
+"end": 3.61
+},
+{
+"word": "robot",
+"line": "L02",
+"start": 3.633,
+"end": 3.913
+},
+{
+"word": "in",
+"line": "L02",
+"start": 3.936,
+"end": 4.216
+},
+{
+"word": "the",
+"line": "L02",
+"start": 4.239,
+"end": 4.519
+},
+{
+"word": "driver's",
+"line": "L02",
+"start": 4.542,
+"end": 4.822
+},
+{
+"word": "seat.",
+"line": "L02",
+"start": 4.845,
+"end": 5.125
+},
+{
+"word": "Just",
+"line": "L02",
+"start": 5.148,
+"end": 5.428
+},
+{
+"word": "eight",
+"line": "L02",
+"start": 5.452,
+"end": 5.732
+},
+{
+"word": "cameras,",
+"line": "L02",
+"start": 5.755,
+"end": 6.035
+},
+{
+"word": "all",
+"line": "L02",
+"start": 6.058,
+"end": 6.338
+},
+{
+"word": "the",
+"line": "L02",
+"start": 6.361,
+"end": 6.641
+},
+{
+"word": "way",
+"line": "L02",
+"start": 6.664,
+"end": 6.944
+},
+{
+"word": "around",
+"line": "L02",
+"start": 6.967,
+"end": 7.247
+},
+{
+"word": "the",
+"line": "L02",
+"start": 7.27,
+"end": 7.55
+},
+{
+"word": "car.",
+"line": "L02",
+"start": 7.573,
+"end": 7.853
+},
+{
+"word": "Newer",
+"line": "L03",
+"start": 8.176,
+"end": 8.456
+},
+{
+"word": "ones",
+"line": "L03",
+"start": 8.479,
+"end": 8.759
+},
+{
+"word": "don't",
+"line": "L03",
+"start": 8.782,
+"end": 9.062
+},
+{
+"word": "even",
+"line": "L03",
+"start": 9.085,
+"end": 9.365
+},
+{
+"word": "use",
+"line": "L03",
+"start": 9.388,
+"end": 9.668
+},
+{
+"word": "radar.",
+"line": "L03",
+"start": 9.691,
+"end": 9.971
+},
+{
+"word": "Only",
+"line": "L03",
+"start": 9.994,
+"end": 10.274
+},
+{
+"word": "cameras,",
+"line": "L03",
+"start": 10.297,
+"end": 10.577
+},
+{
+"word": "like",
+"line": "L03",
+"start": 10.6,
+"end": 10.88
+},
+{
+"word": "your",
+"line": "L03",
+"start": 10.903,
+"end": 11.183
+},
+{
+"word": "eyes.",
+"line": "L03",
+"start": 11.206,
+"end": 11.486
+},
+{
+"word": "Every",
+"line": "L04",
+"start": 11.809,
+"end": 12.089
+},
+{
+"word": "picture",
+"line": "L04",
+"start": 12.112,
+"end": 12.392
+},
+{
+"word": "goes",
+"line": "L04",
+"start": 12.415,
+"end": 12.695
+},
+{
+"word": "into",
+"line": "L04",
+"start": 12.718,
+"end": 12.998
+},
+{
+"word": "a",
+"line": "L04",
+"start": 13.021,
+"end": 13.301
+},
+{
+"word": "computer",
+"line": "L04",
+"start": 13.324,
+"end": 13.604
+},
+{
+"word": "brain",
+"line": "L04",
+"start": 13.627,
+"end": 13.907
+},
+{
+"word": "called",
+"line": "L04",
+"start": 13.93,
+"end": 14.21
+},
+{
+"word": "a",
+"line": "L04",
+"start": 14.233,
+"end": 14.513
+},
+{
+"word": "neural",
+"line": "L04",
+"start": 14.536,
+"end": 14.816
+},
+{
+"word": "network.",
+"line": "L04",
+"start": 14.839,
+"end": 15.119
+},
+{
+"word": "It",
+"line": "L05",
+"start": 15.442,
+"end": 15.722
+},
+{
+"word": "spots",
+"line": "L05",
+"start": 15.745,
+"end": 16.025
+},
+{
+"word": "the",
+"line": "L05",
+"start": 16.048,
+"end": 16.328
+},
+{
+"word": "lane",
+"line": "L05",
+"start": 16.352,
+"end": 16.632
+},
+{
+"word": "lines,",
+"line": "L05",
+"start": 16.655,
+"end": 16.935
+},
+{
+"word": "the",
+"line": "L05",
+"start": 16.958,
+"end": 17.238
+},
+{
+"word": "signs,",
+"line": "L05",
+"start": 17.261,
+"end": 17.541
+},
+{
+"word": "and",
+"line": "L05",
+"start": 17.564,
+"end": 17.844
+},
+{
+"word": "the",
+"line": "L05",
+"start": 17.867,
+"end": 18.147
+},
+{
+"word": "other",
+"line": "L05",
+"start": 18.17,
+"end": 18.45
+},
+{
+"word": "cars,",
+"line": "L05",
+"start": 18.473,
+"end": 18.753
+},
+{
+"word": "and",
+"line": "L05",
+"start": 18.776,
+"end": 19.056
+},
+{
+"word": "steers",
+"line": "L05",
+"start": 19.079,
+"end": 19.359
+},
+{
+"word": "to",
+"line": "L05",
+"start": 19.382,
+"end": 19.662
+},
+{
+"word": "stay",
+"line": "L05",
+"start": 19.685,
+"end": 19.965
+},
+{
+"word": "in",
+"line": "L05",
+"start": 19.988,
+"end": 20.268
+},
+{
+"word": "its",
+"line": "L05",
+"start": 20.291,
+"end": 20.571
+},
+{
+"word": "lane.",
+"line": "L05",
+"start": 20.594,
+"end": 20.874
+},
+{
+"word": "And",
+"line": "L06",
+"start": 21.197,
+"end": 21.477
+},
+{
+"word": "how",
+"line": "L06",
+"start": 21.5,
+"end": 21.78
+},
+{
+"word": "did",
+"line": "L06",
+"start": 21.803,
+"end": 22.083
+},
+{
+"word": "it",
+"line": "L06",
+"start": 22.106,
+"end": 22.386
+},
+{
+"word": "learn?",
+"line": "L06",
+"start": 22.409,
+"end": 22.689
+},
+{
+"word": "Hundreds",
+"line": "L06",
+"start": 22.712,
+"end": 22.992
+},
+{
+"word": "of",
+"line": "L06",
+"start": 23.015,
+"end": 23.295
+},
+{
+"word": "workers",
+"line": "L06",
+"start": 23.318,
+"end": 23.598
+},
+{
+"word": "watched",
+"line": "L06",
+"start": 23.621,
+"end": 23.901
+},
+{
+"word": "video",
+"line": "L06",
+"start": 23.924,
+"end": 24.204
+},
+{
+"word": "clips",
+"line": "L06",
+"start": 24.227,
+"end": 24.507
+},
+{
+"word": "and",
+"line": "L06",
+"start": 24.53,
+"end": 24.81
+},
+{
+"word": "labeled",
+"line": "L06",
+"start": 24.833,
+"end": 25.113
+},
+{
+"word": "every",
+"line": "L06",
+"start": 25.136,
+"end": 25.416
+},
+{
+"word": "sign",
+"line": "L06",
+"start": 25.439,
+"end": 25.719
+},
+{
+"word": "and",
+"line": "L06",
+"start": 25.742,
+"end": 26.022
+},
+{
+"word": "car,",
+"line": "L06",
+"start": 26.045,
+"end": 26.325
+},
+{
+"word": "by",
+"line": "L06",
+"start": 26.348,
+"end": 26.628
+},
+{
+"word": "hand.",
+"line": "L06",
+"start": 26.652,
+"end": 26.932
+},
+{
+"word": "Now",
+"line": "L07",
+"start": 27.255,
+"end": 27.535
+},
+{
+"word": "it's",
+"line": "L07",
+"start": 27.558,
+"end": 27.838
+},
+{
+"word": "trained",
+"line": "L07",
+"start": 27.861,
+"end": 28.141
+},
+{
+"word": "on",
+"line": "L07",
+"start": 28.164,
+"end": 28.444
+},
+{
+"word": "billions",
+"line": "L07",
+"start": 28.467,
+"end": 28.747
+},
+{
+"word": "of",
+"line": "L07",
+"start": 28.77,
+"end": 29.05
+},
+{
+"word": "miles",
+"line": "L07",
+"start": 29.073,
+"end": 29.353
+},
+{
+"word": "from",
+"line": "L07",
+"start": 29.376,
+"end": 29.656
+},
+{
+"word": "real",
+"line": "L07",
+"start": 29.679,
+"end": 29.959
+},
+{
+"word": "Tesla",
+"line": "L07",
+"start": 29.982,
+"end": 30.262
+},
+{
+"word": "drivers.",
+"line": "L07",
+"start": 30.285,
+"end": 30.565
+},
+{
+"word": "But",
+"line": "L08",
+"start": 30.888,
+"end": 31.168
+},
+{
+"word": "you",
+"line": "L08",
+"start": 31.191,
+"end": 31.471
+},
+{
+"word": "still",
+"line": "L08",
+"start": 31.494,
+"end": 31.774
+},
+{
+"word": "have",
+"line": "L08",
+"start": 31.797,
+"end": 32.077
+},
+{
+"word": "to",
+"line": "L08",
+"start": 32.1,
+"end": 32.38
+},
+{
+"word": "watch",
+"line": "L08",
+"start": 32.403,
+"end": 32.683
+},
+{
+"word": "the",
+"line": "L08",
+"start": 32.706,
+"end": 32.986
+},
+{
+"word": "road.",
+"line": "L08",
+"start": 33.009,
+"end": 33.289
+},
+{
+"word": "And",
+"line": "L08",
+"start": 33.312,
+"end": 33.592
+},
+{
+"word": "a",
+"line": "L08",
+"start": 33.615,
+"end": 33.895
+},
+{
+"word": "camera",
+"line": "L08",
+"start": 33.918,
+"end": 34.198
+},
+{
+"word": "inside",
+"line": "L08",
+"start": 34.221,
+"end": 34.501
+},
+{
+"word": "watches",
+"line": "L08",
+"start": 34.524,
+"end": 34.804
+},
+{
+"word": "you,",
+"line": "L08",
+"start": 34.827,
+"end": 35.107
+},
+{
+"word": "to",
+"line": "L08",
+"start": 35.13,
+"end": 35.41
+},
+{
+"word": "make",
+"line": "L08",
+"start": 35.433,
+"end": 35.713
+},
+{
+"word": "sure.",
+"line": "L08",
+"start": 35.736,
+"end": 36.016
+},
+{
+"word": "So",
+"line": "L09",
+"start": 36.339,
+"end": 36.619
+},
+{
+"word": "really,",
+"line": "L09",
+"start": 36.642,
+"end": 36.922
+},
+{
+"word": "it's",
+"line": "L09",
+"start": 36.945,
+"end": 37.225
+},
+{
+"word": "a",
+"line": "L09",
+"start": 37.248,
+"end": 37.528
+},
+{
+"word": "car",
+"line": "L09",
+"start": 37.552,
+"end": 37.832
+},
+{
+"word": "that",
+"line": "L09",
+"start": 37.855,
+"end": 38.135
+},
+{
+"word": "watches",
+"line": "L09",
+"start": 38.158,
+"end": 38.438
+},
+{
+"word": "you",
+"line": "L09",
+"start": 38.461,
+"end": 38.741
+},
+{
+"word": "watch",
+"line": "L09",
+"start": 38.764,
+"end": 39.044
+},
+{
+"word": "it",
+"line": "L09",
+"start": 39.067,
+"end": 39.347
+},
+{
+"word": "drive.",
+"line": "L09",
+"start": 39.37,
+"end": 39.65
+}
+]
