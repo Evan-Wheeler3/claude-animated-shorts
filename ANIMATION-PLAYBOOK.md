@@ -174,6 +174,11 @@ Per-shot test before building: *name the one subject of this shot in two words.*
 - `check_lines.py` flags spelling-only differences (matchmakers / match makers, phosphorous, jaw bones). Those are fine;
   only a real wrong word needs a re-take.
 - Final order: takes → pick → `align.py` → `emph_gain.py` → `declick.py` → `check_lines.py` → `music.py` → ffmpeg m4a.
+- **Check where the voice starts and how long the pauses are** before the music (`check-pacing.py --voice`). Voice B takes can
+  begin with ~0.5 s of silence (the declicked noise plus the take's lead-in), so the hook starts late; and the aligner stretches
+  a word across a silence, so `words.json` gaps hide it. Look at the audio itself, trim the lead-in so speech starts by 0.1 s,
+  and cut unplanned pauses to ~0.15 s inside a line and ~0.3 s between lines, shifting `words.json` and `lines.json` by the same
+  cuts (jeans-rivets, 2026-11-29: 3.8 s removed, 41.7 s -> 37.5 s).
 
 ## 8. Captions
 

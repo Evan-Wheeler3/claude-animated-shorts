@@ -1,0 +1,104 @@
+[
+ {
+  "line": "L01",
+  "text": "Blue jeans were invented for one woodcutter.",
+  "emph": [
+   6
+  ],
+  "start": 0,
+  "end": 2.463,
+  "take": "L01_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "In 1870, his wife asked a tailor in Reno, Nevada, for work pants he couldn't destroy.",
+  "emph": [
+   15
+  ],
+  "start": 2.59,
+  "end": 7.87,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "The weak spots on work pants were the pocket corners, where the seams pull apart.",
+  "emph": [],
+  "start": 7.87,
+  "end": 11.875,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "So the tailor, Jacob Davis, hammered copper rivets right into them.",
+  "emph": [
+   7
+  ],
+  "start": 11.935,
+  "end": 15.445,
+  "take": "L04_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "But the first pairs weren't even blue. They were tough canvas.",
+  "emph": [
+   6
+  ],
+  "start": 15.505,
+  "end": 18.71,
+  "take": "L05_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Then he switched to blue denim. Now they were blue jeans.",
+  "emph": [],
+  "start": 18.71,
+  "end": 21.78,
+  "take": "L06_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "Railroad workers all wanted a pair, and soon he couldn't keep up.",
+  "emph": [],
+  "start": 21.78,
+  "end": 25.366,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "So he asked the man who sold him his cloth for help: Levi Strauss.",
+  "emph": [
+   13
+  ],
+  "start": 25.426,
+  "end": 29.1,
+  "take": "L08_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "In 1873, they patented it. And Levi's still sells them today.",
+  "emph": [],
+  "start": 29.1,
+  "end": 33.456,
+  "take": "L09_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "Oh, and that tiny front pocket? It was for a pocket watch.",
+  "emph": [
+   11
+  ],
+  "start": 33.63,
+  "end": 37.477,
+  "take": "L10_t0.wav",
+  "heard_miss": 0
+ }
+]
