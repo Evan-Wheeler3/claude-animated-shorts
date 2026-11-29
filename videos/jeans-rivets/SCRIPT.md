@@ -1,8 +1,8 @@
-# Why Jeans Have Tiny Metal Dots: script v1 (for the script gate)
+# Why Jeans Have Metal Studs On The Pockets: script v2 (for the script gate)
 
-Narrator voice B. ~95 words (~30 s). Title: **"Why Jeans Have Tiny Metal Dots"** (alt: "The Woodcutter Who Invented Jeans").
+Narrator voice B. ~106 words (~34 s). Title: **"Why Jeans Have Metal Studs On The Pockets"** (alt: "The Woodcutter Who Invented Jeans").
 
-L01 The tiny metal dots on your jeans were invented for one woodcutter.
+L01 See the little metal studs on the corners of your jeans pockets? They were invented for one woodcutter.
 L02 In 1870, his wife asked a tailor in Reno for work pants he couldn't destroy.
 L03 The weak spots were the pocket corners, where the seams pull apart.
 L04 So the tailor, Jacob Davis, hammered copper rivets right through them.
@@ -15,7 +15,7 @@ L08 *(beat)* And that tiny pocket inside the big one? It was for a pocket watch.
 L01 F1, F3 · L02 F1, F2 · L03 F4 · L04 F3 · L05 F5 · L06 F6 · L07 F7 · L08 F8
 
 ## Shots (look v2: textured 1870 Reno main street, tailor shop, pine woods; one subject per shot, characters act every line)
-1 frame 1: extreme close-up of a copper rivet on denim, it glints; pull back fast to a woodcutter mid-swing, axe biting a log (L01)
+1 frame 1: close-up of a jeans pocket corner, a copper rivet glints and a ring pulses around it on "studs" (shows exactly which thing we mean); pull back fast to a woodcutter mid-swing, axe biting a log (L01)
 · 2 his wife marches into the tailor shop, slaps worn pants on the counter (L02) · 3 the woodcutter bends to lift a log: the pocket
 corner seam rips open with a pop, coins spill (L03, shows the weak spot literally) · 4 Davis lines up a rivet on the pocket corner,
 hammer, CLANG, sparks (L04) · 5 the woodcutter lifts the same log: pocket holds, he grins (L04 end) · 6 a line of railroad workers out
@@ -31,3 +31,7 @@ ticks; cut back to the rivet glint of frame 1 for the loop (L08)
 3. **Wider push: likes/shares.** "Check your jeans" is an action people take and tell others; the pocket-watch twist is a second
    surprise at the end.
 4. **Look:** the textured look v2 of safety-matches (not lottery's flat sets), one clear subject per shot, correctness pass.
+
+## Changes v1 -> v2 (owner: "What metal dots? I am confused")
+- L01 names where they are ("the little metal studs on the corners of your jeans pockets") and frame 1 points at one with a pulsing
+  ring, so nobody has to guess the object in the first second. Title changed to match.

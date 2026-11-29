@@ -1,11 +1,11 @@
 ---
 story_id: jeans-rivets
-title_working: Why Jeans Have Tiny Metal Dots
+title_working: Why Jeans Have Metal Studs On The Pockets
 format: everyday-object "why" (the format of our two best holds: Barrels 95 %, School Buses 100 %), ~30 s, look v2 textured sets + acting. Target 10K (SCRIPT.md "10K plan")
 script_status: draft
 ---
 
-# Why jeans have tiny metal dots: fact sheet (Wikipedia read 2026-11-29; quotes verbatim unless marked)
+# Why jeans have metal studs on the pockets: fact sheet (Wikipedia read 2026-11-29; quotes verbatim unless marked)
 
 Sources: [Jacob W. Davis](https://en.wikipedia.org/wiki/Jacob_W._Davis) (JWD) · [Jeans](https://en.wikipedia.org/wiki/Jeans) (J)
 
