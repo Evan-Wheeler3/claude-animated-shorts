@@ -75,7 +75,19 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     big expressive faces, one small white caption word, and a "person beats a system" story with a huge number as the
     payoff. Details and rules: `ANIMATION-PLAYBOOK.md` section 1b; frames and transcripts in `refs/`.
 
+11. **lottery-couple (22 h 45 m), the simplicity experiment: worse than safety-matches on every measure.** 507 views
+    (rank 9 of 10), 43.8 % stayed to watch (safety-matches 60.5 %), AVD 0:37 = 62.3 % of a 60 s Short (safety-matches
+    1:19 ≈ 139 %), 14 likes, engaged views flat after ~5 h. Published under the title "November 27, 2026" (a date title).
+    Changed at once: plain flat sets, one prop per shot, ~2.2 s pictures, a "person beats a system" story with a maths
+    explanation in L02-L05. One video, so it can't say which change hurt; the retention curve (where people left) is needed.
+
 ## Hypotheses (not shown by the data)
+- **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
+  but their sets are rich (painted desert office, real 3D grocery aisles); ours were flat colour walls. The playbook 1b
+  "plain backgrounds" rule overreached from two videos. Test: keep one subject per shot but return to the textured look-v2
+  sets of safety-matches.
+- **(after lottery-couple) Explaining a mechanism loses people.** L02-L05 (how a roll-down works) is 15 s of abstract
+  explanation before anything happens to Jerry. safety-matches explained through a character failing on screen.
 - **Our shots are too busy, not too many.** The references change the picture *more* often than we do, but each shot
   has one subject on a plain background. Test: the next video built to playbook 1b, same voice and length band.
 - **Story type matters.** Both references are about one person and a clever stunt; traffic-lights is the history of
