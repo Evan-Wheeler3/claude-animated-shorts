@@ -80,7 +80,7 @@ const drawPants = (g: CanvasRenderingContext2D, o: {col?: string; blue?: number;
     g.lineTo(x - 2, y + 70 * tear); g.closePath(); g.fillStyle = '#2a2018'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
   RIVETS.slice(0, Math.round(o.rivets ?? 0)).forEach(([x, y]) => { const r = 13, gr = g.createRadialGradient(x - 4, y - 4, 2, x, y, r);
     gr.addColorStop(0, '#ffe2b0'); gr.addColorStop(.5, '#d08a4a'); gr.addColorStop(1, '#8a4a22'); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); });
-  if (o.ring && o.ring[2] > 0) { const [x, y, k] = o.ring; g.beginPath(); g.arc(x, y, 34 + 8 * k, 0, 7); g.lineWidth = 8; g.strokeStyle = `rgba(255,236,150,${k})`; g.stroke(); }
+  if (o.ring && o.ring[2] > 0) { const [x, y, k] = o.ring; g.beginPath(); g.arc(x, y, 34 + 8 * k, 0, 7); g.lineWidth = 12; g.strokeStyle = `rgba(255,216,74,${k})`; g.stroke(); g.lineWidth = 3; g.strokeStyle = `rgba(26,26,26,${k})`; g.stroke(); }
 };
 const pantsSheet = (stand = false, hM = 1.0) => sheet(hM * .75, hM, 600, (g) => drawPants(g), stand);
 
@@ -157,10 +157,10 @@ const B: Record<number, (c: Ctx) => Upd> = {
       const e = ((ph - .67 + 1) % 1) / 1.25; chips.forEach(({m, v}) => { m.visible = e < .45; const tt = e; m.position.set(log.position.x + v[0] * tt, .45 + v[1] * tt - 4.9 * tt * tt, log.position.z + v[2] * tt); m.rotation.set(tt * 9, tt * 7, 0); });
       void hit; c.dof = 3; cam(c, [.18, 1.3, lerp(4.6, 3.4, smooth(u))], [.18, 1.0, 0], 40); }; },
   // 2 L02 "In 1870, his wife asked a tailor...": the wife marches into the shop and slaps worn pants on the counter on "asked".
-  2: c => { const top = shop(c); const a = actor(c, [-.35, 0, .95], 1.62, 5, WIFE); const pants = pantsSheet(false, .7); c.scene.add(pants); const slap = T('L02', 4);
+  2: c => { const top = shop(c); const a = actor(c, [-.4, 0, .95], 1.62, 5, WIFE); const pants = pantsSheet(false, .95); c.scene.add(pants); const slap = T('L02', 4);
     return (f, l, u) => { const t = l / FPS, s = smooth((f - slap + 8) / 8); pants.position.set(lerp(-.4, .2, s), top + .03 + .25 * (1 - s), lerp(.9, .45, s)); pants.rotation.z = lerp(.6, .1, s);
       act(a, WIFE, t, f < slap ? 'stern' : 'grin', {armFront: true, armPose: (side, S, g) => side > 0 ? [S, [S[0] + 34 * g.u, S[1] + .2 * g.HH], [S[0] + lerp(30, 70, s) * g.u, g.chin + lerp(.2, .55, s) * g.HH]] as P[] : null});
-      c.dof = 2; cam(c, [.05, 1.75, 4.1 - .2 * u], [.05, 1.05, .5], 40); }; },
+      c.dof = 2; cam(c, [0, 1.95, 4.0 - .2 * u], [0, 1.0, .45], 40); }; },
   // 3 L02 "...a tailor in Reno, Nevada, for work pants he couldn't destroy": Davis behind the counter lifts the pants, eyebrows up.
   3: c => { const top = shop(c); const a = actor(c, [0, 0, -.35], 1.74, 7, DAVIS); const pants = pantsSheet(true, .62); c.scene.add(pants); const des = T('L02', 15);
     return (f, l, u) => { const t = l / FPS; pants.position.set(.0, top + .12, .15); pants.scale.setScalar(.8); pants.rotation.z = .05 * Math.sin(t * 2);
@@ -170,11 +170,11 @@ const B: Record<number, (c: Ctx) => Upd> = {
   4: c => { const top = shop(c, false); const pants = pantsSheet(false, .9); pants.position.set(0, top + .005, .25); c.scene.add(pants);
     const coins = Array.from({length: 6}, (_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .004, 20), std('#d9b44a', .35, .8)); m.castShadow = true; c.scene.add(m); return {m, i}; });
     const ring = T('L03', 7), rip = T('L03', 13);
-    return (f, l, u) => { const k = f < ring ? 0 : .5 + .5 * Math.sin((f - ring) * .4), tr = smooth((f - rip) / 6);
+    return (f, l, u) => { const k = f < ring ? 0 : Math.min(1, (f - ring) / 5) * (.75 + .25 * Math.sin((f - ring) * .4)), tr = smooth((f - rip) / 6);
       pants.redraw(g => drawPants(g, {ring: f < rip ? [RIVETS[1][0], RIVETS[1][1], k] : undefined, tear: tr}));
       const cx = (RIVETS[1][0] / 600 - .5) * .675, cz = .25 + (RIVETS[1][1] / 800 - .5) * .9;
       coins.forEach(({m, i}) => { const e = (f - rip - i * 2) / FPS; m.visible = e > 0; if (e <= 0) return; m.position.set(cx - .05 - .25 * e - .02 * i, top + .02, cz + .03 * i + .1 * e); m.rotation.y = e * 8; });
-      c.dof = 2; cam(c, [0, top + .95, .95 - .05 * u], [0, top, .2], 40); }; },
+      c.dof = 2; cam(c, [0, top + 1.25, 1.15 - .05 * u], [0, top, .2], 40); }; },
   // 5 L04 "So the tailor, Jacob Davis, hammered...": Davis with a hammer raised, determined; it starts to come down on "hammered".
   5: c => { shop(c); const a = actor(c, [0, 0, -.35], 1.74, 7, DAVIS); const hit = T('L04', 5);
     return (f, l, u) => { const t = l / FPS, up = f < hit - 3 ? 1 : 0; act(a, DAVIS, t, up ? 'stern' : 'strain', {costume: dress(tape, hammerIn(1, up)), armFront: true,
@@ -251,7 +251,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 1; cam(c, [0, top + .8, .85 - .05 * u], [0, top + .1, .2], 40); }; },
   // 16 L10 "Oh, and that tiny front pocket?": the pants, a ring pulses round the little watch pocket on "tiny".
   16: c => { shop(c); const pants = pantsSheet(true, 1.1); pants.position.set(0, 1.0, 1.0); c.scene.add(pants); const at = T('L10', 3);
-    return (f, l, u) => { const k = f < at ? 0 : .5 + .5 * Math.sin((f - at) * .4); pants.redraw(g => drawPants(g, {rivets: 4, blue: 1, ring: [WATCH[0] + WATCH[2] / 2, WATCH[1] + WATCH[3] / 2, k]}));
+    return (f, l, u) => { const k = f < at ? 0 : Math.min(1, (f - at) / 5) * (.75 + .25 * Math.sin((f - at) * .4)); pants.redraw(g => drawPants(g, {rivets: 4, blue: 1, ring: [WATCH[0] + WATCH[2] / 2, WATCH[1] + WATCH[3] / 2, k]}));
       const z = smooth(u); c.dof = 2; cam(c, [lerp(0, .12, z), lerp(1.0, 1.31, z), lerp(2.8, 1.75, z)], [lerp(0, .12, z), lerp(1.0, 1.31, z), 1.0], 40); }; },
   // 17 L10 "It was for a pocket watch": back in the woods, the woodcutter pulls a gold watch from the tiny pocket, checks it, and
   //   swings the axe again (the same swing as frame 1, so the replay loops).
