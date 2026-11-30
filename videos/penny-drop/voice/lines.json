@@ -1,0 +1,99 @@
+[
+ {
+  "line": "L01",
+  "text": "A man tosses a penny off the Empire State Building and makes a wish. The guard yells, \"Stop! That could kill someone!\"",
+  "emph": [
+   20
+  ],
+  "start": 0.0,
+  "end": 5.816,
+  "take": "L01_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "But is that true? The penny falls, but before it hits the ground, the wind pushes it against the building, onto a lower roof.",
+  "emph": [],
+  "start": 5.839,
+  "end": 11.726,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "But what if there was no wind? Then it falls all the way down. Over a thousand feet.",
+  "emph": [
+   5,
+   16
+  ],
+  "start": 11.786,
+  "end": 16.313,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "You'd think after a thousand feet, it would slam into the sidewalk like a bullet and shatter the concrete.",
+  "emph": [
+   16
+  ],
+  "start": 16.329,
+  "end": 21.555,
+  "take": "L04_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "But, the terminal velocity of a penny is only about sixty-five miles an hour, because it's so light. The air pushes back as hard as gravity pulls.",
+  "emph": [
+   10
+  ],
+  "start": 21.569,
+  "end": 29.991,
+  "take": "L05_t1.wav",
+  "heard_miss": 18
+ },
+ {
+  "line": "L06",
+  "text": "So it hits the sidewalk... and doesn't even make a hole.",
+  "emph": [
+   10
+  ],
+  "start": 30.019,
+  "end": 32.931,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "But what if it hits someone's head? It would crack their skull, right?",
+  "emph": [],
+  "start": 32.991,
+  "end": 36.501,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "But, at sixty-five miles an hour, a penny would just bounce right off your head. To crack your skull at that speed, it would take six pennies stacked together, hitting all at the same time.",
+  "emph": [
+   10,
+   25
+  ],
+  "start": 36.519,
+  "end": 46.141,
+  "take": "L08_t1.wav",
+  "heard_miss": 34
+ },
+ {
+  "line": "L09",
+  "text": "So the guard was wrong. And the man's wish? Granted.",
+  "emph": [
+   9
+  ],
+  "start": 46.461,
+  "end": 49.477,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ }
+]
