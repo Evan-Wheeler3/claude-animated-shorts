@@ -56,11 +56,15 @@ const text = (g: CanvasRenderingContext2D, s: string, x: number, y: number, size
 // ---------- the car: Quaternius "NormalCar1" (CC0) repainted white, glass see-through; faces +z, origin on the ground ----------
 const CAR_K = 1.15, WHITE = '#eef0f2';
 const PAINTS = ['Blue', 'LightBlue', 'White', 'Yellow', 'Orange', 'DarkOrange'];
-const car = (c: Ctx, id = 'cars/normalcar1', paint: string | null = WHITE, glass = .88) => { const g = place(c.L, id, 0, 0, 0, 0, CAR_K);
+const car = (c: Ctx, id = 'cars/normalcar1', paint: string | null = WHITE, glass = .88) => { const g = place(c.L, id, 0, 0, 0, 0, CAR_K); const linings: [THREE.Object3D, THREE.Mesh][] = [];
   g.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return;
-    const fix = (mt: THREE.Material) => { const n = (mt as THREE.MeshStandardMaterial).clone(); n.side = THREE.DoubleSide; if (paint && PAINTS.includes(n.name)) n.color.set(paint);
+    const fix = (mt: THREE.Material) => { const n = (mt as THREE.MeshStandardMaterial).clone(); n.side = n.name === 'Windows' ? THREE.DoubleSide : THREE.FrontSide; if (paint && PAINTS.includes(n.name)) n.color.set(paint);
       if (n.name === 'Windows') { n.transparent = true; n.opacity = glass; n.roughness = .05; n.metalness = .4; n.depthWrite = false; } return n; };
-    m.material = Array.isArray(m.material) ? m.material.map(fix) : fix(m.material); });
+    m.material = Array.isArray(m.material) ? m.material.map(fix) : fix(m.material);
+    // the inside of the body: a dark lining (back faces only), so through the glass the cabin reads as an interior, not see-through
+    const lining = new THREE.Mesh(m.geometry, new THREE.MeshStandardMaterial({color: '#232428', roughness: .9, side: THREE.BackSide})); lining.position.copy(m.position); lining.quaternion.copy(m.quaternion); lining.scale.copy(m.scale);
+    if (!/Wheel/i.test(m.name) && !/Wheel/i.test(m.parent?.name ?? '')) linings.push([m.parent!, lining]); });
+  linings.forEach(([p, l]) => p.add(l));
   const w = new THREE.Group(); w.add(g); return w; };
 /** where things sit on the white car (CAR_K scale) */
 const WIND = [0, 1.22, .27];                // the 3-camera module just inside the top of the windshield (glass: y .885 @ z .99 -> y 1.31 @ z .25)
@@ -241,15 +245,16 @@ const B: Record<number, (c: Ctx) => Upd> = {
   14: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER); const w = T('L08', 5);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); act(d, DRIVER, t, f < w ? 'neutral' : 'stern', {mode: 'sit', armFront: true, armPose: onWheel});
       c.dof = 3; cam(c, [SEAT[0] - .05, 1.3, 2.3 - .25 * u], [SEAT[0], 1.08, SEAT[2]], 40); }; },
-  // 15 L08 "And a camera inside watches you, to make sure": inside the car, the little cabin camera above the mirror; its red light comes
-  //   on and it turns to the driver on "watches"; he glances at it, nervous, on "you".
+  // 15 L08 "And a camera inside watches you, to make sure": what the cabin camera sees: the driver, lit by the cabin light; a red
+  //   tracking box locks onto his face on "watches" with a blinking REC; on "you" he glances nervously into the lens.
   15: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
-    const cab = new THREE.Group(); cab.add(box(.12, .07, .07, std('#151618', .4))); const lens = new THREE.Mesh(new THREE.SphereGeometry(.026, 16, 12), new THREE.MeshStandardMaterial({color: '#0c1830', roughness: .05, metalness: .6})); lens.position.z = -.04; cab.add(lens);
-    const led = new THREE.Mesh(new THREE.SphereGeometry(.01, 8, 6), new THREE.MeshBasicMaterial({color: '#ff2a2a'})); led.position.set(.04, .02, -.036); led.layers.set(NOINK); cab.add(led);
-    const mirror = box(.26, .08, .02, std('#2a2c30', .4), [0, -.08, 0]); cab.add(mirror); cab.position.set(0, 1.2, .18); cr.add(cab); const wa = T('L08', 12), yu = T('L08', 13);
-    return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cab.rotation.y = f < wa ? .3 * Math.sin(t * 1.5) : lerp(0, -.5, smooth((f - wa) / 6)); led.visible = f >= wa && Math.floor(l / 6) % 2 === 0;
-      act(d, DRIVER, t, f < yu ? 'neutral' : 'nervous', {mode: 'sit', look: f >= yu ? -.8 : 0, armFront: true, armPose: onWheel});
-      c.dof = 3; cam(c, [-.25, 1.22, 1.25], [.2, 1.15, -.1], 40); void u; }; },
+    const lamp = new THREE.PointLight('#fff2dc', 5, 3, 1.2); lamp.position.set(0, 1.3, -.1); cr.add(lamp);
+    const box3 = frame(.3, .28, '#ff2a2a', .012), rec = tag('REC', '#d81e1e', .16); c.scene.add(box3, rec); const wa = T('L08', 12), yu = T('L08', 13);
+    return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); const on = f >= wa, k = Math.max(.01, Math.min(1.15, pop(f, wa)));
+      box3.visible = on; box3.position.set(SEAT[0], .88, SEAT[2] + .03); box3.scale.setScalar(on ? 1.6 - .6 * Math.min(1, k) : 1); box3.lookAt(0, 1.2, .18);
+      rec.visible = on && Math.floor(l / 8) % 2 === 0; rec.position.set(SEAT[0] - .08, 1.06, SEAT[2] + .03); rec.lookAt(0, 1.2, .18);
+      act(d, DRIVER, t, f < yu ? 'neutral' : 'nervous', {mode: 'sit', look: f >= yu ? -.7 : 0, armFront: true, armPose: onWheel});
+      c.dof = 1; cam(c, [.0, 1.18, .22], [SEAT[0], .95, SEAT[2]], 62); void u; }; },
   // 16 L09 "So really, it's a car that watches you": in front of the car: dotted sight lines: the car's cameras watch the road, the
   //   driver watches the road, and the cabin camera watches the driver (red).
   16: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
