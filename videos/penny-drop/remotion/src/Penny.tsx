@@ -102,8 +102,59 @@ const aimSun = (rig: Rig, at: number[]) => { rig.sun.target.position.set(at[0], 
 
 // ---------- street level in front of the tower (podium face at z = 22): Codex street-segment, tower-base, street-props, buildings ----------
 const Y_WALK = .15, Z_HIT = 25;
+/** close-up surface detail laid over Codex's flat street (owner: "the street is a grey blob"): 6 x 6 m of sidewalk = 4 x 4 slabs,
+ *  mottled concrete, aggregate specks, grooved joints, stains, gum spots, hairline cracks; and an alpha overlay of asphalt wear */
+const walkTex = (() => { const N = 2048, ct = canvasTex(N, N, g => { const S = N / 4;
+  g.fillStyle = '#c4beb2'; g.fillRect(0, 0, N, N);
+  for (let sx = 0; sx < 4; sx++) for (let sz = 0; sz < 4; sz++) { const k = sx * 4 + sz, t = (rnd(k, 1) - .5) * 18;   /* each slab a slightly different tone */
+    g.fillStyle = `rgb(${196 + t},${190 + t},${178 + t})`; g.fillRect(sx * S, sz * S, S, S); }
+  for (let i = 0; i < 9000; i++) { const v = rnd(i, 2), r = 1 + rnd(i, 3) * 2.5; g.fillStyle = v < .5 ? `rgba(70,64,56,${.12 + rnd(i, 4) * .22})` : `rgba(255,252,244,${.15 + rnd(i, 4) * .25})`;
+    g.beginPath(); g.arc(rnd(i, 5) * N, rnd(i, 6) * N, r, 0, 7); g.fill(); }
+  for (let i = 0; i < 26; i++) { const x = rnd(i, 7) * N, y = rnd(i, 8) * N, r = 30 + rnd(i, 9) * 120, gr = g.createRadialGradient(x, y, 0, x, y, r);   /* stains */
+    gr.addColorStop(0, `rgba(80,70,58,${.08 + rnd(i, 10) * .12})`); gr.addColorStop(1, 'rgba(80,70,58,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 40; i++) { const x = rnd(i, 11) * N, y = rnd(i, 12) * N, r = 5 + rnd(i, 13) * 9;   /* flattened gum */
+    g.fillStyle = `rgba(${60 + rnd(i, 14) * 40},${58 + rnd(i, 14) * 30},${56},.8)`; g.beginPath(); g.ellipse(x, y, r, r * .8, rnd(i, 15) * 3, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(30,28,26,.6)'; g.lineWidth = 2; g.stroke(); }
+  g.lineCap = 'round'; for (let i = 0; i < 9; i++) { let x = rnd(i, 16) * N, y = rnd(i, 17) * N, a = rnd(i, 18) * 6.28; g.strokeStyle = 'rgba(52,46,40,.75)';   /* hairline cracks */
+    g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 9; j++) { a += (rnd(i, 19 + j) - .5) * 1.1; x += Math.cos(a) * 34; y += Math.sin(a) * 34; g.lineWidth = 4 - j * .35; g.lineTo(x, y); } g.stroke(); }
+  for (let k = 0; k <= 4; k++) { const v = k * S;   /* tooled joints: dark groove + light lip */
+    g.fillStyle = '#6f685e'; g.fillRect(v - 7, 0, 14, N); g.fillRect(0, v - 7, N, 14); g.fillStyle = 'rgba(255,250,240,.55)'; g.fillRect(v + 7, 0, 4, N); g.fillRect(0, v + 7, N, 4);
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(v - 30, 0, 23, N); g.fillRect(0, v - 30, N, 23); } });
+  ct.t.wrapS = ct.t.wrapT = THREE.RepeatWrapping; ct.t.anisotropy = 16; return ct.t; })();
+const roadTex = (() => { const N = 1024, ct = canvasTex(N, N, g => { g.clearRect(0, 0, N, N);
+  for (let i = 0; i < 7000; i++) { g.fillStyle = rnd(i, 1) < .5 ? `rgba(0,0,0,${.25 + rnd(i, 2) * .3})` : `rgba(200,200,205,${.18 + rnd(i, 2) * .25})`; g.fillRect(rnd(i, 3) * N, rnd(i, 4) * N, 2 + rnd(i, 5) * 2, 2 + rnd(i, 5) * 2); }
+  for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(20,20,22,.55)'; g.fillRect(rnd(i, 6) * N * .7, rnd(i, 7) * N * .7, 120 + rnd(i, 8) * 200, 90 + rnd(i, 9) * 140); }   /* patches */
+  g.lineCap = 'round'; for (let i = 0; i < 6; i++) { let x = rnd(i, 10) * N, y = rnd(i, 11) * N, a = rnd(i, 12) * 6.28; g.strokeStyle = 'rgba(10,10,12,.85)'; g.lineWidth = 5;   /* tar-sealed cracks */
+    g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 10; j++) { a += (rnd(i, 13 + j) - .5) * .9; x += Math.cos(a) * 40; y += Math.sin(a) * 40; g.lineTo(x, y); } g.stroke(); } });
+  ct.t.wrapS = ct.t.wrapT = THREE.RepeatWrapping; return ct.t; })();
+/** macro patch under the impact point (0.8 x 0.8 m, 2048 px): aggregate stones, pores, the slab joints at x = 0 and z = 25.12; edges fade out */
+const macroTex = (() => { const N = 2048, ct = canvasTex(N, N, g => {
+  g.fillStyle = 'rgb(196,190,178)'; g.fillRect(0, 0, N, N);
+  for (let i = 0; i < 2500; i++) { const x = rnd(i, 1) * N, y = rnd(i, 2) * N, r = 18 + rnd(i, 3) * 60, t = (rnd(i, 4) - .5) * 26;   /* mottling */
+    g.fillStyle = `rgba(${196 + t},${190 + t},${178 + t},.35)`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  for (let i = 0; i < 2600; i++) { const x = rnd(i, 5) * N, y = rnd(i, 6) * N, r = 3 + Math.pow(rnd(i, 7), 3) * 16, sh = 120 + rnd(i, 8) * 90, w = (rnd(i, 9) - .5) * 30;   /* aggregate */
+    g.fillStyle = `rgb(${sh + w},${sh},${sh - w * .6})`; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283 + rnd(i, 10), rr = r * (.7 + .5 * rnd(i, 11 + k)); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill();
+    g.strokeStyle = 'rgba(60,55,48,.35)'; g.lineWidth = 1.5; g.stroke(); }
+  for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(50,45,40,${.4 + rnd(i, 12) * .4})`; g.beginPath(); g.arc(rnd(i, 13) * N, rnd(i, 14) * N, 1.5 + rnd(i, 15) * 3, 0, 7); g.fill(); }   /* pores */
+  const joint = (vert: boolean, at: number) => { const W = 100; g.fillStyle = '#6f685e'; vert ? g.fillRect(at - W / 2, 0, W, N) : g.fillRect(0, at - W / 2, N, W);
+    g.fillStyle = 'rgba(40,36,32,.55)'; vert ? g.fillRect(at - W / 6, 0, W / 3, N) : g.fillRect(0, at - W / 6, N, W / 3);
+    g.fillStyle = 'rgba(255,250,240,.5)'; vert ? g.fillRect(at + W / 2, 0, 18, N) : g.fillRect(0, at + W / 2, N, 18); };
+  joint(true, .5 * N); joint(false, .65 * N);
+  const img = g.getImageData(0, 0, N, N), d = img.data;   /* soft square fade to transparent at the edges */
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const e = Math.min(x, y, N - 1 - x, N - 1 - y) / (N * .18); d[(y * N + x) * 4 + 3] = Math.round(255 * Math.min(1, e)); }
+  g.putImageData(img, 0, 0); }); return ct.t; })();
+const streetSkin = (s: THREE.Scene) => {
+  const w = walkTex.clone(); w.repeat.set(120 / 6, 5.7 / 6); w.needsUpdate = true;
+  const walk = new THREE.Mesh(new THREE.PlaneGeometry(120, 5.7), new THREE.MeshStandardMaterial({map: w, roughness: .92})); walk.rotation.x = -Math.PI / 2; walk.position.set(0, Y_WALK + .003, 22.12 + 2.85); walk.receiveShadow = true; walk.layers.set(NOINK); s.add(walk);
+  const far = new THREE.Mesh(walk.geometry, walk.material); far.rotation.x = -Math.PI / 2; far.position.set(0, Y_WALK + .003, 47.15); far.receiveShadow = true; far.layers.set(NOINK); s.add(far);
+  const mac = new THREE.Mesh(new THREE.PlaneGeometry(.8, .8), new THREE.MeshStandardMaterial({map: macroTex, transparent: true, depthWrite: false, roughness: .9}));
+  mac.rotation.x = -Math.PI / 2; mac.position.set(0, Y_WALK + .004, Z_HIT); mac.receiveShadow = true; mac.renderOrder = 1; mac.layers.set(NOINK); s.add(mac);
+  const r = roadTex.clone(); r.repeat.set(120 / 5, 15 / 5); r.needsUpdate = true;
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 15), new THREE.MeshStandardMaterial({map: r, transparent: true, depthWrite: false, roughness: .95})); road.rotation.x = -Math.PI / 2;
+  road.position.set(0, .092, 36); road.receiveShadow = true; road.renderOrder = 1; road.layers.set(NOINK); s.add(road); };
 const street = (c: Ctx) => { const s = c.scene; const rig = lightRig(c.renderer, c.scene, c.env); c.scene.fog = new THREE.Fog('#b9d3e8', 60, 700); tower(s); city(s, 6, 3);
   for (let i = -5; i <= 5; i++) { s.add(model('pd/street-segment', [i * 12, 0, 29])); s.add(model('pd/street-segment', [i * 12, 0, 43], Math.PI)); }   /* sidewalk 22-28, road 28-44, far sidewalk 44-50 */
+  streetSkin(s);
   for (const x of [-12, 12]) s.add(model('pd/tower-base', [x, 0, 22.12 - .75], Math.PI));
   ['d', 'a', 'c', 'd', 'a'].forEach((k, i) => { const d = {a: 24, b: 22, c: 28, d: 18.8}[k]!; s.add(model(`pd/city-building-${k}`, [-50 + i * 25, 0, 50.5 + d / 2])); });
   const pr = (n: string, x: number, z: number, ry = 0) => { const o = part('pd/street-props', n); o.position.set(x, Y_WALK, z); o.rotation.y = ry; s.add(o); };
@@ -239,13 +290,13 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.camera.near = .01; c.dof = 0; cam(c, [p.x, p.y + .012, p.z + .17], [p.x, p.y, p.z], 40); }; },
   // 11 L06 REALITY "So it hits the sidewalk... and doesn't even make a hole": a tiny tink, two hops, a wobble, flat. Slabs intact.
   11: c => { street(c); const coin = penny(); c.scene.add(coin); const hit = T('L06', 2);
-    return (f, l) => { const t = (f - hit) / FPS, P0 = [0, Y_WALK + PH / 2, Z_HIT];
+    return (f, l) => { const t = (f - hit) / FPS, P0 = [0, Y_WALK + .005 + PH / 2, Z_HIT];   /* rests on the macro patch (y + .004) */
       if (t < 0) { coin.position.set(P0[0], P0[1] + (-t) * 29, P0[2]); coin.rotation.set(t * 30, 0, t * 20); }
       else { const h1 = .12, T1 = .31, h2 = .035, T2 = .17; let y = 0, x = 0;
         if (t < T1) { const s = t / T1; y = 4 * h1 * s * (1 - s); x = .05 * s; } else if (t < T1 + T2) { const s = (t - T1) / T2; y = 4 * h2 * s * (1 - s); x = .05 + .03 * s; } else x = .08;
         const settle = Math.max(0, t - T1 - T2), wob = settle > 0 ? Math.exp(-settle * 2.2) * .5 : 0;
         coin.position.set(P0[0] + x, P0[1] + y + (settle > 0 ? Math.sin(wob) * PR : 0), P0[2]); coin.rotation.set(settle > 0 ? wob * Math.cos(settle * 22) : t * 26, settle * 3, settle > 0 ? wob * Math.sin(settle * 22) : t * 11); }
-      c.dof = 6; c.camera.near = .01; cam(c, [P0[0] + .16, P0[1] + .07, P0[2] + .2], [P0[0] + .06, P0[1] + .005, P0[2]], 40); }; },
+      c.dof = 3; c.camera.near = .01; cam(c, [P0[0] + .16, P0[1] + .07, P0[2] + .2], [P0[0] + .06, P0[1] + .005, P0[2]], 40); }; },
   // 12 L07 "But what if it hits someone's head?": low on the sidewalk, a man walks along looking at his phone; up the tower, a glint is falling.
   12: c => { street(c); const w = actor(c, [-.6, Y_WALK, Z_HIT], 1.75, 11, WALKER), gl = glint(c, .03);
     return (f, l) => { const t = l / FPS; w.k.mesh.position.x = -1.2 + .9 * t; act(w, WALKER, t, 'neutral', {mode: 'stroll', phase: (t * 1.1) % 1, look: -.3});
@@ -260,7 +311,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const HEAD = Y_WALK + 1.75 * .985;
     return (f, l) => { const t = (f - hit) / FPS, lt = l / FPS;
       if (t < 0) { coin.position.set(.02, HEAD + (-t) * 29, Z_HIT + .02); coin.rotation.set(t * 30, 0, t * 17); }
-      else { const y = HEAD + 1.9 * t - 4.9 * t * t; coin.position.set(.02 + .55 * t, Math.max(Y_WALK + PH / 2, y), Z_HIT + .02 + .3 * t); coin.rotation.set(t * 24, 0, t * 9); }
+      else { const y = HEAD + 1.9 * t - 4.9 * t * t; coin.position.set(.02 + .55 * t, Math.max(Y_WALK + .005 + PH / 2, y), Z_HIT + .02 + .3 * t); coin.rotation.set(t * 24, 0, t * 9); }
       act(w, WALKER, lt, t < 0 ? 'neutral' : t < .5 ? 'shock' : 'dazed', {armFront: true, armPose: t > .35 ? rubHead : undefined, look: t < 0 ? -.3 : 0});
       c.dof = 4; cam(c, [.55, HEAD + .1, Z_HIT + 1.7], [.05, HEAD - .12, Z_HIT], 40); }; },
   // 15 L08 "it would take six pennies stacked together, hitting all at the same time": x-ray head; pennies stack 1..6 above the crown,
