@@ -1,4 +1,4 @@
-# Can A Penny Off The Empire State Building Kill You? script v7 (draft, awaiting owner approval)
+# Can A Penny Off The Empire State Building Kill You? script v8 (draft, awaiting owner approval)
 
 Voice B, ~120 words (~37 s). Title: "Can A Penny Off The Empire State Building Kill You?"
 Opening: frame 0 = close-up of the penny flipping out of the man's hand over the observation-deck ledge, with
@@ -12,7 +12,7 @@ L04 You'd think after a thousand feet, it would slam into the sidewalk like a bu
 L05 But, the terminal velocity of a penny is only about sixty-five miles an hour, because it's so light. The air pushes back as hard as gravity pulls.
 L06 So it hits the sidewalk... and doesn't even make a hole.
 L07 But what if it hits someone's head? It would crack their skull, right?
-L08 But, at sixty-five miles an hour, a penny would just bounce right off your head. To crack your skull at that speed, it would need to weigh as much as six pennies stacked together.
+L08 But, at sixty-five miles an hour, a penny would just bounce right off your head. To crack your skull at that speed, it would take six pennies stacked together, hitting all at the same time.
 L09 *(beat)* So the guard was wrong. And the man's wish? Granted.
 
 ## Sources per line
