@@ -3,1074 +3,1074 @@
   "word": "A",
   "line": "L01",
   "start": 0.0,
-  "end": 0.119
+  "end": 0.11
  },
  {
   "word": "man",
   "line": "L01",
-  "start": 0.119,
-  "end": 0.359
+  "start": 0.11,
+  "end": 0.332
  },
  {
   "word": "tosses",
   "line": "L01",
-  "start": 0.359,
-  "end": 0.799
+  "start": 0.332,
+  "end": 0.74
  },
  {
   "word": "a",
   "line": "L01",
-  "start": 0.799,
-  "end": 0.959
+  "start": 0.74,
+  "end": 0.888
  },
  {
   "word": "penny",
   "line": "L01",
-  "start": 0.959,
-  "end": 1.099
+  "start": 0.888,
+  "end": 1.018
  },
  {
   "word": "off",
   "line": "L01",
-  "start": 1.099,
-  "end": 1.299
+  "start": 1.018,
+  "end": 1.203
  },
  {
   "word": "the",
   "line": "L01",
-  "start": 1.299,
-  "end": 1.479
+  "start": 1.203,
+  "end": 1.369
  },
  {
   "word": "Empire",
   "line": "L01",
-  "start": 1.479,
-  "end": 1.799
+  "start": 1.369,
+  "end": 1.666
  },
  {
   "word": "State",
   "line": "L01",
-  "start": 1.799,
-  "end": 2.079
+  "start": 1.666,
+  "end": 1.925
  },
  {
   "word": "Building",
   "line": "L01",
-  "start": 2.079,
-  "end": 2.419
+  "start": 1.925,
+  "end": 2.24
  },
  {
   "word": "and",
   "line": "L01",
-  "start": 2.419,
-  "end": 2.639
+  "start": 2.24,
+  "end": 2.444
  },
  {
   "word": "makes",
   "line": "L01",
-  "start": 2.639,
-  "end": 2.839
+  "start": 2.444,
+  "end": 2.629
  },
  {
   "word": "a",
   "line": "L01",
-  "start": 2.839,
-  "end": 3.039
+  "start": 2.629,
+  "end": 2.814
  },
  {
   "word": "wish.",
   "line": "L01",
-  "start": 3.039,
-  "end": 3.279
+  "start": 2.814,
+  "end": 3.036
  },
  {
   "word": "The",
   "line": "L01",
-  "start": 3.429,
-  "end": 3.509
+  "start": 3.175,
+  "end": 3.249
  },
  {
   "word": "guard",
   "line": "L01",
-  "start": 3.509,
-  "end": 3.689
+  "start": 3.249,
+  "end": 3.416
  },
  {
   "word": "yells,",
   "line": "L01",
-  "start": 3.689,
-  "end": 4.129
+  "start": 3.416,
+  "end": 3.823
  },
  {
   "word": "\"Stop!",
   "line": "L01",
-  "start": 4.279,
-  "end": 4.499
+  "start": 3.962,
+  "end": 4.166
  },
  {
   "word": "That",
   "line": "L01",
-  "start": 4.649,
-  "end": 4.809
+  "start": 4.305,
+  "end": 4.453
  },
  {
   "word": "could",
   "line": "L01",
-  "start": 4.809,
-  "end": 5.009
+  "start": 4.453,
+  "end": 4.638
  },
  {
   "word": "kill",
   "line": "L01",
-  "start": 5.009,
-  "end": 5.249
+  "start": 4.638,
+  "end": 4.86
  },
  {
   "word": "someone!\"",
   "line": "L01",
-  "start": 5.249,
-  "end": 5.689
+  "start": 4.86,
+  "end": 5.268
  },
  {
   "word": "But",
   "line": "L02",
-  "start": 5.989,
-  "end": 6.169
+  "start": 5.545,
+  "end": 5.712
  },
  {
   "word": "is",
   "line": "L02",
-  "start": 6.169,
-  "end": 6.289
+  "start": 5.712,
+  "end": 5.823
  },
  {
   "word": "that",
   "line": "L02",
-  "start": 6.289,
-  "end": 6.469
+  "start": 5.823,
+  "end": 5.99
  },
  {
   "word": "true?",
   "line": "L02",
-  "start": 6.469,
-  "end": 6.729
+  "start": 5.99,
+  "end": 6.231
  },
  {
   "word": "The",
   "line": "L02",
-  "start": 6.879,
-  "end": 7.019
+  "start": 6.369,
+  "end": 6.499
  },
  {
   "word": "penny",
   "line": "L02",
-  "start": 7.019,
-  "end": 7.199
+  "start": 6.499,
+  "end": 6.666
  },
  {
   "word": "falls,",
   "line": "L02",
-  "start": 7.199,
-  "end": 7.619
+  "start": 6.666,
+  "end": 7.055
  },
  {
   "word": "but",
   "line": "L02",
-  "start": 7.769,
-  "end": 7.869
+  "start": 7.194,
+  "end": 7.286
  },
  {
   "word": "before",
   "line": "L02",
-  "start": 7.869,
-  "end": 8.089
+  "start": 7.286,
+  "end": 7.49
  },
  {
   "word": "it",
   "line": "L02",
-  "start": 8.089,
-  "end": 8.229
+  "start": 7.49,
+  "end": 7.619
  },
  {
   "word": "hits",
   "line": "L02",
-  "start": 8.229,
-  "end": 8.369
+  "start": 7.619,
+  "end": 7.749
  },
  {
   "word": "the",
   "line": "L02",
-  "start": 8.369,
-  "end": 8.529
+  "start": 7.749,
+  "end": 7.897
  },
  {
   "word": "ground,",
   "line": "L02",
-  "start": 8.529,
-  "end": 8.809
+  "start": 7.897,
+  "end": 8.156
  },
  {
   "word": "the",
   "line": "L02",
-  "start": 8.959,
-  "end": 9.079
+  "start": 8.295,
+  "end": 8.406
  },
  {
   "word": "wind",
   "line": "L02",
-  "start": 9.079,
-  "end": 9.399
+  "start": 8.406,
+  "end": 8.703
  },
  {
   "word": "pushes",
   "line": "L02",
-  "start": 9.399,
-  "end": 9.759
+  "start": 8.703,
+  "end": 9.036
  },
  {
   "word": "it",
   "line": "L02",
-  "start": 9.759,
-  "end": 9.919
+  "start": 9.036,
+  "end": 9.184
  },
  {
   "word": "against",
   "line": "L02",
-  "start": 9.919,
-  "end": 10.119
+  "start": 9.184,
+  "end": 9.369
  },
  {
   "word": "the",
   "line": "L02",
-  "start": 10.119,
-  "end": 10.359
+  "start": 9.369,
+  "end": 9.592
  },
  {
   "word": "building,",
   "line": "L02",
-  "start": 10.359,
-  "end": 10.639
+  "start": 9.592,
+  "end": 9.851
  },
  {
   "word": "onto",
   "line": "L02",
-  "start": 10.639,
-  "end": 10.899
+  "start": 9.851,
+  "end": 10.092
  },
  {
   "word": "a",
   "line": "L02",
-  "start": 10.899,
-  "end": 11.119
+  "start": 10.092,
+  "end": 10.295
  },
  {
   "word": "lower",
   "line": "L02",
-  "start": 11.119,
-  "end": 11.339
+  "start": 10.295,
+  "end": 10.499
  },
  {
   "word": "roof.",
   "line": "L02",
-  "start": 11.339,
-  "end": 11.639
+  "start": 10.499,
+  "end": 10.777
  },
  {
   "word": "But",
   "line": "L03",
-  "start": 11.939,
-  "end": 12.099
+  "start": 11.055,
+  "end": 11.203
  },
  {
   "word": "what",
   "line": "L03",
-  "start": 12.099,
-  "end": 12.299
+  "start": 11.203,
+  "end": 11.388
  },
  {
   "word": "if",
   "line": "L03",
-  "start": 12.299,
-  "end": 12.419
+  "start": 11.388,
+  "end": 11.499
  },
  {
   "word": "there",
   "line": "L03",
-  "start": 12.419,
-  "end": 12.559
+  "start": 11.499,
+  "end": 11.629
  },
  {
   "word": "was",
   "line": "L03",
-  "start": 12.559,
-  "end": 12.719
+  "start": 11.629,
+  "end": 11.777
  },
  {
   "word": "no",
   "line": "L03",
-  "start": 12.719,
-  "end": 12.919
+  "start": 11.777,
+  "end": 11.962
  },
  {
   "word": "wind?",
   "line": "L03",
-  "start": 12.919,
-  "end": 13.379
+  "start": 11.962,
+  "end": 12.388
  },
  {
   "word": "Then",
   "line": "L03",
-  "start": 13.529,
-  "end": 13.649
+  "start": 12.527,
+  "end": 12.638
  },
  {
   "word": "it",
   "line": "L03",
-  "start": 13.649,
-  "end": 13.789
+  "start": 12.638,
+  "end": 12.768
  },
  {
   "word": "falls",
   "line": "L03",
-  "start": 13.789,
-  "end": 14.049
+  "start": 12.768,
+  "end": 13.008
  },
  {
   "word": "all",
   "line": "L03",
-  "start": 14.049,
-  "end": 14.249
+  "start": 13.008,
+  "end": 13.194
  },
  {
   "word": "the",
   "line": "L03",
-  "start": 14.249,
-  "end": 14.369
+  "start": 13.194,
+  "end": 13.305
  },
  {
   "word": "way",
   "line": "L03",
-  "start": 14.369,
-  "end": 14.509
+  "start": 13.305,
+  "end": 13.434
  },
  {
   "word": "down.",
   "line": "L03",
-  "start": 14.509,
-  "end": 14.949
+  "start": 13.434,
+  "end": 13.842
  },
  {
   "word": "Over",
   "line": "L03",
-  "start": 15.099,
-  "end": 15.299
+  "start": 13.981,
+  "end": 14.166
  },
  {
   "word": "a",
   "line": "L03",
-  "start": 15.299,
-  "end": 15.539
+  "start": 14.166,
+  "end": 14.388
  },
  {
   "word": "thousand",
   "line": "L03",
-  "start": 15.539,
-  "end": 15.799
+  "start": 14.388,
+  "end": 14.629
  },
  {
   "word": "feet.",
   "line": "L03",
-  "start": 15.799,
-  "end": 16.179
+  "start": 14.629,
+  "end": 14.981
  },
  {
   "word": "You'd",
   "line": "L04",
-  "start": 16.479,
-  "end": 16.879
+  "start": 15.258,
+  "end": 15.629
  },
  {
   "word": "think",
   "line": "L04",
-  "start": 16.879,
-  "end": 17.019
+  "start": 15.629,
+  "end": 15.758
  },
  {
   "word": "after",
   "line": "L04",
-  "start": 17.019,
-  "end": 17.279
+  "start": 15.758,
+  "end": 15.999
  },
  {
   "word": "a",
   "line": "L04",
-  "start": 17.279,
-  "end": 17.499
+  "start": 15.999,
+  "end": 16.203
  },
  {
   "word": "thousand",
   "line": "L04",
-  "start": 17.499,
-  "end": 17.739
+  "start": 16.203,
+  "end": 16.425
  },
  {
   "word": "feet,",
   "line": "L04",
-  "start": 17.739,
-  "end": 18.059
+  "start": 16.425,
+  "end": 16.721
  },
  {
   "word": "it",
   "line": "L04",
-  "start": 18.059,
-  "end": 18.199
+  "start": 16.721,
+  "end": 16.851
  },
  {
   "word": "would",
   "line": "L04",
-  "start": 18.199,
-  "end": 18.399
+  "start": 16.851,
+  "end": 17.036
  },
  {
   "word": "slam",
   "line": "L04",
-  "start": 18.399,
-  "end": 18.659
+  "start": 17.036,
+  "end": 17.277
  },
  {
   "word": "into",
   "line": "L04",
-  "start": 18.659,
-  "end": 18.859
+  "start": 17.277,
+  "end": 17.462
  },
  {
   "word": "the",
   "line": "L04",
-  "start": 18.859,
-  "end": 19.079
+  "start": 17.462,
+  "end": 17.666
  },
  {
   "word": "sidewalk",
   "line": "L04",
-  "start": 19.079,
-  "end": 19.399
+  "start": 17.666,
+  "end": 17.962
  },
  {
   "word": "like",
   "line": "L04",
-  "start": 19.399,
-  "end": 19.679
+  "start": 17.962,
+  "end": 18.221
  },
  {
   "word": "a",
   "line": "L04",
-  "start": 19.679,
-  "end": 19.919
+  "start": 18.221,
+  "end": 18.444
  },
  {
   "word": "bullet",
   "line": "L04",
-  "start": 19.919,
-  "end": 20.139
+  "start": 18.444,
+  "end": 18.647
  },
  {
   "word": "and",
   "line": "L04",
-  "start": 20.139,
-  "end": 20.399
+  "start": 18.647,
+  "end": 18.888
  },
  {
   "word": "shatter",
   "line": "L04",
-  "start": 20.399,
-  "end": 20.739
+  "start": 18.888,
+  "end": 19.203
  },
  {
   "word": "the",
   "line": "L04",
-  "start": 20.739,
-  "end": 20.979
+  "start": 19.203,
+  "end": 19.425
  },
  {
   "word": "concrete.",
   "line": "L04",
-  "start": 20.979,
-  "end": 21.419
+  "start": 19.425,
+  "end": 19.832
  },
  {
   "word": "But,",
   "line": "L05",
-  "start": 21.719,
-  "end": 21.939
+  "start": 20.11,
+  "end": 20.314
  },
  {
   "word": "the",
   "line": "L05",
-  "start": 21.939,
-  "end": 22.159
+  "start": 20.314,
+  "end": 20.518
  },
  {
   "word": "terminal",
   "line": "L05",
-  "start": 22.159,
-  "end": 22.479
+  "start": 20.518,
+  "end": 20.814
  },
  {
   "word": "velocity",
   "line": "L05",
-  "start": 22.479,
-  "end": 22.979
+  "start": 20.814,
+  "end": 21.277
  },
  {
   "word": "of",
   "line": "L05",
-  "start": 22.979,
-  "end": 23.139
+  "start": 21.277,
+  "end": 21.425
  },
  {
   "word": "a",
   "line": "L05",
-  "start": 23.139,
-  "end": 23.339
+  "start": 21.425,
+  "end": 21.61
  },
  {
   "word": "penny",
   "line": "L05",
-  "start": 23.339,
-  "end": 23.539
+  "start": 21.61,
+  "end": 21.795
  },
  {
   "word": "is",
   "line": "L05",
-  "start": 23.539,
-  "end": 23.979
+  "start": 21.795,
+  "end": 22.203
  },
  {
   "word": "only",
   "line": "L05",
-  "start": 23.979,
-  "end": 24.219
+  "start": 22.203,
+  "end": 22.425
  },
  {
   "word": "about",
   "line": "L05",
-  "start": 24.219,
-  "end": 24.519
+  "start": 22.425,
+  "end": 22.703
  },
  {
   "word": "sixty-five",
   "line": "L05",
-  "start": 24.519,
-  "end": 25.099
+  "start": 22.703,
+  "end": 23.24
  },
  {
   "word": "miles",
   "line": "L05",
-  "start": 25.099,
-  "end": 25.359
+  "start": 23.24,
+  "end": 23.481
  },
  {
   "word": "an",
   "line": "L05",
-  "start": 25.359,
-  "end": 25.559
+  "start": 23.481,
+  "end": 23.666
  },
  {
   "word": "hour,",
   "line": "L05",
-  "start": 25.559,
-  "end": 25.819
+  "start": 23.666,
+  "end": 23.906
  },
  {
   "word": "because",
   "line": "L05",
-  "start": 25.969,
-  "end": 26.189
+  "start": 24.045,
+  "end": 24.249
  },
  {
   "word": "it's",
   "line": "L05",
-  "start": 26.189,
-  "end": 26.469
+  "start": 24.249,
+  "end": 24.508
  },
  {
   "word": "so",
   "line": "L05",
-  "start": 26.469,
-  "end": 26.609
+  "start": 24.508,
+  "end": 24.638
  },
  {
   "word": "light.",
   "line": "L05",
-  "start": 26.609,
-  "end": 26.949
+  "start": 24.638,
+  "end": 24.953
  },
  {
   "word": "The",
   "line": "L05",
-  "start": 26.949,
-  "end": 27.429
+  "start": 24.953,
+  "end": 25.397
  },
  {
   "word": "air",
   "line": "L05",
-  "start": 27.429,
-  "end": 27.629
+  "start": 25.397,
+  "end": 25.582
  },
  {
   "word": "pushes",
   "line": "L05",
-  "start": 27.629,
-  "end": 27.989
+  "start": 25.582,
+  "end": 25.916
  },
  {
   "word": "back",
   "line": "L05",
-  "start": 27.989,
-  "end": 28.329
+  "start": 25.916,
+  "end": 26.231
  },
  {
   "word": "as",
   "line": "L05",
-  "start": 28.329,
-  "end": 28.509
+  "start": 26.231,
+  "end": 26.397
  },
  {
   "word": "hard",
   "line": "L05",
-  "start": 28.509,
-  "end": 28.749
+  "start": 26.397,
+  "end": 26.619
  },
  {
   "word": "as",
   "line": "L05",
-  "start": 28.749,
-  "end": 28.929
+  "start": 26.619,
+  "end": 26.786
  },
  {
   "word": "gravity",
   "line": "L05",
-  "start": 28.929,
-  "end": 29.289
+  "start": 26.786,
+  "end": 27.119
  },
  {
   "word": "pulls.",
   "line": "L05",
-  "start": 29.289,
-  "end": 29.869
+  "start": 27.119,
+  "end": 27.656
  },
  {
   "word": "So",
   "line": "L06",
-  "start": 30.169,
-  "end": 30.369
+  "start": 27.934,
+  "end": 28.119
  },
  {
   "word": "it",
   "line": "L06",
-  "start": 30.369,
-  "end": 30.509
+  "start": 28.119,
+  "end": 28.249
  },
  {
   "word": "hits",
   "line": "L06",
-  "start": 30.509,
-  "end": 30.689
+  "start": 28.249,
+  "end": 28.416
  },
  {
   "word": "the",
   "line": "L06",
-  "start": 30.689,
-  "end": 30.929
+  "start": 28.416,
+  "end": 28.638
  },
  {
   "word": "sidewalk...",
   "line": "L06",
-  "start": 30.929,
-  "end": 31.389
+  "start": 28.638,
+  "end": 29.064
  },
  {
   "word": "and",
   "line": "L06",
-  "start": 31.389,
-  "end": 31.609
+  "start": 29.064,
+  "end": 29.268
  },
  {
   "word": "doesn't",
   "line": "L06",
-  "start": 31.609,
-  "end": 31.849
+  "start": 29.268,
+  "end": 29.49
  },
  {
   "word": "even",
   "line": "L06",
-  "start": 31.849,
-  "end": 32.029
+  "start": 29.49,
+  "end": 29.656
  },
  {
   "word": "make",
   "line": "L06",
-  "start": 32.029,
-  "end": 32.309
+  "start": 29.656,
+  "end": 29.916
  },
  {
   "word": "a",
   "line": "L06",
-  "start": 32.309,
-  "end": 32.469
+  "start": 29.916,
+  "end": 30.064
  },
  {
   "word": "hole.",
   "line": "L06",
-  "start": 32.469,
-  "end": 32.889
+  "start": 30.064,
+  "end": 30.453
  },
  {
   "word": "But",
   "line": "L07",
-  "start": 33.189,
-  "end": 33.389
+  "start": 30.731,
+  "end": 30.916
  },
  {
   "word": "what",
   "line": "L07",
-  "start": 33.389,
-  "end": 33.569
+  "start": 30.916,
+  "end": 31.082
  },
  {
   "word": "if",
   "line": "L07",
-  "start": 33.569,
-  "end": 33.669
+  "start": 31.082,
+  "end": 31.175
  },
  {
   "word": "it",
   "line": "L07",
-  "start": 33.669,
-  "end": 33.809
+  "start": 31.175,
+  "end": 31.305
  },
  {
   "word": "hits",
   "line": "L07",
-  "start": 33.809,
-  "end": 33.989
+  "start": 31.305,
+  "end": 31.471
  },
  {
   "word": "someone's",
   "line": "L07",
-  "start": 33.989,
-  "end": 34.489
+  "start": 31.471,
+  "end": 31.934
  },
  {
   "word": "head?",
   "line": "L07",
-  "start": 34.489,
-  "end": 34.689
+  "start": 31.934,
+  "end": 32.119
  },
  {
   "word": "It",
   "line": "L07",
-  "start": 34.839,
-  "end": 34.919
+  "start": 32.258,
+  "end": 32.332
  },
  {
   "word": "would",
   "line": "L07",
-  "start": 34.919,
-  "end": 35.079
+  "start": 32.332,
+  "end": 32.481
  },
  {
   "word": "crack",
   "line": "L07",
-  "start": 35.079,
-  "end": 35.319
+  "start": 32.481,
+  "end": 32.703
  },
  {
   "word": "their",
   "line": "L07",
-  "start": 35.319,
-  "end": 35.519
+  "start": 32.703,
+  "end": 32.888
  },
  {
   "word": "skull,",
   "line": "L07",
-  "start": 35.519,
-  "end": 35.939
+  "start": 32.888,
+  "end": 33.277
  },
  {
   "word": "right?",
   "line": "L07",
-  "start": 36.089,
-  "end": 36.369
+  "start": 33.416,
+  "end": 33.675
  },
  {
   "word": "But,",
   "line": "L08",
-  "start": 36.669,
-  "end": 36.749
+  "start": 33.953,
+  "end": 34.027
  },
  {
   "word": "at",
   "line": "L08",
-  "start": 36.749,
-  "end": 36.949
+  "start": 34.027,
+  "end": 34.212
  },
  {
   "word": "sixty-five",
   "line": "L08",
-  "start": 36.949,
-  "end": 37.569
+  "start": 34.212,
+  "end": 34.786
  },
  {
   "word": "miles",
   "line": "L08",
-  "start": 37.569,
-  "end": 37.889
+  "start": 34.786,
+  "end": 35.082
  },
  {
   "word": "an",
   "line": "L08",
-  "start": 37.889,
-  "end": 38.069
+  "start": 35.082,
+  "end": 35.249
  },
  {
   "word": "hour,",
   "line": "L08",
-  "start": 38.069,
-  "end": 38.289
+  "start": 35.249,
+  "end": 35.453
  },
  {
   "word": "a",
   "line": "L08",
-  "start": 38.439,
-  "end": 38.539
+  "start": 35.592,
+  "end": 35.684
  },
  {
   "word": "penny",
   "line": "L08",
-  "start": 38.539,
-  "end": 38.759
+  "start": 35.684,
+  "end": 35.888
  },
  {
   "word": "would",
   "line": "L08",
-  "start": 38.759,
-  "end": 38.999
+  "start": 35.888,
+  "end": 36.11
  },
  {
   "word": "just",
   "line": "L08",
-  "start": 38.999,
-  "end": 39.219
+  "start": 36.11,
+  "end": 36.314
  },
  {
   "word": "bounce",
   "line": "L08",
-  "start": 39.219,
-  "end": 39.579
+  "start": 36.314,
+  "end": 36.647
  },
  {
   "word": "right",
   "line": "L08",
-  "start": 39.579,
-  "end": 39.839
+  "start": 36.647,
+  "end": 36.888
  },
  {
   "word": "off",
   "line": "L08",
-  "start": 39.839,
-  "end": 40.019
+  "start": 36.888,
+  "end": 37.055
  },
  {
   "word": "your",
   "line": "L08",
-  "start": 40.019,
-  "end": 40.219
+  "start": 37.055,
+  "end": 37.24
  },
  {
   "word": "head.",
   "line": "L08",
-  "start": 40.219,
-  "end": 40.519
+  "start": 37.24,
+  "end": 37.518
  },
  {
   "word": "To",
   "line": "L08",
-  "start": 40.669,
-  "end": 40.789
+  "start": 37.656,
+  "end": 37.768
  },
  {
   "word": "crack",
   "line": "L08",
-  "start": 40.789,
-  "end": 41.049
+  "start": 37.768,
+  "end": 38.008
  },
  {
   "word": "your",
   "line": "L08",
-  "start": 41.049,
-  "end": 41.269
+  "start": 38.008,
+  "end": 38.212
  },
  {
   "word": "skull",
   "line": "L08",
-  "start": 41.269,
-  "end": 41.549
+  "start": 38.212,
+  "end": 38.471
  },
  {
   "word": "at",
   "line": "L08",
-  "start": 41.549,
-  "end": 41.729
+  "start": 38.471,
+  "end": 38.638
  },
  {
   "word": "that",
   "line": "L08",
-  "start": 41.729,
-  "end": 41.909
+  "start": 38.638,
+  "end": 38.805
  },
  {
   "word": "speed,",
   "line": "L08",
-  "start": 41.909,
-  "end": 42.289
+  "start": 38.805,
+  "end": 39.156
  },
  {
   "word": "it",
   "line": "L08",
-  "start": 42.439,
-  "end": 42.499
+  "start": 39.295,
+  "end": 39.351
  },
  {
   "word": "would",
   "line": "L08",
-  "start": 42.499,
-  "end": 42.639
+  "start": 39.351,
+  "end": 39.481
  },
  {
   "word": "take",
   "line": "L08",
-  "start": 42.639,
-  "end": 42.819
+  "start": 39.481,
+  "end": 39.647
  },
  {
   "word": "six",
   "line": "L08",
-  "start": 42.819,
-  "end": 43.119
+  "start": 39.647,
+  "end": 39.925
  },
  {
   "word": "pennies",
   "line": "L08",
-  "start": 43.119,
-  "end": 43.519
+  "start": 39.925,
+  "end": 40.295
  },
  {
   "word": "stacked",
   "line": "L08",
-  "start": 43.519,
-  "end": 43.819
+  "start": 40.295,
+  "end": 40.573
  },
  {
   "word": "together,",
   "line": "L08",
-  "start": 43.819,
-  "end": 44.239
+  "start": 40.573,
+  "end": 40.962
  },
  {
   "word": "hitting",
   "line": "L08",
-  "start": 44.389,
-  "end": 44.609
+  "start": 41.101,
+  "end": 41.305
  },
  {
   "word": "all",
   "line": "L08",
-  "start": 44.609,
-  "end": 45.029
+  "start": 41.305,
+  "end": 41.694
  },
  {
   "word": "at",
   "line": "L08",
-  "start": 45.029,
-  "end": 45.249
+  "start": 41.694,
+  "end": 41.897
  },
  {
   "word": "the",
   "line": "L08",
-  "start": 45.249,
-  "end": 45.369
+  "start": 41.897,
+  "end": 42.008
  },
  {
   "word": "same",
   "line": "L08",
-  "start": 45.369,
-  "end": 45.589
+  "start": 42.008,
+  "end": 42.212
  },
  {
   "word": "time.",
   "line": "L08",
-  "start": 45.589,
-  "end": 46.129
+  "start": 42.212,
+  "end": 42.712
  },
  {
   "word": "So",
   "line": "L09",
-  "start": 46.579,
-  "end": 46.859
+  "start": 43.129,
+  "end": 43.388
  },
  {
   "word": "the",
   "line": "L09",
-  "start": 46.859,
-  "end": 47.059
+  "start": 43.388,
+  "end": 43.573
  },
  {
   "word": "guard",
   "line": "L09",
-  "start": 47.059,
-  "end": 47.279
+  "start": 43.573,
+  "end": 43.777
  },
  {
   "word": "was",
   "line": "L09",
-  "start": 47.279,
-  "end": 47.479
+  "start": 43.777,
+  "end": 43.962
  },
  {
   "word": "wrong.",
   "line": "L09",
-  "start": 47.479,
-  "end": 47.819
+  "start": 43.962,
+  "end": 44.277
  },
  {
   "word": "And",
   "line": "L09",
-  "start": 47.819,
-  "end": 48.019
+  "start": 44.277,
+  "end": 44.462
  },
  {
   "word": "the",
   "line": "L09",
-  "start": 48.019,
-  "end": 48.159
+  "start": 44.462,
+  "end": 44.592
  },
  {
   "word": "man's",
   "line": "L09",
-  "start": 48.159,
-  "end": 48.519
+  "start": 44.592,
+  "end": 44.925
  },
  {
   "word": "wish?",
   "line": "L09",
-  "start": 48.519,
-  "end": 48.839
+  "start": 44.925,
+  "end": 45.221
  },
  {
   "word": "Granted.",
   "line": "L09",
-  "start": 48.989,
-  "end": 49.309
+  "start": 45.36,
+  "end": 45.656
  }
 ]
