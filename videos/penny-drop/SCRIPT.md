@@ -1,4 +1,4 @@
-# Can A Penny Off The Empire State Building Kill You? script v6 (draft, awaiting owner approval)
+# Can A Penny Off The Empire State Building Kill You? script v7 (draft, awaiting owner approval)
 
 Voice B, ~120 words (~37 s). Title: "Can A Penny Off The Empire State Building Kill You?"
 Opening: frame 0 = close-up of the penny flipping out of the man's hand over the observation-deck ledge, with
@@ -12,11 +12,11 @@ L04 You'd think after a thousand feet, it would slam into the sidewalk like a bu
 L05 But, the terminal velocity of a penny is only about sixty-five miles an hour, because it's so light. The air pushes back as hard as gravity pulls.
 L06 So it hits the sidewalk... and doesn't even make a hole.
 L07 But what if it hits someone's head? It would crack their skull, right?
-L08 But, at sixty-five miles an hour, a penny is too light to break your skull. Even going way faster than it could ever fall, it still can't get through.
+L08 But, at sixty-five miles an hour, a penny would just bounce right off your head. To crack your skull at that speed, it would need to weigh as much as six pennies stacked together.
 L09 *(beat)* So the guard was wrong. And the man's wish? Granted.
 
 ## Sources per line
-L01 F1 (skit setup) · L02 F8 · L03 F2 · L04 myth setup ("you'd think"; shown as the imagined version) · L05 F3, F4, F9 · L06 F5 · L07 myth setup · L08 F5, F6 (no speed threshold exists in the sources; do not invent one) · L09 F1 (skit payoff)
+L01 F1 (skit setup) · L02 F8 · L03 F2 · L04 myth setup ("you'd think"; shown as the imagined version) · L05 F3, F4, F9 · L06 F5 · L07 myth setup · L08 F6, F12, F13 · L09 F1 (skit payoff)
 Style (owner 2026-11-30): no MythBusters name; iterative "but is that true? ... but what if ..." chain, all about the fall, no launching. Each myth is SHOWN first (the imagined disaster), then "But, <fact>" rewinds it and shows the real result.
 
 ## Shot ideas (look v2)

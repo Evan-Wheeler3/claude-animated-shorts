@@ -22,3 +22,5 @@ Sources: (M) "MythBusters (2003 season)", episode "Penny Drop" (Oct 17 2003); (P
 | F9 | Terminal velocity: falling speed stops rising once air drag equals weight; skydiver ~55 m/s (~120 mph) | T | Safe (general physics) |
 | F10 | Penny "flips/tumbles", "would sting", skin/hand test | not in pages read | **Avoid** |
 | F11 | 86th-floor safety fence | not found | **Avoid** |
+| F12 | Older head-injury study: a 5 lb weight dropped 1 ft is enough for a linear skull fracture (= 2.268 kg x 9.81 x 0.3048 m = 6.8 J) | SWOV "Mechanism of head injuries and their prevention" (search snippet) | Safe as "crack your skull" (not "kill") |
+| F13 | Our arithmetic: penny 2.5 g at 65 mph (29.06 m/s) carries 1.06 J; 6.8 J at 65 mph needs 16 g = 6.4 pennies | calc from F3, F4, F12 | Safe: "as much as six pennies" |
