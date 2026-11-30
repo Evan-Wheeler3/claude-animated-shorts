@@ -235,7 +235,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
     return (f, l, u) => { m.screen!.redraw((g, w, h) => drawLabel(g, w, h, f, sg, cr, hd)); c.dof = 2; cam(c, [0, .9, 1.45 - .08 * u], [0, .9, 0], 40); }; },
   // 13 L07 "Now it's trained on billions of miles from real Tesla drivers": high above a four-lane highway full of white cars; glowing
   //   data dots rise from every car; an odometer rolls up its digits.
-  13: c => { const road = highway(c, {lanes: 4}); const cs = Array.from({length: 16}, (_, i) => { const lane = i % 4, k = Math.floor(i / 4), g = car(c, 'cars/normalcar1', WHITE); const z = -70 + k * 45 + lane * 11; g.position.set(lane * LANE, 0, z); c.scene.add(g); return {g, z, i: lane}; });
+  13: c => { const road = highway(c, {lanes: 4}); const cs = Array.from({length: 24}, (_, i) => { const lane = i % 4, k = Math.floor(i / 4), g = car(c, 'cars/normalcar1', WHITE); const z = -70 + k * 30 + lane * 9; g.position.set(lane * LANE, 0, z); c.scene.add(g); return {g, z, i: lane}; });
     const dots = Array.from({length: 60}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.18, 8, 6), new THREE.MeshBasicMaterial({color: '#7ae0ff'})); m.layers.set(NOINK); c.scene.add(m); return {m, i}; });
     const odo = sheet(9, 2.2, 1200, () => {}); odo.position.set(LANE * 1.5, 14, 6); odo.rotation.z = Math.PI; c.scene.add(odo);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cs.forEach(({g, z, i}) => { g.position.z = ((((z + 70 - t * i * .9) % 180) + 180) % 180) - 70; });   // lane i drifts back at .9*i m/s; whole lane moves together
