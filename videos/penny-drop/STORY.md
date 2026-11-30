@@ -2,7 +2,7 @@
 story_id: penny-drop
 title_working: Can A Penny Off The Empire State Building Kill You?
 format: myth test (MythBusters-style); ~37 s; look v2 + acting; opening = pringles-can experiment (object close-up + on-screen question from frame 0, voice on frame 0, loop ending)
-script_status: draft
+script_status: approved   # owner 2026-11-30: "Approved, go for it" (v8)
 ---
 
 # Penny drop: fact sheet (Wikipedia, read 2026-11-30)

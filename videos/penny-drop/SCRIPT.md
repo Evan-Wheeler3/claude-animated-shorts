@@ -1,4 +1,4 @@
-# Can A Penny Off The Empire State Building Kill You? script v8 (draft, awaiting owner approval)
+# Can A Penny Off The Empire State Building Kill You? script v8 (owner approved 2026-11-30)
 
 Voice B, ~120 words (~37 s). Title: "Can A Penny Off The Empire State Building Kill You?"
 Opening: frame 0 = close-up of the penny flipping out of the man's hand over the observation-deck ledge, with
