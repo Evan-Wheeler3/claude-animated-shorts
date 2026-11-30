@@ -21,14 +21,14 @@ import {FPS, SHOTS, TOTAL, clamp01, lerp, shotAt, smooth, tw} from './story';
 import words from '../../voice/words.json';
 
 export const PENNY_FRAMES = TOTAL;
-loadCaptionFont(staticFile('fonts/LilitaOne.woff2'));
+loadCaptionFont(staticFile('lib/fonts/LilitaOne.woff2'));
 type Word = {word: string; line: string; start: number; end: number};
 const W = words as Word[];
 const T = (line: string, i = 0) => Math.round(tw(line, i) * FPS);
 const A = (pic: number) => SHOTS.find(s => s.pic === pic)!.a;
 const FONT = 'LilitaOneLocal, Arial Black, sans-serif';
 
-const IDS = ['cars/taxi', 'cars/normalcar2'];
+const IDS = ['lib/cars/taxi', 'lib/cars/normalcar2', ...['penny', 'skyscraper', 'deck-section', 'city-building-a', 'city-building-b', 'city-building-c', 'city-building-d', 'street-segment', 'street-props', 'tower-base', 'dummy-head', 'banknote', 'concrete-chunks'].map(k => `pd/${k}`)];
 type Lib = Record<string, THREE.Group>;
 type Ctx = {L: Lib; fx: Fx; scene: THREE.Scene; camera: THREE.PerspectiveCamera; env: THREE.DataTexture; renderer: THREE.WebGLRenderer; look: number[]; dof: number};
 type Upd = (f: number, l: number, u: number) => void;
@@ -58,70 +58,58 @@ const tiledBox = (w: number, h: number, d: number, TW: number, TH: number) => { 
   return g; };
 const repeatTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void) => { const ct = canvasTex(w, h, g => draw(g, w, h)); ct.t.wrapS = ct.t.wrapT = THREE.RepeatWrapping; return ct.t; };
 
-// ---------- the penny (2.5 g, 19.05 mm x 1.52 mm, copper plated) ----------
+// ---------- Codex models (videos/penny-drop/assets, served at pd/...) ----------
+let LIB: Lib = {};
+/** clone a node of a library model by name (e.g. one prop out of street-props), re-centred on x/z with its bottom at y = 0 */
+const part = (id: string, name: string) => { const src = LIB[id].getObjectByName(name)!; const o = src.clone(true); o.position.set(0, 0, 0); o.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(o); o.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); const g = new THREE.Group(); g.add(o); return shadows(g); };
+const shadows = <O extends THREE.Object3D>(o: O) => { o.traverse(x => { const m = x as THREE.Mesh; if (m.isMesh) m.castShadow = m.receiveShadow = true; }); return o; };
+const model = (id: string, p: number[] = [0, 0, 0], ry = 0, s = 1) => { const o = shadows(LIB[id].clone(true)); o.position.set(p[0], p[1], p[2]); o.rotation.y = ry; o.scale.setScalar(s); return o; };
+
+// ---------- the penny (2.5 g, 19.05 mm x 1.52 mm, copper plated): Codex "penny", faces turned to +-Y ----------
 const PR = .0095, PH = .00152;
-const pennyFace = repeatTex(256, 256, (g, w, h) => { const r = w / 2;
-  const gr = g.createRadialGradient(r * .8, r * .7, r * .1, r, r, r); gr.addColorStop(0, '#f0a56e'); gr.addColorStop(1, '#a75a2e'); g.fillStyle = gr; g.beginPath(); g.arc(r, r, r, 0, 7); g.fill();
-  g.strokeStyle = '#7a3e1e'; g.lineWidth = 10; g.beginPath(); g.arc(r, r, r - 12, 0, 7); g.stroke();
-  text(g, '1¢', r, r + 6, 110, '#8a4622'); text(g, 'ONE CENT', r, r + 78, 30, '#8a4622'); text(g, 'LIBERTY', r, r - 74, 30, '#8a4622'); });
-const penny = (k = 1) => { const edge = new THREE.MeshStandardMaterial({color: '#b8683a', roughness: .32, metalness: .85});
-  const face = new THREE.MeshStandardMaterial({map: pennyFace, roughness: .3, metalness: .7, color: '#ffffff'});
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(PR * k, PR * k, PH * k, 40), [edge, face, face]); m.castShadow = m.receiveShadow = true; return m; };
+const penny = () => { const g = new THREE.Group(), m = model('pd/penny'); m.rotation.x = Math.PI / 2; g.add(m); return g; };
 /** a soft additive glint that keeps a far penny visible: call at(p, camPos) each frame */
 const glintTex = repeatTex(64, 64, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(.25, 'rgba(255,190,110,.7)'); gr.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
 const glint = (c: Ctx, px = .022) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: glintTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false})); s.layers.set(NOINK); c.scene.add(s);
   return (p: THREE.Vector3, on = 1) => { const d = c.camera.position.distanceTo(p); s.position.copy(p); s.scale.setScalar(d * px * Math.tan(c.camera.fov * Math.PI / 360) * on + 1e-5); s.visible = on > 0; }; };
 
-// ---------- the tower: a stylised 1930s setback skyscraper, 381 m roof, mast to 443 m; centred on the origin ----------
-const Y_DECK = 320, Z_PAR = 11, Y_LEDGE = 300, Z_LEDGE = 14;   // observation deck floor + its parapet line; the lower roof below it
-const STONE = repeatTex(256, 512, (g, w, h) => { g.fillStyle = '#d9d0bd'; g.fillRect(0, 0, w, h);
-  for (let b = 0; b < 4; b++) { const x = b * w / 4 + w * .07, ww = w / 4 * .62; g.fillStyle = '#8f939a'; g.fillRect(x, 0, ww, h);
-    for (let f = 0; f < 4; f++) { const y = f * h / 4 + h * .04; g.fillStyle = '#3b4552'; g.fillRect(x + 4, y, ww - 8, h / 4 * .62); g.fillStyle = '#566272'; g.fillRect(x + 4, y, ww - 8, 6); } }
-  g.fillStyle = 'rgba(0,0,0,.05)'; for (let i = 0; i < 40; i++) g.fillRect(rnd(i, 1) * w, rnd(i, 2) * h, 3, 30); });
-const towerMats = (() => { const wall = new THREE.MeshStandardMaterial({map: STONE, roughness: .85}); const roof = std('#9e9a90', .9); return [wall, wall, roof, roof, wall, wall]; })();
-const TIERS: [number, number, number, number][] = [[62, 44, 0, 25], [46, 30, 25, 255], [38, 28, 255, 300], [30, 22, 300, 320], [20, 14, 320, 348]];
-const tower = (s: THREE.Scene) => { const g = new THREE.Group();
-  for (const [w, d, y0, y1] of TIERS) { const m = new THREE.Mesh(tiledBox(w, y1 - y0, d, 6.4, 15.2), towerMats); m.position.y = (y0 + y1) / 2; m.castShadow = m.receiveShadow = true; g.add(m); }
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(5, 6.5, 33, 16), towerMats[0]); drum.position.y = 348 + 16.5; g.add(drum);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 4.6, 16, 16), std('#c9c4b6', .6, .3)); cap.position.y = 381 + 8 - 8; g.add(cap);
-  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.35, .9, 62, 8), std('#b9bcc0', .4, .7)); ant.position.y = 381 + 31; g.add(ant);
-  /* the deck parapet all round the 300-320 tier, and a parapet on the lower roof */
-  const stone = std('#cfc6b2', .85);
-  for (const [w, d, y] of [[30, 22, Y_DECK], [38, 28, Y_LEDGE]] as const) { const ph = y === Y_DECK ? 1.15 : .7;
-    g.add(box(w, ph, .4, stone, [0, y + ph / 2, d / 2 - .2]), box(w, ph, .4, stone, [0, y + ph / 2, -d / 2 + .2]), box(.4, ph, d, stone, [w / 2 - .2, y + ph / 2, 0]), box(.4, ph, d, stone, [-w / 2 + .2, y + ph / 2, 0])); }
-  g.add(box(30, .2, 22, std('#b8b2a4', .9), [0, Y_DECK + .1, 0]));   /* deck paving */
-  s.add(g); return g; };
-/** far city: one block of buildings per 60 m grid cell, skipping the tower's own block */
+// ---------- the tower: Codex "skyscraper" (1930s setback tower, deck at 320 m, lower roof at 300 m); centred on the origin ----------
+const Y_DECK = 320, Z_PAR = 10, Y_LEDGE = 300, Z_LEDGE = 13;   // observation deck floor + its parapet line; the lower roof below it
+/** the tower; deck = true swaps its plain deck for two detailed deck-section tiles along the +z front (the close-up shots) */
+const tower = (s: THREE.Scene, deck = false) => { const g = model('pd/skyscraper'); s.add(g);
+  if (deck) { for (const n of ['deck_parapet', 'deck_floor']) g.getObjectByName(n)!.visible = false;
+    for (const x of [-6.5, 6.5]) { const d = model('pd/deck-section', [x, Y_DECK, Z_PAR - 2.75], Math.PI); d.scale.x = 26 / 24; s.add(d); } }
+  return g; };
+/** the city: Codex buildings a-d on a 70 m grid near the tower, plain blocks further out (fog) */
 const CITY_TEX = ['#b98b6e', '#9aa6b2', '#c9bea6', '#8b6f5e', '#a9b4a0'].map(col => new THREE.MeshStandardMaterial({roughness: .85, map: repeatTex(128, 256, (g, w, h) => { g.fillStyle = col; g.fillRect(0, 0, w, h);
   for (let b = 0; b < 3; b++) for (let f = 0; f < 6; f++) { g.fillStyle = 'rgba(30,38,50,.75)'; g.fillRect(b * w / 3 + 8, f * h / 6 + 8, w / 3 - 16, h / 6 - 18); } })}));
-const city = (s: THREE.Scene, R = 9) => { const roof = std('#8a8a86', .9);
+const BLD = ['a', 'b', 'c', 'd'].map(k => `pd/city-building-${k}`);
+const city = (s: THREE.Scene, R = 9, near = 4) => { const roof = std('#8a8a86', .9);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), std('#5d6064', .95)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
-  for (let gx = -R; gx <= R; gx++) for (let gz = -R; gz <= R; gz++) { if (Math.abs(gx) <= 0 && Math.abs(gz) <= 0) continue; const i = (gx + 20) * 50 + gz + 20;
+  for (let gx = -R; gx <= R; gx++) for (let gz = -R; gz <= R; gz++) { if (gx === 0 && gz === 0) continue; const i = (gx + 20) * 50 + gz + 20, cx = gx * 70, cz = gz * 70;
+    if (Math.max(Math.abs(gx), Math.abs(gz)) <= near) {   /* two Codex buildings per block, facing the avenues */
+      for (let k = 0; k < 2; k++) { const id = BLD[Math.floor(rnd(i, 20 + k) * 4)], sc = .85 + rnd(i, 23 + k) * .35;
+        s.add(model(id, [cx + (k ? 16 : -16), 0, cz + (rnd(i, 26 + k) - .5) * 18], Math.floor(rnd(i, 29 + k) * 4) * Math.PI / 2, sc)); }
+      continue; }
     const n = 1 + Math.floor(rnd(i, 1) * 3);
-    for (let k = 0; k < n; k++) { const w = 14 + rnd(i, 2 + k) * 22, d = 14 + rnd(i, 5 + k) * 22, far = Math.hypot(gx, gz);
-      const h = (12 + Math.pow(rnd(i, 8 + k), 2.2) * (far < 3 ? 90 : 150)) * (k === 0 ? 1 : .7), m = CITY_TEX[Math.floor(rnd(i, 11 + k) * 5)];
-      const b = new THREE.Mesh(tiledBox(w, h, d, 9, 18), [m, m, roof, roof, m, m]); b.position.set(gx * 70 + (rnd(i, 14 + k) - .5) * 24, h / 2, gz * 70 + (rnd(i, 17 + k) - .5) * 24); b.castShadow = b.receiveShadow = true; s.add(b); } } };
+    for (let k = 0; k < n; k++) { const w = 14 + rnd(i, 2 + k) * 22, d = 14 + rnd(i, 5 + k) * 22;
+      const h = (12 + Math.pow(rnd(i, 8 + k), 2.2) * 150) * (k === 0 ? 1 : .7), m = CITY_TEX[Math.floor(rnd(i, 11 + k) * 5)];
+      const b = new THREE.Mesh(tiledBox(w, h, d, 9, 18), [m, m, roof, roof, m, m]); b.position.set(cx + (rnd(i, 14 + k) - .5) * 24, h / 2, cz + (rnd(i, 17 + k) - .5) * 24); b.castShadow = b.receiveShadow = true; s.add(b); } } };
 /** light + far fog for the tall views; the sun's small shadow box follows `at` */
 const skyRig = (c: Ctx, far = 1600) => { const rig = lightRig(c.renderer, c.scene, c.env); c.scene.fog = new THREE.Fog('#b9d3e8', 260, far); return rig; };
 const aimSun = (rig: Rig, at: number[]) => { rig.sun.target.position.set(at[0], at[1], at[2]); rig.sun.position.set(at[0] - 13, at[1] + 8, at[2] + 1.5); rig.sun.target.updateMatrixWorld(); };
 
-// ---------- street level in front of the tower (podium face at z = 22) ----------
+// ---------- street level in front of the tower (podium face at z = 22): Codex street-segment, tower-base, street-props, buildings ----------
 const Y_WALK = .15, Z_HIT = 25;
-const slabs = repeatTex(256, 256, (g, w, h) => { g.fillStyle = '#c3beb4'; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(0,0,0,${.03 + rnd(i, 3) * .05})`; g.fillRect(rnd(i, 1) * w, rnd(i, 2) * h, 2, 2); }
-  g.strokeStyle = '#8f8a80'; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); });
-const street = (c: Ctx) => { const s = c.scene; const rig = lightRig(c.renderer, c.scene, c.env); c.scene.fog = new THREE.Fog('#b9d3e8', 60, 700); tower(s); city(s, 6);
-  const walk = new THREE.Mesh(tiledBox(120, Y_WALK, 6, 3, 3), [std('#b4afa5'), std('#b4afa5'), new THREE.MeshStandardMaterial({map: slabs, roughness: .9}), std('#b4afa5'), std('#b4afa5'), std('#b4afa5')]);
-  walk.position.set(0, Y_WALK / 2, 25); walk.receiveShadow = true; s.add(walk);
-  const asph = new THREE.Mesh(new THREE.PlaneGeometry(200, 16), std('#3c3e42', .9)); asph.rotation.x = -Math.PI / 2; asph.position.set(0, .01, 36); asph.receiveShadow = true; s.add(asph);
-  for (let i = -8; i <= 8; i++) s.add(box(1.6, .012, .12, std('#e8e2cf', .6), [i * 5, .015, 36]));
-  const far = new THREE.Mesh(tiledBox(120, Y_WALK, 6, 3, 3), [std('#b4afa5'), std('#b4afa5'), new THREE.MeshStandardMaterial({map: slabs, roughness: .9}), std('#b4afa5'), std('#b4afa5'), std('#b4afa5')]); far.position.set(0, Y_WALK / 2, 47); s.add(far);
-  /* shopfronts across the street */
-  for (let i = 0; i < 6; i++) { const w = 18, h = 22 + rnd(i, 4) * 40, m = CITY_TEX[i % 5]; const b = new THREE.Mesh(tiledBox(w, h, 16, 9, 18), [m, m, std('#888'), std('#888'), m, m]); b.position.set(-45 + i * 18, h / 2, 58); b.castShadow = b.receiveShadow = true; s.add(b);
-    s.add(box(w - 1, 4, .3, std(['#2a4a3a', '#6a2a2a', '#2a3a5a'][i % 3], .5), [-45 + i * 18, 2.5, 49.9])); }
-  /* the tower's ground floor: dark shop windows and bronze doors */
-  s.add(box(60, 5.5, .3, std('#2e3138', .4, .3), [0, 2.75, 22.1])); for (let i = -2; i <= 2; i++) s.add(box(3, 4, .2, std('#8a6a3a', .35, .8), [i * 6, 2, 22.3]));
-  const tx = place(c.L, 'cars/taxi', 6, 0, 30.2, Math.PI / 2, 1.1); s.add(tx);
-  const cr = place(c.L, 'cars/normalcar2', -9, 0, 33.5, -Math.PI / 2, 1.1); s.add(cr);
+const street = (c: Ctx) => { const s = c.scene; const rig = lightRig(c.renderer, c.scene, c.env); c.scene.fog = new THREE.Fog('#b9d3e8', 60, 700); tower(s); city(s, 6, 3);
+  for (let i = -5; i <= 5; i++) { s.add(model('pd/street-segment', [i * 12, 0, 29])); s.add(model('pd/street-segment', [i * 12, 0, 43], Math.PI)); }   /* sidewalk 22-28, road 28-44, far sidewalk 44-50 */
+  for (const x of [-12, 12]) s.add(model('pd/tower-base', [x, 0, 22.12 - .75], Math.PI));
+  ['d', 'a', 'c', 'd', 'a'].forEach((k, i) => { const d = {a: 24, b: 22, c: 28, d: 18.8}[k]!; s.add(model(`pd/city-building-${k}`, [-50 + i * 25, 0, 50.5 + d / 2])); });
+  const pr = (n: string, x: number, z: number, ry = 0) => { const o = part('pd/street-props', n); o.position.set(x, Y_WALK, z); o.rotation.y = ry; s.add(o); };
+  pr('hydrant', -2.6, 27.2); pr('lamp', 4.5, 27.4); pr('lamp', -16, 27.4); pr('trash-can', -5.2, 27.1); pr('newsstand', -10, 24.2, Math.PI / 2);
+  const tx = place(c.L, 'lib/cars/taxi', 6, 0, 30.2, Math.PI / 2, 1.1); s.add(tx);
+  const cr = place(c.L, 'lib/cars/normalcar2', -9, 0, 33.5, -Math.PI / 2, 1.1); s.add(cr);
   aimSun(rig, [0, 0, Z_HIT]); return rig; };
 
 // ---------- cast ----------
@@ -141,46 +129,38 @@ const point: Arm = (side, S, g) => side < 0 ? [S, [S[0] - 40 * g.u, S[1] - .05 *
 const armsUp = (t: number): Arm => (side, S, g) => [S, [S[0] + side * 30 * g.u, S[1] - .35 * g.HH], [S[0] + side * (44 + 6 * Math.sin(t * 9 + side)) * g.u, S[1] - .95 * g.HH]] as P[];
 const rubHead: Arm = (side, S, g) => side > 0 ? [S, [S[0] + 30 * g.u, S[1] - .2 * g.HH], [300 + 26 * g.u, g.chin - 1.05 * g.HH]] as P[] : null;
 
-// ---------- the x-ray head (a dummy head on a stand, skull showing through) ----------
+// ---------- the x-ray head: Codex "dummy-head" (gel / skull / jaw / stand nodes), top of the head at 1.6 m ----------
 const xrayLab = (c: Ctx) => { const s = c.scene; lightRig(c.renderer, s, c.env, {night: true}); s.background = new THREE.Color('#0a1a33'); s.fog = null;
   const grid = new THREE.GridHelper(20, 40, '#2e78c8', '#1b4a80'); grid.position.y = 0; noInk(grid); s.add(grid);
-  s.add(new THREE.AmbientLight('#9fc4ff', 1.1)); const key = new THREE.PointLight('#d8ecff', 30, 10, 1.6); key.position.set(.8, 2.6, 1.6); s.add(key); const rim = new THREE.PointLight('#4fa8ff', 24, 8, 1.6); rim.position.set(-1.2, 2, -1); s.add(rim);
-  s.add(box(.12, 1.25, .12, std('#3a4a60', .5, .4), [0, .625, 0]), box(.5, .05, .5, std('#2a3648', .5, .4), [0, .025, 0]));
-  const HY = 1.42, head = new THREE.Group(); head.position.set(0, HY, 0); s.add(head);
-  const gel = new THREE.Mesh(new THREE.SphereGeometry(.1, 40, 30), new THREE.MeshStandardMaterial({color: '#9fd8ff', transparent: true, opacity: .16, roughness: .15, depthWrite: false})); gel.scale.set(.95, 1.22, 1.05); gel.layers.set(NOINK); head.add(gel);
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.045, .055, .16, 24), gel.material); neck.position.y = -.15; neck.layers.set(NOINK); head.add(neck);
-  const bone = std('#f1ece0', .55), dark = std('#1a1a22', .9);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(.082, 36, 28), bone); skull.scale.set(.95, 1.05, 1.1); skull.position.y = .025; head.add(skull);
-  for (const x of [-.03, .03]) { const e = new THREE.Mesh(new THREE.SphereGeometry(.016, 16, 12), dark); e.position.set(x, .008, .082); head.add(e); }
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(.012, .025, 3), dark); nose.position.set(0, -.03, .085); nose.rotation.x = Math.PI; head.add(nose);
-  const jaw = box(.1, .045, .085, bone, [0, -.075, .03]); head.add(jaw); for (let i = 0; i < 6; i++) head.add(box(.012, .014, .006, std('#ffffff', .4), [-.03 + i * .012, -.055, .074]));
-  /* crack: a jagged polyline over the crown, revealed 0..1 */
-  const pts: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) { const a = -.9 + i * .13, zz = (i % 2 ? .012 : -.012) + (rnd(i, 4) - .5) * .01;
-    pts.push(new THREE.Vector3(Math.sin(a) * .08 * .95, .025 + Math.cos(a) * .086, zz + .02)); }
-  const segs = pts.slice(1).map((p, i) => { const q = pts[i], m = new THREE.Mesh(new THREE.BoxGeometry(.004, .004, 1), std('#1a1010', .9)); const L = p.distanceTo(q);
-    m.scale.z = L; m.position.copy(p).add(q).multiplyScalar(.5).multiplyScalar(1.02); m.lookAt(head.localToWorld(p.clone())); m.layers.set(NOINK); head.add(m); m.visible = false; return m; });
-  head.updateMatrixWorld(true); segs.forEach((m, i) => { m.lookAt(head.localToWorld(pts[i + 1].clone())); });
+  s.add(new THREE.AmbientLight('#9fc4ff', .6)); const key = new THREE.PointLight('#d8ecff', 14, 10, 1.6); key.position.set(.8, 2.6, 1.6); s.add(key); const rim = new THREE.PointLight('#4fa8ff', 14, 8, 1.6); rim.position.set(-1.2, 2, -1); s.add(rim);
+  const head = model('pd/dummy-head', [0, 0, 0], Math.PI); s.add(head);   /* its face is -Z: turn it to the camera (+z) */
+  const gel = head.getObjectByName('gel')!; gel.traverse(o => { const m = o as THREE.Mesh; o.layers.set(NOINK); if (!m.isMesh) return; m.castShadow = false;
+    const mt = (m.material as THREE.MeshStandardMaterial).clone(); mt.transparent = true; mt.opacity = .12; mt.depthWrite = false; mt.color.set('#6fb8ff'); mt.roughness = .15; mt.emissive?.set('#000000'); m.material = mt; m.renderOrder = 3; });
+  /* crack: a jagged polyline over the crown of the skull (centre ~ y 1.475, radii .076 / .101 / .088), revealed 0..1 */
+  const pts: THREE.Vector3[] = []; for (let i = 0; i <= 14; i++) { const a = -.95 + i * .136, zz = (i % 2 ? .014 : -.014) + (rnd(i, 4) - .5) * .012;
+    pts.push(new THREE.Vector3(Math.sin(a) * .079, 1.475 + Math.cos(a) * .104, -.012 + zz)); }
+  const segs = pts.slice(1).map((p, i) => { const q = pts[i], m = new THREE.Mesh(new THREE.BoxGeometry(.004, .004, 1), std('#1a1010', .9));
+    m.scale.z = p.distanceTo(q); m.position.copy(p).add(q).multiplyScalar(.5); m.lookAt(p); m.layers.set(NOINK); s.add(m); m.visible = false; return m; });
   const crack = (k: number) => segs.forEach((m, i) => { m.visible = k > (i + .5) / segs.length; });
-  const TOP = HY + .125;
+  const TOP = 1.6;
   return {head, crack, TOP}; };
 
-// ---------- money ----------
-const billTex = canvasTex(256, 108, g => { g.fillStyle = '#cfe0c0'; g.fillRect(0, 0, 256, 108); g.strokeStyle = '#3f6a3a'; g.lineWidth = 6; g.strokeRect(6, 6, 244, 96);
-  g.fillStyle = '#9fc08f'; g.beginPath(); g.ellipse(128, 54, 32, 38, 0, 0, 7); g.fill(); text(g, '$', 128, 56, 54, '#2f5a2a'); text(g, '100', 36, 26, 24, '#2f5a2a'); text(g, '100', 220, 84, 24, '#2f5a2a'); }).t;
-const money = (c: Ctx, at: number[], n = 160) => { const mat = new THREE.MeshStandardMaterial({map: billTex, roughness: .8, side: THREE.DoubleSide});
-  const bills = Array.from({length: n}, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.156, .066), mat); m.layers.set(NOINK); m.castShadow = true; c.scene.add(m); return {m, i}; });
+// ---------- money: Codex "banknote" ----------
+const money = (c: Ctx, at: number[], n = 160) => { const src = LIB['pd/banknote'].getObjectByProperty('isMesh', true) as THREE.Mesh;
+  const bills = Array.from({length: n}, (_, i) => { const m = new THREE.Mesh(src.geometry, src.material); m.layers.set(NOINK); m.castShadow = true; c.scene.add(m); return {m, i}; });
   return (t: number) => bills.forEach(({m, i}) => { const st = rnd(i, 1) * 2.2, a = t - st; m.visible = a > 0; if (!m.visible) return;
     const x = at[0] + (rnd(i, 2) - .5) * 4 + .25 * Math.sin(a * 2.2 + i), z = at[2] + (rnd(i, 3) - .5) * 3 + .2 * Math.cos(a * 1.7 + i), y = Math.max(at[1] + .01 + i * .0004, at[1] + 4.5 - a * (1.1 + rnd(i, 4) * .6));
-    m.position.set(x, y, z); const flat = y <= at[1] + .02 + i * .0004; m.rotation.set(flat ? -Math.PI / 2 : a * (2 + rnd(i, 5) * 3) + i, flat ? rnd(i, 6) * 6 : Math.sin(a * 3 + i) * .9, flat ? 0 : a * 1.3 + i); }); };
+    m.position.set(x, y, z); const flat = y <= at[1] + .02 + i * .0004; m.rotation.set(flat ? 0 : a * (2 + rnd(i, 5) * 3) + i, flat ? rnd(i, 6) * 6 : Math.sin(a * 3 + i) * .9, flat ? 0 : a * 1.3 + i); }); };
 
 // ---------- imagined disaster on the sidewalk: blasting crater + flying chunks; t = seconds since impact (can run backwards) ----------
-const crash = (c: Ctx) => { const s = c.scene, P0 = new THREE.Vector3(0, Y_WALK, Z_HIT), bang = explosion(s, c.fx, .3);
+const crash = (c: Ctx) => { const s = c.scene, P0 = new THREE.Vector3(0, Y_WALK, Z_HIT), bang = explosion(s, c.fx, .2);
   const decal = sheet(3.2, 3.2, 512, () => {}); decal.position.set(P0.x, Y_WALK + .004, P0.z); decal.renderOrder = 2; s.add(decal); noInk(decal);
   const drawCracks = (k: number) => decal.redraw((g, w, h) => { if (k <= 0) return; const r = w / 2;
     g.fillStyle = 'rgba(30,26,22,.9)'; g.beginPath(); for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, rr = r * .16 * Math.min(1, k * 2) * (.7 + .5 * rnd(i, 1)); g.lineTo(r + Math.cos(a) * rr, r + Math.sin(a) * rr); } g.fill();
     g.strokeStyle = '#2a2420'; g.lineCap = 'round'; for (let i = 0; i < 11; i++) { let x = r, y = r, a = i / 11 * 6.283 + rnd(i, 2); g.lineWidth = 7; g.beginPath(); g.moveTo(x, y);
       const L = r * .95 * Math.min(1, k) * (.5 + .5 * rnd(i, 3)); for (let j = 0; j < 7; j++) { a += (rnd(i, j + 4) - .5) * .9; x += Math.cos(a) * L / 7; y += Math.sin(a) * L / 7; g.lineTo(x, y); g.lineWidth = 7 - j; } g.stroke(); } });
-  const chunks = Array.from({length: 26}, (_, i) => { const sz = .06 + rnd(i, 1) * .16, m = box(sz, sz * .6, sz * (.7 + rnd(i, 2) * .5), std('#b9b3a8', .9)); s.add(m);
+  const CH = Array.from({length: 10}, (_, k) => LIB['pd/concrete-chunks'].getObjectByName(`chunk_${k}`)!.getObjectByProperty('isMesh', true) as THREE.Mesh);
+  const chunks = Array.from({length: 26}, (_, i) => { const src = CH[i % 10], m = new THREE.Mesh(src.geometry, src.material); m.scale.setScalar(.8 + rnd(i, 1) * .9); m.castShadow = m.receiveShadow = true; s.add(m);
     const a = rnd(i, 3) * 6.283, v = 2.5 + rnd(i, 4) * 5; return {m, d: new THREE.Vector3(Math.cos(a) * v * .45, 3 + rnd(i, 5) * 6, Math.sin(a) * v * .45), sp: new THREE.Vector3(rnd(i, 6) * 9, rnd(i, 7) * 9, rnd(i, 8) * 9)}; });
   const coin = penny(), trail = new THREE.Mesh(new THREE.CylinderGeometry(.006, .03, 1, 12, 1, true), new THREE.MeshBasicMaterial({color: '#ffb050', transparent: true, opacity: .8, blending: THREE.AdditiveBlending, toneMapped: false, depthWrite: false}));
   trail.layers.set(NOINK); s.add(coin, trail);
@@ -195,7 +175,7 @@ const crash = (c: Ctx) => { const s = c.scene, P0 = new THREE.Vector3(0, Y_WALK,
   return at; };
 
 // ---------- the 17 pictures ----------
-const deck = (c: Ctx) => { const rig = skyRig(c); tower(c.scene); city(c.scene); aimSun(rig, [0, Y_DECK, Z_PAR]); return rig; };
+const deck = (c: Ctx) => { const rig = skyRig(c); tower(c.scene, true); city(c.scene); aimSun(rig, [0, Y_DECK, Z_PAR]); return rig; };
 const MAN_AT = [-.2, Y_DECK + .2, Z_PAR - .75], GUARD_AT = [.85, Y_DECK + .2, Z_PAR - 1.05];
 /** the tossed penny: thrown out over the parapet, slow-motion at first */
 const TOSS0 = new THREE.Vector3(MAN_AT[0] + .45, Y_DECK + 1.9, Z_PAR + .55);
@@ -213,7 +193,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
     return (f, l) => { const t = l / FPS, run = smooth(t / .6); gd.k.mesh.position.x = lerp(6.5, GUARD_AT[0], run);
       act(gd, GUARD, t, f >= T('L01', 17) ? 'shock' : 'stern', run < 1 ? {mode: 'march', phase: (t * 1.8) % 1, armFront: true, armPose: point} : {armFront: true, armPose: point});
       act(man, MAN, t, f >= T('L01', 17) + 4 ? 'nervous' : 'smile_closed', {armFront: true, armPose: clasp, look: f >= T('L01', 17) + 4 ? .6 : 0});
-      c.dof = 3; cam(c, [.32 + .1 * Math.sin(t), Y_DECK + 1.45, Z_PAR + 3.6], [.32, Y_DECK + 1.15, Z_PAR - .9], 50); }; },
+      c.dof = 3; cam(c, [.32 + .1 * Math.sin(t), Y_DECK + 1.95, Z_PAR - 3.35], [.32, Y_DECK + .75, Z_PAR + 2.2], 66); }; },
   // 3 L02 "But is that true? The penny falls": straight down the facade from above the parapet; the penny drops away, out past the ledge.
   3: c => { deck(c); const coin = penny(), gl = glint(c, .05); c.scene.add(coin);
     return (f, l) => { const t = l / FPS + .3, p = new THREE.Vector3(TOSS0.x, Y_DECK + 1.4 - 4.9 * t * t * .55, Z_PAR + 1.2 + 1.9 * t); coin.position.copy(p); coin.rotation.set(t * 7, 0, t * 5);
@@ -224,11 +204,11 @@ const B: Record<number, (c: Ctx) => Upd> = {
     return (f, l) => { const t = l / FPS, k = clamp01((f - A(4)) / Math.max(1, land - A(4))), e = smooth(k);
       const y = lerp(Y_DECK - 6, Y_LEDGE + PH / 2, e), z = lerp(Z_LEDGE + 2.2, Z_LEDGE - 1.6, smooth(clamp01(k * 1.25))), done = f >= land;
       if (!done) { coin.position.set(TOSS0.x, y, z); coin.rotation.set(t * 6, 0, t * 4); } else { const b = (f - land) / FPS; coin.position.set(TOSS0.x, Y_LEDGE + PH / 2 + Math.max(0, .05 * Math.sin(b * 12) * Math.exp(-b * 6)), Z_LEDGE - 1.6); coin.rotation.set(0, 0, Math.exp(-b * 5) * Math.sin(b * 25) * .4); }
-      gusts(t, 1); c.dof = 2; cam(c, [TOSS0.x - 10, lerp(Y_DECK - 3, Y_LEDGE + 5, e), Z_LEDGE + 7.5], [TOSS0.x, lerp(Y_DECK - 7, Y_LEDGE + .5, e), Z_LEDGE - .6], 40); gl(coin.position, done ? .5 : 1); }; },
+      gusts(t, 1); c.dof = 2; cam(c, [TOSS0.x - 30, lerp(Y_DECK - 4, Y_LEDGE + 5, e), Z_LEDGE + 4], [TOSS0.x, lerp(Y_DECK - 7, Y_LEDGE + 2, e), Z_LEDGE - 1], 40); gl(coin.position, done ? .5 : 1); }; },
   // 5 L03 "But what if there was no wind?": the same view, the penny back in the air; on "no" the gusts die (NO WIND stamp in the overlay).
   5: c => { deck(c); const coin = penny(), gl = glint(c, .045); c.scene.add(coin); const gusts = windGusts(c);
     return (f, l) => { const t = l / FPS, off = smooth((f - T('L03', 5)) / 6); coin.position.set(TOSS0.x, Y_DECK - 4 - .3 * t, Z_LEDGE + 2.2); coin.rotation.set(t * 6, 0, t * 4);
-      gusts(t + 3, 1 - off); c.dof = 2; cam(c, [TOSS0.x - 10, Y_DECK - 3, Z_LEDGE + 7.5], [TOSS0.x, Y_DECK - 6, Z_LEDGE - .6], 40); gl(coin.position, 1); }; },
+      gusts(t + 3, 1 - off); c.dof = 2; cam(c, [TOSS0.x - 30, Y_DECK - 4, Z_LEDGE + 4], [TOSS0.x, Y_DECK - 7, Z_LEDGE - 1], 40); gl(coin.position, 1); }; },
   // 6 L03 "Then it falls all the way down. Over a thousand feet.": the whole tower; a glinting penny with a dotted trail drops to the street.
   6: c => { const rig = skyRig(c, 2600); tower(c.scene); city(c.scene); aimSun(rig, [0, 0, 30]); const gl = glint(c, .05);
     const dots = Array.from({length: 40}, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.9, 8, 6), new THREE.MeshBasicMaterial({color: '#ffcf6a', toneMapped: false})); m.layers.set(NOINK); c.scene.add(m); return m; });
@@ -265,7 +245,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
         if (t < T1) { const s = t / T1; y = 4 * h1 * s * (1 - s); x = .05 * s; } else if (t < T1 + T2) { const s = (t - T1) / T2; y = 4 * h2 * s * (1 - s); x = .05 + .03 * s; } else x = .08;
         const settle = Math.max(0, t - T1 - T2), wob = settle > 0 ? Math.exp(-settle * 2.2) * .5 : 0;
         coin.position.set(P0[0] + x, P0[1] + y + (settle > 0 ? Math.sin(wob) * PR : 0), P0[2]); coin.rotation.set(settle > 0 ? wob * Math.cos(settle * 22) : t * 26, settle * 3, settle > 0 ? wob * Math.sin(settle * 22) : t * 11); }
-      c.dof = 6; c.camera.near = .01; cam(c, [P0[0] + .13, P0[1] + .06, P0[2] + .17], [P0[0] + .04, P0[1] + .005, P0[2]], 40); }; },
+      c.dof = 6; c.camera.near = .01; cam(c, [P0[0] + .16, P0[1] + .07, P0[2] + .2], [P0[0] + .06, P0[1] + .005, P0[2]], 40); }; },
   // 12 L07 "But what if it hits someone's head?": low on the sidewalk, a man walks along looking at his phone; up the tower, a glint is falling.
   12: c => { street(c); const w = actor(c, [-.6, Y_WALK, Z_HIT], 1.75, 11, WALKER), gl = glint(c, .03);
     return (f, l) => { const t = l / FPS; w.k.mesh.position.x = -1.2 + .9 * t; act(w, WALKER, t, 'neutral', {mode: 'stroll', phase: (t * 1.1) % 1, look: -.3});
@@ -290,11 +270,11 @@ const B: Record<number, (c: Ctx) => Upd> = {
     return (f, l) => { void l; const t = (f - hit) / FPS;
       stack.forEach((p, i) => { const on = f >= lerp(six, last, i / 5); p.visible = on; const s = Math.max(.001, pop(f, lerp(six, last, i / 5)));
         p.scale.setScalar(s); const lift = t >= 0 ? 0 : t < -.15 ? .12 : .12 * (t / .15) * (t / .15); p.position.set(0, TOP + .002 + lift + i * PH * 1.02, .01); p.rotation.set(0, 0, 0); });
-      crack(smooth(t / .3)); const sh = t > 0 && t < .3 ? .006 * Math.sin(f * 3) : 0; c.dof = 3; cam(c, [.42 + sh, 1.62, .85], [0, 1.48, 0], 32); }; },
+      crack(smooth(t / .3)); const sh = t > 0 && t < .3 ? .006 * Math.sin(f * 3) : 0; c.dof = 3; cam(c, [.42 + sh, 1.66, .9], [0, 1.56, 0], 34); }; },
   // 16 L09 "So the guard was wrong.": back on the deck; the guard, sheepish; the man grins at him.
   16: c => { deck(c); const man = actor(c, MAN_AT, 1.75, 3, MAN), gd = actor(c, GUARD_AT, 1.82, 7, GUARD);
     return (f, l) => { const t = l / FPS; act(gd, GUARD, t, f >= T('L09', 4) ? 'nervous' : 'stern', {look: -.5}); act(man, MAN, t, 'grin', {look: .5});
-      c.dof = 3; cam(c, [.32 + .08 * t, Y_DECK + 1.45, Z_PAR + 3.6], [.32, Y_DECK + 1.15, Z_PAR - .9], 50); }; },
+      c.dof = 3; cam(c, [.32 + .08 * t, Y_DECK + 1.95, Z_PAR - 3.35], [.32, Y_DECK + .75, Z_PAR + 2.2], 66); }; },
   // 17 L09 "And the man's wish? Granted.": the man looks up hopefully; on "Granted" money pours down; he laughs, arms up; then he flips
   //   ANOTHER penny over the parapet and the camera pushes into it (= frame 0, loop).
   17: c => { deck(c); const man = actor(c, MAN_AT, 1.75, 3, MAN), gd = actor(c, GUARD_AT, 1.82, 7, GUARD), cash = money(c, [MAN_AT[0], Y_DECK + .2, MAN_AT[2] + .2]);
@@ -348,9 +328,9 @@ export const PennyShort: React.FC = () => {
   const [st, setSt] = useState<{lib: Lib; env: THREE.DataTexture; fx: Fx} | null>(null);
   const [handle] = useState(() => delayRender('assets'));
   useLayoutEffect(() => { const ld = new GLTFLoader();
-    Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('meadow_2.hdr')), loadFx(p => staticFile(p)),
+    Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr')), loadFx(p => staticFile(`lib/${p}`)),
       document.fonts.load('120px LilitaOneLocal').catch(() => null)])
-      .then(([a, env, fx]) => { setSt({lib: Object.fromEntries(a), env, fx}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
+      .then(([a, env, fx]) => { LIB = Object.fromEntries(a); setSt({lib: LIB, env, fx}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
   const S = useRef<{renderer?: THREE.WebGLRenderer; pic?: number; scene?: THREE.Scene; camera?: THREE.PerspectiveCamera; composer?: EffectComposer; lens?: LensBlur; upd?: Upd; ctx?: Ctx}>({});
   useLayoutEffect(() => () => { S.current.composer?.dispose(); S.current.renderer?.dispose(); }, []);
   useLayoutEffect(() => {

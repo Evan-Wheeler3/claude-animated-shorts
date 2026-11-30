@@ -1,0 +1,283 @@
+{
+  "assets": [
+    {
+      "id": "penny",
+      "file": "penny.glb",
+      "size_m": [
+        0.01905,
+        0.01905,
+        0.00152
+      ],
+      "pivot": "center",
+      "max_tris": 12000,
+      "materials": [
+        "copper_face",
+        "copper_edge"
+      ],
+      "license": "original",
+      "notes": "Built to the brief for macro photography: smooth edge, raised rims, Lincoln profile and striped shield.",
+      "size_tolerance": 0.03
+    },
+    {
+      "id": "skyscraper",
+      "file": "skyscraper.glb",
+      "size_m": [
+        62,
+        443,
+        44
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 60000,
+      "materials": [
+        "stone",
+        "window",
+        "metal",
+        "roof"
+      ],
+      "license": "original",
+      "notes": "Custom Empire State silhouette and continuous limestone/window piers place the staged roofs at 300 m and 320 m and the crown at 381 m."
+    },
+    {
+      "id": "deck-section",
+      "file": "deck-section.glb",
+      "size_m": [
+        12,
+        6,
+        5.5
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 25000,
+      "materials": [
+        "stone",
+        "paving",
+        "window",
+        "bronze",
+        "viewer_metal"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Custom rounded coping, continuous parapet and paving, two viewer assemblies and a recessed bronze doorway. Paving top is y = 0. Quaternius cornice modules form the window sills.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html",
+      "tile": {
+        "axis": "x",
+        "length": 12
+      }
+    },
+    {
+      "id": "city-building-a",
+      "file": "city-building-a.glb",
+      "size_m": [
+        24,
+        45,
+        24
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "wall",
+        "window",
+        "roof",
+        "trim"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius brick cornices and AC units, custom twelve-floor facade and rooftop timber water tank.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html"
+    },
+    {
+      "id": "city-building-b",
+      "file": "city-building-b.glb",
+      "size_m": [
+        30,
+        110,
+        22
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "wall",
+        "window",
+        "roof",
+        "trim"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius steel-window glass and AC units, custom glass slab with penthouse and mechanical units.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html"
+    },
+    {
+      "id": "city-building-c",
+      "file": "city-building-c.glb",
+      "size_m": [
+        28,
+        75,
+        28
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "wall",
+        "window",
+        "roof",
+        "trim"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius Art Deco window inserts and AC units, custom pale stone piers, upper setback and corner fins.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html"
+    },
+    {
+      "id": "city-building-d",
+      "file": "city-building-d.glb",
+      "size_m": [
+        24,
+        22,
+        18
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "wall",
+        "window",
+        "roof",
+        "trim"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius brick cornices and AC units, custom shopfronts, fire escapes and roof stair bulkhead.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html"
+    },
+    {
+      "id": "street-segment",
+      "file": "street-segment.glb",
+      "size_m": [
+        12,
+        0.2,
+        14
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 6000,
+      "materials": [
+        "concrete",
+        "curb",
+        "asphalt",
+        "paint"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius asphalt, curb and drain geometry with repeating slabs, lane paint, drain and tar seams. Place origin at z=+1 m for sidewalk z=-6 to 0 and road z=0 to 8.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html",
+      "tile": {
+        "axis": "x",
+        "length": 12
+      }
+    },
+    {
+      "id": "street-props",
+      "file": "street-props.glb",
+      "size_m": [
+        10.58,
+        8,
+        2.6
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 12000,
+      "materials": [
+        "hydrant_paint",
+        "metal",
+        "paint",
+        "kiosk"
+      ],
+      "license": "original",
+      "notes": "Four original low-poly props with individual ground pivots 3 m apart. Poly Haven mesh downloads were blocked; recreated the NYC silhouettes with flat materials.",
+      "parts": [
+        {
+          "pattern": "^(hydrant|lamp|trash-can|newsstand)$",
+          "count": 4,
+          "pivot": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "tower-base",
+      "file": "tower-base.glb",
+      "size_m": [
+        24,
+        10,
+        1.5
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 12000,
+      "materials": [
+        "granite",
+        "stone",
+        "bronze",
+        "glass"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Custom granite entrance, revolving door and bronze relief with Quaternius side-door trim. Front is z=-0.75 m in centered GLB space; place the origin at z=+0.75 m to stage the front at z=0.",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html",
+      "tile": {
+        "axis": "x",
+        "length": 24
+      }
+    },
+    {
+      "id": "dummy-head",
+      "file": "dummy-head.glb",
+      "size_m": [
+        0.2,
+        1.6,
+        0.25
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 20000,
+      "materials": [
+        "gel",
+        "bone",
+        "stand_metal"
+      ],
+      "license": "original",
+      "notes": "Original stylised skull with recessed orbital rims, cheekbones and teeth, separate mandible, translucent gel shell and pedestal.",
+      "parts": [
+        {
+          "pattern": "^(gel|skull|jaw|stand)$",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "banknote",
+      "file": "banknote.glb",
+      "size_m": [
+        0.156,
+        0.0005,
+        0.066
+      ],
+      "pivot": "center",
+      "max_tris": 200,
+      "materials": [
+        "paper"
+      ],
+      "license": "original",
+      "notes": "Original generic green bill with a slight bend and an embedded two-sided painted design."
+    },
+    {
+      "id": "concrete-chunks",
+      "file": "concrete-chunks.glb",
+      "size_m": [
+        0,
+        0,
+        0
+      ],
+      "pivot": "center",
+      "max_tris": 3000,
+      "materials": [
+        "concrete"
+      ],
+      "license": "original",
+      "notes": "Ten original convex sidewalk fragments with distinct fracture faces, 5\u201325 cm wide, each centered on its own local origin.",
+      "parts": [
+        {
+          "pattern": "^chunk_[0-9]$",
+          "count": 10,
+          "pivot": "center"
+        }
+      ]
+    }
+  ]
+}

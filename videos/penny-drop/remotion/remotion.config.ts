@@ -5,7 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import {Config} from '@remotion/cli/config';
 
-Config.setPublicDir(path.resolve(process.cwd(), process.env.ASSETS_DIR ?? '../../../assets/library'));
+Config.setPublicDir(path.resolve(process.cwd(), process.env.ASSETS_DIR ?? 'public'));   // public/lib -> assets/library, public/pd -> ../assets (Codex)
 Config.setVideoImageFormat('jpeg');
 Config.overrideWebpackConfig(config => ({
   ...config,
