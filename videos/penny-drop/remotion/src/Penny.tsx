@@ -277,8 +277,8 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 9 L05 "terminal velocity of a penny is only about sixty-five miles an hour, because it's so light": falling beside the facade with the
   //   penny; the floors stream up; the speedometer (overlay) climbs and pins at 65.
   9: c => { const rig = skyRig(c); tower(c.scene); city(c.scene); const coin = penny(); c.scene.add(coin);
-    return (f, l) => { const t = l / FPS, y = 200 - 29 * t, p = new THREE.Vector3(4, y, 15.9 + .35); coin.position.copy(p); coin.rotation.set(t * 9, .3, t * 6.5); aimSun(rig, [p.x, p.y, p.z]);
-      c.camera.near = .01; c.dof = 7; cam(c, [p.x + .1, p.y + .035, p.z + .12], [p.x, p.y, p.z], 40); }; },
+    return (f, l) => { const t = l / FPS, y = 200 - 29 * t, p = new THREE.Vector3(4, y, 16.65 + .75);   /* 0.75 m out from the shaft's face (z = 16.65) */ coin.position.copy(p); coin.rotation.set(t * 9, .3, t * 6.5); aimSun(rig, [p.x, p.y, p.z]);
+      c.camera.near = .01; c.dof = 7; cam(c, [p.x + .1, p.y + .035, p.z - .12], [p.x, p.y, p.z], 40); }; },   /* between wall and penny, looking out at the city */
   // 10 L05 "The air pushes back as hard as gravity pulls": the penny in clear sky; a red arrow pulls down, a blue arrow pushes up, equal.
   10: c => { skyRig(c); c.scene.fog = null; const coin = penny(); c.scene.add(coin);
     const arrow = (col: string) => { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({color: col, toneMapped: false}); const sh = new THREE.Mesh(new THREE.CylinderGeometry(.0028, .0028, .03, 16), m); sh.position.y = .015;
@@ -362,10 +362,10 @@ const Label: React.FC<{s: string; bg: string; k: number; sc: number}> = ({s, bg,
     WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', border: '7px solid #111', boxShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{s}</div></AbsoluteFill>;
 const Speedo: React.FC<{v: number; pinned: number; sc: number}> = ({v, pinned, sc}) => { const a = -120 + 240 * Math.min(v, 200) / 200;
   const tick = (x: number) => { const r = (-120 + 240 * x / 200 - 90) * Math.PI / 180; return [200 + Math.cos(r) * 150, 200 + Math.sin(r) * 150, 200 + Math.cos(r) * 172, 200 + Math.sin(r) * 172]; };
-  return <AbsoluteFill style={{alignItems: 'center', paddingTop: '9%'}}><div style={{transform: `scale(${sc})`, transformOrigin: '50% 0'}}><svg width={400} height={330} viewBox="0 0 400 330">
+  return <AbsoluteFill style={{alignItems: 'center', paddingTop: '9%'}}><div style={{transform: `scale(${sc})`, transformOrigin: '50% 0'}}><svg width={400} height={400} viewBox="0 0 400 400">
     <circle cx={200} cy={200} r={185} fill="#151820" stroke="#111" strokeWidth={10} /><circle cx={200} cy={200} r={176} fill="none" stroke="#f2f2f2" strokeWidth={4} />
     {[0, 25, 50, 75, 100, 125, 150, 175, 200].map(x => { const [x1, y1, x2, y2] = tick(x); return <line key={x} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f2f2f2" strokeWidth={x % 50 ? 4 : 8} />; })}
-    {[0, 50, 100, 150, 200].map(x => { const r = (-120 + 240 * x / 200 - 90) * Math.PI / 180; return <text key={x} x={200 + Math.cos(r) * 122} y={210 + Math.sin(r) * 122} fill="#f2f2f2" fontFamily={FONT} fontSize={30} textAnchor="middle">{x}</text>; })}
+    {[50, 100, 150].map(x => { const r = (-120 + 240 * x / 200 - 90) * Math.PI / 180; return <text key={x} x={200 + Math.cos(r) * 122} y={210 + Math.sin(r) * 122} fill="#f2f2f2" fontFamily={FONT} fontSize={30} textAnchor="middle">{x}</text>; })}
     <g transform={`rotate(${a} 200 200)`}><polygon points="194,200 206,200 201,52 199,52" fill="#ff4a2a" /></g><circle cx={200} cy={200} r={16} fill="#ff4a2a" stroke="#111" strokeWidth={4} />
     <text x={200} y={280} fill={pinned > 0 ? '#ffd23a' : '#f2f2f2'} fontFamily={FONT} fontSize={58} textAnchor="middle" stroke="#111" strokeWidth={3}>{Math.round(v)} MPH</text>
   </svg>{pinned > 0 && <div style={{transform: `scale(${pinned}) rotate(-6deg)`, marginTop: -6, fontFamily: FONT, fontSize: 58, color: '#fff', background: '#e8402a', border: '6px solid #111', borderRadius: 14, padding: '2px 22px 8px', textAlign: 'center', WebkitTextStroke: '6px #111', paintOrder: 'stroke fill'}}>TOP SPEED</div>}</div></AbsoluteFill>; };
