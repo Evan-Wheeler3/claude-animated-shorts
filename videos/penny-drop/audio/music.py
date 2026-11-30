@@ -100,10 +100,6 @@ wi = lambda line, i: [x for x in words if x['line'] == line][i]['start']
 def uhoh(t): note(38, t, .26, 1.6, pan=-.2); note(45, t + .02, .2, 1.4, pan=-.2)
 def rise(t, notes=(72, 76, 79, 84), vel=.22): [note(m, t - .25 + j * .09, vel, 2.0, pan=.3) for j, m in enumerate(notes)]
 
-# the hook: a curious rising question from frame 0, left hanging on "highway"
-for j, m in enumerate((72, 74, 76, 79, 81)):
-    note(m, .02 + j * .16, .2, 1.4, pan=.3)
-chord('C', W_('L01', 'highway') - .02, vel=.2, dur=1.6)
 def fall(t0, t1, top=84, vel=.16):
     """a falling run of soft notes from t0 to t1 (the penny dropping)"""
     sc = [0, -1, -3, -5, -7, -8, -10, -12, -13, -15, -17]
