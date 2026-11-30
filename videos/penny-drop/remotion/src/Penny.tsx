@@ -121,11 +121,14 @@ const walkTex = (() => { const N = 2048, ct = canvasTex(N, N, g => { const S = N
     g.fillStyle = '#6f685e'; g.fillRect(v - 7, 0, 14, N); g.fillRect(0, v - 7, N, 14); g.fillStyle = 'rgba(255,250,240,.55)'; g.fillRect(v + 7, 0, 4, N); g.fillRect(0, v + 7, N, 4);
     g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(v - 30, 0, 23, N); g.fillRect(0, v - 30, N, 23); } });
   ct.t.wrapS = ct.t.wrapT = THREE.RepeatWrapping; ct.t.anisotropy = 16; return ct.t; })();
-const roadTex = (() => { const N = 1024, ct = canvasTex(N, N, g => { g.clearRect(0, 0, N, N);
-  for (let i = 0; i < 7000; i++) { g.fillStyle = rnd(i, 1) < .5 ? `rgba(0,0,0,${.25 + rnd(i, 2) * .3})` : `rgba(200,200,205,${.18 + rnd(i, 2) * .25})`; g.fillRect(rnd(i, 3) * N, rnd(i, 4) * N, 2 + rnd(i, 5) * 2, 2 + rnd(i, 5) * 2); }
-  for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(20,20,22,.55)'; g.fillRect(rnd(i, 6) * N * .7, rnd(i, 7) * N * .7, 120 + rnd(i, 8) * 200, 90 + rnd(i, 9) * 140); }   /* patches */
-  g.lineCap = 'round'; for (let i = 0; i < 6; i++) { let x = rnd(i, 10) * N, y = rnd(i, 11) * N, a = rnd(i, 12) * 6.28; g.strokeStyle = 'rgba(10,10,12,.85)'; g.lineWidth = 5;   /* tar-sealed cracks */
-    g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 10; j++) { a += (rnd(i, 13 + j) - .5) * .9; x += Math.cos(a) * 40; y += Math.sin(a) * 40; g.lineTo(x, y); } g.stroke(); } });
+const roadTex = (() => { const N = 2048, ct = canvasTex(N, N, g => { g.clearRect(0, 0, N, N);   /* one 15 x 15 m tile: no visible repeat across the road */
+  for (let i = 0; i < 26000; i++) { g.fillStyle = rnd(i, 1) < .5 ? `rgba(0,0,0,${.2 + rnd(i, 2) * .3})` : `rgba(200,200,205,${.14 + rnd(i, 2) * .22})`; g.fillRect(rnd(i, 3) * N, rnd(i, 4) * N, 2 + rnd(i, 5) * 2, 2 + rnd(i, 5) * 2); }
+  for (let i = 0; i < 4; i++) { const cx = rnd(i, 6) * N, cy = rnd(i, 7) * N, R = 90 + rnd(i, 8) * 160; g.fillStyle = `rgba(18,18,20,${.35 + rnd(i, 9) * .25})`;   /* patches: irregular blobs */
+    g.beginPath(); for (let k = 0; k < 9; k++) { const ang = k / 9 * 6.283, rr = R * (.65 + .5 * rnd(i, 10 + k)); g.lineTo(cx + Math.cos(ang) * rr * 1.4, cy + Math.sin(ang) * rr); } g.fill(); }
+  g.lineCap = 'round'; g.lineJoin = 'round'; for (let i = 0; i < 9; i++) { let x = rnd(i, 30) * N, y = rnd(i, 31) * N, a = rnd(i, 32) * 6.28; const n = 4 + Math.floor(rnd(i, 33) * 9), L = 18 + rnd(i, 34) * 30;
+    g.strokeStyle = `rgba(10,10,12,${.55 + rnd(i, 35) * .3})`; g.lineWidth = 3 + rnd(i, 36) * 4; g.beginPath(); g.moveTo(x, y);
+    for (let j = 0; j < n; j++) { a += (rnd(i, 40 + j) - .5) * 1.2; x += Math.cos(a) * L; y += Math.sin(a) * L; g.lineTo(x, y); } g.stroke(); }
+  for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(0,0,0,${.05 + rnd(i, 60) * .08})`; const x = rnd(i, 61) * N, y = rnd(i, 62) * N, r = 40 + rnd(i, 63) * 120; g.beginPath(); g.ellipse(x, y, r * 1.8, r, 0, 0, 7); g.fill(); } });   /* oil / tyre wear */
   ct.t.wrapS = ct.t.wrapT = THREE.RepeatWrapping; return ct.t; })();
 /** macro patch under the impact point (0.8 x 0.8 m, 2048 px): aggregate stones, pores, the slab joints at x = 0 and z = 25.12; edges fade out */
 const macroTex = (() => { const N = 2048, ct = canvasTex(N, N, g => {
@@ -139,7 +142,7 @@ const macroTex = (() => { const N = 2048, ct = canvasTex(N, N, g => {
   const joint = (vert: boolean, at: number) => { const W = 100; g.fillStyle = '#6f685e'; vert ? g.fillRect(at - W / 2, 0, W, N) : g.fillRect(0, at - W / 2, N, W);
     g.fillStyle = 'rgba(40,36,32,.55)'; vert ? g.fillRect(at - W / 6, 0, W / 3, N) : g.fillRect(0, at - W / 6, N, W / 3);
     g.fillStyle = 'rgba(255,250,240,.5)'; vert ? g.fillRect(at + W / 2, 0, 18, N) : g.fillRect(0, at + W / 2, N, 18); };
-  joint(true, .5 * N); joint(false, .65 * N);
+  joint(true, .5 * N); joint(false, .275 * N);   /* the slab joints of walkTex under the hit: x = 0 and z = 24.82 */
   const img = g.getImageData(0, 0, N, N), d = img.data;   /* soft square fade to transparent at the edges */
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const e = Math.min(x, y, N - 1 - x, N - 1 - y) / (N * .18); d[(y * N + x) * 4 + 3] = Math.round(255 * Math.min(1, e)); }
   g.putImageData(img, 0, 0); }); return ct.t; })();
@@ -149,7 +152,7 @@ const streetSkin = (s: THREE.Scene) => {
   const far = new THREE.Mesh(walk.geometry, walk.material); far.rotation.x = -Math.PI / 2; far.position.set(0, Y_WALK + .003, 47.15); far.receiveShadow = true; far.layers.set(NOINK); s.add(far);
   const mac = new THREE.Mesh(new THREE.PlaneGeometry(.8, .8), new THREE.MeshStandardMaterial({map: macroTex, transparent: true, depthWrite: false, roughness: .9}));
   mac.rotation.x = -Math.PI / 2; mac.position.set(0, Y_WALK + .004, Z_HIT); mac.receiveShadow = true; mac.renderOrder = 1; mac.layers.set(NOINK); s.add(mac);
-  const r = roadTex.clone(); r.repeat.set(120 / 5, 15 / 5); r.needsUpdate = true;
+  const r = roadTex.clone(); r.repeat.set(120 / 15, 1); r.needsUpdate = true;
   const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 15), new THREE.MeshStandardMaterial({map: r, transparent: true, depthWrite: false, roughness: .95})); road.rotation.x = -Math.PI / 2;
   road.position.set(0, .092, 36); road.receiveShadow = true; road.renderOrder = 1; road.layers.set(NOINK); s.add(road); };
 const street = (c: Ctx) => { const s = c.scene; const rig = lightRig(c.renderer, c.scene, c.env); c.scene.fog = new THREE.Fog('#b9d3e8', 60, 700); tower(s); city(s, 6, 3);
