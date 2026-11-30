@@ -56,14 +56,14 @@ const text = (g: CanvasRenderingContext2D, s: string, x: number, y: number, size
 // ---------- the car: Quaternius "NormalCar1" (CC0) repainted white, glass see-through; faces +z, origin on the ground ----------
 const CAR_K = 1.15, WHITE = '#eef0f2';
 const PAINTS = ['Blue', 'LightBlue', 'White', 'Yellow', 'Orange', 'DarkOrange'];
-const car = (c: Ctx, id = 'cars/normalcar1', paint: string | null = WHITE, glass = .3) => { const g = place(c.L, id, 0, 0, 0, 0, CAR_K);
+const car = (c: Ctx, id = 'cars/normalcar1', paint: string | null = WHITE, glass = .88) => { const g = place(c.L, id, 0, 0, 0, 0, CAR_K);
   g.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return;
-    const fix = (mt: THREE.Material) => { const n = (mt as THREE.MeshStandardMaterial).clone(); if (paint && PAINTS.includes(n.name)) n.color.set(paint);
+    const fix = (mt: THREE.Material) => { const n = (mt as THREE.MeshStandardMaterial).clone(); n.side = THREE.DoubleSide; if (paint && PAINTS.includes(n.name)) n.color.set(paint);
       if (n.name === 'Windows') { n.transparent = true; n.opacity = glass; n.roughness = .05; n.metalness = .4; n.depthWrite = false; } return n; };
     m.material = Array.isArray(m.material) ? m.material.map(fix) : fix(m.material); });
   const w = new THREE.Group(); w.add(g); return w; };
 /** where things sit on the white car (CAR_K scale) */
-const WIND = [0, 1.25, .5];                 // the 3-camera module at the top of the windshield
+const WIND = [0, 1.22, .27];                // the 3-camera module just inside the top of the windshield (glass: y .885 @ z .99 -> y 1.31 @ z .25)
 const SEAT = [.38, .36, -.35];               // driver's seat (left-hand drive: the driver sits at +x when the car faces +z)
 const WHEEL = [.38, .64, .05];
 /** the forward camera module: black housing + three lenses looking +z */
@@ -74,6 +74,7 @@ const camModule = () => { const g = new THREE.Group(); g.add(box(.2, .06, .07, s
 /** a seat + a steering wheel inside the car */
 const interior = (cr: THREE.Group) => { const seat = new THREE.Group(), dark = std('#2a2c30', .8);
   seat.add(box(.5, .12, .5, dark, [0, .38, 0]), box(.5, .62, .12, dark, [0, .72, -.25])); seat.position.set(SEAT[0], 0, SEAT[2]); cr.add(seat);
+  const pass = seat.clone(); pass.position.x = -SEAT[0]; cr.add(pass); cr.add(box(1.5, .12, .5, dark, [0, .38, -1.15]), box(1.5, .55, .12, dark, [0, .68, -1.4]), box(1.7, .05, 2.6, std('#1a1b1e', .9), [0, .3, -.3]));
   const wh = new THREE.Mesh(new THREE.TorusGeometry(.17, .025, 10, 32), std('#1a1a1c', .5)); wh.position.set(WHEEL[0], WHEEL[1], WHEEL[2]); wh.rotation.x = -1.3; cr.add(wh);
   const col = box(.05, .05, .3, dark, [WHEEL[0], WHEEL[1] - .08, WHEEL[2] + .15]); col.rotation.x = -1.3; cr.add(col);
   const dash = box(1.6, .14, .3, std('#1e2024', .7), [0, .7, .6]); cr.add(dash); return wh; };
@@ -137,12 +138,12 @@ const hold = (k = .5, spread = 26) => (side: -1 | 1, S: P, g: {u: number; HH: nu
 
 // ---------- the 17 pictures ----------
 /** the white car driving in the right lane: road scrolls back at SPEED; returns the car + road */
-const drive = (c: Ctx, o: {lanes?: number; glass?: number} = {}) => { const road = highway(c, o); const cr = car(c, 'cars/normalcar1', WHITE, o.glass ?? .3); c.scene.add(cr);
+const drive = (c: Ctx, o: {lanes?: number; glass?: number} = {}) => { const road = highway(c, o); const cr = car(c, 'cars/normalcar1', WHITE, o.glass ?? .88); c.scene.add(cr);
   const mod = camModule(); mod.position.set(WIND[0], WIND[1], WIND[2]); cr.add(mod); return {road, cr, mod}; };
 const B: Record<number, (c: Ctx) => Upd> = {
   // 1 L01 "How does a Tesla steer itself down the highway?": frame 0 = extreme close-up of the windshield camera's three lenses (the
   //   hook text is the HTML overlay); the camera pulls back to reveal the white car cruising down the highway by "highway".
-  1: c => { const {road, cr, mod} = drive(c); void cr;
+  1: c => { const {road, cr, mod} = drive(c, {glass: .3}); void cr;
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); mod.lenses.forEach((ln, i) => { (ln.material as THREE.MeshStandardMaterial).emissiveIntensity = .25 + .35 * Math.max(0, Math.sin(t * 5 - i)); });
       const k = smooth(Math.min(1, u * 1.15)), p = [lerp(WIND[0] + .02, 2.4, k), lerp(WIND[1] + .03, 2.3, k), lerp(WIND[2] + .32, 8.5, k)], tg = [0, lerp(WIND[1], .8, k), lerp(WIND[2], 0, k)];
       c.dof = lerp(8, 1, k); cam(c, p, tg, 40); }; },
@@ -179,8 +180,8 @@ const B: Record<number, (c: Ctx) => Upd> = {
     x.layers.set(NOINK); cr.add(x); const hit = T('L03', 5);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); const e = (f - hit - 10) / FPS;
       waves.forEach((m, i) => { const k = ((t * 1.4 + i / 3) % 1); m.visible = f < hit; m.position.set(0, .42, 2.6 + k * 1.2); m.scale.setScalar(.6 + k * 1.6); (m.material as THREE.MeshBasicMaterial).opacity = 1 - k; });
-      x.visible = f >= hit; x.scale.setScalar(Math.max(.01, pop(f, hit))); x.position.set(0, .42 + (e > 0 ? -2.5 * e * e : 0), 2.6 + (e > 0 ? -1.5 * e : 0));
-      rad.position.set(0, .42 - (e > 0 ? 4.9 * e * e : 0), 2.5 - (e > 0 ? SPEED * .25 * e : 0)); rad.rotation.x = e > 0 ? e * 6 : 0;
+      x.visible = f >= hit; x.scale.setScalar(Math.max(.01, pop(f, hit))); x.position.set(0, .42, 2.6); x.visible = x.visible && e < .05;
+      { const fall = e > 0 ? Math.min(.32, 4.9 * e * e) : 0; rad.position.set(0, .42 - fall, 2.5 - (e > 0 ? SPEED * .6 * e * e : 0)); rad.rotation.x = e > 0 ? Math.min(1.57, e * 6) : 0; }
       c.dof = 3; cam(c, [.5, .75, 4.4 - .15 * u], [0, .5, 2.4], 40); }; },
   // 5 L03 "Only cameras, like your eyes": the driver through the windshield, eyes darting left, right, then ahead.
   5: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
@@ -230,10 +231,10 @@ const B: Record<number, (c: Ctx) => Upd> = {
     return (f, l, u) => { m.screen!.redraw((g, w, h) => drawLabel(g, w, h, f, sg, cr, hd)); c.dof = 2; cam(c, [0, .9, 1.45 - .08 * u], [0, .9, 0], 40); }; },
   // 13 L07 "Now it's trained on billions of miles from real Tesla drivers": high above a four-lane highway full of white cars; glowing
   //   data dots rise from every car; an odometer rolls up its digits.
-  13: c => { const road = highway(c, {lanes: 4}); const cs = Array.from({length: 14}, (_, i) => { const g = car(c, 'cars/normalcar1', WHITE, .5); const z = -30 + i * 7 + (i % 4) * 2; g.position.set((i % 4) * LANE, 0, z); c.scene.add(g); return {g, z, i}; });
+  13: c => { const road = highway(c, {lanes: 4}); const cs = Array.from({length: 16}, (_, i) => { const lane = i % 4, k = Math.floor(i / 4), g = car(c, 'cars/normalcar1', WHITE); const z = -70 + k * 45 + lane * 11; g.position.set(lane * LANE, 0, z); c.scene.add(g); return {g, z, i: lane}; });
     const dots = Array.from({length: 60}, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.18, 8, 6), new THREE.MeshBasicMaterial({color: '#7ae0ff'})); m.layers.set(NOINK); c.scene.add(m); return {m, i}; });
     const odo = sheet(9, 2.2, 1200, () => {}); odo.position.set(LANE * 1.5, 14, 6); odo.rotation.z = Math.PI; c.scene.add(odo);
-    return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cs.forEach(({g, z, i}) => { g.position.z = ((z - t * (i % 3) * .8 + 40) % 80) - 40; });
+    return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cs.forEach(({g, z, i}) => { g.position.z = ((((z + 70 - t * i * .9) % 180) + 180) % 180) - 70; });   // lane i drifts back at .9*i m/s; whole lane moves together
       dots.forEach(({m, i}) => { const src = cs[i % cs.length].g.position, e = (t * .9 + i / 60) % 1; m.position.set(src.x, 1.5 + e * 12, src.z); m.scale.setScalar(1 - e * .7); });
       odo.redraw((g, w, h) => drawOdo(g, w, h, Math.min(1, u * 1.3))); c.dof = 0; cam(c, [LANE * 1.5, 34 - 3 * u, -14], [LANE * 1.5, 0, 8], 40); }; },
   // 14 L08 "But you still have to watch the road": the driver through the windshield, both hands on the wheel, eyes on the road.
@@ -245,7 +246,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
   15: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
     const cab = new THREE.Group(); cab.add(box(.12, .07, .07, std('#151618', .4))); const lens = new THREE.Mesh(new THREE.SphereGeometry(.026, 16, 12), new THREE.MeshStandardMaterial({color: '#0c1830', roughness: .05, metalness: .6})); lens.position.z = -.04; cab.add(lens);
     const led = new THREE.Mesh(new THREE.SphereGeometry(.01, 8, 6), new THREE.MeshBasicMaterial({color: '#ff2a2a'})); led.position.set(.04, .02, -.036); led.layers.set(NOINK); cab.add(led);
-    const mirror = box(.26, .08, .02, std('#2a2c30', .4), [0, -.08, 0]); cab.add(mirror); cab.position.set(0, 1.28, .35); cr.add(cab); const wa = T('L08', 12), yu = T('L08', 13);
+    const mirror = box(.26, .08, .02, std('#2a2c30', .4), [0, -.08, 0]); cab.add(mirror); cab.position.set(0, 1.2, .18); cr.add(cab); const wa = T('L08', 12), yu = T('L08', 13);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); cab.rotation.y = f < wa ? .3 * Math.sin(t * 1.5) : lerp(0, -.5, smooth((f - wa) / 6)); led.visible = f >= wa && Math.floor(l / 6) % 2 === 0;
       act(d, DRIVER, t, f < yu ? 'neutral' : 'nervous', {mode: 'sit', look: f >= yu ? -.8 : 0, armFront: true, armPose: onWheel});
       c.dof = 3; cam(c, [-.25, 1.22, 1.25], [.2, 1.15, -.1], 40); void u; }; },
@@ -254,10 +255,10 @@ const B: Record<number, (c: Ctx) => Upd> = {
   16: c => { const {road, cr} = drive(c, {glass: .15}); interior(cr); const d = actor(c, [SEAT[0], SEAT[1], SEAT[2]], SIT(1.45), 4, DRIVER);
     const s1 = sight(c, '#3ad0ff'), s2 = sight(c, '#ffd23a'), s3 = sight(c, '#ff3a3a', 8);
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); act(d, DRIVER, t, 'nervous', {mode: 'sit', look: -.4, armFront: true, armPose: onWheel});
-      s1([WIND[0], WIND[1], WIND[2] + .1], [-.4, .2, 9], t, smooth(u * 3)); s2([SEAT[0], 1.15, SEAT[2] + .1], [.6, .2, 9], t, smooth(u * 3 - .3)); s3([0, 1.28, .35], [SEAT[0], 1.15, SEAT[2] + .1], t, smooth(u * 3 - .9));
+      s1([WIND[0], WIND[1], WIND[2] + .1], [-.4, .2, 9], t, smooth(u * 3)); s2([SEAT[0], 1.15, SEAT[2] + .1], [.6, .2, 9], t, smooth(u * 3 - .3)); s3([0, 1.2, .18], [SEAT[0], 1.15, SEAT[2] + .1], t, smooth(u * 3 - .9));
       c.dof = 1; cam(c, [1.2, 2.5, 5.4 - .3 * u], [.15, 1.0, .2], 40); }; },
   // 17 L09 "...you watch it drive": the camera pushes back into the windshield camera's lenses: the same picture as frame 0 (loop).
-  17: c => { const {road, mod} = drive(c);
+  17: c => { const {road, mod} = drive(c, {glass: .3});
     return (f, l, u) => { const t = l / FPS; road.move(t * SPEED); mod.lenses.forEach((ln, i) => { (ln.material as THREE.MeshStandardMaterial).emissiveIntensity = .25 + .35 * Math.max(0, Math.sin(t * 5 - i)); });
       const k = 1 - smooth(Math.min(1, u * 1.1)), p = [lerp(WIND[0] + .02, 2.4, k), lerp(WIND[1] + .03, 2.3, k), lerp(WIND[2] + .32, 8.5, k)], tg = [0, lerp(WIND[1], .8, k), lerp(WIND[2], 0, k)];
       c.dof = lerp(8, 1, k); cam(c, p, tg, 40); }; },
@@ -289,7 +290,7 @@ const office = (c: Ctx) => { lightRig(c.renderer, c.scene, c.env); const s = c.s
   const sunIn = new THREE.DirectionalLight('#fff4e0', 1.6); sunIn.position.set(-2, 6, 6); sunIn.castShadow = true; s.add(sunIn); };
 /** a desk monitor; front = true faces the camera (+z) with a drawable screen, else its back faces the camera */
 const monitor = (c: Ctx, front: boolean) => { const g = new THREE.Group(); g.add(box(.62, .4, .04, std('#1a1c20', .5)), box(.06, .2, .06, std('#2a2c30', .5), [0, -.28, 0]), box(.9, .04, .5, std('#b08a5a', .7), [0, -.4, .1]));
-  let screen: ReturnType<typeof sheet> | null = null; if (front) { screen = sheet(.56, .34, 900, () => {}, true); screen.position.z = .022; screen.material = new THREE.MeshBasicMaterial({map: (screen.material as THREE.MeshStandardMaterial).map}); screen.layers.set(NOINK); g.add(screen); } else g.rotation.y = Math.PI;
+  let screen: ReturnType<typeof sheet> | null = null; if (front) { screen = sheet(.56, .34, 900, () => {}, true); screen.position.z = .022; (screen as THREE.Mesh).material = new THREE.MeshBasicMaterial({map: (screen.material as THREE.MeshStandardMaterial).map}); screen.layers.set(NOINK); g.add(screen); } else g.rotation.y = Math.PI;
   c.scene.add(shadows(g)); return Object.assign(g, {screen}); };
 /** the labelling screen: a road frame; boxes drawn round the stop sign (sign) and the car (car); a hand cursor clicks (hand) */
 const drawLabel = (g: CanvasRenderingContext2D, w: number, h: number, f: number, sg: number, cr: number, hd: number) => {
