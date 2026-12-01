@@ -35,6 +35,8 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K14 | **Misses:** a question as line 1, a "you" scene with no conflict, an invented world, a list of facts, or under ~45 s (Ricks Clips: <= 45 s median 4.3M vs 60-90 s 10.2M). | medium | same |
 | K15 | **Titles:** statements, "The [thing] That [surprising verb]" or "Why [group] [did odd thing]"; no questions among the hits. | medium | same; `research/vasa/REPORT.md` |
 | K16 | **Character craft rules (owner, 2026-12-01):** brows never sit on hair or a hat (the kit clamps them below the edge); hat bills and brims stay attached and tilt with the head; expressions blend between states and are specific to the beat (smug, mock, worried, shiver, sheepish...), not one generic smile; a character who speaks moves his mouth. | strong (owner rule) | `templates/bridge/toon.ts` faceFront / hatEdge / hatOn |
+| K17 | **Water and actions must look real at a glance:** blue streaks and a continuous jet, never white orbs; the tool that does the action (a hose with a nozzle) is on screen and the effect starts from it. | strong (owner rule) | `ANIMATION-PLAYBOOK.md` 10; `kit/water.ts` |
+| K18 | **Stills catch what scripts can't:** camera inside foliage, a prop at real size that vanishes, an untextured Codex dial, a first-frame camera bug. Render a contact sheet of every shot after each pass and fix before rendering. | strong (process) | `ANIMATION-PLAYBOOK.md` 10 |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
 
 ## Open questions and experiments
@@ -49,6 +51,9 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
+- **2026-12-01: orange-freeze built** on the K13 story engine with real SFX, a cartoon ice shell, blue water + hose, new
+  expressions and hats (owner notes). Craft rules -> `ANIMATION-PLAYBOOK.md` section 10, code -> `templates/holdup/remotion/src/kit/water.ts`, `ice.ts`,
+  `templates/bridge/toon.ts`. Log its Studio numbers here when it is up.
 - **2026-12-01: Ricks Clips, 17 transcripts (9 hits, 8 misses) + full upload list** (vidIQ; all 95 credits used).
   Hits open on a person doing a strange physical thing, left unexplained; a mocker; vindication; mechanism last via an
   everyday analogy. Misses open on questions, 'you' scenes, invented worlds or lists, or run under 45 s. The last three

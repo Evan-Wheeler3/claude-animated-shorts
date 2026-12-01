@@ -5,7 +5,7 @@ This file wins when another doc disagrees. `SKILL.md` stays the authority on *ho
 Lessons behind every rule here: `videos/vasa-warship/RETRO.md`.
 **Picking a topic, writing a script or planning an opening? Read `LEARNINGS.md` first** (everything learned from our
 uploads and outside studies, with confidence levels; update it after every upload and every study).
-**Animating a shot? Read `ANIMATION-PLAYBOOK.md` first** (owner's standard for acting, clipping and clarity, framing,
+**Animating a shot? Read `ANIMATION-PLAYBOOK.md` first, including section 10 (water, hoses, brows, hats, expressions, cameras)** (owner's standard for acting, clipping and clarity, framing,
 effects, voice declick and captions, learned on safety-matches; reusable code in `templates/holdup/remotion/src/kit/acting.ts`).
 
 ## Roles

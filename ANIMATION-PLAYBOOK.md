@@ -189,6 +189,49 @@ Per-shot test before building: *name the one subject of this shot in two words.*
   for 1080 wide, and run_mac renders the final at 1440 (captions 25 % too small) and the proof at 540 (twice too big).
 - **Groups of up to 3 words never cross a line,** so a planned pause shows no caption and doesn't spoil the punchline.
 
+## 10. Lessons from orange-freeze (owner notes, 2026-12-01)
+Every item below was an owner correction or a defect found on stills. Treat them as rules for every video.
+
+**Water and liquids**
+- Water is **blue and streaky, never white orbs**. Drops are capsules stretched along their velocity, tinted `#2f9bff`,
+  semi-transparent, a little emissive. A hose throws a **continuous jet** (a tube along the parabola) that breaks into
+  streaks at its end. Code: `templates/holdup/remotion/src/kit/water.ts` (`drops`, `stream`, `hose`).
+- **Show the tool doing the action.** Someone spraying holds a hose with a nozzle that runs to a coil on the ground; the
+  spray starts at the nozzle tip, never at a bare hand. Same idea for any action: the object that causes it is on screen.
+
+**Faces (`templates/bridge/toon.ts`)**
+- **Brows never sit on hair or a hat.** `hatEdge()` gives the lowest hat/hair line and `faceFront` clamps both brow ends
+  (and the raised "shock" arcs) 5u below it. The hairline sits at `HAIR_CUT = 0.3` of head height.
+- **Expressions are specific to the beat**, not one generic smile: smug (one brow up), mock, worried, determined,
+  panic, shiver (face trembles, teeth), sheepish (blush + sweat), delighted, suspicious, sip, content, plus the older
+  set. Pick one per beat and change it on the word that triggers it.
+- **Changes blend**: pass `exprFrom` / `exprT` (the Orange `act()` helper does it automatically over ~0.2 s: brows glide,
+  a soft blink, the mouth squashes through). Eyes drift a little so nobody stares.
+- **A character who speaks moves his mouth**: `talk` 0..1 from the word timings (`talkAt()` in `Orange.tsx`).
+
+**Hats**
+- Bills and brims are **attached and rotate with the head** (built inside `hatOn` with the head's rotation `R()`), never
+  drawn as a separate overlay that can float. The cap visor is a crescent hinged 3u above the cap's lower edge; the straw
+  hat (`hat: "straw"`, colour in `cap`, band in `belt`) draws brim, crown and band in one rotated set.
+
+**Cameras and layout**
+- **Close-ups never put the camera inside foliage.** Aim macro cameras outward from the canopy centre through the fruit
+  (`macro()` / `frontFruit()` in `Orange.tsx`); keep hero trees unrotated in the front row.
+- **Characters stand in open ground** in front of the set, not between rows, so their cameras have nothing in the way.
+- **First frame of a shot:** run the shot's update twice (first places the camera, second places camera-facing props), or
+  props computed from the camera land wrong on the first frame and in every single-frame still.
+
+**Scale and look**
+- Real-size small props vanish at set scale: oranges built at 9 cm were invisible on a 2.4 m tree; scale hero props up
+  (x1.8) and brighten them. Check Codex textures too: its dials were plain colour, so faces were painted in code.
+- Ice reads best as **one cartoon shell around the whole object** (glossy dome, dark outline, chunky icicles, white shine
+  streaks), not per-fruit shells: `kit/ice.ts`.
+- Warm saturated colour, big faces, captions bigger and at **mid-height** (`paddingBottom: '35%'`).
+
+**Audio**
+- Real CC0 sound effects on every beat (`tools/sfx/freesound.py`, `tools/sfx/place.py`), ducked under the voice.
+- Re-read lines for TTS ambiguity: "The neighbor's splits open" was heard as "the neighbor splits open"; say the noun.
+
 ## 9. Pre-show checklist (per shot)
 
 - [ ] **Correctness pass** (owner, 2026-11-28, after cars drove backwards in traffic-lights): render every picture with
