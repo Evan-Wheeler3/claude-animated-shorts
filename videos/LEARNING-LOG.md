@@ -1,47 +1,83 @@
 # Hold Up — learning log
 
-One row per upload. Add a row after every release and re-pull at 48 h and 7 d. Rules for reading it:
-`SHORTS-STORYTELLING.md` → "Learning from uploads" (observations ≠ hypotheses; change 1-2 variables at a time).
-
-**Source:** YouTube Analytics via the Windsor.ai connector, pulled 2026-11-25 (last 30 days; Analytics data ends
-2026-11-22 Pacific, so anything published after that is still blank).
+**Updated automatically every morning** by the Hold Up Studio learning loop (`Evan-Wheeler3/Holdup` →
+`ops/mac/learning-loop.sh`): the data table is regenerated from YouTube Analytics, then observations, hypotheses,
+guidance and proposals are revised. **Read "Guidance for the next video" before starting a story.** Rule files are never
+changed automatically: proposals wait for the owner. Rules for reading it: `SHORTS-STORYTELLING.md` → "Learning from
+uploads" (observations ≠ hypotheses; change 1-2 variables at a time).
 
 ## How each column is measured
 | Column | Meaning | Caveat |
 |---|---|---|
-| 48 h / 7 d | Views on the publish day + next day / first 7 days, by Analytics calendar day (Pacific) | Calendar-day buckets, so "48 h" is 24-48 h depending on publish time |
-| Stayed (Studio) | YouTube Studio "Stayed to watch" (viewed vs swiped) | **Not in the API or Windsor.** Copy it from Studio → Analytics → the Short → "Viewed vs swiped away" |
+| 48 h / 7 d | Views on the publish day + next day / first 7 days, by Analytics calendar day (Pacific) | Calendar-day buckets, so "48 h" is 24-48 h depending on publish time. "(pending)" until the days exist |
+| Total to date | All views through the last Analytics day | Analytics lags ~2 days |
 | Engaged ÷ views | `engaged_views / views`: share of plays that got past the first seconds | Closest proxy for Stayed. Views include replays, so this reads lower than Stayed |
-| Avg % viewed | YouTube `average_view_percentage` | Counted over viewers who stayed; replays can push it past 100% |
-| RRP min | Lowest "relative retention performance" on the curve and where it happens. 0 = worst vs. YouTube videos of similar length, 1 = best | Only pulled for 7 Shorts so far |
-| End kept | `audience_watch_ratio` at the last 1%: plays still watching at the end ÷ views | |
-| Captions | CC track per the API (none on any upload). Burned-in captions: none on Niagara and Vasa (repo); **owner to confirm** for the rest | |
-| Voice / hook | From the repo where the story lives there; `?` = owner to fill | |
+| Avg % viewed | YouTube `average_view_percentage`, view-weighted across days | Replays can push it past 100% |
+| RRP min | Lowest "relative retention performance" on the curve and where it happens. 0 = worst vs. YouTube videos of similar length, 1 = best | Lifetime curve |
+| End kept | `audience_watch_ratio` at the last 1%: plays still watching at the end ÷ views | Replays can push it past 100% |
+| Stayed (Studio) | YouTube Studio "Stayed to watch" (viewed vs swiped), in the notes table | **Not in the API.** Copy it from Studio → Analytics → the Short → "Viewed vs swiped away" |
 
-## Uploads
-| Published (UTC) | Short (title as uploaded) | Hook line | Len | Captions | Voice | 48 h | 7 d | Stayed (Studio) | Engaged ÷ views | Avg % viewed | RRP min | End kept | Likes / com / shares / subs | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 11 Nov | How to Escape from Alcatraz! | ? | 125 s | no CC | ? | 1,173 | 1,177 | | 55% | 60% | | | 26 / 1 / 0 / 4 | Longest upload |
-| 12 Nov | "November 11, 2026" (topic ?) | ? | 104 s | no CC | ? | 1,192 | 1,202 | | **68%** (best) | 56% | | | 25 / 0 / 0 / 1 | Date as title, yet best engaged ratio |
-| 12 Nov | How Much $ Will GTA VI Make??? | ? | 90 s | no CC | ? | 1,212 | 1,217 | | 58% | 55% | | | 33 / 0 / 1 / 0 | |
-| 13 Nov | Beach Whale + Dynamite = ??? | ? | 71 s | no CC | ? | 1,258 | 1,288 | | 46% | 70% | | | 56 / 0 / 0 / 0 | Most likes |
-| 13 Nov | The Great Emu War! | ? | 70 s | no CC | ? | 1,114 | 1,116 | | 59% | 50% | | | 22 / 0 / 0 / 3 | |
-| 14 Nov | The Eiffel Tower has been scheduled for demolition for almost 100 years! | ? | 60 s | no CC | ? | 1,044 | 1,248 | | 50% | 44% | 0.26 @ 9 s | 20% | 32 / 0 / 0 / 2 | Worst relative dip |
-| 14 Nov | Would you Survive a Western Standoff? | ? | 46 s | no CC | ? | 1,283 | 1,302 | | 46% | 60% | | | 23 / 1 / 0 / 1 | |
-| 14 Nov | Why Airplane Windows are Round | ? | 67 s | no CC | ? | 1,238 | 1,429 | | 58% | 54% | 0.35 @ 9 s | 21% | 27 / 0 / 0 / 2 | **Same topic as the Step 2 candidate** |
-| 15 Nov | Why are Barrels Shaped like that?? | ? | 13 s | no CC | ? | 2,432 | **2,868** | | 49% | 95% | 0.67 @ 6 s | 68% | 27 / 0 / 0 / 1 | Only upload pushed past its seed (days 2-4) |
-| 16 Nov | That annoying seatbelt lock is the same thing that saves you in a crash. | ? | 32 s | no CC | ? | 1,417 | 1,467 | | 53% | 67% | | | 25 / 0 / 0 / 1 | |
-| 16 Nov | "November 16, 2026" (topic ?) | ? | 31 s | no CC | ? | 806 | 808 | | **27%** (worst) | 105% | 0.50 @ 9 s | 27% | 9 / 0 / 0 / 0 | Date title; most swiped |
-| 16 Nov | Why are School Buses Yellow?? | ? | 47 s | no CC | ? | 1,358 | 1,438 | | 57% | **100%** | 0.61 @ 7 s | 34% | 44 / 0 / 0 / 1 | Best hold for its length |
-| 17 Nov | The line to buy GTA VI is 3,000 miles long! | ? | 41 s | no CC | ? | 408 | 946 | | 57% | 62% | | | 15 / 1 / 0 / 0 | Seed arrived on day 2 |
-| 18 Nov | The 63yo Woman who survived Niagara Falls in a Barrel! | "In 1901, a 63-year-old woman decided to go over Niagara Falls." | 36 s | none | ? | 1,271 | 1,293 | | 49% | 69% | 0.34 @ 9 s | 46% | 28 / 2 / 0 / 2 | Repo: `videos/niagara-barrel` |
-| 18 Nov | This Toilet Sunk a Submarine! | ? | 41 s | no CC | ? | 1,190 | 1,230 | | 53% | 52% | | | 21 / 0 / 0 / 4 | |
-| 19 Nov | Stupid Phil Won't Leave! | ? | 53 s | no CC | voice B (Qwen3 clone) | 1,786 | 1,795 | | 46% | 71% | 0.49 @ 10 s | 52% | 37 / 3 / **2** / 3 | 2nd most views; most comments and shares; best ending (RRP 0.95) |
-| 23 Nov | How a Guardrail Saves Lives! | ? | 42 s | no CC | ? | 1,103 | (pending) | | 47% | 70% | | | 33 / 1 / 0 / 1 | |
-| 24 Nov | "November 23, 2026" = **Vasa** | "Sweden's largest warship only sailed for twenty minutes!" | 58 s | none | am_puck (Kokoro) | (pending) | (pending) | | (pending) | (pending) | (pending) | (pending) | — | Public counter 193 views at about 1.5 days. Analytics has no data yet. Re-pull 27 Nov |
+## Uploads (generated daily from YouTube Analytics)
+<!-- BEGIN GENERATED DATA -->
+<!-- GENERATED by Hold Up Studio (apps/server/src/learning/log-report.ts). Do not edit by hand; it is replaced on every run. -->
+**Source:** YouTube Analytics API via Hold Up Studio, generated 2026-12-01. Analytics data runs through **2026-11-28** (Pacific days; ~2-day lag).
 
-Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. Views: median **1,248**. Totals:
-3 shares and 26 subscribers gained on about 23k views.
+| Published (PT) | Short (title as uploaded) | Len | Story | 48 h | 7 d | Total to date | Engaged ÷ views | Avg % viewed | RRP min | End kept | Likes / com / shares / subs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-11 | How to Escape from Alcatraz! | 125 s |  | 1,173 | 1,177 | 1,177 | 55% | 60% | 0.46 @ 10 s | 42% | 26 / 1 / 0 / 4 |
+| 2026-11-11 | November 11, 2026 | 104 s |  | 1,192 | 1,202 | 1,202 | 68% | 56% | 0.47 @ 15 s | 18% | 25 / 0 / 0 / 1 |
+| 2026-11-12 | How Much $ Will GTA VI Make??? | 90 s |  | 1,212 | 1,217 | 1,217 | 58% | 56% | 0.26 @ 12 s | 28% | 33 / 0 / 1 / 0 |
+| 2026-11-12 | Beach Whale + Dynamite = ??? | 71 s |  | 1,258 | 1,288 | 1,289 | 46% | 70% | 0.46 @ 9 s | 48% | 56 / 0 / 0 / 0 |
+| 2026-11-12 | The Great Emu War! | 70 s |  | 1,114 | 1,116 | 1,117 | 59% | 50% | 0.25 @ 9 s | 27% | 22 / 0 / 0 / 3 |
+| 2026-11-13 | The Eiffel Tower has been scheduled for demolition for almo… | 60 s |  | 1,044 | 1,248 | 1,248 | 50% | 44% | 0.26 @ 9 s | 20% | 32 / 0 / 0 / 2 |
+| 2026-11-13 | Would you Survive a Western Standoff? | 46 s |  | 1,283 | 1,302 | 1,302 | 46% | 61% | 0.38 @ 11 s | 45% | 23 / 1 / 0 / 1 |
+| 2026-11-13 | Why Airplane Windows are Round | 67 s |  | 1,238 | 1,429 | 1,433 | 58% | 54% | 0.35 @ 9 s | 21% | 27 / 0 / 0 / 2 |
+| 2026-11-15 | Why are Barrels Shaped like that?? | 13 s |  | 2,432 | 2,868 | 2,871 | 49% | 95% | 0.67 @ 6 s | 68% | 27 / 0 / 0 / 1 |
+| 2026-11-16 | That annoying seatbelt lock is the same thing that saves yo… | 32 s |  | 1,417 | 1,467 | 1,467 | 53% | 67% | 0.26 @ 15 s | 33% | 25 / 0 / 0 / 1 |
+| 2026-11-16 | November 16, 2026 | 31 s |  | 806 | 808 | 808 | 27% | 103% | 0.50 @ 10 s | 27% | 9 / 0 / 0 / 0 |
+| 2026-11-16 | Why are School Buses Yellow?? #didyouknow #funfacts #histor… | 47 s |  | 1,358 | 1,438 | 1,438 | 57% | 100% | 0.61 @ 7 s | 34% | 44 / 0 / 0 / 1 |
+| 2026-11-16 | The line to buy GTA VI is 3,000 miles long! #gta6 | 41 s |  | 408 | 946 | 946 | 57% | 62% | 0.40 @ 7 s | 21% | 15 / 1 / 0 / 0 |
+| 2026-11-17 | The 63yo Woman who survived Niagara Falls in a Barrel! | 36 s |  | 1,271 | 1,293 | 1,293 | 49% | 69% | 0.34 @ 9 s | 46% | 28 / 2 / 0 / 2 |
+| 2026-11-17 | This Toilet Sunk a Submarine! | 41 s |  | 1,190 | 1,230 | 1,232 | 53% | 52% | 0.26 @ 8 s | 21% | 21 / 0 / 0 / 4 |
+| 2026-11-18 | Stupid Phil Won’t Leave! | 53 s |  | 1,786 | 1,796 | 1,797 | 46% | 71% | 0.49 @ 10 s | 52% | 37 / 3 / 2 / 3 |
+| 2026-11-22 | How a Guardrail Saves Lives! | 42 s |  | 1,283 | 1,389 | 1,389 | 48% | 71% | 0.38 @ 8 s | 42% | 41 / 1 / 0 / 2 |
+| 2026-11-23 | November 23, 2026 | 58 s |  | 194 | (pending) | 205 | 55% | 177% | 0.55 @ 5 s | 145% | 10 / 0 / 0 / 0 |
+| 2026-11-25 | Why Coins Have Ridges | 58 s |  | 1,321 | (pending) | 1,328 | 28% | 53% | 0.29 @ 8 s | 10% | 19 / 0 / 0 / 1 |
+| 2026-11-25 | Why Are Tires Black? | 29 s |  | 1,369 | (pending) | 1,378 | 55% | 62% | 0.26 @ 9 s | 31% | 16 / 0 / 0 / 0 |
+| 2026-11-25 | How Matches Were Invented! | 58 s |  | 1,284 | (pending) | 1,286 | 54% | 138% | 0.63 @ 5 s | 104% | 43 / 0 / 0 / 2 |
+| 2026-11-26 | How Traffic Lights Were Invented!? | 57 s |  | 1,062 | (pending) | 1,063 | 52% | 52% | 0.28 @ 13 s | 22% | 35 / 1 / 0 / 1 |
+| 2026-11-27 | November 27, 2026 | 60 s |  | 518 | (pending) | 518 | 44% | 71% | 0.54 @ 8 s | 28% | 14 / 0 / 0 / 1 |
+| 2026-11-29 | November 29, 2026 | 38 s |  | (pending) | (pending) | (pending) |  |  |  |  |  |
+| 2026-11-29 | November 29, 2026 | 37 s |  | (pending) | (pending) | (pending) |  |  |  |  |  |
+| 2026-11-29 | November 29, 2026 | 37 s |  | (pending) | (pending) | (pending) |  |  |  |  |  |
+| 2026-11-30 | Can A Penny Off The Empire State Building Kill You? | 47 s |  | (pending) | (pending) | (pending) |  |  |  |  |  |
+
+**Across 23 uploads with data:** median total views **1,286**, median 7-day views 1,288 (17 uploads ≥7 days old), median engaged ÷ views **53%** (range 27%–68%), 3 shares and 32 subscribers gained on 29,004 views. Retention low point (RRP min) falls at 5–11 s on 19 of 23 curves; median end kept 31%.
+<!-- END GENERATED DATA -->
+
+## Per-video production notes
+Hand-kept facts the API doesn't have. `?` = unknown (owner or the next run fills it from the repo).
+
+| Published | Short | Hook line | Captions | Voice | Stayed (Studio) | Notes |
+|---|---|---|---|---|---|---|
+| 11 Nov | How to Escape from Alcatraz! | ? | no CC | ? |  | Longest upload |
+| 12 Nov | "November 11, 2026" (topic ?) | ? | no CC | ? |  | Date as title, yet best engaged ratio |
+| 12 Nov | How Much $ Will GTA VI Make??? | ? | no CC | ? |  |  |
+| 13 Nov | Beach Whale + Dynamite = ??? | ? | no CC | ? |  | Most likes |
+| 13 Nov | The Great Emu War! | ? | no CC | ? |  |  |
+| 14 Nov | The Eiffel Tower has been scheduled for demolition for almost 100 years! | ? | no CC | ? |  | Worst relative dip |
+| 14 Nov | Would you Survive a Western Standoff? | ? | no CC | ? |  |  |
+| 14 Nov | Why Airplane Windows are Round | ? | no CC | ? |  | **Same topic as the Step 2 candidate** |
+| 15 Nov | Why are Barrels Shaped like that?? | ? | no CC | ? |  | Only upload pushed past its seed (days 2-4) |
+| 16 Nov | That annoying seatbelt lock is the same thing that saves you in a crash. | ? | no CC | ? |  |  |
+| 16 Nov | "November 16, 2026" (topic ?) | ? | no CC | ? |  | Date title; most swiped |
+| 16 Nov | Why are School Buses Yellow?? | ? | no CC | ? |  | Best hold for its length |
+| 17 Nov | The line to buy GTA VI is 3,000 miles long! | ? | no CC | ? |  | Seed arrived on day 2 |
+| 18 Nov | The 63yo Woman who survived Niagara Falls in a Barrel! | "In 1901, a 63-year-old woman decided to go over Niagara Falls." | none | ? |  | Repo: `videos/niagara-barrel` |
+| 18 Nov | This Toilet Sunk a Submarine! | ? | no CC | ? |  |  |
+| 19 Nov | Stupid Phil Won't Leave! | ? | no CC | voice B (Qwen3 clone) |  | 2nd most views; most comments and shares; best ending (RRP 0.95) |
+| 23 Nov | How a Guardrail Saves Lives! | ? | no CC | ? |  |  |
+| 24 Nov | "November 23, 2026" = **Vasa** | "Sweden's largest warship only sailed for twenty minutes!" | none | am_puck (Kokoro) |  | Public counter 193 views at about 1.5 days. Analytics has no data yet. Re-pull 27 Nov |
 
 ## What the data shows (observations)
 1. **Every Short gets one test batch and stops.** About 1,000-1,300 Shorts-feed views arrive within roughly 24 h, then
@@ -78,3 +114,12 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
 | Next upload | Variable changed | Held constant | Success looks like |
 |---|---|---|---|
 | (Step 2) | Hook extended: claim proven on frame 1 **and** a second reveal by ~6 s | voice, length band | Engaged ÷ views > 60%; RRP at 10 s > 0.5; any views past day 2 |
+
+## Guidance for the next video
+(Filled by the first automated run.)
+
+## Proposed rule changes (need owner OK)
+None yet.
+
+## Change history
+- 2026-12-01: Log restructured for daily automatic updates. Data now generated from Hold Up Studio (YouTube Analytics API); matches the 2026-11-25 Windsor pull for every upload checked.
