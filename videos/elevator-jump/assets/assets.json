@@ -1,0 +1,125 @@
+{
+  "assets": [
+    {
+      "id": "elevator-car",
+      "file": "elevator-car.glb",
+      "size_m": [
+        1.9,
+        3.2,
+        1.9
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 20000,
+      "materials": [
+        "wall_steel",
+        "floor",
+        "trim",
+        "light",
+        "button",
+        "frame_steel",
+        "brake"
+      ],
+      "license": "original",
+      "notes": "No suitable licensed car combines a removable cabin with a sling and animatable safeties."
+    },
+    {
+      "id": "elevator-shaft",
+      "file": "elevator-shaft.glb",
+      "size_m": [
+        2.6,
+        3,
+        2.6
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 6000,
+      "materials": [
+        "concrete",
+        "rail_steel",
+        "door_steel",
+        "paint"
+      ],
+      "license": "original",
+      "notes": "No suitable CC0 three-metre cutaway module with matched T rails and a landing.",
+      "tile": {
+        "axis": "y",
+        "length": 3
+      }
+    },
+    {
+      "id": "shaft-pit",
+      "file": "shaft-pit.glb",
+      "size_m": [
+        2.6,
+        1.5,
+        2.6
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 3000,
+      "materials": [
+        "concrete",
+        "buffer_paint",
+        "rail_steel"
+      ],
+      "license": "original",
+      "notes": "No suitable licensed shaft pit with two full-height stylized spring buffers."
+    },
+    {
+      "id": "machine-room",
+      "file": "machine-room.glb",
+      "size_m": [
+        4,
+        3,
+        3.5
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "concrete",
+        "machine_paint",
+        "sheave_steel",
+        "governor_paint",
+        "brake"
+      ],
+      "license": "original",
+      "notes": "No suitable licensed traction machine assembly with separate six-groove sheave and flyweight governor."
+    },
+    {
+      "id": "coffee-cup",
+      "file": "coffee-cup.glb",
+      "size_m": [
+        0.09,
+        0.15,
+        0.09
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 1500,
+      "materials": [
+        "cup",
+        "sleeve",
+        "lid",
+        "coffee"
+      ],
+      "license": "original",
+      "notes": "CC0 cup candidates were handled mugs or character cups. The shot needs a plain sleeved takeaway cup with removable lid and separate coffee."
+    },
+    {
+      "id": "otis-platform-1854",
+      "file": "otis-platform-1854.glb",
+      "size_m": [
+        3.2,
+        12,
+        2.4
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 10000,
+      "materials": [
+        "wood",
+        "iron",
+        "rope",
+        "crate"
+      ],
+      "license": "original",
+      "notes": "No suitable licensed period hoist with an independent platform and ratchet dogs. Historical silhouette based on the public-domain Crystal Palace illustration."
+    }
+  ]
+}
