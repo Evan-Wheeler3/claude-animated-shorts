@@ -14,7 +14,7 @@ L04 Okay, so you lie flat on the floor instead. That spreads the hit over your w
 L05 But wait. Would the elevator even fall?
 L06 It hangs from four to eight steel cables, and any one of them could hold the whole car by itself.
 L07 And if every cable snaps, a little wheel up top spins too fast, and brakes clamp onto the rails.
-L08 That's been the rule since 1854, when the inventor rode one up high and had the rope cut on purpose.
+L08 Elevators have had brakes like that since 1854, when Elisha Otis rode one up high and had the rope cut on purpose.
 L09 *(beat)* So don't jump. Just... finish your coffee.
 
 ## Sources per line
