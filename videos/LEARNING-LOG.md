@@ -77,49 +77,79 @@ Hand-kept facts the API doesn't have. `?` = unknown (owner or the next run fills
 | 18 Nov | This Toilet Sunk a Submarine! | ? | no CC | ? |  |  |
 | 19 Nov | Stupid Phil Won't Leave! | ? | no CC | voice B (Qwen3 clone) |  | 2nd most views; most comments and shares; best ending (RRP 0.95) |
 | 23 Nov | How a Guardrail Saves Lives! | ? | no CC | ? |  |  |
-| 24 Nov | "November 23, 2026" = **Vasa** | "Sweden's largest warship only sailed for twenty minutes!" | none | am_puck (Kokoro) |  | Public counter 193 views at about 1.5 days. Analytics has no data yet. Re-pull 27 Nov |
+| 24 Nov | "November 23, 2026" = **Vasa** | "Sweden's largest warship only sailed for twenty minutes!" | none | am_puck (Kokoro) |  | Public counter 193 views at about 1.5 days. Analytics has no data yet. Re-pull 27 Nov. Update: Analytics now has it (194 at 48 h, 205 total), the smallest batch in the table |
+| 25 Nov | Why Coins Have Ridges | "The tiny ridges on your coins were put there to stop thieves!" | none | voice B (Qwen3 clone) |  | Repo: `videos/coin-ridges`. Hook experiment upload (claim on frame 1, razor gag in L02-L03). Narration 56.6 s |
+| 25 Nov | Why Are Tires Black? | ? | ? | ? |  |  |
+| 25 Nov | How Matches Were Invented! | ? | ? | ? |  | Early: avg viewed 138%, end kept 104% (replays) |
+| 26 Nov | How Traffic Lights Were Invented!? | ? | ? | ? |  |  |
+| 27 Nov | "November 27, 2026" (topic ?) | ? | ? | ? |  | Date title |
+| 29 Nov | "November 29, 2026" (topic ?) | ? | ? | ? |  | Date title; one of three that day |
+| 29 Nov | "November 29, 2026" (topic ?) | ? | ? | ? |  | Date title; one of three that day |
+| 29 Nov | "November 29, 2026" (topic ?) | ? | ? | ? |  | Date title; one of three that day |
+| 30 Nov | Can A Penny Off The Empire State Building Kill You? | ? | ? | ? |  |  |
 
 ## What the data shows (observations)
-1. **Every Short gets one test batch and stops.** About 1,000-1,300 Shorts-feed views arrive within roughly 24 h, then
-   near zero. 84-100% of 7-day views come in the first 48 h. 94-97% of views come from the Shorts feed (`SHORTS`
-   traffic source), with search at 1-4% and subscribers at almost nothing. Only *Barrels* got a second push (2,868 views).
-   This is the "seed audience" stage YouTube describes (`research/vasa/REPORT.md`, official line): no upload has passed it.
-2. **About half of each test batch swipes in the opening seconds.** Engaged ÷ views has a median of 53%.
-3. **The worst stretch is seconds ~6-10, on every curve.** All 7 retention curves reach their lowest relative
-   performance at 6-10 s (0.26-0.67), i.e. worse than similar-length YouTube videos at exactly that point. After that,
-   relative performance climbs every time and ends at 0.68-0.95: viewers who get past ~10 s watch better than average.
-   The middles and endings are not the problem.
-4. **Long uploads bleed through the middle.** *Eiffel* (60 s) and *Airplane windows* (67 s) lose half their viewers by
-   the 25% mark and keep 20-21% at the end. The 13-47 s Shorts keep 27-68% at the end.
-5. **Almost nobody shares.** 3 shares in total, 2 of them on *Phil*. Likes are 2-10% of engaged views.
-6. **Length alone doesn't sort the results.** The 13 s *Barrels* got the most views. The 47 s *School buses* held 100%
-   viewed and still got only a seed batch.
-7. **Captions are untested.** No upload has a CC track, and the repo's rule is "no captions or labels". There is no
-   captions comparison in this data.
-8. **Vasa is the first Short whose test batch itself is small:** 193 public views at about 1.5 days, against
-   1,100+ in the first day for every other Short. Analytics hasn't caught up, so the data can't say why yet.
+Data through 2026-11-28. The 6 uploads from 23-27 Nov have < 7 days of data and the 4 from 29-30 Nov have none yet,
+so they are noted but don't settle anything.
+
+1. **Every Short gets one test batch and stops.** 48 h views are 1,044-1,786 on 18 of 23 uploads; 7-day views barely
+   move past that (median 7-day 1,288 over 17 uploads ≥ 7 days old). Only *Barrels* got a real second push (2,432 at
+   48 h → 2,868 at 7 d); *GTA line* (408 → 946) arrived late rather than grew. Earlier pulls showed nearly all views
+   from the Shorts feed; traffic sources aren't in today's table, so not re-checked. This is the "seed audience"
+   stage (`research/vasa/REPORT.md`): no upload has passed it.
+2. **About half of each test batch swipes in the opening seconds.** Engaged ÷ views median 53% (range 27%-68%,
+   23 uploads). Still holds.
+3. **The worst stretch is seconds ~5-11.** The retention low point (RRP min) falls at 5-11 s on 19 of 23 curves
+   (values 0.25-0.67); the other 4 bottom out at 12-15 s (*Nov 11*, *GTA $*, *Seatbelt*, *Traffic lights*). Still
+   holds. (The earlier "endings reach 0.68-0.95" figure isn't in today's table; not re-checked.)
+4. **Long uploads end weakly; short ones vary widely.** (Revised: the old "13-47 s Shorts keep 27-68%" no longer
+   holds.) The 8 uploads of 60 s or more keep 18-48% at the end, 6 of them 28% or less. Under 60 s, end kept runs
+   from 10% (*Coins*, 58 s) to 145% (*Vasa*, replays); *GTA line* and *Toilet* (both 41 s) keep 21%.
+5. **Almost nobody shares.** 3 shares in total, 2 of them on *Phil*. 32 subscribers on 29,004 views. Still holds.
+6. **Length alone doesn't sort the results.** The 13 s *Barrels* has the most views (2,871). The 47 s *School buses*
+   held 100% viewed and still got only a seed batch (1,438). Still holds.
+7. **Captions are untested.** No upload in the repo has captions (*Coins* also ran without). No comparison possible.
+8. **Date-titled uploads got smaller test batches (new; replaces old observation 8).** Totals for the 4 date-titled
+   uploads with data: *Nov 23 / Vasa* 205, *Nov 27* 518, *Nov 16* 808, *Nov 11* 1,202. Every upload with a real title
+   has 946 or more. *Vasa*'s small batch is now confirmed by Analytics (194 at 48 h). The topics of 3 of the 4 are
+   unknown, so the title and the content can't be told apart. *Nov 23* and *Nov 27* are < 7 days old.
+9. **The hook experiment (*Coins*) looks weak so far (new; < 7 days).** Engaged ÷ views 28% (second lowest of 23),
+   RRP min 0.29 @ 8 s, end kept 10% (lowest of 23), 1,321 at 48 h.
 
 ## Hypotheses (not shown by the data)
-- The 6-10 s dip is the "orient" stretch after the hook (dates, names, setup), e.g. Niagara line 2-3 and Vasa L02-L04
-  (guns, sculptures, "The King had approved the design himself."). It matches the "long dates/names before viewers
-  know why they matter" warning in `SHORTS-STORYTELLING.md`. **Test:** a second hook or reveal by ~6 s.
+- The 5-11 s dip is the "orient" stretch after the hook (dates, names, setup), e.g. Niagara line 2-3 and Vasa L02-L04.
+  It matches the "long dates/names before viewers know why they matter" warning in `SHORTS-STORYTELLING.md`.
+  *Coins* tried a claim on frame 1 plus a second beat by ~6 s and still bottomed at 8 s. Possibly its second beat was
+  a joke and a correction (L02-L03, "shave… not with shaving cream") rather than a new fact, so the dip window
+  carried no payoff; or the hook's promise ("ridges stop thieves") is too small. Untested.
 - The low share count suggests the Shorts inform but don't give a "you have to see this" payoff. *Phil*, a comedy
   story, got 2 of the 3 shares.
-- Vasa's small test batch: possibly an opening that reads poorly at phone size, or simple counter lag. The date title
-  probably isn't the cause: the 12 Nov date-titled Short did fine. Check Studio's "Viewed vs swiped" for Vasa first.
-- Titles probably matter little in the feed (search brings 1-4% of views), but a date title wastes the search and
-  browse traffic there is.
+- Date titles: the earlier guess ("the date title probably isn't the cause") is weaker now that 3 of 4 date-titled
+  uploads had small batches. Either the title matters, or date-titled uploads differ in some other way (unfinished
+  metadata, different topics or production). The owner can settle it by saying what those uploads are.
+- Titles probably matter little in the feed, but a date title wastes the search and browse traffic there is.
 
 ## Experiments
-| Next upload | Variable changed | Held constant | Success looks like |
-|---|---|---|---|
-| (Step 2) | Hook extended: claim proven on frame 1 **and** a second reveal by ~6 s | voice, length band | Engaged ÷ views > 60%; RRP at 10 s > 0.5; any views past day 2 |
+| Upload | Variable changed | Held constant | Success looks like | Result |
+|---|---|---|---|---|
+| *Why Coins Have Ridges* (25 Nov) | Hook extended: claim proven on frame 1 **and** a second reveal by ~6 s | voice B, captions off (length not held: 58 s vs the 45-50 s target) | Engaged ÷ views > 60%; RRP at 10 s > 0.5; any views past day 2 | **Too early (< 7 days); so far not met:** engaged 28%; RRP min 0.29 @ 8 s; 1,321 at 48 h, 1,328 total. Re-check once 7-day data exists |
 
 ## Guidance for the next video
-(Filled by the first automated run.)
+- **Give it a real title, not a date.** The 4 date-titled uploads with data got 205-1,202 views, 3 of them under
+  the 946 that every titled upload reached (obs. 8). Cheap to do even if the title isn't the cause.
+- **Put a new fact, not an aside, in seconds 5-11.** The low point sits there on 19 of 23 curves (obs. 3). *Coins*
+  filled that window with a joke-and-correction and still bottomed at 0.29 @ 8 s (one upload, early): don't reuse that
+  shape until its 7-day data says otherwise.
+- **Keep it under 60 s.** The 8 uploads of 60 s or more kept 18-48% at the end, 6 of them ≤ 28% (obs. 4). Fits the
+  45-60 s target already in the pipeline.
+- **Change one variable per upload and record it in STORY.md (`test_variable`)**, as *Coins* did. 4 of the 6 uploads
+  from 23-27 Nov have no repo record, so their results can't be read against anything.
+- **Copy Studio's "Stayed to watch" for *Coins* and *Vasa* into the notes table.** It's the one metric the API doesn't
+  give, and these are the two uploads we most need to explain.
 
 ## Proposed rule changes (need owner OK)
-None yet.
+None yet. Watching: "never publish with a date as the title" (4 uploads so far, confounded with unknown topics).
 
 ## Change history
+- 2026-11-30 (table generated 2026-12-01; data through 2026-11-28): notes rows for 10 new uploads; Coins hook experiment logged (too early, below criteria so far); new observations on date titles and Coins; obs. 4 revised; first guidance written.
 - 2026-12-01: Log restructured for daily automatic updates. Data now generated from Hold Up Studio (YouTube Analytics API); matches the 2026-11-25 Windsor pull for every upload checked.
