@@ -74,6 +74,15 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 - *"Plain backgrounds"* as a rule (`ANIMATION-PLAYBOOK.md` 1b, 2026-11-28): softened after lottery-couple (K7); keep
   one subject per shot but on textured look-v2 sets.
 
+## Research tools (2026-12-01)
+- **vidIQ connector** (connected): outlier search, any video's transcript (5 credits), a scene-by-scene "watch" of a Short
+  (10), channel upload lists (5), title/thumbnail scoring, keyword and trend research. Per-Short "Stayed to watch" for our
+  own channel (`shorts_stayed_to_watch` report, 5) works once the vidIQ browser extension is installed and signed in on the Mac.
+  Plan: 150 credits a month, renewing on the 8th, plus 20 add-on credits.
+- **Windsor.ai connector** (connected): our channel's YouTube Analytics (views, retention curves, traffic sources).
+- **Phone screen recording** of a reference Short: frames at 4 per second plus audio; best for studying openings.
+- `tools/refs/grab.sh` on the Mac: full frame/audio/cut packs of reference Shorts.
+
 ## Where the detail lives
 - Upload numbers, observations, hypotheses: `videos/LEARNING-LOG.md`
 - Outside studies: `research/` (reports, outlier notes, frames) and `refs/<video-id>/` (frames, audio, cuts, transcripts)
