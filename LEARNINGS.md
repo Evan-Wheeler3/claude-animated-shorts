@@ -96,6 +96,9 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
   (10), channel upload lists (5), title/thumbnail scoring, keyword and trend research. Per-Short "Stayed to watch" for our
   own channel (`shorts_stayed_to_watch` report, 5) works once the vidIQ browser extension is installed and signed in on the Mac.
   Plan: 150 credits a month, renewing on the 8th, plus 20 add-on credits.
+- **GitHub render farm** (`.github/workflows/render.yml`, free on this public repo): push `render-requests/<story>.json`
+  (or Actions -> "Render a Short" once it is on main). 20 machines in parallel; orange-freeze (1,942 frames, 1440x2560) took
+  ~50 min vs ~6 h in the cloud container. Output: Releases -> `render-<story>`. Next: re-render only changed shots; cheaper scenes.
 - **Freesound** (CC0 sound effects, free, API key saved on the cloud environment): `tools/sfx/freesound.py search|get`
   downloads to `assets/sfx/` with sources in `assets/sfx/sources.json`; `tools/sfx/place.py` lays a cue sheet
   (`videos/<id>/audio/sfx-cues.json`) into `audio/sfx.wav`, which `audio/music.py` mixes in (ducked 3 dB under words).
