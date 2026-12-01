@@ -1,4 +1,4 @@
-# Why Farmers Feed Their Cows Magnets: script v5 (draft for owner review)
+# Why Farmers Feed Their Cows Magnets: script v6 (draft for owner review)
 
 Voice B (+8 %), ~190 words (~55 s). Same skit pair as orange-freeze: the grower (straw hat) and the neighbour (blue cap).
 Frame 0: the grower slides a finger-sized magnet into a long tube and pops it into his cow's mouth; the cow blinks.
@@ -13,7 +13,7 @@ L07 So the vet X-rays her too. Inside her stomach: three nails and a twist of wi
 L08 You see, cows don't chew before they swallow. Anything sharp in the hay drops straight into her first stomach, which sits right next to her heart.
 L09 So instead of the nails stabbing through, the magnet sits there, catching them as they enter.
 L10 Farmers really do this. In one study, more than half the cows checked had metal in their stomach.
-L11 (beat) And the neighbor finally bought a magnet.
+L11 (beat) And the neighbor finally bought magnets, saving his cows.
     PICTURE: the neighbour at the fence does a fadeaway jump shot, leaning back on one leg, and the magnet sails in a high
     arc straight into his cow's open mouth. Swish. (The pose only: no real player named or drawn.)
 
@@ -21,6 +21,7 @@ v4 (owner 2026-12-01): old L02 cut; "So how did a magnet save her?" removed (it 
 SHOWN first (the X-ray: nails stuck to the magnet), and only then explained.
 v5 (owner): L06 names which cow; L09 in the owner's words; L11 ends on the neighbour's fadeaway shot of a magnet into
 his cow's mouth instead of the fridge joke.
+v6 (owner): L11 ends "..., saving his cows." for closure, before the fadeaway picture.
 
 ## Sources per line
 L01 F5 · L02 skit · L03 skit · L04 F4 · L05 F2, F3 · L06 skit · L07 F9, F5 · L08 F1, F2, F3 · L09 F5 · L10 F8, F7 · L11 skit
