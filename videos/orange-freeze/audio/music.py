@@ -107,47 +107,37 @@ def fall(t0, t1, top=84, vel=.16):
     for j, d in enumerate(sc):
         note(top + d, t0 + j * (t1 - t0) / n, vel * (1 - .4 * j / n), .9, pan=.3)
 
-# ---------- cues (voice/words.json) ----------
-# L01 frame 0, voice from 0: a warm, curious F major figure under the hose; a cold high shimmer on "freeze"
+# ---------- cues (voice/words.json), script v3 ----------
+# L01 frame 0, voice from 0: warm, curious F major under the hose; a cold shimmer on "freeze"
 broken(0.02, S('L02'), ['F', 'C', 'Bb', 'C'], vel=.2, pattern=(0, 2, 3, 2))
 for j, m in enumerate((88, 91, 96)):
     note(m, wi('L01', 11) + j * .08, .1, 1.4, pan=.4)
-# L02 the stakes: the temperature drops (falling run on "dropping"), a low hit on "solid" and on "one night"
-fall(wi('L02', 4), wi('L02', 7) + .3, top=84, vel=.16)
+# L02 the stakes: a falling run on "dropping", low hits on "solid" and "one night"
+fall(wi('L02', 2), wi('L02', 5) + .3, top=84, vel=.16)
 broken(S('L02') + .3, E('L02'), ['Dm', 'A', 'Dm', 'A'], vel=.2, step=Q)
-uhoh(wi('L02', 19)); chord('Dm', wi('L02', 26), vel=.2, dur=1.6, up=-12)
+uhoh(wi('L02', 17)); chord('Dm', wi('L02', 24), vel=.2, dur=1.6, up=-12)
 # L03 the neighbour laughs: bouncy, cheeky
 broken(S('L03'), E('L03'), ['C', 'F', 'C', 'Gm'], vel=.22, step=Q / 2, pattern=(0, 3, 1, 3))
 note(84, wi('L03', 15), .18, .6, pan=.35); note(79, wi('L03', 15) + .14, .14, .7, pan=.35)
-# L04 midnight, the grove turns to glass: hushed, sparkling high arpeggio
+# L04 midnight, the grove turns to glass: hushed sparkle
 chord('Bb', S('L04'), vel=.16, dur=2.5)
 for j in range(10):
-    note((84, 88, 91, 96, 91)[j % 5], wi('L04', 6) + j * .12, .09, .9, pan=.4)
-note(96, wi('L04', 13), .12, 1.4, pan=.45)
-# L05 next door, dry and cold; 3 a.m. panic: a nervous repeated note
-chord('Dm', S('L05'), vel=.14, dur=2.2)
-for j in range(6):
-    note(69, wi('L05', 18) + j * .16, .12, .3, pan=-.1)
-# L06 sunrise: warm and broad, the neighbour smug
-broken(S('L06'), E('L06'), ['F', 'Bb', 'F', 'C'], vel=.22, pattern=(0, 2, 3, 2))
-rise(wi('L06', 3), (65, 69, 72, 77), vel=.18)
-# L07 "Big mistake.": the music stops, a low hit; a falling run on "colder"
-uhoh(wi('L07', 0))
-broken(wi('L07', 2), E('L07'), ['Dm', 'A', 'Dm', 'A'], vel=.18, step=Q)
-fall(wi('L07', 14), wi('L07', 21), top=81, vel=.15)
-# L08 he keeps spraying, noon, the perfect orange: bright and confident; the split: a low thud
-broken(S('L08'), wi('L08', 18), ['F', 'C', 'Bb', 'C'], vel=.25, pattern=(0, 2, 1, 3))
-rise(wi('L08', 16), (72, 76, 79, 84), vel=.2)
-uhoh(wi('L08', 21))
-# L09-L10 the science: curious, light; a warm glow on "hot", a sparkle on "thirty-two", resolved on "freeze"
-broken(S('L09'), E('L10'), ['F', 'Dm', 'Bb', 'C'], vel=.2, pattern=(0, 2, 3, 2))
-chord('F', wi('L09', 22), vel=.2, dur=1.6)
+    note((84, 88, 91, 96, 91)[j % 5], wi('L04', 7) + j * .12, .09, .9, pan=.4)
+# L05 next door, dry and cold: a lonely low minor chord
+chord('Dm', S('L05'), vel=.14, dur=2.4, up=-12)
+# L06 morning: warm and broad on "perfect"; a low thud on "frozen solid"
+broken(S('L06'), wi('L06', 10), ['F', 'Bb', 'F', 'C'], vel=.22, pattern=(0, 2, 3, 2))
+rise(wi('L06', 7), (65, 69, 72, 77), vel=.2)
+uhoh(wi('L06', 14))
+# L07-L08 the trick: curious and light; a warm glow on "heat", a sparkle on "thirty-two"
+broken(S('L07'), E('L08'), ['F', 'Dm', 'Bb', 'C'], vel=.2, pattern=(0, 2, 3, 2))
+chord('F', wi('L07', 12), vel=.2, dur=1.6)
 for j, m in enumerate((84, 88, 91)):
-    note(m, wi('L10', 27) + j * .09, .14, 1.0, pan=.35)
-# beat, then the punchline: a held chord, one bright note on "soon"
-chord('C', E('L10') - .02, vel=.14, dur=S('L11') - E('L10') + .6)
-broken(S('L11'), DUR - .2, ['F', 'Bb', 'F'], vel=.18, step=Q / 2)
-chord('F', wi('L11', 13), vel=.24, dur=2.4); note(96, wi('L11', 13) + .05, .16, 1.4, pan=.4)
+    note(m, wi('L08', 20) + j * .09, .14, 1.0, pan=.35)
+# beat, then the punchline: a held chord, a bright note on "Popsicles"
+chord('C', E('L08') - .02, vel=.14, dur=S('L09') - E('L08') + .6)
+broken(S('L09'), DUR - .2, ['F', 'Bb', 'F'], vel=.18, step=Q / 2)
+chord('F', wi('L09', 7), vel=.24, dur=2.4); note(96, wi('L09', 7) + .05, .16, 1.4, pan=.4)
 
 # ---------- mix ----------
 hall = make_ir(1.8, 5, pre=.02, hf=1.4)
