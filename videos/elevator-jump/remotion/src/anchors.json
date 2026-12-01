@@ -1,0 +1,115 @@
+{
+ "_": "Each picture starts LEAD frames before word `w` (0-based) of script line `line` in ../../voice/words.json. Picture 1 starts at frame 0 (the silent opening).",
+ "lead": 2,
+ "tail": 1.1,
+ "pics": [
+  {
+   "pic": 1,
+   "line": "L01",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 2,
+   "line": "L01",
+   "w": 5,
+   "env": "set"
+  },
+  {
+   "pic": 3,
+   "line": "L01",
+   "w": 8,
+   "env": "set"
+  },
+  {
+   "pic": 4,
+   "line": "L02",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 5,
+   "line": "L02",
+   "w": 9,
+   "env": "set"
+  },
+  {
+   "pic": 6,
+   "line": "L03",
+   "w": 5,
+   "env": "set"
+  },
+  {
+   "pic": 7,
+   "line": "L03",
+   "w": 14,
+   "env": "set"
+  },
+  {
+   "pic": 8,
+   "line": "L04",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 9,
+   "line": "L04",
+   "w": 17,
+   "env": "set"
+  },
+  {
+   "pic": 10,
+   "line": "L05",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 11,
+   "line": "L06",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 12,
+   "line": "L06",
+   "w": 8,
+   "env": "set"
+  },
+  {
+   "pic": 13,
+   "line": "L07",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 14,
+   "line": "L07",
+   "w": 5,
+   "env": "set"
+  },
+  {
+   "pic": 15,
+   "line": "L07",
+   "w": 13,
+   "env": "set"
+  },
+  {
+   "pic": 16,
+   "line": "L08",
+   "w": 0,
+   "env": "set"
+  },
+  {
+   "pic": 17,
+   "line": "L08",
+   "w": 15,
+   "env": "set"
+  },
+  {
+   "pic": 18,
+   "line": "L09",
+   "w": 0,
+   "env": "set"
+  }
+ ]
+}
