@@ -1,5 +1,8 @@
 # Hold Up — learning log
 
+The raw numbers and observations. The conclusions, confidence levels and the study log are in `LEARNINGS.md` (root):
+update both after every upload.
+
 One row per upload. Add a row after every release and re-pull at 48 h and 7 d. Rules for reading it:
 `SHORTS-STORYTELLING.md` → "Learning from uploads" (observations ≠ hypotheses; change 1-2 variables at a time).
 

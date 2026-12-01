@@ -1,0 +1,81 @@
+# Hold Up — what we've learned (living document)
+
+**Read this before choosing a topic, writing a script or planning an opening.** It is the one place that sums up
+everything learned from our uploads and from studying other channels. Detail lives in the files linked from each entry;
+this page holds the conclusions and how sure we are of them.
+
+Owner rule (2026-12-01): everything we learn or study gets saved here, every time.
+
+## How to keep it up to date
+- **After every upload:** add the numbers to the table in `videos/LEARNING-LOG.md` (Studio "Stayed to watch", average
+  view duration, views at ~24 h and 7 d), then add one dated line to the Study log below saying what it showed.
+- **After every study** (a reference Short, an outlier search, a research report): save the raw material under
+  `research/` or `refs/`, then add a dated entry to the Study log with the source, the finding, and a link.
+- **When a finding changes what we believe:** edit "What we know now" and its confidence. Don't delete old beliefs;
+  move them to "Retired beliefs" with the date and the reason.
+- Keep **observations** (what the numbers or frames show) apart from **hypotheses** (why we think so). One video is a
+  data point, not a rule. Confidence labels: **strong** (several uploads or studies agree), **medium** (2-3 data
+  points), **weak** (one data point or an outside opinion).
+
+## What we know now
+| # | Belief | Confidence | Evidence |
+|---|---|---|---|
+| K1 | **The swipe in the first 1-2 s is what limits us, not the body.** Every upload gets one ~1-1.3K test batch and stops; 44-61 % stay to watch, while those who stay watch 90-139 % of the video. | strong | `videos/LEARNING-LOG.md` observations 1-3, 9, 12, 13 |
+| K2 | **The production look is not the barrier.** A channel in almost our format (2D round-headed characters on low-poly 3D, ~2.5 s shots, outlined captions) gets 1.3K-6.9K on most Shorts, like us, and 762K on one. GrubWick ranges 10K-3.2M in a similar look. | medium | Study log 2026-12-01 |
+| K3 | **Breakouts state the whole premise, with its consequence, in the first spoken sentence, from 0:00** ("A fired man worked ten more years, because the email that fired him went to spam."). Ours open on a set-up and make the viewer wait ("A man tosses a penny... and makes a wish"). | medium (4 outside Shorts, 0 of ours tested) | Study log 2026-12-01 |
+| K4 | **The first shot acts the first sentence out while it is spoken** (calendar flipping 2014 -> 2024 as he ages, on "worked ten more years"); each later picture is the line it plays under. | medium | Study log 2026-12-01 (screen recording) |
+| K5 | **A bigger, more on-screen hook doesn't fix the swipe.** Penny had the full recipe (hero object moving on frame 0, big question text, voice on frame 0, loop) and stayed 55.6 %, the same as Jeans with none of it. | medium | `videos/LEARNING-LOG.md` observation 13 |
+| K6 | **One subject per shot, cut to the noun, a new picture every 2-2.5 s, big expressive faces.** | medium | `ANIMATION-PLAYBOOK.md` 1b (2 references) + 2026-12-01 studies (2.2-2.5 s shots) |
+| K7 | **"Plain" must not become "cheap".** Flat colour-wall sets (lottery-couple) did worse on every measure than the textured look v2 sets. | weak (1 upload) | `videos/LEARNING-LOG.md` observation 11 |
+| K8 | **Explaining an abstract mechanism loses people; show it through a character failing or acting.** | weak | lottery-couple vs safety-matches |
+| K9 | **Stories that escalate by cause and effect to an ironic payoff** ("and then... so...") are the shape of every breakout studied; ours mostly run "is it true? but... but...". | medium (outside only) | Study log 2026-11-28, 2026-12-01 |
+| K10 | **Outside hits use many sound effects over a music bed**; we use solo piano only. | medium (outside only; untested on us) | Study log 2026-12-01 |
+| K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
+
+## Open questions and experiments
+| Question | Test | Status / result |
+|---|---|---|
+| Does a silent, picture-only first 1.5 s beat a voiced opening? | elevator-jump: no voice, no text for 1.5 s; else = penny-drop | Rendered 2026-12-01; **waiting for upload + Studio numbers** (baseline: penny 55.6 % stayed) |
+| Does a full-premise first sentence from 0:00, acted out by the first shot, lift "stayed to watch"? (K3, K4) | Next video: change only the opening line and first shot; keep body, voice, captions | Planned |
+| Do sound effects lift retention? (K10) | One upload with SFX added over the piano, nothing else changed | Not started (needs owner OK: piano-only rule) |
+| Do captions at mid-height, bigger, 1-2 words help? | Caption-only change | Not started |
+| Warm saturated colour and bigger, more detailed faces vs our grey/white look? | Look-only change | Not started |
+| Does a cause-and-effect story beat the myth-debunk chain? (K9) | A story-shape change with the same opening rules | Not started |
+| Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
+
+## Study log (newest first)
+- **2026-12-01: Rufus Rambles "Nobody Told Him He Was Fired!!", first 7.6 s** from the owner's phone screen recording.
+  The opening shot is a face filling the frame while a calendar flips FEB 2014 -> JAN 2024 and he ages; sound at full
+  level from 0.0 s; 1-2-word captions at mid-height; warm orange/teal colours; each shot acts out its line.
+  -> `research/outliers/2026-12-01-vidiq.md`, `research/outliers/3_ir331wloc-first-7s.jpg`, `frame0-rufus-vs-elevator.jpg`
+- **2026-12-01: vidIQ outlier study** (connector now available: transcripts, "watch" walkthroughs, channel lists,
+  outlier search). Rufus Rambles' breakout 762K vs 1.3-6.9K for its other Shorts; GrubWick 10K-3.2M, breakouts at
+  1.5M (dishwasher fired) and 2.9M (helicopter ship). Every opening states premise + consequence in sentence 1.
+  GrubWick's "He Fell 47 Floors And Survived" (premise nearly our Elevator's) was one of its weakest (26K).
+  -> `research/outliers/2026-12-01-vidiq.md`, `videos/LEARNING-LOG.md` observation 14
+- **2026-12-01: penny-drop at ~4 h:** 55.6 % stayed, AVD 0:55 on 47 s (~118 %). The full frame-0 hook recipe did not
+  move the swipe. -> `videos/LEARNING-LOG.md` observation 13
+- **2026-11-30: jeans-rivets at 6 h:** 55 % stayed, AVD ~90 %; seed stall at ~950 views. -> observation 12
+- **2026-11-28: lottery-couple (simplicity experiment):** 43.8 % stayed, AVD 62 %, worse than safety-matches on every
+  measure. -> observation 11
+- **2026-11-28: reference study, *Why Humans Can't Pick Random Numbers* (9.7M) and *Money Glitch in Pudding* (3.4M):**
+  one subject per shot, new picture every 2-2.5 s, big faces, small white captions, "person beats a system" stories with
+  a huge number as payoff. -> `ANIMATION-PLAYBOOK.md` 1b, `refs/TgyHSIttwdM`, `refs/inwRErTlFHg`
+- **2026-11-26: safety-matches at 8 h:** first Short in look v2 + Fix-Fail Chain + read-along captions; 60.5 % stayed,
+  AVD ~139 % (best hold so far), but the usual ~1.2K test batch. -> observation 9
+- **2026-11-25: first YouTube Analytics pull (17 Shorts):** one test batch each, ~half swipe early, worst relative
+  retention at 6-10 s on every curve, only *Barrels* (13 s) pushed past its seed. -> observations 1-8
+- **2026-11-23: Vasa research report:** YouTube's official account of the Shorts feed; the Ricks Clips format and title
+  patterns. -> `research/vasa/REPORT.md`
+
+## Retired beliefs
+- *"No captions or labels in the video"* (`SKILL.md`, bridge era): replaced by read-along captions from safety-matches
+  (2026-11-26); captions are now standard.
+- *"Plain backgrounds"* as a rule (`ANIMATION-PLAYBOOK.md` 1b, 2026-11-28): softened after lottery-couple (K7); keep
+  one subject per shot but on textured look-v2 sets.
+
+## Where the detail lives
+- Upload numbers, observations, hypotheses: `videos/LEARNING-LOG.md`
+- Outside studies: `research/` (reports, outlier notes, frames) and `refs/<video-id>/` (frames, audio, cuts, transcripts)
+- Craft rules that came out of the learning: `ANIMATION-PLAYBOOK.md`, `SHORTS-STORYTELLING.md`, `QUICK-WHY.md`
+- Per-video experiment notes: `videos/<story-id>/STORY.md` (`experiment:` line)

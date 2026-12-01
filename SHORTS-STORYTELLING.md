@@ -60,4 +60,5 @@ word timings. Do not change the established narrator without permission.
 - **Read it aloud before approval:** the owner approves the recorded narration with the music bed, not text.
 
 ## Learning from uploads
+Record everything in `LEARNINGS.md` (conclusions + study log) and `videos/LEARNING-LOG.md` (numbers).
 After each release, record topic, hook, runtime, title, views after a consistent period, viewed-vs-swiped, average view duration, retention curve, completion, likes/comments/shares and any obvious distribution caveats. Compare similar videos; distinguish observations from hypotheses. Change one or two variables at a time. Don't rewrite production rules based on one upload.
