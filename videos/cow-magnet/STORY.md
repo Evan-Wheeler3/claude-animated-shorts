@@ -21,3 +21,4 @@ The farmers are a skit (invented people). The mechanism is real.
 | F6 | Magnets "often stay in the reticulum for the life of the cow" (seen in one source only; another search couldn't confirm) | Wikipedia / extension snippet | Soft: "it just stays there" (no "for life") |
 | F7 | 55-75 % of cattle slaughtered in the eastern US had hardware in the reticulum; clinical disease ~2-12 % | Wikipedia "Hardware disease"; review cited there | Safe as "more than half had metal in there", attributed to "one study" |
 | F8 | Magnets are a popular preventive routine, especially in dairy breeds | MU G7700 | Safe: "farmers really do this" |
+| F9 | Vets use radiographs (X-rays) of the reticulum to find wire and nails and to see whether metal is stuck to a magnet | MSD Vet Manual "Traumatic reticuloperitonitis" (to re-check on the page before recording) | L07: "the vet X-rays her too" |
