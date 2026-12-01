@@ -189,116 +189,84 @@ const heatArrow = () => { const g = new THREE.Group(), sh = new THREE.Mesh(new T
 // ---------- the 27 pictures ----------
 const Z0 = -9, GROWER_AT = V(-3.4, 0, -1.85 + Z0), NB_AT = V(.75, 0, -1.9 + Z0);
 const B: Record<number, (c: Ctx) => Upd> = {
-  // 1 L01 "He sprayed his orange trees with water": FRAME 0, dusk; the grower sprays a hose up into a glowing tree, breath steaming
+  // 1 v3: FRAME 0, dusk: the farmer sprays a hose up into a glowing tree
   1: c => { const F = farm(c, 'dusk'), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 140, '', .012), jet = stream(c), hs = hose(c); void F; return (f, l) => { const t = l / FPS;
       act(g, GROWER, t, t < .9 ? 'determined' : 'content', {armFront: true, armPose: reach(g, .75, .6), look: .3}); const h = cardPoint(c, g, g.hand.x, g.hand.y);
       const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, h, .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); const k = smooth(t / 1.7); c.dof = 3;
       cam(c, L3([-4.75, .75, -4.0 + Z0], [-4.45, .85, -3.55 + Z0], k), [-3.15, 1.55, -.4 + Z0], 50); }; },
-  // 2 "...the night before a freeze.": close on the fruit, water beading and running off
+  // 2 v3: water beading on the fruit
   2: c => { const F = farm(c, 'dusk'), w = drops(c, 90, '#e6f6ff', .0055), o = frontFruit(F.hero, 1); return (f, l) => { const t = l / FPS;
       w(o.clone().add(V(0, .5, -.1)), V(0, -.3, -.05), t, .6, .6); c.dof = 7; cam(c, macro(F.hero, o, .55 + .1 * (1 - smooth(t / 1.5)), .1).toArray(), [o.x, o.y + .02, o.z], 40); }; },
-  // 3 L02 "tonight it's dropping to twenty-five degrees.": the barn's big thermometer, needle sliding down
+  // 3 v3: the barn thermometer drops to 25
   3: c => { const F = farm(c, 'dusk'), set = barnDial(F.barn), d = N(F.barn, 'therm_needle')!.getWorldPosition(new THREE.Vector3());
-    return (f, l) => { set(lerp(50, 25, smooth((f - A(3) - 6) / (T('L02', 7) - A(3))))); c.dof = 2; cam(c, [d.x + .25, d.y + .1, d.z - 2.2], [d.x, d.y, d.z], 40); }; },
-  // 4 "If his oranges sit below twenty-eight for four hours, they freeze solid.": one orange frosting over beside a spinning clock
+    return (f, l) => { set(lerp(50, 25, smooth((f - A(3) - 6) / (T('L02', 5) - A(3))))); c.dof = 2; cam(c, [d.x + .25, d.y + .1, d.z - 2.2], [d.x, d.y, d.z], 40); }; },
+  // 4 v3: one orange frosting over beside a clock: 28 x 4 hrs = frozen solid
   4: c => { const F = farm(c, 'dusk'), o = frontFruit(F.hero, 0), clock = part('farm-props', 'clock-dial'); clock.scale.setScalar(.55);
     clock.position.copy(o).add(V(.17, -.09, -.04)); c.scene.add(clock); const hh = N(clock, 'hand_hour')!, hm = N(clock, 'hand_min')!;
-    return (f, l) => { const t = l / FPS, k = smooth((f - T('L02', 14)) / (T('L02', 19) - T('L02', 14) + 6)); hm.rotation.z = -t * 14; hh.rotation.z = -t * 14 / 12 * 4;
+    return (f, l) => { const t = l / FPS, k = smooth((f - T('L02', 13)) / (T('L02', 17) - T('L02', 13) + 6)); hm.rotation.z = -t * 14; hh.rotation.z = -t * 14 / 12 * 4;
       frost(F.hero, k); c.dof = 6; cam(c, macro(F.hero, o, .62, .16).toArray(), [o.x + .08, o.y - .02, o.z], 40); }; },
-  // 5 "His whole year's crop, gone in one night.": crane up over the grove; a cash box on a crate slams shut
+  // 5 v3: crane over the grove, the cash box slams: a year's crop
   5: c => { const F = farm(c, 'dusk'), crate = part('farm-props', 'crate'), box = part('farm-props', 'cash-box'); crate.position.set(-3.2, 0, -5.2 + Z0); box.position.set(-3.2, .43, -5.2 + Z0); box.scale.setScalar(2.2); c.scene.add(crate, box);
-    const lid = N(box, 'lid')!, slam = T('L02', 26); return (f, l, u) => { lid.rotation.x = f < slam ? -1.2 * (1 - smooth((f - slam + 5) / 5)) : 0; if (f < slam - 5) lid.rotation.x = -1.2;
+    const lid = N(box, 'lid')!, slam = T('L02', 24); return (f, l, u) => { lid.rotation.x = f < slam ? -1.2 * (1 - smooth((f - slam + 5) / 5)) : 0; if (f < slam - 5) lid.rotation.x = -1.2;
       const k = smooth(u); c.dof = 0; cam(c, L3([-3.2, 1.3, -7.4 + Z0], [-1.5, 9, -14 + Z0], k), L3([-3.2, .7, -5.2 + Z0], [-4, 0, 4], k), 46); }; },
-  // 6 L03 "His neighbor leans on the fence and laughs.": the neighbour at the rail, pointing at the grower spraying behind
+  // 6 v3: the neighbour at the fence, laughing
   6: c => { const F = farm(c, 'dusk'), n = actor(c, NB_AT, 1.78, 7, NEIGHBOR), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 120, '', .012), jet = stream(c), hs = hose(c); void F;
     return (f, l) => { const t = l / FPS; act(n, NEIGHBOR, t, f >= T('L03', 6) ? 'mock' : 'suspicious', {armFront: true, armPose: point, look: -.4});
       act(g, GROWER, t, 'determined', {armFront: true, armPose: reach(g, .75, .6), look: .3}); { const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); }
       c.dof = 3; cam(c, [2.1, 1.5, -5.0 + Z0], [.3, 1.3, -1.6 + Z0], 42); }; },
-  // 7 "You're watering them? You're gonna make orange popsicles.": the neighbour close up, mocking, an imaginary popsicle up
+  // 7 v3: the neighbour close up: 'orange popsicles' (lip-sync)
   7: c => { farm(c, 'dusk'); const n = actor(c, NB_AT, 1.78, 7, NEIGHBOR); return (f, l) => { const t = l / FPS, pops = f >= T('L03', 11);
       act(n, NEIGHBOR, t, pops ? 'mock' : 'smug', {armFront: true, armPose: pops ? reach(n, .95, .3) : point, look: -.2, talk: talkAt(f / FPS, 'L03', 8, 15)}); c.dof = 4;
       cam(c, [1.15, 1.6, -3.35 + Z0 + .1 * Math.sin(t)], [.8, 1.45, -1.9 + Z0], 40); }; },
-  // 8 L04 "By midnight, his whole grove is glass.": night, dolly along the iced row, sprinklers still raining
+  // 8 v3: midnight: dolly along the iced grove
   8: c => { const F = farm(c, 'night', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0;
       cam(c, [-5.25 + .4, 1.7, lerp(-14, -9.5, smooth(u))], [-5.25, 1.3, 6], 44); }; },
-  // 9 "Every orange is locked inside a shell of ice.": hero macro through the shell, slow orbit
+  // 9 v3: macro: an orange inside the ice shell
   9: c => { const F = farm(c, 'night', 1), o = frontFruit(F.hero, 0); return (f, l, u) => { c.dof = 4; cam(c, macro(F.hero, o, 1.35, lerp(-.35, .25, u), -.35).toArray(), [o.x, o.y - .12, o.z], 38); }; },
-  // 10 L05 "Next door, the neighbor's oranges hang there dry in the freezing air.": the same framing on his tree, frost creeping
+  // 10 v3: next door: the neighbour's dry fruit frosting over
   10: c => { const F = farm(c, 'night', 1), o = frontFruit(F.nhero, 0); return (f, l, u) => { frost(F.nhero, .15 + .55 * smooth(u)); c.dof = 6;
       cam(c, macro(F.nhero, o, .62, .2, .08).toArray(), [o.x, o.y, o.z], 38); }; },
-  // 11 "At three in the morning, he panics, and grabs a garden hose too.": bathrobe, slippers, a feeble trickle
-  11: c => { const F = farm(c, 'night', 1), n = actor(c, V(1.6, 0, -2.4 + Z0), 1.78, 7, ROBE), w = drops(c, 40, '', .008), jet = stream(c, .006), hs = hose(c); void F;
-    return (f, l) => { const t = l / FPS, on = f >= T('L05', 22) ? 1 : 0; act(n, ROBE, t, f >= T('L05', 18) ? 'shiver' : 'worried', {armFront: true, armPose: reach(n, .3, .8), look: .4});
-      const v = V(.45, .1, .6), tip = hs(n.k.mesh.position, toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .04), v), end = jet(tip, v, .32, t, on); if (end) w(end, v.clone().multiplyScalar(.3), t, .4, .4, on * .7); c.dof = 3;
-      cam(c, [3.4 + .03 * kick(l % 9, 1), 1.4, -5.3 + Z0], [1.9, 1.15, -1.8 + Z0], 42); }; },
-  // 12 L06 "But when the sun comes up,": dawn over both groves, our ice blazing
-  12: c => { const F = farm(c, 'dawn', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0; cam(c, [lerp(-1, 0, u), 4.2, -17], [-2, 1.2, 4], 46); }; },
-  // 13 "he shuts it off to let his trees warm up.": he twists the tap shut, then stretches in the sun, smug
-  13: c => { const F = farm(c, 'dawn', 1), n = actor(c, V(1.6, 0, -2.4 + Z0), 1.78, 7, ROBE), h = N(F.tap, 'tap_handle')!, off = T('L06', 8);
-    return (f, l) => { const t = l / FPS; h.rotation.y = -Math.PI * 1.5 * smooth((f - off + 8) / 10); const str = f > off + 10;
-      act(n, ROBE, t, str ? 'content' : 'smug', {armFront: true, armPose: str ? armsUp(t) : reach(n, .1, .4)}); c.dof = 3; cam(c, [2.2, 1.3, -4.6 + Z0], [1.3, 1.05, -2.6 + Z0], 42); }; },
-  // 14 L07 "Big mistake. The wind dries his wet oranges, and drying steals heat.": wind streaks, vapour, a branch thermometer
-  14: c => { const F = farm(c, 'dawn', 1), o = frontFruit(F.nhero, 0), th = part('farm-props', 'branch-thermometer'); th.scale.setScalar(1.0); th.position.copy(o).add(V(-.2, -.06, -.1)); c.scene.add(th);
-    const nd = N(th, 'needle')!, face = new THREE.Mesh(new THREE.CircleGeometry(.096, 40), new THREE.MeshBasicMaterial({map: dialTex(false)})); th.updateMatrixWorld(true); face.position.copy(nd.getWorldPosition(new THREE.Vector3())).add(V(0, 0, .004)); face.scale.setScalar(.62); face.rotation.y = Math.PI; c.scene.add(face);
-    const streaks = Array.from({length: 14}, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.5 + rnd(i, 1) * .5, .012), new THREE.MeshBasicMaterial({color: '#ffffff', transparent: true, opacity: .7, depthWrite: false})); m.layers.set(NOINK); c.scene.add(m); return m; });
-    return (f, l, u) => { const t = l / FPS; streaks.forEach((m, i) => { const k = (t * 1.8 + rnd(i, 2)) % 1; m.position.set(o.x - .8 + k * 1.6, o.y - .3 + rnd(i, 3) * .6, o.z - .25 - rnd(i, 4) * .2); (m.material as THREE.MeshBasicMaterial).opacity = .7 * Math.sin(Math.PI * k); });
-      nd.rotation.z = -needleZ(lerp(31, 27, smooth(u))); frost(F.nhero, lerp(.4, .7, u)); c.dof = 6; cam(c, macro(F.nhero, o, .78, -.1).toArray(), [o.x - .1, o.y - .04, o.z], 40); }; },
-  // 15 "Now they're colder than if he'd never sprayed at all.": the needle dives below the red line, the fruit turn white
-  15: c => { const F = farm(c, 'dawn', 1), o = frontFruit(F.nhero, 0), th = part('farm-props', 'branch-thermometer'); th.scale.setScalar(1.0); th.position.copy(o).add(V(-.2, -.06, -.1)); c.scene.add(th);
-    const nd = N(th, 'needle')!, face = new THREE.Mesh(new THREE.CircleGeometry(.096, 40), new THREE.MeshBasicMaterial({map: dialTex(false)})); th.updateMatrixWorld(true); face.position.copy(nd.getWorldPosition(new THREE.Vector3())).add(V(0, 0, .004)); face.scale.setScalar(.62); face.rotation.y = Math.PI; c.scene.add(face);
-    return (f, l, u) => { nd.rotation.z = -needleZ(lerp(27, 21, smooth(u * 1.4))); frost(F.nhero, lerp(.7, 1, smooth(u))); c.dof = 5;
-      cam(c, macro(F.nhero, o, .55, -.17, -.02).toArray(), [o.x - .17, o.y - .06, o.z], 40); }; },
-  // 16 L08 "Meanwhile, he keeps spraying until the ice melts on its own.": coffee on the porch, sprinklers on, the ice going
-  16: c => { const F = farm(c, 'day', 1), sp = sprinklers(c, F), g = actor(c, V(-11, .6, 17.6), 1.75, 3), mug = part('farm-props', 'mug'); mug.scale.setScalar(1.3); c.scene.add(mug);
-    return (f, l, u) => { const t = l / FPS; sp(t); F.shells.forEach(s => s.set(lerp(1, .35, u))); const sip = smooth(clamp01((t - .8) / .5)) * (1 - smooth(clamp01((t - 2) / .5))) * .85;
-      act(g, GROWER, t, sip > .3 ? 'sip' : 'content', {armFront: true, armPose: mugSip(g, sip)}); mug.position.copy(toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .06)).add(V(0, -.06, 0)); c.dof = 2;
-      cam(c, [-9.2, 1.9, 12.8], [-10.8, 1.6, 17.6], 40); }; },
-  // 17 "By noon, he's peeling a perfect orange.": close-up, juice spraying, big satisfied face
-  17: c => { farm(c, 'day'); const g = actor(c, V(-3.4, 0, -2.2 + Z0), 1.75, 3), pe = part('farm-props', 'orange-peeled'), juice = drops(c, 30, '#ffb347', .008); pe.scale.setScalar(1.6); c.scene.add(pe);
-    return (f, l) => { const t = l / FPS; act(g, GROWER, t, f >= T('L08', 16) ? 'delighted' : 'content', {armFront: true, armPose: reach(g, .55, .25)});
-      const h = toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .08); pe.position.copy(h).add(V(0, -.06, 0)); pe.rotation.y = t * .6; juice(h.clone().add(V(0, .05, 0)), V(.3, .8, -.4), t, .35, .8, f >= T('L08', 14) ? 1 : 0);
+  // 11 v3: morning: the farmer peels a perfect orange
+  11: c => { farm(c, 'day'); const g = actor(c, V(-3.4, 0, -2.2 + Z0), 1.75, 3), pe = part('farm-props', 'orange-peeled'), juice = drops(c, 30, '#ffb347', .008); pe.scale.setScalar(1.6); c.scene.add(pe);
+    return (f, l) => { const t = l / FPS; act(g, GROWER, t, f >= T('L06', 7) ? 'delighted' : 'content', {armFront: true, armPose: reach(g, .55, .25)});
+      const h = toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .08); pe.position.copy(h).add(V(0, -.06, 0)); pe.rotation.y = t * .6; juice(h.clone().add(V(0, .05, 0)), V(.3, .8, -.4), t, .35, .8, f >= T('L06', 5) ? 1 : 0);
       c.dof = 4; cam(c, [-3.05, 1.42, -4.1 + Z0], [-3.3, 1.25, -2.2 + Z0], 42); }; },
-  // 18 "The neighbor's orange splits open, full of ice.": it cracks open in his hands, ice inside; he stares
-  18: c => { farm(c, 'day'); const n = actor(c, V(.9, 0, -2.2 + Z0), 1.78, 7, NEIGHBOR), sp = part('farm-props', 'orange-split-iced'); sp.scale.setScalar(1.8); c.scene.add(sp);
-    const hl = N(sp, 'half_l')!, hr = N(sp, 'half_r')!, split = T('L08', 21), hl0 = hl.position.x, hr0 = hr.position.x;
+  // 12 v3: the neighbour's orange splits open, frozen
+  12: c => { farm(c, 'day'); const n = actor(c, V(.9, 0, -2.2 + Z0), 1.78, 7, NEIGHBOR), sp = part('farm-props', 'orange-split-iced'); sp.scale.setScalar(1.8); c.scene.add(sp);
+    const hl = N(sp, 'half_l')!, hr = N(sp, 'half_r')!, split = T('L06', 14), hl0 = hl.position.x, hr0 = hr.position.x;
     return (f, l) => { const t = l / FPS, k = smooth((f - split) / 6); act(n, NEIGHBOR, t, f >= split + 4 ? 'shock' : 'suspicious', {armFront: true, armPose: reach(n, .55, .25)});
       const h = toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .08); sp.position.copy(h).add(V(0, -.05, 0)); hl.position.x = hl0 - .025 * k; hr.position.x = hr0 + .025 * k; hl.rotation.z = .5 * k; hr.rotation.z = -.5 * k;
       c.dof = 4; cam(c, [1.2, 1.42, -4.05 + Z0], [.95, 1.25, -2.2 + Z0], 42); }; },
-  // 19 L09 "So how does ice keep an orange warm?": one orange alone on the table
-  19: c => { table(c); const o = part('farm-props', 'orange-whole'); o.scale.setScalar(2.4); c.scene.add(o); return (f, l, u) => { o.rotation.y = u * .6; c.dof = 3; cam(c, [0, .36, -.95 + .1 * u], [0, .11, 0], 34); }; },
-  // 20 "Click one of those reusable hand warmers.": the pouch; the disc clicks
-  20: c => { table(c); const hw = part('farm-props', 'hand-warmer'); hw.scale.setScalar(3); hw.rotation.x = -.9; hw.position.y = .14; c.scene.add(hw); N(hw, 'crystal')!.visible = false; pouch(hw); crystallise(0, 0);
-    return (f, l) => { const ck = T('L09', 8), k = f >= ck ? kick(f - ck, .02) : 0; hw.position.x = k; c.dof = 3; cam(c, [0, .55, -1.05], [0, .12, 0], 36); }; },
-  // 21 "The liquid turns solid, and it gets hot.": white crystals spread through it and it glows warm
-  21: c => { table(c); const hw = part('farm-props', 'hand-warmer'); hw.scale.setScalar(3); hw.rotation.x = -.9; hw.position.y = .14; c.scene.add(hw); pouch(hw);
-    const cr = N(hw, 'crystal')!, glow = new THREE.PointLight('#ff8a2a', 0, 1.5, 1.6); glow.position.set(0, .25, -.2); c.scene.add(glow);
-        return (f, l, u) => { const k = smooth(u * 1.6); cr.visible = false; glow.intensity = 6 * smooth((f - T('L09', 21)) / 8); crystallise(k, smooth((f - T('L09', 19)) / 10)); c.dof = 3; cam(c, [0, .55, -1.05], [0, .12, 0], 36); }; },
-  // 22 L10 "Freezing water does the same thing.": the big cutaway orange; drops land on it and turn to ice
-  22: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); const w = drops(c, 40, '#cdeeff', .012);
+  // 13 v3: cutaway: water drops land and freeze ('Here's the trick')
+  13: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); const w = drops(c, 40, '#cdeeff', .012);
     return (f, l, u) => { w(V(0, 1.0, -.05), V(0, -1.2, 0), l / FPS, .5, .3); c.dof = 2; cam(c, [0, .5, -2.1 + .15 * u], [0, .3, 0], 36); }; },
-  // 23 "As long as fresh water keeps freezing on the orange,": an ice skin grows over the peel
-  23: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); o.updateMatrixWorld(true);
-    const bb = new THREE.Box3().setFromObject(o), r = (bb.max.x - bb.min.x) / 2, ice = new THREE.Mesh(new THREE.SphereGeometry(r * 1.05, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: '#e6f8ff', transparent: true, opacity: .35, roughness: .05, side: THREE.DoubleSide, depthWrite: false}));
-    ice.position.set(0, bb.min.y + r, 0); c.scene.add(ice); const w = drops(c, 40, '#cdeeff', .012);
-    return (f, l, u) => { w(V(0, 1.0, -.05), V(0, -1.2, 0), l / FPS, .5, .3); ice.scale.setScalar(.9 + .1 * smooth(u)); (ice.material as THREE.MeshStandardMaterial).opacity = .1 + .3 * smooth(u); c.dof = 2; cam(c, [0, .5, -1.95], [0, .3, 0], 36); }; },
-  // 24 "it keeps giving off heat, and the orange stays right around thirty-two degrees.": heat arrows point INTO the fruit
-  24: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); o.updateMatrixWorld(true);
+  // 14 v3: cutaway: heat arrows into the fruit ('gives off heat')
+  14: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); o.updateMatrixWorld(true);
     const bb = new THREE.Box3().setFromObject(o), r = (bb.max.x - bb.min.x) / 2, cy = bb.min.y + r, ice = new THREE.Mesh(new THREE.SphereGeometry(r * 1.05, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: '#e6f8ff', transparent: true, opacity: .4, roughness: .05, side: THREE.DoubleSide, depthWrite: false}));
     ice.position.set(0, cy, 0); c.scene.add(ice); const arrows = Array.from({length: 7}, (_, i) => { const a = heatArrow(), th = -Math.PI / 2 + (i + .5) / 7 * Math.PI, p = V(Math.sin(th) * r * 1.12, cy + Math.cos(th) * r * 1.12, -.03);
       a.position.copy(p); a.lookAt(V(0, cy, -.03)); a.rotateX(-Math.PI / 2); a.scale.setScalar(2.2); c.scene.add(a); return {a, p, th}; });
-    return (f, l) => { const t = l / FPS; arrows.forEach(({a, p, th}, i) => { const k = (t * 1.2 + i * .14) % 1; a.position.copy(p).add(V(-Math.sin(th), -Math.cos(th), 0).multiplyScalar(r * .25 * k)); a.visible = f >= T('L10', 17); });
+    return (f, l) => { const t = l / FPS; arrows.forEach(({a, p, th}, i) => { const k = (t * 1.2 + i * .14) % 1; a.position.copy(p).add(V(-Math.sin(th), -Math.cos(th), 0).multiplyScalar(r * .25 * k)); a.visible = f >= T('L07', 10); });
       c.dof = 2; cam(c, [0, .5, -1.95], [0, .3, 0], 36); }; },
-  // 25 "Four degrees too warm to freeze.": the cutaway, held; the gauge does the talking (overlay)
-  25: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); return (f, l, u) => { c.dof = 3; cam(c, [0, .45, -2.3 + .2 * u], [0, .3, 0], 36); }; },
-  // 26 L11 "Farmers really do this.": crane down over the grove at dawn, ice and sprinklers glittering
-  26: c => { const F = farm(c, 'dawn', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0; cam(c, L3([-8, 12, -20], [-7, 3.5, -13], smooth(u)), [-6, 1, 2], 46); }; },
-  // 27 "The neighbor just started too late, and stopped too soon.": at the fence the grower hands him a peeled orange; he holds his frozen one
-  27: c => { farm(c, 'day'); const g = actor(c, V(-.62, 0, -2.4 + Z0), 1.75, 3), n = actor(c, V(.62, 0, -2.4 + Z0), 1.78, 7, NEIGHBOR), pe = part('farm-props', 'orange-peeled'), fr = part('farm-props', 'orange-whole');
-    pe.scale.setScalar(1.6); fr.scale.setScalar(1.6); c.scene.add(pe, fr); fr.traverse(q => { const m = q as THREE.Mesh; if (m.isMesh) m.material = std('#e6f0ff', .9); });
-    return (f, l) => { const t = l / FPS, give = smooth((f - T('L11', 6)) / 12); act(g, GROWER, t, f >= T('L11', 8) ? 'smug' : 'content', {armFront: true, armPose: reach(g, .2, give)});
-      act(n, NEIGHBOR, t, f >= T('L11', 11) ? 'sheepish' : 'worried', {armFront: true, armPose: both(n)});
-      pe.position.copy(toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .06)).add(V(0, -.05, 0)); fr.position.copy(toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .06)).add(V(0, -.05, 0));
-      c.dof = 3; cam(c, [-.2, 1.5, -6.6 + Z0], [0, 1.1, -2.4 + Z0], 42); }; },
+  // 15 v3: night: sprinklers keep running over the iced grove
+  15: c => { const F = farm(c, 'night', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0;
+      cam(c, [-5.25 + .4, 1.7, lerp(-14, -9.5, smooth(u))], [-5.25, 1.3, 6], 44); }; },
+  // 16 v3: cutaway with OUTSIDE 25 / ORANGE 32 tags
+  16: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); o.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(o), r = (bb.max.x - bb.min.x) / 2, cy = bb.min.y + r, ice = new THREE.Mesh(new THREE.SphereGeometry(r * 1.05, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: '#e6f8ff', transparent: true, opacity: .4, roughness: .05, side: THREE.DoubleSide, depthWrite: false}));
+    ice.position.set(0, cy, 0); c.scene.add(ice); const arrows = Array.from({length: 7}, (_, i) => { const a = heatArrow(), th = -Math.PI / 2 + (i + .5) / 7 * Math.PI, p = V(Math.sin(th) * r * 1.12, cy + Math.cos(th) * r * 1.12, -.03);
+      a.position.copy(p); a.lookAt(V(0, cy, -.03)); a.rotateX(-Math.PI / 2); a.scale.setScalar(2.2); c.scene.add(a); return {a, p, th}; });
+    return (f, l) => { const t = l / FPS; arrows.forEach(({a, p, th}, i) => { const k = (t * 1.2 + i * .14) % 1; a.position.copy(p).add(V(-Math.sin(th), -Math.cos(th), 0).multiplyScalar(r * .25 * k)); a.visible = true; });
+      c.dof = 2; cam(c, [0, .5, -1.95], [0, .3, 0], 36); }; },
+  // 17 v3: the +4 F SAFE gauge
+  17: c => { table(c); const o = part('farm-props', 'orange-cutaway'); o.scale.setScalar(2.2); c.scene.add(o); return (f, l, u) => { c.dof = 3; cam(c, [0, .45, -2.3 + .2 * u], [0, .3, 0], 36); }; },
+  // 18 v3: dawn crane over the iced grove ('Farmers really do this')
+  18: c => { const F = farm(c, 'dawn', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0; cam(c, L3([-8, 12, -20], [-7, 3.5, -13], smooth(u)), [-6, 1, 2], 46); }; },
+  // 19 v3: the neighbour holds up his frozen orange on a stick: 'Popsicles.'
+  19: c => { farm(c, 'day'); const n = actor(c, V(.4, 0, -2.4 + Z0), 1.78, 7, NEIGHBOR), fr = part('farm-props', 'orange-whole'), stick = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .16, 8), std('#d9b27a', .8));
+    fr.scale.setScalar(1.7); c.scene.add(fr, stick); fr.traverse(q => { const m = q as THREE.Mesh; if (m.isMesh) m.material = std('#e6f0ff', .9); });
+    return (f, l) => { const t = l / FPS; act(n, NEIGHBOR, t, f >= T('L09', 7) ? 'sheepish' : 'worried', {armFront: true, armPose: reach(n, .7, .3)});
+      const h = toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .06); stick.position.copy(h).add(V(0, .02, 0)); fr.position.copy(h).add(V(0, .08, 0));
+      c.dof = 3; cam(c, [.55, 1.5, -4.4 + Z0], [.42, 1.3, -2.4 + Z0], 40); }; },
 };
 const placeholder = (c: Ctx): Upd => { farm(c, 'dusk'); return () => cam(c, [-3, 1.6, -6], [-3, 1.3, 0], 44); };
 
@@ -355,18 +323,14 @@ export const OrangeShort: React.FC = () => {
   const cap = captionAt(frame / FPS), capText = cap.words.join(' '), sc = width / 1080, pic = shotAt(frame).pic;
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block'}} />
-    {pic === 3 && frame >= T('L02', 6) && <Tag s="25°F TONIGHT" col="#8fd3ff" x="50%" y="15%" sc={sc} k={pop(frame, T('L02', 6))} />}
-    {pic === 4 && <Tag s={frame >= T('L02', 18) ? 'FROZEN SOLID' : '28°F × 4 HRS'} col={frame >= T('L02', 18) ? '#cfeeff' : '#ffd23a'} x="50%" y="15%" sc={sc} k={pop(frame, frame >= T('L02', 18) ? T('L02', 18) : A(4) + 4)} />}
-    {pic === 5 && <Tag s="1 YEAR OF CROP" col="#ffb347" x="50%" y="15%" sc={sc} k={pop(frame, T('L02', 21))} />}
+    {pic === 3 && frame >= T('L02', 4) && <Tag s="25°F TONIGHT" col="#8fd3ff" x="50%" y="15%" sc={sc} k={pop(frame, T('L02', 4))} />}
+    {pic === 4 && <Tag s={frame >= T('L02', 16) ? 'FROZEN SOLID' : '28°F × 4 HRS'} col={frame >= T('L02', 16) ? '#cfeeff' : '#ffd23a'} x="50%" y="15%" sc={sc} k={pop(frame, frame >= T('L02', 16) ? T('L02', 16) : A(4) + 4)} />}
+    {pic === 5 && <Tag s="1 YEAR OF CROP" col="#ffb347" x="50%" y="15%" sc={sc} k={pop(frame, T('L02', 19))} />}
     {pic === 8 && <Tag s="12:00 AM" col="#cfeeff" x="50%" y="15%" sc={sc} k={pop(frame, A(8) + 4)} />}
-    {pic === 11 && <Tag s="3:00 AM" col="#cfeeff" x="50%" y="15%" sc={sc} k={pop(frame, T('L05', 12))} />}
-    {pic === 14 && frame >= T('L07', 9) && <Tag s="DRYING = COOLING" col="#cfeeff" x="50%" y="15%" sc={sc} k={pop(frame, T('L07', 9))} />}
-    {pic === 15 && <Tag s="COLDER" col="#8fd3ff" x="50%" y="15%" sc={sc} k={pop(frame, T('L07', 14))} size={96} />}
-    {pic === 17 && <Tag s="12:00 PM" col="#ffd23a" x="50%" y="15%" sc={sc} k={pop(frame, T('L08', 12))} />}
-    {pic === 19 && <Tag s="?" col="#ffd23a" x="50%" y="22%" sc={sc} k={pop(frame, A(19) + 3)} size={220} />}
-    {pic === 21 && frame >= T('L09', 21) && <Tag s="HOT!" col="#ff7a1a" x="50%" y="18%" sc={sc} k={pop(frame, T('L09', 21))} size={110} />}
-    {pic === 24 && frame >= T('L10', 22) && <><Tag s={'OUTSIDE\n25°F'} col="#8fd3ff" x="24%" y="17%" sc={sc} k={pop(frame, T('L10', 22))} size={62} /><Tag s={'ORANGE\n32°F'} col="#ffb347" x="76%" y="17%" sc={sc} k={pop(frame, T('L10', 27))} size={62} /></>}
-    {pic === 25 && <Gauge sc={sc} k={pop(frame, A(25) + 2)} />}
+    {pic === 11 && <Tag s="MORNING" col="#ffd23a" x="50%" y="15%" sc={sc} k={pop(frame, A(11) + 3)} />}
+    {pic === 14 && frame >= T('L07', 10) && <Tag s="ICE GIVES OFF HEAT" col="#ff9a3c" x="50%" y="15%" sc={sc} k={pop(frame, T('L07', 10))} size={64} />}
+    {pic === 16 && <><Tag s={'OUTSIDE\n25°F'} col="#8fd3ff" x="24%" y="17%" sc={sc} k={pop(frame, A(16) + 3)} size={62} /><Tag s={'ORANGE\n32°F'} col="#ffb347" x="76%" y="17%" sc={sc} k={pop(frame, T('L08', 20))} size={62} /></>}
+    {pic === 17 && <Gauge sc={sc} k={pop(frame, A(17) + 2)} />}
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: CAPTION_MID}}><div style={{transform: `scale(${sc * 1.12})`, transformOrigin: '50% 100%', display: 'flex', justifyContent: 'center', width: '100%'}}><div style={captionCss(capText)}>
       {cap.words.map((w, i) => <span key={i} style={i === cap.active ? {...captionWord, ...captionActive} : captionWord}>{w}</span>)}</div></div></AbsoluteFill>
   </AbsoluteFill>;

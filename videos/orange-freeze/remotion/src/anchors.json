@@ -1,7 +1,7 @@
 {
- "_": "Each picture starts LEAD frames before word `w` (0-based) of script line `line` in ../../voice/words.json.",
+ "_": "v3. Each picture starts LEAD frames before word `w` (0-based) of script line `line` in ../../voice/words.json.",
  "lead": 2,
- "tail": 1.3,
+ "tail": 1.6,
  "pics": [
   {
    "pic": 1,
@@ -12,7 +12,7 @@
   {
    "pic": 2,
    "line": "L01",
-   "w": 7,
+   "w": 8,
    "env": "set"
   },
   {
@@ -24,13 +24,13 @@
   {
    "pic": 4,
    "line": "L02",
-   "w": 8,
+   "w": 6,
    "env": "set"
   },
   {
    "pic": 5,
    "line": "L02",
-   "w": 20,
+   "w": 18,
    "env": "set"
   },
   {
@@ -54,7 +54,7 @@
   {
    "pic": 9,
    "line": "L04",
-   "w": 7,
+   "w": 8,
    "env": "set"
   },
   {
@@ -65,103 +65,55 @@
   },
   {
    "pic": 11,
-   "line": "L05",
-   "w": 12,
+   "line": "L06",
+   "w": 0,
    "env": "set"
   },
   {
    "pic": 12,
    "line": "L06",
-   "w": 0,
+   "w": 10,
    "env": "set"
   },
   {
    "pic": 13,
-   "line": "L06",
-   "w": 6,
+   "line": "L07",
+   "w": 0,
    "env": "set"
   },
   {
    "pic": 14,
    "line": "L07",
-   "w": 0,
+   "w": 8,
    "env": "set"
   },
   {
    "pic": 15,
-   "line": "L07",
-   "w": 12,
+   "line": "L08",
+   "w": 0,
    "env": "set"
   },
   {
    "pic": 16,
    "line": "L08",
-   "w": 0,
+   "w": 14,
    "env": "set"
   },
   {
    "pic": 17,
    "line": "L08",
-   "w": 11,
+   "w": 22,
    "env": "set"
   },
   {
    "pic": 18,
-   "line": "L08",
-   "w": 18,
+   "line": "L09",
+   "w": 0,
    "env": "set"
   },
   {
    "pic": 19,
    "line": "L09",
-   "w": 0,
-   "env": "set"
-  },
-  {
-   "pic": 20,
-   "line": "L09",
-   "w": 8,
-   "env": "set"
-  },
-  {
-   "pic": 21,
-   "line": "L09",
-   "w": 15,
-   "env": "set"
-  },
-  {
-   "pic": 22,
-   "line": "L10",
-   "w": 0,
-   "env": "set"
-  },
-  {
-   "pic": 23,
-   "line": "L10",
-   "w": 6,
-   "env": "set"
-  },
-  {
-   "pic": 24,
-   "line": "L10",
-   "w": 16,
-   "env": "set"
-  },
-  {
-   "pic": 25,
-   "line": "L10",
-   "w": 29,
-   "env": "set"
-  },
-  {
-   "pic": 26,
-   "line": "L11",
-   "w": 0,
-   "env": "set"
-  },
-  {
-   "pic": 27,
-   "line": "L11",
    "w": 4,
    "env": "set"
   }
