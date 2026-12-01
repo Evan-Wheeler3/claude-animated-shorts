@@ -40,10 +40,12 @@ const hull = (src: THREE.BufferGeometry, pad: number) => {
   merged.computeVertexNormals(); return merged;
 };
 
+const HULL: Record<string, THREE.BufferGeometry> = {};   // every orange-tree shares one hull: build it once
 export type IceShell = {group: THREE.Group; set: (k: number) => void};
 /** k = 0..1 grows the shell (0 = none, 1 = full ice) */
 export const iceShell = (tree: THREE.Object3D, opts: {pad?: number; seed?: number; trunk?: boolean} = {}): IceShell => {
-  const pad = opts.pad ?? .12, g = hull(gather(tree, opts.trunk ? ['canopy', 'trunk'] : ['canopy']), pad), grp = new THREE.Group();
+  const pad = opts.pad ?? .12, key = `${pad}-${!!opts.trunk}`, grp = new THREE.Group();
+  const g = HULL[key] ??= hull(gather(tree, opts.trunk ? ['canopy', 'trunk'] : ['canopy']), pad);
   const shell = new THREE.Mesh(g, ICE()); shell.renderOrder = 5; grp.add(shell);
   const back = new THREE.Mesh(g, Object.assign(ICE(), {side: THREE.BackSide, opacity: .1})); back.renderOrder = 4; grp.add(back);
   const line = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: '#1f4b6e', side: THREE.BackSide})); line.scale.setScalar(1.025); line.renderOrder = 3;
