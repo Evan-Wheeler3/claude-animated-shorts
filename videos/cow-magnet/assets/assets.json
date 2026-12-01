@@ -1,0 +1,141 @@
+{
+  "assets": [
+    {
+      "id": "pasture-ground",
+      "file": "pasture-ground.glb",
+      "size_m": [
+        24,
+        0.3,
+        24
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 6000,
+      "materials": [
+        "grass",
+        "dirt",
+        "tuft"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Original periodic pasture and dirt, with recoloured and scaled Quaternius Ultimate Crops grass-1 and Stylized Nature MegaKit clover-1. Repeats 24.00 m on X and Z. Grass walking surface is Y=0.12 m.",
+      "tile": {
+        "axis": "x",
+        "length": 24
+      },
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/d815eed18ded08d2528f1093852da3fd850479b5/assets/library/catalog.json"
+    },
+    {
+      "id": "old-plank-fence",
+      "file": "old-plank-fence.glb",
+      "size_m": [
+        3,
+        1.4,
+        0.2
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 2500,
+      "materials": [
+        "wood_old",
+        "nail"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Resized and recoloured Quaternius Medieval Village MegaKit posts with three original detachable planks, an existing sag and oversized joint nail heads. Planks have centred pivots and posts have base pivots.",
+      "parts": [
+        {
+          "pattern": "^plank_[0-2]$",
+          "count": 3,
+          "pivot": "center"
+        },
+        {
+          "pattern": "^post_[lr]$",
+          "count": 2,
+          "pivot": "bottom"
+        }
+      ],
+      "tile": {
+        "axis": "x",
+        "length": 3
+      },
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/d815eed18ded08d2528f1093852da3fd850479b5/assets/library/medieval-village-megakit/prop-woodenfence-single.glb"
+    },
+    {
+      "id": "hay-and-trough",
+      "file": "hay-and-trough.glb",
+      "size_m": [
+        8.2,
+        1.1,
+        2
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 8000,
+      "materials": [
+        "hay",
+        "twine",
+        "wood",
+        "feed"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Kenney Graveyard Kit hay-bale body scaled and recoloured, with two new twine bands. Original loose hay, trestle trough and removable feed. The catalog farm crate and bucket did not fit the raised knee-high trough. Parent X pivots are -3, 0, 3 m.",
+      "parts": [
+        {
+          "pattern": "^(hay_pile|hay_bale|feed_trough)$",
+          "count": 3,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^feed$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ],
+      "source": "https://kenney.nl/assets/graveyard-kit"
+    },
+    {
+      "id": "vet-props",
+      "file": "vet-props.glb",
+      "size_m": [
+        11.4,
+        0.5,
+        0.14
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 6000,
+      "materials": [
+        "steel",
+        "magnet",
+        "cardboard",
+        "paint",
+        "plastic",
+        "screen",
+        "rust",
+        "wire"
+      ],
+      "license": "original",
+      "notes": "Original. No suitable veterinary set found in the library or CC0 search. X-axis barrel is hollow and plunger local +X inserts and -X retracts from its fully inserted rest position. Blank screen normal is -Z. Nails and wire have bottom-centred origins.",
+      "parts": [
+        {
+          "pattern": "^(balling-gun|cow-magnet|magnet-box|xray-plate)$",
+          "count": 4,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^plunger$",
+          "count": 1
+        },
+        {
+          "pattern": "^screen$",
+          "count": 1
+        },
+        {
+          "pattern": "^nail_[0-5]$",
+          "count": 6,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^wire_[01]$",
+          "count": 2,
+          "pivot": "bottom"
+        }
+      ]
+    }
+  ]
+}
