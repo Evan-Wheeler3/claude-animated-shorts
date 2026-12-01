@@ -30,6 +30,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K8 | **Explaining an abstract mechanism loses people; show it through a character failing or acting.** | weak | lottery-couple vs safety-matches |
 | K9 | **Stories that escalate by cause and effect to an ironic payoff** ("and then... so...") are the shape of every breakout studied; ours mostly run "is it true? but... but...". | medium (outside only) | Study log 2026-11-28, 2026-12-01 |
 | K10 | **Outside hits use many sound effects over a music bed**; we use solo piano only. | medium (outside only; untested on us) | Study log 2026-12-01 |
+| K12 | **Brief what the camera sees, not just the object.** Elevator's shaft was briefed alone, so cutaways showed black void where the building should be. The asset brief now has a camera-coverage table: every shot's background must be covered by an asset or flagged as a gap. | strong (process) | elevator-jump stills; `ASSET-BRIEF-TEMPLATE.md` |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
 
 ## Open questions and experiments

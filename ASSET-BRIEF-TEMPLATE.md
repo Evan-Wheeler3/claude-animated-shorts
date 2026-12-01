@@ -42,6 +42,16 @@ One block per asset. Size is width (X) × height (Y) × depth (Z) in metres, +Y 
 "tile": {"axis": "x", "length": 8}
 ```
 
+## Camera coverage (Claude fills in from the shot list; Codex builds to it)
+One row per shot that uses these assets: where the camera stands, what it looks at, and **everything that is in frame
+behind and around the asset**. Anything in frame that no asset covers is a gap: add an asset or a backdrop for it.
+Lesson from elevator-jump (2026-12-01): the shaft was briefed on its own, so every cutaway showed black void where the
+building around the shaft should be.
+
+| Shot | Camera (position -> target, lens) | In frame behind / around | Covered by |
+|---|---|---|---|
+| ... | ... | ... | asset id, or "GAP: needs ..." |
+
 ## Common defects (all happened on Vasa; Codex checks for each before delivering)
 - Moving parts resting open, or pivoting on the wrong edge (they swing down like shelves).
 - Parts the wrong size for a person (2 m gunports on a 1.75 m sailor make a warship look small).
