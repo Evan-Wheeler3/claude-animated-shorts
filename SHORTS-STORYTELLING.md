@@ -59,6 +59,12 @@ word timings. Do not change the established narrator without permission.
   (numbers, the twist word, the punchline). End punch lines with "!".
 - **Read it aloud before approval:** the owner approves the recorded narration with the music bed, not text.
 
+## Clarity checklist (owner, 2026-12-01; LEARNINGS K19)
+- Two characters of the same kind: name the role every time ("the farmer", "the neighbor"), never a bare "he".
+- One idea per video. A second twist, however true, is a side-plot: cut it.
+- Comparisons only to things every viewer already knows; otherwise state the fact plainly over a picture of it.
+- Short sentences, few commas: the cloned voice keeps steadier intonation on them.
+
 ## Learning from uploads
 Record everything in `LEARNINGS.md` (conclusions + study log) and `videos/LEARNING-LOG.md` (numbers).
 After each release, record topic, hook, runtime, title, views after a consistent period, viewed-vs-swiped, average view duration, retention curve, completion, likes/comments/shares and any obvious distribution caveats. Compare similar videos; distinguish observations from hypotheses. Change one or two variables at a time. Don't rewrite production rules based on one upload.

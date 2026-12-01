@@ -14,7 +14,7 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF_TEXT = "Your neighbor Phil keeps breaking into your house to use your bathroom. And worst of all, he never flushes."
 GAP = 0.06          # seconds between lines
-BEAT = {"L10": 0.45}   # planned beat before the closing line
+BEAT = {"L08": 0.45}   # planned beat before the closing line
 
 
 def script_lines():
