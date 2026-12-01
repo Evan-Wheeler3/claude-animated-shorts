@@ -1,4 +1,4 @@
-# Why Farmers Spray Water Before A Freeze: script v2 (draft for owner review)
+# Why Farmers Spray Water Before A Freeze: script v2 (owner approved 2026-12-01)
 
 Voice B (+8 %), ~205 words (~55 s). Skit: an orange grower and his neighbour (invented); the science is real (STORY.md).
 Frame 0: dusk, frost on the grass, his breath steaming, he sprays a hose up into a young orange tree heavy with

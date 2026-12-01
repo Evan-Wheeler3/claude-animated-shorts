@@ -5,7 +5,7 @@ format: K13 story engine (LEARNINGS.md): strange action on frame 0 -> "You see,"
   escalation -> he's proved right and the mocker pays -> the mechanism LAST via an everyday comparison (a hand warmer).
   ~55-60 s, voice B from frame 0, read-along captions at mid-height, look v2 with warm colours, real CC0 sound effects.
 experiment: STORY SHAPE + OPENING (K3/K13/K14) vs penny-drop's debunk chain. Baseline stayed: penny 55.6 %, matches 60.5 %.
-script_status: draft
+script_status: approved   # owner 2026-12-01: "Approved" (script v2 + shot list v1)
 ---
 
 # Orange freeze: fact sheet (read 2026-12-01)
