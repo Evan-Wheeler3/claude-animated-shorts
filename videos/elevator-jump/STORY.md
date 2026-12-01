@@ -5,7 +5,7 @@ format: myth test, iterative "you'd think... But, <fact>"; ~45 s; look v2 + acti
 experiment: OPENING ONLY (see LEARNING-LOG Experiments). First ~1.5 s = one moving picture, NO hook text and NO voice
   (sound effect + piano only); voice starts after. Everything else held at penny-drop (voice B, piano, read-along
   captions, look v2, loop ending, ~45 s). Baseline: penny-drop 55.6 % stayed.
-script_status: draft
+script_status: approved   # owner 2026-12-01: "Approved" (v1)
 ---
 
 # Elevator jump: fact sheet (read 2026-12-01)

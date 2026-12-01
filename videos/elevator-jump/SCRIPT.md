@@ -1,4 +1,4 @@
-# Can You Survive A Falling Elevator By Jumping? script v1 (draft, for owner review)
+# Can You Survive A Falling Elevator By Jumping? script v1 (owner approved 2026-12-01)
 
 Voice B, ~145 words (~45 s at +8 %). Title: "Can You Survive A Falling Elevator By Jumping?"
 
