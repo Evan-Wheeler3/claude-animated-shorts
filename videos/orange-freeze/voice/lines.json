@@ -1,0 +1,132 @@
+[
+ {
+  "line": "L01",
+  "text": "He sprayed his orange trees with water the night before a freeze.",
+  "emph": [
+   6
+  ],
+  "start": 0.0,
+  "end": 3.163,
+  "take": "L01_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "You see, tonight it's dropping to twenty-five degrees. If his oranges sit below twenty-eight for four hours, they freeze solid. His whole year's crop, gone in one night.",
+  "emph": [
+   6,
+   19,
+   26
+  ],
+  "start": 3.219,
+  "end": 11.227,
+  "take": "L02_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "His neighbor leans on the fence and laughs. \"You're watering them? You're gonna make orange popsicles.\"",
+  "emph": [
+   9,
+   15
+  ],
+  "start": 11.282,
+  "end": 16.301,
+  "take": "L03_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "By midnight, his whole grove is glass. Every orange is locked inside a shell of ice.",
+  "emph": [
+   6
+  ],
+  "start": 16.356,
+  "end": 20.949,
+  "take": "L04_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Next door, the neighbor's oranges hang there dry in the freezing air. At three in the morning, he panics, and grabs a garden hose too.",
+  "emph": [
+   18
+  ],
+  "start": 21.005,
+  "end": 27.597,
+  "take": "L05_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "But when the sun comes up, he shuts it off to let his trees warm up.",
+  "emph": [
+   9
+  ],
+  "start": 27.653,
+  "end": 31.276,
+  "take": "L06_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "Big mistake. The wind dries his wet oranges, and drying steals heat. Now they're colder than if he'd never sprayed at all.",
+  "emph": [
+   1,
+   10,
+   14
+  ],
+  "start": 31.331,
+  "end": 37.924,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "Meanwhile, he keeps spraying until the ice melts on its own. By noon, he's peeling a perfect orange. The neighbor's splits open, full of ice.",
+  "emph": [
+   16,
+   24
+  ],
+  "start": 37.98,
+  "end": 45.431,
+  "take": "L08_t1.wav",
+  "heard_miss": 6
+ },
+ {
+  "line": "L09",
+  "text": "So how does ice keep an orange warm? Click one of those reusable hand warmers. The liquid turns solid, and it gets hot.",
+  "emph": [
+   7,
+   22
+  ],
+  "start": 45.487,
+  "end": 51.897,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "Freezing water does the same thing. As long as fresh water keeps freezing on the orange, it keeps giving off heat, and the orange stays right around thirty-two degrees. Four degrees too warm to freeze.",
+  "emph": [
+   4,
+   27
+  ],
+  "start": 51.953,
+  "end": 63.318,
+  "take": "L10_t1.wav",
+  "heard_miss": 8
+ },
+ {
+  "line": "L11",
+  "text": "Farmers really do this. The neighbor just started too late, and stopped too soon.",
+  "emph": [
+   9,
+   13
+  ],
+  "start": 63.577,
+  "end": 67.618,
+  "take": "L11_t2.wav",
+  "heard_miss": 0
+ }
+]
