@@ -11,7 +11,8 @@ Everything the Vasa short had to invent, ready for the next story (lessons: `vid
 | `remotion/src/AssetPreview.tsx` + `preview.sh` | 3 views per asset (three-quarter with a 1.75 m sailor, side, moving parts opened) + contact sheet | **Codex before delivering**, Claude at acceptance |
 | `probe-model.mjs` | Measures a hero model: walkable decks, masts/posts, half-width along the length, named parts | Claude before placing any camera or character |
 | `music_example.py` | Original subtle score + ducking + -14 LUFS limiter (Vasa), to re-section per story | Claude |
-| `run_mac.sh` | Final / proof render on the owner's Mac + mux + QA | Owner |
+| `run_mac.sh` | Final / proof render on the owner's Mac + mux + QA; a final render then registers with Hold Up Studio | Owner |
+| `holdup_register.sh` | Registers a story + final render with Hold Up Studio (`~/HoldUp/Holdup`). Skips harmlessly if the platform isn't running. Never requests approval or publishes | `run_mac.sh` (automatic) |
 
 ## Start a new story
 ```bash
