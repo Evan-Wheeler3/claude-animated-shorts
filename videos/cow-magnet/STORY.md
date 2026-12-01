@@ -5,7 +5,7 @@ format: K13 story engine (LEARNINGS.md), same cast as orange-freeze (the grower 
   ~55-65 s, voice B from frame 0, captions at mid-height, look v2 warm, real CC0 SFX, ANIMATION-PLAYBOOK section 10 rules.
 experiment: hold the orange-freeze recipe; second data point for K13 (and a recurring cast). Do not record or brief Codex
   until orange-freeze's first-day "stayed to watch" is in (owner plan 2026-12-01).
-script_status: draft
+script_status: approved   # owner 2026-12-01: "Approved" (script v6)
 ---
 
 # Cow magnet: fact sheet (read 2026-12-01)

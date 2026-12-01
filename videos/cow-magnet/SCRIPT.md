@@ -1,4 +1,4 @@
-# Why Farmers Feed Their Cows Magnets: script v6 (draft for owner review)
+# Why Farmers Feed Their Cows Magnets: script v6 (owner approved 2026-12-01)
 
 Voice B (+8 %), ~190 words (~55 s). Same skit pair as orange-freeze: the grower (straw hat) and the neighbour (blue cap).
 Frame 0: the grower slides a finger-sized magnet into a long tube and pops it into his cow's mouth; the cow blinks.
