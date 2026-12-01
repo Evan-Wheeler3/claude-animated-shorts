@@ -1,11 +1,11 @@
-# Why Farmers Spray Water Before A Freeze: script v1 (draft for owner review)
+# Why Farmers Spray Water Before A Freeze: script v2 (draft for owner review)
 
 Voice B (+8 %), ~205 words (~55 s). Skit: an orange grower and his neighbour (invented); the science is real (STORY.md).
 Frame 0: dusk, frost on the grass, his breath steaming, he sprays a hose up into a young orange tree heavy with
 bright oranges. Voice and the first caption start on frame 0. No loop: it ends on the punchline.
 
 L01 He sprayed his orange trees with water the night before a freeze.
-L02 You see, the radio says it will drop to twenty-five degrees tonight. Four hours below twenty-eight, and every orange on the tree is ruined.
+L02 You see, tonight it's dropping to twenty-five degrees. If his oranges sit below twenty-eight for four hours, they freeze solid. His whole year's crop, gone in one night.
 L03 His neighbor leans on the fence and laughs. "You're watering them? You're gonna make orange popsicles."
 L04 By midnight, his whole grove is glass. Every orange is locked inside a shell of ice.
 L05 Next door, the neighbor's oranges hang there dry in the freezing air. At three in the morning, he panics, and grabs a garden hose too.
@@ -21,7 +21,7 @@ L01 skit · L02 F2 · L03 skit · L04 F1 · L05 F4 · L06-L07 F3 · L08 F3 + ski
 
 ## Shot ideas (look v2, warm colours, ~2.5 s pictures, one subject each)
 1 FRAME 0: he sprays a hose into a glowing orange tree at dusk, breath steaming, frost on the grass ·
-2 old radio on a porch rail: "25°F TONIGHT" / a thermometer dropping · 3 one orange, "28°F × 4 HRS = RUINED" ·
+2 a big thermometer on the barn, needle sliding to 25°F, red line at 28°F · 3 one orange frosting over, a clock spinning 4 hours, "FROZEN SOLID" · 3b the whole grove, "1 YEAR OF CROP", a cash box ·
 4 the neighbour on the fence, laughing, pointing · 5 midnight: the grove glittering, an orange in an ice shell (hero shot) ·
 6 next door: dry oranges, frost creeping over them · 7 3 a.m.: the neighbour in a bathrobe with a garden hose ·
 8 sunrise: he twists the tap off, smug · 9 wind streaks, his oranges steaming, thermometer dropping further ·
