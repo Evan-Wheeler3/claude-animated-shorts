@@ -16,20 +16,20 @@
   "fade": 1.0
  },
  {
-  "t": 2.641,
+  "t": 2.367,
   "name": "frost-crackle",
   "db": -12,
   "pan": 0.3
  },
  {
-  "t": 4.056,
+  "t": 3.922,
   "name": "freezing-whoosh",
   "db": -11,
   "dur": 1.6,
   "fade": 0.5
  },
  {
-  "t": 6.965,
+  "t": 7.256,
   "name": "stopwatch-ticking",
   "db": -11,
   "dur": 1.4,
@@ -37,7 +37,7 @@
   "rate": 1.25
  },
  {
-  "t": 8.223,
+  "t": 8.57,
   "name": "ice-crack",
   "db": -6,
   "pan": 0.2,
@@ -45,18 +45,18 @@
   "fade": 0.4
  },
  {
-  "t": 10.121,
+  "t": 10.644,
   "name": "metal-box-close",
   "db": -5
  },
  {
-  "t": 14.085,
+  "t": 14.987,
   "name": "sparkle-wink",
   "db": -13,
   "pan": 0.3
  },
  {
-  "t": 15.658,
+  "t": 17.043,
   "name": "sprinkler-splash",
   "db": -13,
   "pan": -0.2,
@@ -64,13 +64,13 @@
   "fade": 0.8
  },
  {
-  "t": 17.029,
+  "t": 18.931,
   "name": "sparkle-burst",
   "db": -8,
   "pan": 0.2
  },
  {
-  "t": 19.242,
+  "t": 21.246,
   "name": "ice-crackle-pressure",
   "db": -10,
   "pan": 0.25,
@@ -78,7 +78,7 @@
   "fade": 0.4
  },
  {
-  "t": 22.371,
+  "t": 24.043,
   "name": "wind-cold",
   "db": -15,
   "pan": 0.3,
@@ -86,58 +86,13 @@
   "fade": 0.6
  },
  {
-  "t": 24.631,
-  "name": "teeth-chatter",
-  "db": -11,
-  "pan": -0.2,
-  "dur": 1.2,
-  "fade": 0.3
- },
- {
-  "t": 25.539,
-  "name": "water-trickle",
-  "db": -11,
-  "pan": -0.2,
-  "dur": 1.4,
-  "fade": 0.5
- },
- {
-  "t": 26.908,
+  "t": 26.857,
   "name": "rooster-crow",
   "db": -11,
   "pan": 0.4
  },
  {
-  "t": 27.468,
-  "name": "birds-morning",
-  "db": -17,
-  "dur": 2.2,
-  "fade": 0.8
- },
- {
-  "t": 28.039,
-  "name": "faucet-squeak",
-  "db": -8,
-  "dur": 0.8,
-  "fade": 0.2
- },
- {
-  "t": 31.104,
-  "name": "wind-gust",
-  "db": -8,
-  "dur": 2.4,
-  "fade": 0.8
- },
- {
-  "t": 34.446,
-  "name": "ice-crack",
-  "db": -7,
-  "pan": -0.2,
-  "dur": 1.2,
-  "fade": 0.4
- },
- {
-  "t": 39.937,
+  "t": 27.654,
   "name": "orange-peel-rip",
   "db": -7,
   "start": 0.2,
@@ -145,35 +100,45 @@
   "fade": 0.3
  },
  {
-  "t": 42.094,
-  "name": "fruit-squelch",
-  "db": -7
+  "t": 30.765,
+  "name": "ice-crack",
+  "db": -7,
+  "pan": -0.2,
+  "dur": 1.0,
+  "fade": 0.4
  },
  {
-  "t": 42.495999999999995,
+  "t": 31.172,
   "name": "ice-chunk-crunch",
   "db": -7
  },
  {
-  "t": 45.9,
-  "name": "metal-click-quick",
-  "db": -4
- },
- {
-  "t": 47.854,
+  "t": 33.209,
   "name": "frost-crackle",
   "db": -11,
   "dur": 1.6,
   "fade": 0.5
  },
  {
-  "t": 56.928,
+  "t": 35.283,
+  "name": "sparkle-burst",
+  "db": -12
+ },
+ {
+  "t": 36.654,
+  "name": "sprinkler-splash",
+  "db": -15,
+  "dur": 2.2,
+  "fade": 0.8
+ },
+ {
+  "t": 41.172,
   "name": "sparkle-wink",
   "db": -11,
   "pan": 0.3
  },
  {
-  "t": 63.185,
+  "t": 46.166999999999994,
   "name": "cash-register",
   "db": -10,
   "pan": 0.2

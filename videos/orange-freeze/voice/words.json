@@ -1,1400 +1,896 @@
 [
  {
-  "word": "He",
+  "word": "A",
   "line": "L01",
   "start": 0.0,
-  "end": 0.103
+  "end": 0.107
+ },
+ {
+  "word": "farmer",
+  "line": "L01",
+  "start": 0.107,
+  "end": 0.385
  },
  {
   "word": "sprayed",
   "line": "L01",
-  "start": 0.103,
-  "end": 0.419
+  "start": 0.385,
+  "end": 0.737
  },
  {
   "word": "his",
   "line": "L01",
-  "start": 0.419,
-  "end": 0.585
+  "start": 0.737,
+  "end": 0.885
  },
  {
   "word": "orange",
   "line": "L01",
-  "start": 0.585,
-  "end": 0.9
+  "start": 0.885,
+  "end": 1.144
  },
  {
   "word": "trees",
   "line": "L01",
-  "start": 0.9,
-  "end": 1.195
+  "start": 1.144,
+  "end": 1.367
  },
  {
   "word": "with",
   "line": "L01",
-  "start": 1.195,
-  "end": 1.418
+  "start": 1.367,
+  "end": 1.552
  },
  {
   "word": "water",
   "line": "L01",
-  "start": 1.418,
-  "end": 1.733
+  "start": 1.552,
+  "end": 1.83
  },
  {
   "word": "the",
   "line": "L01",
-  "start": 1.733,
-  "end": 1.881
+  "start": 1.83,
+  "end": 1.978
  },
  {
   "word": "night",
   "line": "L01",
-  "start": 1.881,
-  "end": 2.048
+  "start": 1.978,
+  "end": 2.107
  },
  {
   "word": "before",
   "line": "L01",
-  "start": 2.048,
-  "end": 2.4
+  "start": 2.107,
+  "end": 2.367
  },
  {
   "word": "a",
   "line": "L01",
-  "start": 2.4,
-  "end": 2.641
+  "start": 2.367,
+  "end": 2.607
  },
  {
   "word": "freeze.",
   "line": "L01",
-  "start": 2.641,
-  "end": 3.011
+  "start": 2.607,
+  "end": 2.941
  },
  {
-  "word": "You",
+  "word": "Tonight",
   "line": "L02",
-  "start": 3.289,
-  "end": 3.363
- },
- {
-  "word": "see,",
-  "line": "L02",
-  "start": 3.363,
-  "end": 3.603
- },
- {
-  "word": "tonight",
-  "line": "L02",
-  "start": 3.742,
-  "end": 3.797
+  "start": 2.941,
+  "end": 3.644
  },
  {
   "word": "it's",
   "line": "L02",
-  "start": 3.797,
-  "end": 4.056
+  "start": 3.644,
+  "end": 3.922
  },
  {
   "word": "dropping",
   "line": "L02",
-  "start": 4.056,
-  "end": 4.26
+  "start": 3.922,
+  "end": 4.181
  },
  {
   "word": "to",
   "line": "L02",
-  "start": 4.26,
-  "end": 4.427
+  "start": 4.181,
+  "end": 4.404
  },
  {
   "word": "twenty-five",
   "line": "L02",
-  "start": 4.427,
-  "end": 4.871
+  "start": 4.404,
+  "end": 4.904
  },
  {
   "word": "degrees.",
   "line": "L02",
-  "start": 4.871,
-  "end": 5.334
+  "start": 4.904,
+  "end": 5.459
  },
  {
   "word": "If",
   "line": "L02",
-  "start": 5.464,
-  "end": 5.538
+  "start": 5.459,
+  "end": 5.756
  },
  {
   "word": "his",
   "line": "L02",
-  "start": 5.538,
-  "end": 5.705
+  "start": 5.756,
+  "end": 5.941
  },
  {
   "word": "oranges",
   "line": "L02",
-  "start": 5.705,
-  "end": 6.019
+  "start": 5.941,
+  "end": 6.237
  },
  {
   "word": "sit",
   "line": "L02",
-  "start": 6.019,
-  "end": 6.26
+  "start": 6.237,
+  "end": 6.459
  },
  {
   "word": "below",
   "line": "L02",
-  "start": 6.26,
-  "end": 6.501
+  "start": 6.459,
+  "end": 6.737
  },
  {
   "word": "twenty-eight",
   "line": "L02",
-  "start": 6.501,
-  "end": 6.965
+  "start": 6.737,
+  "end": 7.256
  },
  {
   "word": "for",
   "line": "L02",
-  "start": 6.965,
-  "end": 7.149
+  "start": 7.256,
+  "end": 7.422
  },
  {
   "word": "four",
   "line": "L02",
-  "start": 7.149,
-  "end": 7.354
+  "start": 7.422,
+  "end": 7.626
  },
  {
   "word": "hours,",
   "line": "L02",
-  "start": 7.354,
-  "end": 7.669
+  "start": 7.626,
+  "end": 7.885
  },
  {
   "word": "they",
   "line": "L02",
-  "start": 7.779,
-  "end": 7.853
+  "start": 7.885,
+  "end": 8.126
  },
  {
   "word": "freeze",
   "line": "L02",
-  "start": 7.853,
-  "end": 8.223
+  "start": 8.126,
+  "end": 8.57
  },
  {
   "word": "solid.",
   "line": "L02",
-  "start": 8.223,
-  "end": 8.612
+  "start": 8.57,
+  "end": 9.033
  },
  {
   "word": "His",
   "line": "L02",
-  "start": 8.751,
-  "end": 8.899
+  "start": 9.033,
+  "end": 9.348
  },
  {
   "word": "whole",
   "line": "L02",
-  "start": 8.899,
-  "end": 9.084
+  "start": 9.348,
+  "end": 9.533
  },
  {
   "word": "year's",
   "line": "L02",
-  "start": 9.084,
-  "end": 9.529
+  "start": 9.533,
+  "end": 9.904
  },
  {
   "word": "crop,",
   "line": "L02",
-  "start": 9.529,
-  "end": 9.695
+  "start": 9.904,
+  "end": 10.089
  },
  {
   "word": "gone",
   "line": "L02",
-  "start": 9.695,
-  "end": 9.973
+  "start": 10.089,
+  "end": 10.441
  },
  {
   "word": "in",
   "line": "L02",
-  "start": 9.973,
-  "end": 10.121
+  "start": 10.441,
+  "end": 10.644
  },
  {
   "word": "one",
   "line": "L02",
-  "start": 10.121,
-  "end": 10.269
+  "start": 10.644,
+  "end": 10.793
  },
  {
   "word": "night.",
   "line": "L02",
-  "start": 10.269,
-  "end": 10.603
+  "start": 10.793,
+  "end": 11.144
  },
  {
   "word": "His",
   "line": "L03",
-  "start": 10.881,
-  "end": 11.067
+  "start": 11.144,
+  "end": 11.811
  },
  {
   "word": "neighbor",
   "line": "L03",
-  "start": 11.067,
-  "end": 11.307
+  "start": 11.811,
+  "end": 12.07
  },
  {
   "word": "leans",
   "line": "L03",
-  "start": 11.307,
-  "end": 11.604
+  "start": 12.07,
+  "end": 12.385
  },
  {
   "word": "on",
   "line": "L03",
-  "start": 11.604,
-  "end": 11.806
+  "start": 12.385,
+  "end": 12.589
  },
  {
   "word": "the",
   "line": "L03",
-  "start": 11.806,
-  "end": 11.919
+  "start": 12.589,
+  "end": 12.7
  },
  {
   "word": "fence",
   "line": "L03",
-  "start": 11.919,
-  "end": 12.158
+  "start": 12.7,
+  "end": 12.941
  },
  {
   "word": "and",
   "line": "L03",
-  "start": 12.158,
-  "end": 12.381
+  "start": 12.941,
+  "end": 13.181
  },
  {
   "word": "laughs.",
   "line": "L03",
-  "start": 12.381,
-  "end": 12.714
+  "start": 13.181,
+  "end": 13.515
  },
  {
   "word": "\"You're",
   "line": "L03",
-  "start": 12.853,
-  "end": 13.112
+  "start": 13.515,
+  "end": 14.089
  },
  {
   "word": "watering",
   "line": "L03",
-  "start": 13.112,
-  "end": 13.316
+  "start": 14.089,
+  "end": 14.348
  },
  {
   "word": "them?",
   "line": "L03",
-  "start": 13.316,
-  "end": 13.575
+  "start": 14.348,
+  "end": 14.626
  },
  {
   "word": "You're",
   "line": "L03",
-  "start": 13.714,
-  "end": 14.029
+  "start": 14.765,
+  "end": 14.913
  },
  {
   "word": "gonna",
   "line": "L03",
-  "start": 14.029,
-  "end": 14.085
+  "start": 14.913,
+  "end": 14.987
  },
  {
   "word": "make",
   "line": "L03",
-  "start": 14.085,
-  "end": 14.269
+  "start": 14.987,
+  "end": 15.283
  },
  {
   "word": "orange",
   "line": "L03",
-  "start": 14.269,
-  "end": 14.64
+  "start": 15.283,
+  "end": 15.728
  },
  {
   "word": "popsicles.\"",
   "line": "L03",
-  "start": 14.64,
-  "end": 15.215
+  "start": 15.728,
+  "end": 16.376
  },
  {
   "word": "By",
   "line": "L04",
-  "start": 15.492,
-  "end": 15.658
+  "start": 16.376,
+  "end": 17.043
  },
  {
   "word": "midnight,",
   "line": "L04",
-  "start": 15.658,
-  "end": 16.066
+  "start": 17.043,
+  "end": 17.431
  },
  {
-  "word": "his",
+  "word": "the",
   "line": "L04",
-  "start": 16.178,
-  "end": 16.269
+  "start": 17.431,
+  "end": 17.728
+ },
+ {
+  "word": "farmer's",
+  "line": "L04",
+  "start": 17.728,
+  "end": 18.154
  },
  {
   "word": "whole",
   "line": "L04",
-  "start": 16.269,
-  "end": 16.529
+  "start": 18.154,
+  "end": 18.357
  },
  {
   "word": "grove",
   "line": "L04",
-  "start": 16.529,
-  "end": 16.881
+  "start": 18.357,
+  "end": 18.783
  },
  {
   "word": "is",
   "line": "L04",
-  "start": 16.881,
-  "end": 17.029
+  "start": 18.783,
+  "end": 18.931
  },
  {
   "word": "glass.",
   "line": "L04",
-  "start": 17.029,
-  "end": 17.381
+  "start": 18.931,
+  "end": 19.357
  },
  {
   "word": "Every",
   "line": "L04",
-  "start": 17.519,
-  "end": 17.742
+  "start": 19.357,
+  "end": 19.894
  },
  {
   "word": "orange",
   "line": "L04",
-  "start": 17.742,
-  "end": 18.112
+  "start": 19.894,
+  "end": 20.283
  },
  {
   "word": "is",
   "line": "L04",
-  "start": 18.112,
-  "end": 18.297
+  "start": 20.283,
+  "end": 20.487
  },
  {
   "word": "locked",
   "line": "L04",
-  "start": 18.297,
-  "end": 18.519
+  "start": 20.487,
+  "end": 20.765
  },
  {
   "word": "inside",
   "line": "L04",
-  "start": 18.519,
-  "end": 18.945
+  "start": 20.765,
+  "end": 21.246
  },
  {
   "word": "a",
   "line": "L04",
-  "start": 18.945,
-  "end": 19.242
+  "start": 21.246,
+  "end": 21.506
  },
  {
   "word": "shell",
   "line": "L04",
-  "start": 19.242,
-  "end": 19.371
+  "start": 21.506,
+  "end": 21.598
  },
  {
   "word": "of",
   "line": "L04",
-  "start": 19.371,
-  "end": 19.594
+  "start": 21.598,
+  "end": 21.783
  },
  {
   "word": "ice.",
   "line": "L04",
-  "start": 19.594,
-  "end": 19.797
+  "start": 21.783,
+  "end": 22.098
  },
  {
   "word": "Next",
   "line": "L05",
-  "start": 19.797,
-  "end": 20.668
+  "start": 22.098,
+  "end": 22.913
  },
  {
   "word": "door,",
   "line": "L05",
-  "start": 20.668,
-  "end": 20.927
+  "start": 22.913,
+  "end": 23.117
  },
  {
   "word": "the",
   "line": "L05",
-  "start": 21.056,
-  "end": 21.131
+  "start": 23.117,
+  "end": 23.265
  },
  {
   "word": "neighbor's",
   "line": "L05",
-  "start": 21.131,
-  "end": 21.575
+  "start": 23.265,
+  "end": 23.654
  },
  {
-  "word": "oranges",
+  "word": "trees",
   "line": "L05",
-  "start": 21.575,
-  "end": 21.835
+  "start": 23.654,
+  "end": 23.839
  },
  {
-  "word": "hang",
+  "word": "just",
   "line": "L05",
-  "start": 21.835,
-  "end": 22.131
+  "start": 23.839,
+  "end": 24.043
  },
  {
-  "word": "there",
+  "word": "sit",
   "line": "L05",
-  "start": 22.131,
-  "end": 22.371
+  "start": 24.043,
+  "end": 24.246
  },
  {
-  "word": "dry",
+  "word": "there,",
   "line": "L05",
-  "start": 22.371,
-  "end": 22.649
+  "start": 24.246,
+  "end": 24.524
+ },
+ {
+  "word": "dry,",
+  "line": "L05",
+  "start": 24.524,
+  "end": 24.931
  },
  {
   "word": "in",
   "line": "L05",
-  "start": 22.649,
-  "end": 22.816
+  "start": 24.931,
+  "end": 25.172
  },
  {
   "word": "the",
   "line": "L05",
-  "start": 22.816,
-  "end": 22.927
+  "start": 25.172,
+  "end": 25.283
  },
  {
   "word": "freezing",
   "line": "L05",
-  "start": 22.927,
-  "end": 23.224
+  "start": 25.283,
+  "end": 25.635
  },
  {
   "word": "air.",
   "line": "L05",
-  "start": 23.224,
-  "end": 23.52
+  "start": 25.635,
+  "end": 26.024
  },
  {
-  "word": "At",
-  "line": "L05",
-  "start": 23.631,
-  "end": 23.78
- },
- {
-  "word": "three",
-  "line": "L05",
-  "start": 23.78,
-  "end": 23.964
- },
- {
-  "word": "in",
-  "line": "L05",
-  "start": 23.964,
-  "end": 24.075
+  "word": "In",
+  "line": "L06",
+  "start": 26.024,
+  "end": 26.746
  },
  {
   "word": "the",
-  "line": "L05",
-  "start": 24.075,
-  "end": 24.205
+  "line": "L06",
+  "start": 26.746,
+  "end": 26.857
  },
  {
   "word": "morning,",
-  "line": "L05",
-  "start": 24.205,
-  "end": 24.409
- },
- {
-  "word": "he",
-  "line": "L05",
-  "start": 24.519,
-  "end": 24.631
- },
- {
-  "word": "panics,",
-  "line": "L05",
-  "start": 24.631,
-  "end": 24.964
- },
- {
-  "word": "and",
-  "line": "L05",
-  "start": 24.964,
-  "end": 25.149
- },
- {
-  "word": "grabs",
-  "line": "L05",
-  "start": 25.149,
-  "end": 25.353
- },
- {
-  "word": "a",
-  "line": "L05",
-  "start": 25.353,
-  "end": 25.539
- },
- {
-  "word": "garden",
-  "line": "L05",
-  "start": 25.539,
-  "end": 25.76
- },
- {
-  "word": "hose",
-  "line": "L05",
-  "start": 25.76,
-  "end": 26.002
- },
- {
-  "word": "too.",
-  "line": "L05",
-  "start": 26.002,
-  "end": 26.408
- },
- {
-  "word": "But",
   "line": "L06",
-  "start": 26.687,
-  "end": 26.761
- },
- {
-  "word": "when",
-  "line": "L06",
-  "start": 26.761,
-  "end": 26.908
+  "start": 26.857,
+  "end": 27.135
  },
  {
   "word": "the",
   "line": "L06",
-  "start": 26.908,
-  "end": 27.168
+  "start": 27.135,
+  "end": 27.413
  },
  {
-  "word": "sun",
+  "word": "farmer",
   "line": "L06",
-  "start": 27.168,
-  "end": 27.371
+  "start": 27.413,
+  "end": 27.654
  },
  {
-  "word": "comes",
+  "word": "peels",
   "line": "L06",
-  "start": 27.371,
-  "end": 27.687
+  "start": 27.654,
+  "end": 27.969
  },
  {
-  "word": "up,",
+  "word": "a",
   "line": "L06",
-  "start": 27.687,
-  "end": 27.872
+  "start": 27.969,
+  "end": 28.135
  },
  {
-  "word": "he",
+  "word": "perfect,",
   "line": "L06",
-  "start": 27.983,
-  "end": 28.039
+  "start": 28.135,
+  "end": 28.45
  },
  {
-  "word": "shuts",
+  "word": "juicy",
   "line": "L06",
-  "start": 28.039,
-  "end": 28.335
+  "start": 28.45,
+  "end": 28.82
  },
  {
-  "word": "it",
+  "word": "orange.",
   "line": "L06",
-  "start": 28.335,
-  "end": 28.482
- },
- {
-  "word": "off",
-  "line": "L06",
-  "start": 28.482,
-  "end": 28.631
- },
- {
-  "word": "to",
-  "line": "L06",
-  "start": 28.631,
-  "end": 28.798
- },
- {
-  "word": "let",
-  "line": "L06",
-  "start": 28.798,
-  "end": 28.909
- },
- {
-  "word": "his",
-  "line": "L06",
-  "start": 28.909,
-  "end": 29.076
- },
- {
-  "word": "trees",
-  "line": "L06",
-  "start": 29.076,
-  "end": 29.428
- },
- {
-  "word": "warm",
-  "line": "L06",
-  "start": 29.428,
-  "end": 29.724
- },
- {
-  "word": "up.",
-  "line": "L06",
-  "start": 29.724,
-  "end": 30.038
- },
- {
-  "word": "Big",
-  "line": "L07",
-  "start": 30.317,
-  "end": 30.446
- },
- {
-  "word": "mistake.",
-  "line": "L07",
-  "start": 30.446,
-  "end": 30.835
+  "start": 28.82,
+  "end": 29.283
  },
  {
   "word": "The",
-  "line": "L07",
-  "start": 30.974,
-  "end": 31.104
+  "line": "L06",
+  "start": 29.283,
+  "end": 29.783
  },
  {
-  "word": "wind",
-  "line": "L07",
-  "start": 31.104,
-  "end": 31.289
+  "word": "neighbor's",
+  "line": "L06",
+  "start": 29.783,
+  "end": 30.209
  },
  {
-  "word": "dries",
-  "line": "L07",
-  "start": 31.289,
-  "end": 31.659
+  "word": "oranges",
+  "line": "L06",
+  "start": 30.209,
+  "end": 30.524
  },
  {
-  "word": "his",
-  "line": "L07",
-  "start": 31.659,
-  "end": 31.807
+  "word": "are",
+  "line": "L06",
+  "start": 30.524,
+  "end": 30.765
  },
  {
-  "word": "wet",
-  "line": "L07",
-  "start": 31.807,
-  "end": 32.048
+  "word": "frozen",
+  "line": "L06",
+  "start": 30.765,
+  "end": 31.172
  },
  {
-  "word": "oranges,",
-  "line": "L07",
-  "start": 32.048,
-  "end": 32.419
+  "word": "solid.",
+  "line": "L06",
+  "start": 31.172,
+  "end": 31.876
  },
  {
-  "word": "and",
+  "word": "Here's",
   "line": "L07",
-  "start": 32.419,
-  "end": 32.696
+  "start": 31.876,
+  "end": 32.431
  },
  {
-  "word": "drying",
+  "word": "the",
   "line": "L07",
-  "start": 32.696,
-  "end": 33.03
+  "start": 32.431,
+  "end": 32.543
  },
  {
-  "word": "steals",
+  "word": "trick.",
   "line": "L07",
-  "start": 33.03,
-  "end": 33.419
+  "start": 32.543,
+  "end": 32.783
+ },
+ {
+  "word": "When",
+  "line": "L07",
+  "start": 32.783,
+  "end": 33.209
+ },
+ {
+  "word": "water",
+  "line": "L07",
+  "start": 33.209,
+  "end": 33.469
+ },
+ {
+  "word": "freezes",
+  "line": "L07",
+  "start": 33.469,
+  "end": 33.765
+ },
+ {
+  "word": "into",
+  "line": "L07",
+  "start": 33.765,
+  "end": 33.987
+ },
+ {
+  "word": "ice,",
+  "line": "L07",
+  "start": 33.987,
+  "end": 34.302
+ },
+ {
+  "word": "it",
+  "line": "L07",
+  "start": 34.302,
+  "end": 34.635
+ },
+ {
+  "word": "actually",
+  "line": "L07",
+  "start": 34.635,
+  "end": 34.913
+ },
+ {
+  "word": "gives",
+  "line": "L07",
+  "start": 34.913,
+  "end": 35.117
+ },
+ {
+  "word": "off",
+  "line": "L07",
+  "start": 35.117,
+  "end": 35.283
  },
  {
   "word": "heat.",
   "line": "L07",
-  "start": 33.419,
-  "end": 33.807
+  "start": 35.283,
+  "end": 35.58
  },
  {
-  "word": "Now",
-  "line": "L07",
-  "start": 33.946,
-  "end": 34.187
- },
- {
-  "word": "they're",
-  "line": "L07",
-  "start": 34.187,
-  "end": 34.446
- },
- {
-  "word": "colder",
-  "line": "L07",
-  "start": 34.446,
-  "end": 34.706
- },
- {
-  "word": "than",
-  "line": "L07",
-  "start": 34.706,
-  "end": 34.891
- },
- {
-  "word": "if",
-  "line": "L07",
-  "start": 34.891,
-  "end": 34.983
- },
- {
-  "word": "he'd",
-  "line": "L07",
-  "start": 34.983,
-  "end": 35.187
- },
- {
-  "word": "never",
-  "line": "L07",
-  "start": 35.187,
-  "end": 35.354
- },
- {
-  "word": "sprayed",
-  "line": "L07",
-  "start": 35.354,
-  "end": 35.669
- },
- {
-  "word": "at",
-  "line": "L07",
-  "start": 35.669,
-  "end": 35.817
- },
- {
-  "word": "all.",
-  "line": "L07",
-  "start": 35.817,
-  "end": 36.113
- },
- {
-  "word": "Meanwhile,",
+  "word": "As",
   "line": "L08",
-  "start": 36.391,
-  "end": 36.669
+  "start": 35.58,
+  "end": 36.117
  },
  {
-  "word": "he",
+  "word": "long",
   "line": "L08",
-  "start": 36.807,
-  "end": 36.9
+  "start": 36.117,
+  "end": 36.339
  },
  {
-  "word": "keeps",
+  "word": "as",
   "line": "L08",
-  "start": 36.9,
-  "end": 37.085
- },
- {
-  "word": "spraying",
-  "line": "L08",
-  "start": 37.085,
-  "end": 37.493
- },
- {
-  "word": "until",
-  "line": "L08",
-  "start": 37.493,
-  "end": 37.733
+  "start": 36.339,
+  "end": 36.524
  },
  {
   "word": "the",
   "line": "L08",
-  "start": 37.733,
-  "end": 37.9
+  "start": 36.524,
+  "end": 36.654
  },
  {
-  "word": "ice",
+  "word": "sprinklers",
   "line": "L08",
-  "start": 37.9,
-  "end": 38.104
+  "start": 36.654,
+  "end": 37.061
  },
  {
-  "word": "melts",
+  "word": "keep",
   "line": "L08",
-  "start": 38.104,
-  "end": 38.363
+  "start": 37.061,
+  "end": 37.302
+ },
+ {
+  "word": "running,",
+  "line": "L08",
+  "start": 37.302,
+  "end": 37.672
+ },
+ {
+  "word": "fresh",
+  "line": "L08",
+  "start": 37.672,
+  "end": 38.135
+ },
+ {
+  "word": "water",
+  "line": "L08",
+  "start": 38.135,
+  "end": 38.413
+ },
+ {
+  "word": "keeps",
+  "line": "L08",
+  "start": 38.413,
+  "end": 38.691
+ },
+ {
+  "word": "freezing",
+  "line": "L08",
+  "start": 38.691,
+  "end": 39.08
  },
  {
   "word": "on",
   "line": "L08",
-  "start": 38.363,
-  "end": 38.567
+  "start": 39.08,
+  "end": 39.283
  },
  {
-  "word": "its",
+  "word": "every",
   "line": "L08",
-  "start": 38.567,
-  "end": 38.696
- },
- {
-  "word": "own.",
-  "line": "L08",
-  "start": 38.696,
-  "end": 38.956
- },
- {
-  "word": "By",
-  "line": "L08",
-  "start": 39.094,
-  "end": 39.335
- },
- {
-  "word": "noon,",
-  "line": "L08",
-  "start": 39.335,
-  "end": 39.557
- },
- {
-  "word": "he's",
-  "line": "L08",
-  "start": 39.696,
-  "end": 39.937
- },
- {
-  "word": "peeling",
-  "line": "L08",
-  "start": 39.937,
-  "end": 40.178
- },
- {
-  "word": "a",
-  "line": "L08",
-  "start": 40.178,
-  "end": 40.4
- },
- {
-  "word": "perfect",
-  "line": "L08",
-  "start": 40.4,
-  "end": 40.659
+  "start": 39.283,
+  "end": 39.469
  },
  {
   "word": "orange.",
   "line": "L08",
-  "start": 40.659,
-  "end": 41.104
+  "start": 39.469,
+  "end": 39.894
  },
  {
-  "word": "The",
+  "word": "That",
   "line": "L08",
-  "start": 41.243,
-  "end": 41.446
+  "start": 39.894,
+  "end": 40.246
  },
  {
-  "word": "neighbor's",
+  "word": "heat",
   "line": "L08",
-  "start": 41.446,
-  "end": 41.854
+  "start": 40.246,
+  "end": 40.413
  },
  {
-  "word": "orange",
+  "word": "holds",
   "line": "L08",
-  "start": 41.854,
-  "end": 42.094
- },
- {
-  "word": "splits",
-  "line": "L08",
-  "start": 42.094,
-  "end": 42.446
- },
- {
-  "word": "open,",
-  "line": "L08",
-  "start": 42.446,
-  "end": 42.798
- },
- {
-  "word": "full",
-  "line": "L08",
-  "start": 42.798,
-  "end": 43.039
- },
- {
-  "word": "of",
-  "line": "L08",
-  "start": 43.039,
-  "end": 43.206
- },
- {
-  "word": "ice.",
-  "line": "L08",
-  "start": 43.206,
-  "end": 43.483
- },
- {
-  "word": "So",
-  "line": "L09",
-  "start": 43.483,
-  "end": 44.169
- },
- {
-  "word": "how",
-  "line": "L09",
-  "start": 44.169,
-  "end": 44.354
- },
- {
-  "word": "does",
-  "line": "L09",
-  "start": 44.354,
-  "end": 44.576
- },
- {
-  "word": "ice",
-  "line": "L09",
-  "start": 44.576,
-  "end": 44.724
- },
- {
-  "word": "keep",
-  "line": "L09",
-  "start": 44.724,
-  "end": 44.965
- },
- {
-  "word": "an",
-  "line": "L09",
-  "start": 44.965,
-  "end": 45.094
- },
- {
-  "word": "orange",
-  "line": "L09",
-  "start": 45.094,
-  "end": 45.372
- },
- {
-  "word": "warm?",
-  "line": "L09",
-  "start": 45.372,
-  "end": 45.761
- },
- {
-  "word": "Click",
-  "line": "L09",
-  "start": 45.9,
-  "end": 46.011
- },
- {
-  "word": "one",
-  "line": "L09",
-  "start": 46.011,
-  "end": 46.178
- },
- {
-  "word": "of",
-  "line": "L09",
-  "start": 46.178,
-  "end": 46.289
- },
- {
-  "word": "those",
-  "line": "L09",
-  "start": 46.289,
-  "end": 46.437
- },
- {
-  "word": "reusable",
-  "line": "L09",
-  "start": 46.437,
-  "end": 46.9
- },
- {
-  "word": "hand",
-  "line": "L09",
-  "start": 46.9,
-  "end": 47.233
- },
- {
-  "word": "warmers.",
-  "line": "L09",
-  "start": 47.233,
-  "end": 47.659
- },
- {
-  "word": "The",
-  "line": "L09",
-  "start": 47.798,
-  "end": 47.854
- },
- {
-  "word": "liquid",
-  "line": "L09",
-  "start": 47.854,
-  "end": 48.169
- },
- {
-  "word": "turns",
-  "line": "L09",
-  "start": 48.169,
-  "end": 48.483
- },
- {
-  "word": "solid,",
-  "line": "L09",
-  "start": 48.483,
-  "end": 48.909
- },
- {
-  "word": "and",
-  "line": "L09",
-  "start": 49.048,
-  "end": 49.178
- },
- {
-  "word": "it",
-  "line": "L09",
-  "start": 49.178,
-  "end": 49.289
- },
- {
-  "word": "gets",
-  "line": "L09",
-  "start": 49.289,
-  "end": 49.456
- },
- {
-  "word": "hot.",
-  "line": "L09",
-  "start": 49.456,
-  "end": 49.844
- },
- {
-  "word": "Freezing",
-  "line": "L10",
-  "start": 50.122,
-  "end": 50.437
- },
- {
-  "word": "water",
-  "line": "L10",
-  "start": 50.437,
-  "end": 50.733
- },
- {
-  "word": "does",
-  "line": "L10",
-  "start": 50.733,
-  "end": 50.956
+  "start": 40.413,
+  "end": 40.635
  },
  {
   "word": "the",
-  "line": "L10",
-  "start": 50.956,
-  "end": 51.122
+  "line": "L08",
+  "start": 40.635,
+  "end": 40.802
  },
  {
-  "word": "same",
-  "line": "L10",
-  "start": 51.122,
-  "end": 51.363
+  "word": "fruit",
+  "line": "L08",
+  "start": 40.802,
+  "end": 40.987
  },
  {
-  "word": "thing.",
-  "line": "L10",
-  "start": 51.363,
-  "end": 51.844
- },
- {
-  "word": "As",
-  "line": "L10",
-  "start": 51.983,
-  "end": 52.076
- },
- {
-  "word": "long",
-  "line": "L10",
-  "start": 52.076,
-  "end": 52.224
- },
- {
-  "word": "as",
-  "line": "L10",
-  "start": 52.224,
-  "end": 52.465
- },
- {
-  "word": "fresh",
-  "line": "L10",
-  "start": 52.465,
-  "end": 52.613
- },
- {
-  "word": "water",
-  "line": "L10",
-  "start": 52.613,
-  "end": 52.909
- },
- {
-  "word": "keeps",
-  "line": "L10",
-  "start": 52.909,
-  "end": 53.187
- },
- {
-  "word": "freezing",
-  "line": "L10",
-  "start": 53.187,
-  "end": 53.576
- },
- {
-  "word": "on",
-  "line": "L10",
-  "start": 53.576,
-  "end": 53.761
- },
- {
-  "word": "the",
-  "line": "L10",
-  "start": 53.761,
-  "end": 53.891
- },
- {
-  "word": "orange,",
-  "line": "L10",
-  "start": 53.891,
-  "end": 54.206
- },
- {
-  "word": "it",
-  "line": "L10",
-  "start": 54.344,
-  "end": 54.456
- },
- {
-  "word": "keeps",
-  "line": "L10",
-  "start": 54.456,
-  "end": 54.696
- },
- {
-  "word": "giving",
-  "line": "L10",
-  "start": 54.696,
-  "end": 54.919
- },
- {
-  "word": "off",
-  "line": "L10",
-  "start": 54.919,
-  "end": 55.122
- },
- {
-  "word": "heat,",
-  "line": "L10",
-  "start": 55.122,
-  "end": 55.419
- },
- {
-  "word": "and",
-  "line": "L10",
-  "start": 55.557,
-  "end": 55.65
- },
- {
-  "word": "the",
-  "line": "L10",
-  "start": 55.65,
-  "end": 55.798
- },
- {
-  "word": "orange",
-  "line": "L10",
-  "start": 55.798,
-  "end": 56.039
- },
- {
-  "word": "stays",
-  "line": "L10",
-  "start": 56.039,
-  "end": 56.354
- },
- {
-  "word": "right",
-  "line": "L10",
-  "start": 56.354,
-  "end": 56.557
- },
- {
-  "word": "around",
-  "line": "L10",
-  "start": 56.557,
-  "end": 56.928
+  "word": "at",
+  "line": "L08",
+  "start": 40.987,
+  "end": 41.172
  },
  {
   "word": "thirty-two",
-  "line": "L10",
-  "start": 56.928,
-  "end": 57.354
+  "line": "L08",
+  "start": 41.172,
+  "end": 41.506
  },
  {
   "word": "degrees.",
-  "line": "L10",
-  "start": 57.354,
-  "end": 57.835
+  "line": "L08",
+  "start": 41.506,
+  "end": 41.894
  },
  {
-  "word": "Four",
-  "line": "L10",
-  "start": 57.974,
-  "end": 58.159
- },
- {
-  "word": "degrees",
-  "line": "L10",
-  "start": 58.159,
-  "end": 58.456
- },
- {
-  "word": "too",
-  "line": "L10",
-  "start": 58.456,
-  "end": 58.715
+  "word": "Just",
+  "line": "L08",
+  "start": 41.894,
+  "end": 42.283
  },
  {
   "word": "warm",
-  "line": "L10",
-  "start": 58.715,
-  "end": 58.956
+  "line": "L08",
+  "start": 42.283,
+  "end": 42.524
+ },
+ {
+  "word": "enough",
+  "line": "L08",
+  "start": 42.524,
+  "end": 42.709
  },
  {
   "word": "to",
-  "line": "L10",
-  "start": 58.956,
-  "end": 59.141
+  "line": "L08",
+  "start": 42.709,
+  "end": 42.876
  },
  {
-  "word": "freeze.",
-  "line": "L10",
-  "start": 59.141,
-  "end": 59.493
+  "word": "survive.",
+  "line": "L08",
+  "start": 42.876,
+  "end": 43.339
  },
  {
   "word": "Farmers",
-  "line": "L11",
-  "start": 59.909,
-  "end": 60.169
+  "line": "L09",
+  "start": 43.756,
+  "end": 44.33
  },
  {
   "word": "really",
-  "line": "L11",
-  "start": 60.169,
-  "end": 60.483
+  "line": "L09",
+  "start": 44.33,
+  "end": 44.737
  },
  {
   "word": "do",
-  "line": "L11",
-  "start": 60.483,
-  "end": 60.687
+  "line": "L09",
+  "start": 44.737,
+  "end": 44.959
  },
  {
   "word": "this.",
-  "line": "L11",
-  "start": 60.687,
-  "end": 60.965
+  "line": "L09",
+  "start": 44.959,
+  "end": 45.256
  },
  {
-  "word": "The",
-  "line": "L11",
-  "start": 61.104,
-  "end": 61.215
+  "word": "And",
+  "line": "L09",
+  "start": 45.256,
+  "end": 45.552
  },
  {
-  "word": "neighbor",
-  "line": "L11",
-  "start": 61.215,
-  "end": 61.419
+  "word": "the",
+  "line": "L09",
+  "start": 45.552,
+  "end": 45.644
  },
  {
-  "word": "just",
-  "line": "L11",
-  "start": 61.419,
-  "end": 61.659
+  "word": "neighbor?",
+  "line": "L09",
+  "start": 45.644,
+  "end": 45.978
  },
  {
-  "word": "started",
-  "line": "L11",
-  "start": 61.659,
-  "end": 61.881
- },
- {
-  "word": "too",
-  "line": "L11",
-  "start": 61.881,
-  "end": 62.085
- },
- {
-  "word": "late,",
-  "line": "L11",
-  "start": 62.085,
-  "end": 62.344
- },
- {
-  "word": "and",
-  "line": "L11",
-  "start": 62.344,
-  "end": 62.585
- },
- {
-  "word": "stopped",
-  "line": "L11",
-  "start": 62.585,
-  "end": 62.844
- },
- {
-  "word": "too",
-  "line": "L11",
-  "start": 62.844,
-  "end": 63.085
- },
- {
-  "word": "soon.",
-  "line": "L11",
-  "start": 63.085,
-  "end": 63.419
+  "word": "Popsicles.",
+  "line": "L09",
+  "start": 46.117,
+  "end": 46.506
  }
 ]
