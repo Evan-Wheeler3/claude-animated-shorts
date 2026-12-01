@@ -40,6 +40,7 @@ One row per upload. Add a row after every release and re-pull at 48 h and 7 d. R
 | 23 Nov | How a Guardrail Saves Lives! | ? | 42 s | no CC | ? | 1,103 | (pending) | | 47% | 70% | | | 33 / 1 / 0 / 1 | |
 | 24 Nov | "November 23, 2026" = **Vasa** | "Sweden's largest warship only sailed for twenty minutes!" | 58 s | none | am_puck (Kokoro) | (pending) | (pending) | | (pending) | (pending) | (pending) | (pending) | — | Public counter 193 views at about 1.5 days. Analytics has no data yet. Re-pull 27 Nov |
 | 26 Nov | How Matches Were Invented! (safety-matches) | "The oldest way to make fire is to rub two sticks together." | 57 s | **read-along (yellow active word)** | voice B (Qwen3 clone) | 1.2K at 8 h (flat after ~4 h) | (pending) | **60.5%** | (pending) | **~139%** (AVD 1:19 on 57 s; Studio: "0:41 more than usual") | (pending) | (pending) | (pending) | First Short in look v2 + Fix-Fail Chain + captions. Best hold by far (loops/rewatches); views still one test batch. 98.3% Shorts feed. Retention curve pending (2 days) |
+| 1 Dec | Can A Penny Off The Empire State Building Kill You? (penny-drop) | "A man tosses a penny off the Empire State Building and makes a wish." + on-screen "COULD THIS PENNY KILL SOMEONE?" from frame 0 | 47 s | read-along | voice B (Qwen3 clone, +8 % speed) | (pending) | (pending) | **55.6%** | (pending) | **~118%** (AVD 0:55 on 46.8 s; Studio: "0:15 more than usual") | (pending) | (pending) | (pending) | First upload with the full new opening: frame-0 penny close-up already moving, big hook question from frame 0, voice on frame 0, loops to the start. Codex 3D assets. Screenshot at ~4 h |
 
 Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. Views: median **1,248**. Totals:
 3 shares and 26 subscribers gained on about 23k views.
@@ -87,6 +88,13 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     Every Short so far stalls at ~1–1.4K with 44–61 % stayed; none has reached the ~65–70 % that outside guides name
     as the first gate. The "hook as big on-screen text on frame 1" experiment (row 1 of Experiments) has never actually
     been run: jeans' frame 1 showed a woodcutter, not jeans, and no question.
+
+13. **penny-drop (~4 h): the big on-screen hook did not change the swipe rate.** 55.6 % stayed to watch (jeans 55 %,
+    safety-matches 60.5 %, lottery 43.8 %), AVD 0:55 on a 46.8 s Short (≈ 118 %, "0:15 more than usual"). This was the
+    first upload with the whole frame-1 recipe: hero object moving on frame 0, a big question ("COULD THIS PENNY KILL
+    SOMEONE?") from frame 0, voice from frame 0, loop ending. Stayed is now 44–61 % across five very different openings
+    (calm statement, character action, question + big text), while the bodies hold 90–139 %. So the openings we have
+    tried don't move the swipe much; whatever decides it is either something every upload shares, or the topic itself.
 
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
