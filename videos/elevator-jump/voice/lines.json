@@ -1,0 +1,102 @@
+[
+ {
+  "line": "L01",
+  "text": "The elevator cable just snapped, ten floors up. Quick, you know the trick! Jump right before it hits the bottom!",
+  "emph": [
+   13
+  ],
+  "start": 1.5,
+  "end": 6.773,
+  "take": "L01_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "But, you're falling just as fast as the elevator. So your feet can barely push off the floor.",
+  "emph": [
+   13
+  ],
+  "start": 6.792,
+  "end": 11.262,
+  "take": "L02_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "And even if you could, the elevator hits at about fifty-four miles an hour. Your best jump only takes off about seven. So you still land at forty-seven.",
+  "emph": [
+   10,
+   27
+  ],
+  "start": 11.301,
+  "end": 18.273,
+  "take": "L03_t2.wav",
+  "heard_miss": 20
+ },
+ {
+  "line": "L04",
+  "text": "Okay, so you lie flat on the floor instead. That spreads the hit over your whole body... but at fifty-four miles an hour, it's still a really bad day.",
+  "emph": [
+   27
+  ],
+  "start": 18.273,
+  "end": 25.882,
+  "take": "L04_t1.wav",
+  "heard_miss": 12
+ },
+ {
+  "line": "L05",
+  "text": "But wait. Would the elevator even fall?",
+  "emph": [
+   6
+  ],
+  "start": 25.938,
+  "end": 28.042,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "It hangs from four to eight steel cables, and any one of them could hold the whole car by itself.",
+  "emph": [
+   10
+  ],
+  "start": 28.042,
+  "end": 32.873,
+  "take": "L06_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "And if every cable snaps, a little wheel up top spins too fast, and brakes clamp onto the rails.",
+  "emph": [
+   15
+  ],
+  "start": 32.929,
+  "end": 37.91,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "Elevators have had brakes like that since eighteen-fifty-four, when Elisha Otis rode one up high and had the rope cut on purpose.",
+  "emph": [
+   7
+  ],
+  "start": 37.949,
+  "end": 43.769,
+  "take": "L08_t2.wav",
+  "heard_miss": 18
+ },
+ {
+  "line": "L09",
+  "text": "So don't jump. Just... finish your coffee.",
+  "emph": [
+   6
+  ],
+  "start": 43.769,
+  "end": 46.252,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ }
+]
