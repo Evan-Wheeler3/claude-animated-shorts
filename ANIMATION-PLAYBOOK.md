@@ -231,6 +231,9 @@ Every item below was an owner correction or a defect found on stills. Treat them
 **Audio**
 - Real CC0 sound effects on every beat (`tools/sfx/freesound.py`, `tools/sfx/place.py`), ducked under the voice.
 - Re-read lines for TTS ambiguity: "The neighbor's splits open" was heard as "the neighbor splits open"; say the noun.
+- **Check intonation by pitch, not by ear alone:** record 4 takes per line, then measure each take's pitch at the end versus
+  its body. Statements must fall; a rising end makes a punchline sound like a question (orange-freeze v3: "Popsicles?"
+  166 -> 246 Hz rejected, a falling take used). Questions in the script are the only lines allowed to rise.
 
 ## 9. Pre-show checklist (per shot)
 
