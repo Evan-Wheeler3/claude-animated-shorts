@@ -39,3 +39,9 @@ else
   echo "(frame QA skipped: pip3 install numpy pillow to enable it)"
 fi
 echo "done: $STORY/previews/final/$NAME.mp4"
+
+# Final renders only: hand the story + render to Hold Up Studio (never fails the render; never publishes).
+if [ $W = 1440 ]; then
+  step "5/5 register with Hold Up Studio"
+  bash ../../templates/holdup/holdup_register.sh "$STORY" "previews/final/$NAME.mp4"
+fi

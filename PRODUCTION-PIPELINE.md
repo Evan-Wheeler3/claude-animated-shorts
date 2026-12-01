@@ -27,6 +27,11 @@ Four owner **GATES**. Each is a stop: nothing after it starts until the owner sa
 ### 0. Preflight (Claude, before any work)
 - The environment can fetch a source page (e.g. the museum or Wikipedia). If not, ask for network access first.
 - The story's Remotion project is copied from `templates/holdup/` (look kit, cards, effects, music, voice tools).
+- **Hold Up Studio** (the owner's platform, MCP server `holdup`): call `start_production` and follow the rules,
+  experiments and findings it returns (if they conflict with this file, flag it to the owner; don't pick silently).
+  Then `register_video` with `story_dir: videos/<story-id>` (re-run it after the script changes).
+  The platform runs on the owner's Mac, so these tools exist only in Claude Code there. In a cloud session they
+  are absent: say so once in the handoff and carry on; nothing in the pipeline depends on them.
 
 ### 1. Plan + research (Claude + owner)
 Pitch, then sourced research. Propose the **boldest hook that can be defended**. Flag any risky claim once, plainly;
@@ -67,8 +72,18 @@ The owner watches the proof (`run_mac.sh --proof` on the Mac).
 Character acting, effects polish, music + mix, `run_mac.sh` final render on the Mac, `short_qa.py`.
 Never upload anywhere without the owner's explicit go-ahead.
 
+**Publishing (Hold Up Studio).** The final `run_mac.sh` render registers itself with the platform
+(`templates/holdup/holdup_register.sh`; it skips with a notice if the platform isn't running). After GATE D, Claude
+calls `request_video_approval` with YouTube `title` (≤100 chars), `description`, `hashtags`, and `publish_at` only
+if the owner named a time. The owner gets a review email and replies **APPROVE / HOLD / REJECT / REVISE** with the
+code; only an APPROVE reply publishes. Claude never uploads to YouTube directly and never calls
+`schedule_approved_video` without the owner asking. A new render after approval supersedes it (new email needed).
+
 ### 7. Retrospective (Claude)
 `videos/<story-id>/RETRO.md`. Every lesson becomes a rule, template field or check in this repo, not just prose.
+Once the video has been live ~48 h, read its numbers from Hold Up Studio (`get_analytics`, `get_retention`) and note
+in the RETRO where viewers left relative to the shot list. Record findings with `record_observation`; rule changes
+go through `propose_rule_change` (the owner approves them).
 
 ## Pacing (defaults, not quotas)
 Numbers from `references/reports/editing.md`:
