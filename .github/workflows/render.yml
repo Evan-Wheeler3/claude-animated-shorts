@@ -1,0 +1,119 @@
+# Hold Up render farm: renders a Short on up to 20 GitHub-hosted machines in parallel, then joins the slices, adds the
+# audio and publishes the result as a GitHub Release ("render-<story>") with the full-size file and a 720p copy.
+#
+# Start it either way:
+#   - Phone / web: GitHub -> Actions -> "Render a Short" -> Run workflow -> story id (e.g. orange-freeze), composition (e.g. OrangeShort)
+#   - Push a request file: render-requests/<anything>.json  {"story": "orange-freeze", "composition": "OrangeShort", "slices": 20}
+# Free on this public repo (GitHub-hosted runners). No secrets are used.
+name: Render a Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: "story id (folder under videos/)", required: true}
+      composition: {description: "Remotion composition id", required: true}
+      slices: {description: "parallel machines (1-20)", required: false, default: "20"}
+      width: {description: "output width", required: false, default: "1440"}
+      height: {description: "output height", required: false, default: "2560"}
+  push:
+    paths: ["render-requests/*.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      story: ${{ steps.p.outputs.story }}
+      comp: ${{ steps.p.outputs.comp }}
+      width: ${{ steps.p.outputs.width }}
+      height: ${{ steps.p.outputs.height }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        shell: bash
+        env:
+          IN_STORY: ${{ github.event.inputs.story }}
+          IN_COMP: ${{ github.event.inputs.composition }}
+          IN_SLICES: ${{ github.event.inputs.slices }}
+          IN_W: ${{ github.event.inputs.width }}
+          IN_H: ${{ github.event.inputs.height }}
+        run: |
+          python3 - <<'PY'
+          import json, os, glob, subprocess, math
+          ev = os.environ.get('GITHUB_EVENT_NAME')
+          if ev == 'push':
+              changed = subprocess.run(['git', 'diff', '--name-only', 'HEAD~1', 'HEAD', '--', 'render-requests/'], capture_output=True, text=True).stdout.split()
+              req = json.load(open(changed[-1] if changed else sorted(glob.glob('render-requests/*.json'))[-1]))
+          else:
+              req = {'story': os.environ['IN_STORY'], 'composition': os.environ['IN_COMP'], 'slices': os.environ.get('IN_SLICES') or 20,
+                     'width': os.environ.get('IN_W') or 1440, 'height': os.environ.get('IN_H') or 2560}
+          story = req['story']; assert story.replace('-', '').isalnum(), story
+          shots = json.load(open(f'videos/{story}/shots.json'))['shots']
+          total = max(s['b'] for s in shots); n = max(1, min(20, int(req.get('slices', 20)))); step = math.ceil(total / n)
+          ranges = [{'a': a, 'b': min(total, a + step) - 1, 'i': f'{k:02d}'} for k, a in enumerate(range(0, total, step))]
+          out = {'story': story, 'comp': req['composition'], 'width': str(req.get('width', 1440)), 'height': str(req.get('height', 2560)),
+                 'matrix': json.dumps({'include': ranges})}
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              for k, v in out.items(): f.write(f'{k}={v}\n')
+          print(story, req['composition'], total, 'frames in', len(ranges), 'slices')
+          PY
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm, cache-dependency-path: "videos/${{ needs.plan.outputs.story }}/remotion/package-lock.json"}
+      - name: Install
+        working-directory: videos/${{ needs.plan.outputs.story }}/remotion
+        run: |
+          rm -rf node_modules && npm ci --no-audit --no-fund
+          npx remotion browser ensure
+      - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
+        working-directory: videos/${{ needs.plan.outputs.story }}/remotion
+        run: |
+          npx remotion render src/index.ts ${{ needs.plan.outputs.comp }} "$GITHUB_WORKSPACE/slice-${{ matrix.i }}.mp4" \
+            --frames=${{ matrix.a }}-${{ matrix.b }} --width=${{ needs.plan.outputs.width }} --height=${{ needs.plan.outputs.height }} \
+            --codec=h264 --crf=16 --muted --gl=swangle --concurrency=4 --timeout=300000 --log=error
+      - uses: actions/upload-artifact@v4
+        with: {name: "slice-${{ matrix.i }}", path: "slice-${{ matrix.i }}.mp4", retention-days: 3}
+
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "slice-*", merge-multiple: true, path: slices}
+      - name: Join, add audio, make 720p
+        env: {STORY: "${{ needs.plan.outputs.story }}"}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ls slices/slice-*.mp4 | sort | sed 's/^/file /' > list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i "videos/$STORY/audio/mix.m4a" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart "$STORY-1440x2560.mp4"
+          ffmpeg -y -loglevel error -i "$STORY-1440x2560.mp4" -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 22 -c:a copy -movflags +faststart "$STORY-720p.mp4"
+          ffprobe -v error -show_entries stream=codec_type,nb_frames:format=duration -of compact "$STORY-1440x2560.mp4"
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ needs.plan.outputs.story }}-final", path: "${{ needs.plan.outputs.story }}-*.mp4", retention-days: 14}
+      - name: "Publish as a release (download on the phone from Releases, render-<story>)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STORY: ${{ needs.plan.outputs.story }}
+        run: |
+          TAG="render-$STORY"
+          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "$TAG" "$STORY-1440x2560.mp4" "$STORY-720p.mp4" --target "$GITHUB_SHA" \
+            --title "Render: $STORY" --notes "Rendered by the Render a Short workflow from $GITHUB_SHA ($GITHUB_REF_NAME)." --prerelease
