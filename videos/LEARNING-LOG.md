@@ -96,6 +96,15 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     (calm statement, character action, question + big text), while the bodies hold 90–139 %. So the openings we have
     tried don't move the swipe much; whatever decides it is either something every upload shares, or the topic itself.
 
+14. **Outlier study via vidIQ (2026-12-01, `research/outliers/2026-12-01-vidiq.md`).** Two channels in a look close to ours
+    (2D or 3D characters on low-poly sets, ~2.2-2.5 s shots, outlined 2-3 word captions). Rufus Rambles' breakout got 762K while its
+    other recent Shorts got 1.3K-6.9K, about where ours sit; GrubWick's range is 10K-3.2M. So the same channel, look and pacing
+    produce both a ~1-5K video and a breakout. In all four videos read, the **first spoken sentence, from 0:00, states the
+    whole premise with its consequence** ("A fired man worked ten more years, because the email that fired him went to spam").
+    The hits are cause-and-effect stories that escalate to an ironic payoff, carry many sound effects plus music, and do not loop.
+    GrubWick ran nearly our Elevator premise ("A cable snaps, and Alcides Moreno has 47 floors left to fall.") and that was one of
+    its weakest Shorts (26K).
+
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
   but their sets are rich (painted desert office, real 3D grocery aisles); ours were flat colour walls. The playbook 1b
