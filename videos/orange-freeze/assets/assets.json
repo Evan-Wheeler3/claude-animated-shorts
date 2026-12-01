@@ -1,0 +1,240 @@
+{
+  "assets": [
+    {
+      "id": "orange-tree",
+      "file": "orange-tree.glb",
+      "size_m": [
+        2.2,
+        2.4,
+        2.2
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "bark",
+        "leaf",
+        "orange_peel"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius Ultimate Crops orange-crop fruit scaled and restaged on a custom radial canopy.",
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/ultimate-crops/orange-crop.glb"
+    },
+    {
+      "id": "orange-tree-iced",
+      "file": "orange-tree-iced.glb",
+      "size_m": [
+        2.2,
+        2.4,
+        2.2
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 25000,
+      "materials": [
+        "bark",
+        "leaf",
+        "orange_peel",
+        "ice"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius Ultimate Crops orange-crop fruit scaled and restaged on a custom radial canopy. Includes matching translucent shells, glaze, and hanging icicles.",
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/ultimate-crops/orange-crop.glb"
+    },
+    {
+      "id": "sprinkler-riser",
+      "file": "sprinkler-riser.glb",
+      "size_m": [
+        0.4,
+        3.4,
+        0.4
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 2000,
+      "materials": [
+        "pipe",
+        "brass"
+      ],
+      "license": "original",
+      "notes": "Original impact head and riser built to the height, silhouette and Y-axis spin pivot absent from the reviewed generic pipe meshes.",
+      "parts": [
+        {
+          "pattern": "^head$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "grove-ground",
+      "file": "grove-ground.glb",
+      "size_m": [
+        24,
+        0.3,
+        24
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 6000,
+      "materials": [
+        "soil",
+        "grass",
+        "pipe"
+      ],
+      "license": "original",
+      "notes": "Original continuous orchard tile with grass lanes, two rows of planting mounds and irrigation pipes; repeats every 24.00 m on X and Z. The reviewed ground textures lacked the structured row geometry.",
+      "tile": {
+        "axis": "x",
+        "length": 24
+      }
+    },
+    {
+      "id": "horizon-ring",
+      "file": "horizon-ring.glb",
+      "size_m": [
+        800,
+        60,
+        800
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "trees",
+        "hills"
+      ],
+      "license": "CC0-1.0",
+      "notes": "A full annulus from radius 150 to 400 m with rolling ridges and paired treelines simplified from Quaternius Stylized Nature common trees. Reserve the central 3 \u00d7 3 tiles for featured orchard rows. Extend ground coverage to the 150 m inner rim for crane and wide shots.",
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/stylized-nature-megakit/commontree-1.glb"
+    },
+    {
+      "id": "split-rail-fence",
+      "file": "split-rail-fence.glb",
+      "size_m": [
+        3,
+        1.2,
+        0.3
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 1500,
+      "materials": [
+        "wood"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Adapted a Medieval Village fence rail into three courses terminating at \u00b11.50 m. One shared post per repeating 3 m bay.",
+      "tile": {
+        "axis": "x",
+        "length": 3
+      },
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/medieval-village-megakit/prop-woodenfence-extension1.glb"
+    },
+    {
+      "id": "farmhouse-porch",
+      "file": "farmhouse-porch.glb",
+      "size_m": [
+        12,
+        6,
+        10
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "wall",
+        "roof",
+        "trim",
+        "window",
+        "wood"
+      ],
+      "license": "original",
+      "notes": "Original enclosed Florida farmhouse with covered porch, three steps, screen door, windows on all sides and a rocker. The reviewed farm kits lacked the specified one-storey porch layout."
+    },
+    {
+      "id": "red-barn",
+      "file": "red-barn.glb",
+      "size_m": [
+        12,
+        9,
+        14
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "wall",
+        "roof",
+        "trim",
+        "dial",
+        "needle"
+      ],
+      "license": "original",
+      "notes": "Original enclosed gambrel barn with a 1.2 m Fahrenheit dial centered at 3 m. The reviewed CC0 barns lacked the required dial and close-up frontage.",
+      "parts": [
+        {
+          "pattern": "^therm_needle$",
+          "count": 1,
+          "pivot": "center"
+        }
+      ]
+    },
+    {
+      "id": "farm-props",
+      "file": "farm-props.glb",
+      "size_m": [
+        11.34,
+        0.96,
+        0.55
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "metal",
+        "brass",
+        "hose",
+        "tin",
+        "dial",
+        "needle",
+        "orange_peel",
+        "orange_flesh",
+        "pith",
+        "ice",
+        "pouch",
+        "crystal",
+        "ceramic"
+      ],
+      "license": "CC0-1.0",
+      "notes": "One-metre pitch left to right, with the shot 5 crate as the last node. Quaternius Fantasy Props mug and crate, Ultimate Crops fruit, and original story props. +X opens the cash-box lid. Toggle hand-warmer liquid/crystal alternates in scene.",
+      "parts": [
+        {
+          "pattern": "^lid$",
+          "count": 1,
+          "pivot": "top",
+          "max_rest_thickness": 0.21,
+          "rotation": {
+            "axis": "x",
+            "sign": 1
+          }
+        },
+        {
+          "pattern": "^tap_handle$",
+          "count": 1,
+          "pivot": "center"
+        },
+        {
+          "pattern": "^hand_hour$",
+          "count": 1,
+          "pivot": "center"
+        },
+        {
+          "pattern": "^hand_min$",
+          "count": 1,
+          "pivot": "center"
+        },
+        {
+          "pattern": "^needle$",
+          "count": 1,
+          "pivot": "center"
+        }
+      ],
+      "additional_sources": [
+        "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/fantasy-props-megakit/crate-wooden.glb",
+        "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/ultimate-crops/orange-crop.glb"
+      ],
+      "source": "https://github.com/Evan-Wheeler3/claude-animated-shorts/blob/ac5540388a928bde54989536e6f3ca4e88b5493d/assets/library/fantasy-props-megakit/mug.glb"
+    }
+  ]
+}
