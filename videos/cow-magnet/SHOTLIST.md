@@ -33,6 +33,7 @@ farmhouse, horizon ring; new: an old wooden barn fence with nails, a hay pile, a
 ## Assets (decide at the brief)
 - Reuse from orange-freeze: red-barn, farmhouse-porch, split-rail-fence, horizon-ring, grove-ground (as pasture), farm-props
   (crate, mug).
-- New: cows (open question: 2D cards drawn in code like our people, or a Codex low-poly cow with a jaw node; a 3D cow fits
-  the farm, a 2D card keeps the faces expressive), an old plank fence with nails, a hay pile, a feed trough, a balling
+- Cows: **2D cards drawn in code, like our people** (owner 2026-12-01): front and side views, expressions (content, chewing,
+  sick/miserable, blink, wide-open mouth for the fadeaway), Daisy brown-and-white, the neighbour's black-and-white. Not Codex.
+- New: an old plank fence with nails, a hay pile, a feed trough, a balling
   gun, a cow magnet (+ a box), a vet's X-ray plate, a stomach/heart cross-section (Claude, as a diagram), loose nails and wire.
