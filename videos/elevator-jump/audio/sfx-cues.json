@@ -1,0 +1,145 @@
+[
+ {
+  "t": 0.03,
+  "name": "elevator-ding",
+  "db": -9,
+  "pan": 0.15
+ },
+ {
+  "t": 0.45,
+  "name": "whip-crack",
+  "db": -4,
+  "pan": 0.1
+ },
+ {
+  "t": 0.46,
+  "name": "metal-clang-heavy",
+  "db": -7,
+  "pan": -0.1
+ },
+ {
+  "t": 0.52,
+  "name": "sparks-short",
+  "db": -17,
+  "pan": 0.35,
+  "dur": 0.8
+ },
+ {
+  "t": 0.62,
+  "name": "downlifter",
+  "db": -12,
+  "dur": 2.2,
+  "fade": 0.6
+ },
+ {
+  "t": 0.7,
+  "name": "woosh",
+  "db": -14,
+  "pan": -0.2
+ },
+ {
+  "t": 2.95,
+  "name": "woosh-quick",
+  "db": -12,
+  "pan": 0.2
+ },
+ {
+  "t": 17.636,
+  "name": "impact-heavy-slam",
+  "db": -5
+ },
+ {
+  "t": 17.656,
+  "name": "metal-crash-large",
+  "db": -11,
+  "pan": 0.2
+ },
+ {
+  "t": 25.281,
+  "name": "impact-stone-heavy",
+  "db": -6
+ },
+ {
+  "t": 25.351,
+  "name": "body-fall-cartoon",
+  "db": -12,
+  "pan": -0.2
+ },
+ {
+  "t": 26.066666666666666,
+  "name": "tape-rewind-short",
+  "db": -10
+ },
+ {
+  "t": 33.866,
+  "name": "whip-crack",
+  "db": -7,
+  "pan": -0.15
+ },
+ {
+  "t": 33.896,
+  "name": "metal-clang-light",
+  "db": -12,
+  "pan": 0.25
+ },
+ {
+  "t": 34.4,
+  "name": "wheel-spin-flap",
+  "db": -14,
+  "pan": 0.2,
+  "dur": 1.8,
+  "fade": 0.4
+ },
+ {
+  "t": 34.5,
+  "name": "machine-whir",
+  "db": -16,
+  "pan": -0.2
+ },
+ {
+  "t": 36.718,
+  "name": "metal-hollow-impact-squeak",
+  "db": -8
+ },
+ {
+  "t": 36.73800000000001,
+  "name": "sparks-long",
+  "db": -14,
+  "pan": 0.3,
+  "dur": 1.6,
+  "fade": 0.5
+ },
+ {
+  "t": 42.751000000000005,
+  "name": "axe-chop",
+  "db": -8,
+  "pan": 0.1
+ },
+ {
+  "t": 42.981,
+  "name": "ratchet-click",
+  "db": -10,
+  "pan": -0.1
+ },
+ {
+  "t": 42.901,
+  "name": "crowd-gasp-quick",
+  "db": -16,
+  "pan": 0.3,
+  "dur": 1.6,
+  "fade": 0.5
+ },
+ {
+  "t": 45.765,
+  "name": "liquid-plop",
+  "db": -9,
+  "align": "peak"
+ },
+ {
+  "t": 46.495,
+  "name": "sip-coffee",
+  "db": -14,
+  "dur": 0.9,
+  "fade": 0.3
+ }
+]

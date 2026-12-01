@@ -174,7 +174,14 @@ bed *= dbg(-16.0 - 20.0 - integrated(bed))         # bed ~20 LU under the voice 
 lead = np.ones(N); t = np.arange(N) / SR
 lead = np.where(t < S('L01') - .1, dbg(11.0), np.interp(t, [S('L01') - .1, S('L01') + .25], [dbg(11.0), 1.0]))
 bed *= lead[None, :]
-mix = v + bed
+# sound effects (CC0, tools/sfx/place.py -> audio/sfx.wav): kept as placed, ducked 3 dB under spoken words
+sfx = np.zeros((2, N))
+if os.path.exists(f'{OUT}/sfx.wav'):
+    fx, fsr = sf.read(f'{OUT}/sfx.wav', dtype='float64')
+    fx = resample_poly(fx, SR, fsr, axis=0).T if fsr != SR else fx.T
+    m = min(N, fx.shape[1]); sfx[:, :m] = fx[:, :m] * dbg(-6.0)
+    sfx *= dbg(-3.0 * g)[None, :]
+mix = v + bed + sfx
 from scipy.ndimage import minimum_filter1d, uniform_filter1d  # noqa: E402
 for _ in range(3):
     mix *= dbg(-14.0 - integrated(mix))

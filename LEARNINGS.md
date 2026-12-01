@@ -80,6 +80,9 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
   (10), channel upload lists (5), title/thumbnail scoring, keyword and trend research. Per-Short "Stayed to watch" for our
   own channel (`shorts_stayed_to_watch` report, 5) works once the vidIQ browser extension is installed and signed in on the Mac.
   Plan: 150 credits a month, renewing on the 8th, plus 20 add-on credits.
+- **Freesound** (CC0 sound effects, free, API key saved on the cloud environment): `tools/sfx/freesound.py search|get`
+  downloads to `assets/sfx/` with sources in `assets/sfx/sources.json`; `tools/sfx/place.py` lays a cue sheet
+  (`videos/<id>/audio/sfx-cues.json`) into `audio/sfx.wav`, which `audio/music.py` mixes in (ducked 3 dB under words).
 - **Windsor.ai connector** (connected): our channel's YouTube Analytics (views, retention curves, traffic sources).
 - **Phone screen recording** of a reference Short: frames at 4 per second plus audio; best for studying openings.
 - `tools/refs/grab.sh` on the Mac: full frame/audio/cut packs of reference Shorts.
