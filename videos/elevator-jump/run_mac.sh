@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Can A Penny Off The Empire State Building Kill You?: final render on the Mac (GPU).
+# Can You Survive A Falling Elevator By Jumping?: final render on the Mac (GPU).
 # Uses the committed narration (voice/voice.wav), word timings (voice/words.json) and mix (audio/mix.m4a):
 # no Python or voice models needed. Run from anywhere:   bash videos/elevator-jump/run_mac.sh
 # Options:  --proof   render a 540x960 low-res proof instead of the 1440x2560 final (quick motion check)
