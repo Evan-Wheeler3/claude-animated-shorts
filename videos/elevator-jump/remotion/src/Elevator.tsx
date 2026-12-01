@@ -108,7 +108,7 @@ const shaft = (c: Ctx, from = 0, to = 12) => { const s = c.scene;
   if (from === 0) s.add(model('shaft-pit', [0, PIT, 0]), box(2.6, .2, 2.6, CONC, [0, PIT - .1, 0]));
   if (to >= 12) s.add(model('machine-room', [0, TOP, 0])); };
 /** hoist ropes from the car's hitch up to the sheave; set(carTop, n visible, glow index) */
-const ropes = (c: Ctx, n = 6) => { const ms = Array.from({length: n}, (_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 8), std('#2a2c30', .5, .6)); m.position.x = -.15 + i * .06; c.scene.add(m); return m; });
+const ropes = (c: Ctx, n = 6) => { const ms = Array.from({length: n}, (_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, 1, 8), std('#2a2c30', .5, .6)); m.position.set(-.15 + i * .06, 0, .15); c.scene.add(m); return m; });
   return (carTop: number, show = n, glow = -1, cut = 0) => ms.forEach((m, i) => { const y0 = carTop + cut, y1 = TOP + 1.2; m.visible = i < show; m.scale.y = Math.max(.01, y1 - y0); m.position.y = (y0 + y1) / 2;
     (m.material as THREE.MeshStandardMaterial).emissive.set(i === glow ? '#ffb400' : '#000000'); (m.material as THREE.MeshStandardMaterial).emissiveIntensity = i === glow ? 1.4 : 0; }); };
 
@@ -167,14 +167,14 @@ const sparkTex = canvasTex(64, 64, g => { const gr = g.createRadialGradient(32, 
 const sparks = (c: Ctx, n = 40) => { const ss = Array.from({length: n}, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: sparkTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, toneMapped: false})); s.layers.set(NOINK); c.scene.add(s); return s; });
   return (P: THREE.Vector3, e: number, k = 1) => ss.forEach((s, i) => { const age = (e - .03 * (i % 10)) % .5; s.visible = e >= 0 && age >= 0 && e < 1.2 * k + .4; if (!s.visible) return;
     const d = new THREE.Vector3(rnd(i, 1) - .5, rnd(i, 2) * .8 - .1, rnd(i, 3) - .7).normalize(), v = 2.4 * (.5 + rnd(i, 4));
-    s.position.set(P.x + d.x * v * age, P.y + d.y * v * age - 4.9 * age * age, P.z + d.z * v * age); s.scale.setScalar(.06 * (1 - age / .5) + .005); }); };
+    s.position.set(P.x + d.x * v * age, P.y + d.y * v * age - 4.9 * age * age, P.z + d.z * v * age); s.scale.setScalar(.035 * (1 - age / .5) + .004); }); };
 
 /** 1854: a big exhibition hall (iron-and-glass arches) behind the hoist, sepia in post */
 const hall = (c: Ctx) => { c.scene.background = new THREE.Color('#efe4cc'); const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), std('#b9a888', .95)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; c.scene.add(floor);
   const glass = std('#d9e4e6', .2, .1), iron = std('#3a3a38', .6, .5);
   for (let i = -6; i <= 6; i++) { c.scene.add(box(.4, 16, .4, iron, [i * 5, 8, 22]), box(4.6, 14, .1, glass, [i * 5 + 2.5, 8, 22.1])); }
   c.scene.add(box(70, .6, .6, iron, [0, 16, 22]), box(70, .4, .4, iron, [0, 4, 21.8]), box(70, .4, .4, iron, [0, 9, 21.8]));
-  for (let i = 0; i < 26; i++) c.scene.add(box(.5 + .3 * rnd(i, 1), .9 + .5 * rnd(i, 2), .4, std(['#5a4a3a', '#7a3a2a', '#2a3a4a', '#4a4a3a'][i % 4], .9), [(rnd(i, 3) - .5) * 26, .6, 6 + rnd(i, 4) * 8])); };
+};
 
 // ---------- the 18 pictures ----------
 const B: Record<number, (c: Ctx) => Upd> = {
@@ -210,7 +210,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
   7: c => { const S = cabin(c); const hit = T('L03', 27); return (f, l) => { const t = l / FPS + 4, jump = f >= T('L03', 16), hk = smooth(clamp01((f - T('L03', 16)) / 8));
       act(S.man, MAN, t, f >= hit ? 'pained' : jump ? 'strain' : 'nervous', {mode: jump ? 'stand' : 'sit', armFront: true, armPose: f >= hit ? flail(t) : holdCup(S.man, 0), look: .1});
       S.man.k.mesh.position.y = CABIN_Y + .02 + .12 * hk * (f < hit ? 1 : 0); S.coffee(1, t, .3); S.setFloor(f >= hit ? 1 : 2); c.dof = 3;
-      inCam(c, [0, CABIN_Y + 1.2, -1.4], [.1, CABIN_Y + 1.0, .2], 52, f >= hit ? kick(f - hit, 6) : .2, f); S.L.l.intensity = f >= hit && f < hit + 3 ? 40 : 9; }; },
+      inCam(c, [0, CABIN_Y + 1.25, -2.1], [.1, CABIN_Y + 1.05, .2], 50, f >= hit ? kick(f - hit, 6) : .2, f); S.L.l.intensity = f >= hit && f < hit + 3 ? 40 : 9; }; },
   // 8 L04 "Okay, so you lie flat on the floor instead. That spreads the hit over your whole body": top-down through the open ceiling,
   //   he lies spread-eagle on the floor; the coffee still floats above him
   8: c => { const S = cabin(c); show(S.car, ['ceiling', 'light', 'sling', 'hitch'], false); show(S.car, ['wall_front', 'door_l', 'door_r'], true); const th = Math.atan2(1.5, 1.6); S.man.k.mesh.userData.fixed = true; S.man.k.mesh.rotation.set(-Math.PI / 2, 0, th);   /* flat, lying corner to corner (1.75 m in a 1.6 x 1.5 m car) */
@@ -220,11 +220,11 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 0; cam(c, [0, CABIN_Y + 3.0 - .3 * smooth(l / 120), .01], [0, CABIN_Y, 0], 62); c.camera.up.set(0, 0, -1); c.camera.lookAt(0, CABIN_Y, 0); c.camera.up.set(0, 1, 0); }; },
   // 9 L04 "but at fifty-four miles an hour, it's still a really bad day.": (imagined) the car slams the pit buffers: dust, jolt, the frame tints red
   9: c => { shaftLight(c); shaft(c, 0, 4); const car = model('elevator-car'); c.scene.add(car); const sp = sparks(c, 30), hit = T('L04', 27);
-    return (f, l) => { const t = (f - hit) / FPS, y = f < hit ? lerp(5, PIT + .6, smooth(clamp01(1 - (hit - f) / 12))) : PIT + .6 - .15 * Math.exp(-t * 8); car.position.y = y;
-      sp(new THREE.Vector3(0, PIT + .65, -.9), t); c.dof = 0; const k = f >= hit ? kick(f - hit, .25) : 0; cam(c, [3.4 + k, PIT + 1.6 + k, -6], [0, PIT + 1.4, 0], 40); }; },
+    return (f, l) => { const t = (f - hit) / FPS, y = f < hit ? lerp(5, PIT + .76, smooth(clamp01(1 - (hit - f) / 12))) : PIT + .76 - .15 * Math.exp(-t * 8); car.position.y = y;
+      sp(new THREE.Vector3(0, PIT + .8, -.9), t); c.dof = 0; const k = f >= hit ? kick(f - hit, .25) : 0; cam(c, [3.4 + k, PIT + 1.6 + k, -6], [0, PIT + 1.4, 0], 40); }; },
   // 10 L05 "But wait. Would the elevator even fall?": REWIND: the car shoots back up the shaft; the camera tilts up to the cables
   10: c => { shaftLight(c); shaft(c, 0, 12); const car = model('elevator-car'); c.scene.add(car); const r = ropes(c);
-    return (f, l, u) => { const y = lerp(PIT + .6, CAR10, smooth(clamp01(u * 1.4))); car.position.y = y; r(y + 3.23, 6, -1, 0);
+    return (f, l, u) => { const y = lerp(PIT + .76, CAR10, smooth(clamp01(u * 1.4))); car.position.y = y; r(y + 3.23, 6, -1, 0);
       c.dof = 0; cam(c, [2.2, lerp(y + 1, CAR10 + 4, u), -7.5], [0, lerp(y + 1.5, CAR10 + 5, u), 0], 46); }; },
   // 11 L06 "It hangs from four to eight steel cables,": up the shaft to the machine room: six ropes run from the car over the big wheel
   11: c => { shaftLight(c); shaft(c, 8, 12); const car = model('elevator-car', [0, CAR10, 0]); c.scene.add(car); const r = ropes(c); r(CAR10 + 3.23);
@@ -240,12 +240,14 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 0; cam(c, [2.0, CAR10 + 3.4 + (f >= snap ? kick(f - snap, .2) : 0), -5], [0, CAR10 + 3.4, 0], 50); }; },
   // 14 L07 "a little wheel up top spins too fast,": the red governor wheel in the machine room spins up to a blur
   14: c => { shaftLight(c); c.scene.add(model('machine-room', [0, TOP, 0])); const gov = N(c.scene, 'governor_wheel');
-    return (f, l) => { const t = l / FPS; if (gov) gov.rotation.x = -(t * 3 + t * t * 9); c.dof = 4; cam(c, [1.3 - 1.1, TOP + 1.3, .6 - 1.4], [1.3, TOP + 1.0, .6], 40); }; },
+    return (f, l) => { const t = l / FPS; if (gov) gov.rotation.x = -(t * 3 + t * t * 9); c.dof = 4; cam(c, [1.4 - 1.0, TOP + 1.15, -.69 - 1.3], [1.4, TOP + .83, -.69], 40); }; },
   // 15 L07 "and brakes clamp onto the rails.": close on the yellow safety block beside the rail: it bites, sparks fly, the car stops
-  15: c => { shaftLight(c); shaft(c, 4, 9); const car = model('elevator-car'); c.scene.add(car); const sp = sparks(c, 50), bite = T('L07', 15), saf = N(car, 'safety_r');
+  15: c => { shaftLight(c); shaft(c, 4, 9); c.scene.traverse(o => { if (o.name === 'concrete_shell' || o.name === 'landing_doors') o.visible = false; }); const car = model('elevator-car'); c.scene.add(car); const sp = sparks(c, 50), bite = T('L07', 15), saf = N(car, 'safety_r');
     return (f, l) => { const t = (f - bite) / FPS, y = f < bite ? 18 - (f - A(15)) * .25 : 18 - (bite - A(15)) * .25 - .25 * (1 - Math.exp(-t * 6)); car.position.y = y;
-      if (saf) saf.position.x = (saf.userData.x0 ??= saf.position.x) + (f >= bite ? .05 : 0); sp(new THREE.Vector3(1.0, y + .2, -.12), f >= bite ? t : -1, 1);
-      c.dof = 3; const k = f >= bite ? kick(f - bite, .05) : 0; cam(c, [.35 + k, y + .65, -1.4], [.95, y + .25, 0], 44); }; },
+      const jf = N(car, 'jaw_r_front'), jb = N(car, 'jaw_r_back'), sq = f >= bite ? .035 * smooth(t * 10) : 0;
+      if (jf) jf.position.z = (jf.userData.z0 ??= jf.position.z) + sq; if (jb) jb.position.z = (jb.userData.z0 ??= jb.position.z) - sq; void saf;
+      sp(new THREE.Vector3(.98, y + .14, -.16), f >= bite ? t : -1, 1);
+      c.dof = 3; const k = f >= bite ? kick(f - bite, .03) : 0; cam(c, [1.75 + k, y + .45, -1.35], [.86, y + .12, 0], 34); }; },
   // 16 L08 "Elevators have had brakes like that since 1854, when Elisha Otis rode one up high": sepia; a wooden hoist in a big
   //   glass hall; Otis rides the platform up and doffs his hat to the crowd
   16: c => { const rig = lightRig(c.renderer, c.scene, c.env); c.scene.fog = new THREE.Fog('#d8c8a8', 30, 140); const o = model('otis-platform-1854'); c.scene.add(o);
@@ -284,9 +286,9 @@ const captionAt = (t: number) => { // groups of <= 3 words within a line, shown 
 const Label: React.FC<{s: string; bg: string; k: number; sc: number}> = ({s, bg, k, sc}) => <AbsoluteFill style={{alignItems: 'center', paddingTop: '13%'}}>
   <div style={{transform: `scale(${sc * k}) rotate(-3deg)`, transformOrigin: '50% 50%', fontFamily: FONT, fontSize: 92, color: '#fff', background: bg, padding: '6px 34px 12px', borderRadius: 18,
     WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', border: '7px solid #111', boxShadow: '0 10px 0 rgba(0,0,0,.35)'}}>{s}</div></AbsoluteFill>;
-const Speedo: React.FC<{v: number; label: string; hot: boolean; sc: number}> = ({v, label, hot, sc}) => { const a = -120 + 240 * Math.min(v, 80) / 80;
+const Speedo: React.FC<{v: number; label: string; hot: boolean; sc: number; right?: boolean}> = ({v, label, hot, sc, right}) => { const a = -120 + 240 * Math.min(v, 80) / 80;
   const tick = (x: number) => { const r = (-120 + 240 * x / 80 - 90) * Math.PI / 180; return [200 + Math.cos(r) * 150, 200 + Math.sin(r) * 150, 200 + Math.cos(r) * 172, 200 + Math.sin(r) * 172]; };
-  return <AbsoluteFill style={{alignItems: 'center', paddingTop: '9%'}}><div style={{transform: `scale(${sc})`, transformOrigin: '50% 0'}}><svg width={400} height={400} viewBox="0 0 400 400">
+  return <AbsoluteFill style={{alignItems: right ? 'flex-end' : 'center', paddingTop: '9%', paddingRight: right ? '5%' : 0}}><div style={{transform: `scale(${sc})`, transformOrigin: right ? '100% 0' : '50% 0'}}><svg width={400} height={400} viewBox="0 0 400 400">
     <circle cx={200} cy={200} r={185} fill="#151820" stroke="#111" strokeWidth={10} /><circle cx={200} cy={200} r={176} fill="none" stroke="#f2f2f2" strokeWidth={4} />
     {[0, 10, 20, 30, 40, 50, 60, 70, 80].map(x => { const [x1, y1, x2, y2] = tick(x); return <line key={x} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f2f2f2" strokeWidth={x % 20 ? 4 : 8} />; })}
     {[20, 40, 60].map(x => { const r = (-120 + 240 * x / 80 - 90) * Math.PI / 180; return <text key={x} x={200 + Math.cos(r) * 122} y={210 + Math.sin(r) * 122} fill="#f2f2f2" fontFamily={FONT} fontSize={30} textAnchor="middle">{x}</text>; })}
@@ -340,7 +342,7 @@ export const ElevatorShort: React.FC = () => {
     {rewind && <AbsoluteFill style={{background: 'repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 3px, transparent 3px 9px)'}}><div style={{position: 'absolute', left: '8%', top: '7%', fontFamily: FONT, fontSize: 96 * sc, color: '#fff', WebkitTextStroke: `${9 * sc}px #111`, paintOrder: 'stroke fill'}}>◀◀ REWIND</div></AbsoluteFill>}
     {pic === 2 && <Tag s="10 FLOORS UP" col="#ffd23a" x="50%" y="16%" sc={sc} k={pop(frame, A(2) + 3)} />}
     {pic === 6 && <Speedo v={v54} label={`${Math.round(v54)} MPH`} hot={frame >= T('L03', 10)} sc={sc} />}
-    {pic === 7 && <><Speedo v={v7} label={`${v7} MPH`} hot={v7 === 47} sc={sc} />{frame >= T('L03', 21) && <Tag s="JUMP: −7" col="#5fd0ff" x="50%" y="36%" sc={sc} k={pop(frame, T('L03', 21))} />}</>}
+    {pic === 7 && <><Speedo v={v7} label={`${v7} MPH`} hot={v7 === 47} sc={sc * .62} right />{frame >= T('L03', 21) && <Tag s="JUMP: −7" col="#5fd0ff" x="28%" y="58%" sc={sc} k={pop(frame, T('L03', 21))} />}</>}
     {pic === 8 && <Label s="PLAN B" bg="#2f6fd0" k={pop(frame, A(8))} sc={sc} />}
     {pic === 9 && <Label s="STILL 54 MPH" bg="#e8402a" k={pop(frame, T('L04', 19))} sc={sc} />}
     {pic === 11 && frame >= T('L06', 3) && <Tag s="4–8 CABLES" col="#ffd23a" x="50%" y="16%" sc={sc} k={pop(frame, T('L06', 3))} />}
