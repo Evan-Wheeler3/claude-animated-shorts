@@ -93,13 +93,34 @@ const farm = (c: Ctx, m: Mood, iced = 0): Farm => { const s = c.scene, night = m
   return {rig, ours, theirs, hero, nhero, shells, heads, barn, tap}; };
 
 // ---------- water: droplets on parabolic arcs (hose, sprinklers, trickle) ----------
-const DROP = new THREE.SphereGeometry(1, 8, 6);
-const drops = (c: Ctx, n: number, col = '#bfe6ff', size = .02) => { const m = new THREE.InstancedMesh(DROP, new THREE.MeshStandardMaterial({color: col, roughness: .05, transparent: true, opacity: .85, emissive: '#7cc8f0', emissiveIntensity: .25}), n);
-  m.layers.set(NOINK); c.scene.add(m); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+// Owner 2026-12-01: "the water should look more like water and not orbs ... tint them blue". Drops are blue streaks stretched
+// along their velocity; the hose throws a continuous blue jet (a tube along its arc) with streaks breaking off its end.
+const WATER = () => new THREE.MeshStandardMaterial({color: '#2f9bff', roughness: .05, transparent: true, opacity: .72, emissive: '#7fc6ff', emissiveIntensity: .35, depthWrite: false});
+const DROP = new THREE.CapsuleGeometry(.5, 1, 3, 8);
+const drops = (c: Ctx, n: number, _col = '', size = .02) => { const m = new THREE.InstancedMesh(DROP, WATER(), n);
+  m.layers.set(NOINK); c.scene.add(m); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), up = V(0, 1, 0);
   /** spray from p0 along v (m/s) for `life` s; t = seconds (continuous) */
   return (p0: THREE.Vector3, v: THREE.Vector3, t: number, life = .8, spread = .12, on = 1) => { for (let i = 0; i < n; i++) { const a = ((t + i * life / n) % life), k = on > rnd(i, 9) ? 1 : 0;
-    const jit = V((rnd(i, 1) - .5) * spread, (rnd(i, 2) - .5) * spread, (rnd(i, 3) - .5) * spread).multiplyScalar(v.length());
-    const p = p0.clone().addScaledVector(v.clone().add(jit), a).add(V(0, -4.9 * a * a, 0)); sc.setScalar(size * k * (1 - .3 * a / life)); M.compose(p, q, sc); m.setMatrixAt(i, M); } m.instanceMatrix.needsUpdate = true; }; };
+    const v0 = v.clone().add(V((rnd(i, 1) - .5) * spread, (rnd(i, 2) - .5) * spread, (rnd(i, 3) - .5) * spread).multiplyScalar(v.length()));
+    const p = p0.clone().addScaledVector(v0, a).add(V(0, -4.9 * a * a, 0)), vel = v0.clone().add(V(0, -9.8 * a, 0));
+    q.setFromUnitVectors(up, vel.clone().normalize()); const w = size * k * (1 - .3 * a / life); sc.set(w, w * (2.5 + .06 * vel.length() / Math.max(size, .004) * .02), w);
+    M.compose(p, q, sc); m.setMatrixAt(i, M); } m.instanceMatrix.needsUpdate = true; }; };
+/** a continuous water jet: a blue tube along the arc from p0 with velocity v, `len` seconds of flight long */
+const stream = (c: Ctx, r = .012) => { const mesh = new THREE.Mesh(new THREE.BufferGeometry(), WATER()); mesh.layers.set(NOINK); c.scene.add(mesh);
+  const core = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color: '#dff2ff', transparent: true, opacity: .55, depthWrite: false})); core.layers.set(NOINK); c.scene.add(core);
+  return (p0: THREE.Vector3, v: THREE.Vector3, len = .35, t = 0, on = 1) => { mesh.visible = core.visible = on > 0; if (!on) return;
+    const pts = Array.from({length: 24}, (_, i) => { const a = i / 23 * len, wob = .006 * Math.sin(t * 30 + i); return p0.clone().addScaledVector(v, a).add(V(wob, -4.9 * a * a, 0)); });
+    const curve = new THREE.CatmullRomCurve3(pts); mesh.geometry.dispose(); mesh.geometry = new THREE.TubeGeometry(curve, 40, r * on, 8, false);
+    core.geometry.dispose(); core.geometry = new THREE.TubeGeometry(curve, 40, r * .35 * on, 6, false); return pts[pts.length - 1]; }; };
+/** a green garden hose from a coil on the ground up to the hand, with a brass nozzle pointing along `dir` */
+const hose = (c: Ctx) => { const mat = std('#2f8f3a', .55), tube = new THREE.Mesh(new THREE.BufferGeometry(), mat); tube.castShadow = true; c.scene.add(tube);
+  const coil = part('farm-props', 'hose-coil'); c.scene.add(coil); const noz = new THREE.Mesh(new THREE.CylinderGeometry(.012, .02, .14, 12), std('#c9a23a', .35, .8)); noz.castShadow = true; c.scene.add(noz);
+  return (feet: THREE.Vector3, hand: THREE.Vector3, dir: THREE.Vector3) => { coil.position.copy(feet).add(V(-.45, 0, .25));
+    const tip = hand.clone(), back = tip.clone().addScaledVector(dir.clone().normalize(), -.25);
+    const curve = new THREE.CatmullRomCurve3([coil.position.clone().add(V(.25, .03, 0)), feet.clone().add(V(-.15, .02, -.1)), feet.clone().add(V(.1, .35, -.12)), back.clone().add(V(0, -.25, 0)), back, tip]);
+    tube.geometry.dispose(); tube.geometry = new THREE.TubeGeometry(curve, 48, .016, 8, false);
+    noz.position.copy(tip).addScaledVector(dir.clone().normalize(), .06); noz.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().normalize());
+    return noz.position.clone().addScaledVector(dir.clone().normalize(), .07); }; };
 /** sprinkler rain over our trees: every riser head throws an arc that sweeps round */
 const sprinklers = (c: Ctx, F: Farm, n = 120) => { const ds = F.heads.map(() => drops(c, n, '#d4efff', .018));
   return (t: number, on = 1) => F.heads.forEach((h, i) => { const p = h.getWorldPosition(new THREE.Vector3()).add(V(0, .15, 0)), a = t * 1.3 + i;
@@ -166,9 +187,9 @@ const heatArrow = () => { const g = new THREE.Group(), sh = new THREE.Mesh(new T
 const Z0 = -9, GROWER_AT = V(-3.4, 0, -1.85 + Z0), NB_AT = V(.75, 0, -1.9 + Z0);
 const B: Record<number, (c: Ctx) => Upd> = {
   // 1 L01 "He sprayed his orange trees with water": FRAME 0, dusk; the grower sprays a hose up into a glowing tree, breath steaming
-  1: c => { const F = farm(c, 'dusk'), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 160); return (f, l) => { const t = l / FPS;
+  1: c => { const F = farm(c, 'dusk'), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 140, '', .012), jet = stream(c), hs = hose(c); void F; return (f, l) => { const t = l / FPS;
       act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: reach(g, .75, .6), look: .3}); const h = cardPoint(c, g, g.hand.x, g.hand.y);
-      w(toCam(c, h, .05), V(.35, 3.0, 1.05), t, .75, .16); const k = smooth(t / 1.7); c.dof = 3;
+      const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, h, .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); const k = smooth(t / 1.7); c.dof = 3;
       cam(c, L3([-4.75, .75, -4.0 + Z0], [-4.45, .85, -3.55 + Z0], k), [-3.15, 1.55, -.4 + Z0], 50); }; },
   // 2 "...the night before a freeze.": close on the fruit, water beading and running off
   2: c => { const F = farm(c, 'dusk'), w = drops(c, 90, '#e6f6ff', .0055), o = frontFruit(F.hero, 1); return (f, l) => { const t = l / FPS;
@@ -186,9 +207,9 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const lid = N(box, 'lid')!, slam = T('L02', 26); return (f, l, u) => { lid.rotation.x = f < slam ? -1.2 * (1 - smooth((f - slam + 5) / 5)) : 0; if (f < slam - 5) lid.rotation.x = -1.2;
       const k = smooth(u); c.dof = 0; cam(c, L3([-3.2, 1.3, -7.4 + Z0], [-1.5, 9, -14 + Z0], k), L3([-3.2, .7, -5.2 + Z0], [-4, 0, 4], k), 46); }; },
   // 6 L03 "His neighbor leans on the fence and laughs.": the neighbour at the rail, pointing at the grower spraying behind
-  6: c => { const F = farm(c, 'dusk'), n = actor(c, NB_AT, 1.78, 7, NEIGHBOR), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 120); void F;
+  6: c => { const F = farm(c, 'dusk'), n = actor(c, NB_AT, 1.78, 7, NEIGHBOR), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 120, '', .012), jet = stream(c), hs = hose(c); void F;
     return (f, l) => { const t = l / FPS; act(n, NEIGHBOR, t, f >= T('L03', 6) ? 'laugh' : 'grin', {armFront: true, armPose: point, look: -.4});
-      act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: reach(g, .75, .6), look: .3}); w(toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .05), V(.35, 3, 1.05), t, .75, .16);
+      act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: reach(g, .75, .6), look: .3}); { const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); }
       c.dof = 3; cam(c, [2.1, 1.5, -5.0 + Z0], [.3, 1.3, -1.6 + Z0], 42); }; },
   // 7 "You're watering them? You're gonna make orange popsicles.": the neighbour close up, mocking, an imaginary popsicle up
   7: c => { farm(c, 'dusk'); const n = actor(c, NB_AT, 1.78, 7, NEIGHBOR); return (f, l) => { const t = l / FPS, pops = f >= T('L03', 11);
@@ -203,9 +224,9 @@ const B: Record<number, (c: Ctx) => Upd> = {
   10: c => { const F = farm(c, 'night', 1), o = frontFruit(F.nhero, 0); return (f, l, u) => { frost(F.nhero, .15 + .55 * smooth(u)); c.dof = 6;
       cam(c, macro(F.nhero, o, .62, .2, .08).toArray(), [o.x, o.y, o.z], 38); }; },
   // 11 "At three in the morning, he panics, and grabs a garden hose too.": bathrobe, slippers, a feeble trickle
-  11: c => { const F = farm(c, 'night', 1), n = actor(c, V(1.6, 0, -2.4 + Z0), 1.78, 7, ROBE), w = drops(c, 40, '#d4efff', .014); void F;
+  11: c => { const F = farm(c, 'night', 1), n = actor(c, V(1.6, 0, -2.4 + Z0), 1.78, 7, ROBE), w = drops(c, 40, '', .008), jet = stream(c, .006), hs = hose(c); void F;
     return (f, l) => { const t = l / FPS, on = f >= T('L05', 22) ? 1 : 0; act(n, ROBE, t, 'nervous', {armFront: true, armPose: reach(n, .3, .8), look: .4});
-      const h = cardPoint(c, n, n.hand.x, n.hand.y); w(toCam(c, h, .05), V(.6, .3, .9), t, .45, .1, on * .6); c.dof = 3;
+      const v = V(.45, .1, .6), tip = hs(n.k.mesh.position, toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .04), v), end = jet(tip, v, .32, t, on); if (end) w(end, v.clone().multiplyScalar(.3), t, .4, .4, on * .7); c.dof = 3;
       cam(c, [3.4 + .03 * kick(l % 9, 1), 1.4, -5.3 + Z0], [1.9, 1.15, -1.8 + Z0], 42); }; },
   // 12 L06 "But when the sun comes up,": dawn over both groves, our ice blazing
   12: c => { const F = farm(c, 'dawn', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0; cam(c, [lerp(-1, 0, u), 4.2, -17], [-2, 1.2, 4], 46); }; },
