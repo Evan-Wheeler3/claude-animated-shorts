@@ -22,7 +22,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 |---|---|---|---|
 | K1 | **The swipe in the first 1-2 s is what limits us, not the body.** Every upload gets one ~1-1.3K test batch and stops; 44-61 % stay to watch, while those who stay watch 90-139 % of the video. | strong | `videos/LEARNING-LOG.md` observations 1-3, 9, 12, 13 |
 | K2 | **The production look is not the barrier.** A channel in almost our format (2D round-headed characters on low-poly 3D, ~2.5 s shots, outlined captions) gets 1.3K-6.9K on most Shorts, like us, and 762K on one. GrubWick ranges 10K-3.2M in a similar look. | medium | Study log 2026-12-01 |
-| K3 | **Breakouts state the whole premise, with its consequence, in the first spoken sentence, from 0:00** ("A fired man worked ten more years, because the email that fired him went to spam."). Ours open on a set-up and make the viewer wait ("A man tosses a penny... and makes a wish"). | medium (4 outside Shorts, 0 of ours tested) | Study log 2026-12-01 |
+| K3 | **Breakouts open, from 0:00, on one concrete, strange image with a person in it: usually someone doing a weird physical thing, left unexplained** ("He poured cooking oil into the sea with a pirate ship right behind them"; "He sawed gaps into a railroad every 39 ft"). Also strong: "If you [do X], [absurd result]" and a paradox ("Gambling is illegal in Japan. Yet..."). Rufus states premise + consequence ("A fired man worked ten more years, because the email that fired him went to spam."). Ours open on a set-up and make the viewer wait ("A man tosses a penny... and makes a wish"). | strong (13 outside Shorts agree; 0 of ours tested) | `research/ricksclips/2026-12-01-analysis.md` |
 | K4 | **The first shot acts the first sentence out while it is spoken** (calendar flipping 2014 -> 2024 as he ages, on "worked ten more years"); each later picture is the line it plays under. | medium | Study log 2026-12-01 (screen recording) |
 | K5 | **A bigger, more on-screen hook doesn't fix the swipe.** Penny had the full recipe (hero object moving on frame 0, big question text, voice on frame 0, loop) and stayed 55.6 %, the same as Jeans with none of it. | medium | `videos/LEARNING-LOG.md` observation 13 |
 | K6 | **One subject per shot, cut to the noun, a new picture every 2-2.5 s, big expressive faces.** | medium | `ANIMATION-PLAYBOOK.md` 1b (2 references) + 2026-12-01 studies (2.2-2.5 s shots) |
@@ -31,13 +31,16 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K9 | **Stories that escalate by cause and effect to an ironic payoff** ("and then... so...") are the shape of every breakout studied; ours mostly run "is it true? but... but...". | medium (outside only) | Study log 2026-11-28, 2026-12-01 |
 | K10 | **Outside hits use many sound effects over a music bed**; we use solo piano only. | medium (outside only; untested on us) | Study log 2026-12-01 |
 | K12 | **Brief what the camera sees, not just the object.** Elevator's shaft was briefed alone, so cutaways showed black void where the building should be. The asset brief now has a camera-coverage table: every shot's background must be covered by an asset or flagged as a gap. | strong (process) | elevator-jump stills; `ASSET-BRIEF-TEMPLATE.md` |
+| K13 | **The hit story engine:** strange action -> "You see," stakes -> someone important mocks or overrules him -> escalation -> he's proved right and the mocker pays -> the real mechanism LAST, in 2-4 sentences, via an everyday analogy (soup, a car on a hairpin). 7 of Ricks Clips' 9 biggest use it. | strong (outside) | `research/ricksclips/2026-12-01-analysis.md` |
+| K14 | **Misses:** a question as line 1, a "you" scene with no conflict, an invented world, a list of facts, or under ~45 s (Ricks Clips: <= 45 s median 4.3M vs 60-90 s 10.2M). | medium | same |
+| K15 | **Titles:** statements, "The [thing] That [surprising verb]" or "Why [group] [did odd thing]"; no questions among the hits. | medium | same; `research/vasa/REPORT.md` |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
 
 ## Open questions and experiments
 | Question | Test | Status / result |
 |---|---|---|
 | Does a silent, picture-only first 1.5 s beat a voiced opening? | elevator-jump: no voice, no text for 1.5 s; else = penny-drop | Rendered 2026-12-01; **waiting for upload + Studio numbers** (baseline: penny 55.6 % stayed) |
-| Does a full-premise first sentence from 0:00, acted out by the first shot, lift "stayed to watch"? (K3, K4) | Next video: change only the opening line and first shot; keep body, voice, captions | Planned |
+| Does the hit story engine (K3 opening + K13 arc + mechanism last) lift "stayed to watch" above ~60 %? | Next video built on K3/K13/K14, 55-65 s, plus SFX | Planned |
 | Do sound effects lift retention? (K10) | One upload with SFX added over the piano, nothing else changed | Not started (needs owner OK: piano-only rule) |
 | Do captions at mid-height, bigger, 1-2 words help? | Caption-only change | Not started |
 | Warm saturated colour and bigger, more detailed faces vs our grey/white look? | Look-only change | Not started |
@@ -45,6 +48,13 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
+- **2026-12-01: Ricks Clips, 17 transcripts (9 hits, 8 misses) + full upload list** (vidIQ; all 95 credits used).
+  Hits open on a person doing a strange physical thing, left unexplained; a mocker; vindication; mechanism last via an
+  everyday analogy. Misses open on questions, 'you' scenes, invented worlds or lists, or run under 45 s. The last three
+  uploads (17-22 Nov) sit at 0.9-1.7M vs a 9.7M median: the format may be saturating.
+  -> `research/ricksclips/2026-12-01-transcripts.md`, `research/ricksclips/2026-12-01-analysis.md`
+- **2026-12-01: owner calls elevator-jump a dud** before upload (debunk chain, explanation in the middle, no mocker or
+  payoff; same premise as GrubWick's 26K Short). Log its numbers anyway if it goes up.
 - **2026-12-01: Rufus Rambles "Nobody Told Him He Was Fired!!", first 7.6 s** from the owner's phone screen recording.
   The opening shot is a face filling the frame while a calendar flips FEB 2014 -> JAN 2024 and he ages; sound at full
   level from 0.0 s; 1-2-word captions at mid-height; warm orange/teal colours; each shot acts out its line.
