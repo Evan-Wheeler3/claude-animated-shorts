@@ -34,6 +34,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K13 | **The hit story engine:** strange action -> "You see," stakes -> someone important mocks or overrules him -> escalation -> he's proved right and the mocker pays -> the real mechanism LAST, in 2-4 sentences, via an everyday analogy (soup, a car on a hairpin). 7 of Ricks Clips' 9 biggest use it. | strong (outside) | `research/ricksclips/2026-12-01-analysis.md` |
 | K14 | **Misses:** a question as line 1, a "you" scene with no conflict, an invented world, a list of facts, or under ~45 s (Ricks Clips: <= 45 s median 4.3M vs 60-90 s 10.2M). | medium | same |
 | K15 | **Titles:** statements, "The [thing] That [surprising verb]" or "Why [group] [did odd thing]"; no questions among the hits. | medium | same; `research/vasa/REPORT.md` |
+| K16 | **Character craft rules (owner, 2026-12-01):** brows never sit on hair or a hat (the kit clamps them below the edge); hat bills and brims stay attached and tilt with the head; expressions blend between states and are specific to the beat (smug, mock, worried, shiver, sheepish...), not one generic smile; a character who speaks moves his mouth. | strong (owner rule) | `templates/bridge/toon.ts` faceFront / hatEdge / hatOn |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
 
 ## Open questions and experiments

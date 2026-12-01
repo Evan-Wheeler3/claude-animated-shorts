@@ -229,11 +229,15 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick" | "exhausted" | "strain" | "proud";
+  | "pained" | "smile" | "smile_closed" | "lick" | "exhausted" | "strain" | "proud"
+  // 2026-12-01 (owner: "more options, less generic"): asymmetric brows, sweat, blush, shiver
+  | "smug" | "mock" | "worried" | "determined" | "panic" | "shiver" | "sheepish" | "delighted" | "suspicious" | "sip" | "content";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
-/** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
-const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
+/** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind; optional: brow2 = the front-side brow when
+ *  it differs (one brow up), mk = mouth width scale, sweat / blush / shake (shiver) */
+type FaceDef = { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK; brow2?: [number, number]; mk?: number; sweat?: boolean; blush?: boolean; shake?: boolean };
+const FACE: Record<Expr, FaceDef> = {
   neutral: { eye: ["lid", "lid"], brow: [0, -1], mouth: "dash" },
   stern: { eye: ["lid", "lid"], brow: [3, -2], mouth: "frown" },
   grin: { eye: ["happy", "happy"], brow: [-3, -3], mouth: "grin" },
@@ -251,6 +255,17 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   exhausted: { eye: ["slit", "slit"], brow: [-5, 4], mouth: "o" },
   strain: { eye: ["squeeze", "squeeze"], brow: [5, -1], mouth: "teeth" },
   proud: { eye: ["lid", "lid"], brow: [-2, -4], mouth: "smirk" },
+  smug: { eye: ["slit", "lid"], brow: [1, -2], brow2: [-5, -7], mouth: "smirk", mk: 1.2 },
+  mock: { eye: ["squeeze", "happy"], brow: [-5, -6], brow2: [-7, -4], mouth: "laugh", mk: 1.1 },
+  worried: { eye: ["small", "small"], brow: [-7, 3], mouth: "frown", mk: .8, sweat: true },
+  determined: { eye: ["lid", "lid"], brow: [5, -3], mouth: "dash", mk: .8 },
+  panic: { eye: ["shock", "shock"], brow: [-8, -5], mouth: "wave", mk: 1.2, sweat: true },
+  shiver: { eye: ["squeeze", "squeeze"], brow: [-5, 3], mouth: "teeth", mk: .9, shake: true },
+  sheepish: { eye: ["happy", "small"], brow: [-4, 3], mouth: "wave", mk: .8, blush: true, sweat: true },
+  delighted: { eye: ["happy", "happy"], brow: [-6, -6], mouth: "grin", mk: 1.25, blush: true },
+  suspicious: { eye: ["slit", "lid"], brow: [5, -1], brow2: [1, -6], mouth: "dash", mk: .7 },
+  sip: { eye: ["happy", "happy"], brow: [-2, -3], mouth: "o" },
+  content: { eye: ["happy", "happy"], brow: [-1, -3], mouth: "smile", mk: 1.1, blush: true },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -313,24 +328,33 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
-const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, ref = false) => {
-  const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
+const faceFront = (p: Pen, cx0: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid0: number, brim: boolean,
+  skin: string, moustache?: string, stout = false, ref = false, from?: Expr, bt = 1, talk = 0, time = 0, edgeY?: number) => {
+  const u = W / 100, T = FACE[expr], Fr = from ? FACE[from] : T, b = Math.max(0, Math.min(1, bt)), early = b < 0.5;
+  /* blending (exprFrom -> expr over exprT 0..1): brows glide, a soft half-blink at the switch, the mouth squashes through */
+  const F: FaceDef = early ? Fr : T, mix = (a: [number, number], c: [number, number]): [number, number] => [a[0] + (c[0] - a[0]) * b, a[1] + (c[1] - a[1]) * b];
+  const lid = Math.min(1, lid0 + 0.55 * (1 - Math.abs(2 * b - 1)) * (from && from !== expr ? 1 : 0)), mkb = (F.mk ?? 1) * (from && from !== expr ? 0.55 + 0.45 * Math.abs(2 * b - 1) : 1);
+  const cx = cx0 + (F.shake ? 1.3 * u * Math.sin(time * 70) : 0), fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : ref ? 15 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
     const x = fx + side * ex;
     const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
     eye(p, kind, x, ey, u, side, look, skin, ref);
-    const [dI, dO] = F.brow, by = ey - (brim ? 17 : ref ? 22 : 20) * u;
-    if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
+    const front = facing ? side === facing : side > 0, bT = (front && T.brow2) || T.brow, bF = (front && Fr.brow2) || Fr.brow;
+    const [dI0, dO0] = mix(bF, bT), by = ey - (brim ? 17 : ref ? 22 : 20) * u;
+    /* owner rule 2026-12-01: brows never sit on hair or a hat. Keep both brow ends >= 5u below the hair/hat edge. */
+    const lo = edgeY === undefined ? -1e9 : (edgeY + 5 * u - by) / ((ref ? 1.4 : 1) * u), dI = Math.max(dI0, lo), dO = Math.max(dO0, lo);
+    if (kind === "shock" || kind === "shockHalf") p.arc(x, Math.max(by - 6 * u, (edgeY ?? -1e9) + 6 * u), 9 * u, 3 * u, 200, 340, 4 * u);
     else if (ref) taper(p, [x - side * 10 * u, by + dI * 1.4 * u], [x + side * 10 * u, by + dO * 1.4 * u], 7.5 * u, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u);
+  if (F.blush) for (const side of [-1, 1]) p.ell(fx + side * 27 * u, cy + 12 * u, 7 * u, 3.5 * u, "#ff9a9a", 0);
+  if (talk > 0.05 && F.mouth !== "laugh" && F.mouth !== "O") dmouth(p, mx, my - 2 * u, (9 + 3 * talk) * u * (F.mk ?? 1), (3 + 9 * talk) * u, u);
+  else mouth(p, F.mouth, mx, my, u, mkb);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
-  if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
+  if (expr === "nervous" || F.sweat) p.ell(cx + 40 * u * (facing || 1), cy - 22 * u + 2 * u * Math.sin(time * 3), 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
@@ -348,6 +372,20 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
 };
 
 // ---------------- hats ----------------
+/** hair line as a fraction of head height from the crown (was 0.42: low enough that brows landed on the hair) */
+const HAIR_CUT = 0.3;
+/** lowest canvas y of the hat or hair over the forehead (front view), so faces can keep brows below it */
+const hatEdge = (o: Outfit, hc: number, H: Blob): number | undefined => {
+  const HH = 2 * H.b, u = (2 * H.a) / 100, crown = hc - H.b;
+  switch (o.hat) {
+    case "hair": return crown + HAIR_CUT * HH + 4 * u;
+    case "cap": return crown + 0.27 * HH + 5 * u;
+    case "straw": return crown + 0.2 * HH + 0.075 * HH;
+    case "tophat": return crown + 0.22 * HH + 0.05 * HH;
+    case "shako": case "shako_tall": return crown + 0.25 * HH + 0.045 * HH + 3 * u;
+    default: return undefined;
+  }
+};
 const BONNET = "#e9cf8f", BONNET_BRIM = "#d6b46a";
 /** parts of a hat that sit behind the head (bonnet) */
 const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: number, thick: number, ow: number, side: boolean) => {
@@ -387,7 +425,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
     }
   } else if (o.hat === "cap" || o.hat === "hair") {
-    const cut = crown + (o.hat === "cap" ? 0.3 : 0.42) * HH;
+    const cut = crown + (o.hat === "cap" ? 0.27 : HAIR_CUT) * HH;
     const keep = (x: number, y: number) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
@@ -409,8 +447,15 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const deg = (a * 180) / Math.PI;
       if (side) p.poly(R([[cx + 40 * u, cut - 2 * u], [cx + 74 * u, cut + 4 * u], [cx + 40 * u, cut + 6 * u]]), shade(col, 0.8), ow);
       else {
-        const s = facing || (rnd(seed, 21) < 0.5 ? -1 : 1), [px, py] = R([[cx + s * 4 * u, cut + 1.5 * u]])[0];
-        p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
+        /* visor: a crescent hinged on the cap's lower edge (owner 2026-12-01: bills must never float or clip). The inner edge
+           sits 3u above the cut so it always overlaps the crown; everything rotates with the head. */
+        const s = facing || (rnd(seed, 21) < 0.5 ? -1 : 1), ox = cx + s * 5 * u, vis: P2[] = [];
+        for (let i = 0; i <= 16; i++) { const t = Math.PI * i / 16; vis.push([ox + Math.cos(t) * 46 * u, cut - 3 * u + Math.sin(t) * 8 * u]); }
+        for (let i = 16; i >= 0; i--) { const t = Math.PI * i / 16; vis.push([ox + Math.cos(t) * 40 * u, cut - 3 * u + Math.sin(t) * 3 * u]); }
+        p.poly(R(vis), shade(col, 0.72), ow);
+        p.stroke(R(Array.from({length: 9}, (_, i): P2 => { const t = Math.PI * (i + 2) / 13; return [ox + Math.cos(t) * 42 * u, cut - u + Math.sin(t) * 4.5 * u]; })), 1.4 * u, shade(col, 0.5));
+        const [bx, by] = R([[cx, crown + 2 * u]])[0]; p.ell(bx, by, 5 * u, 3 * u, shade(col, 0.85), 1.6 * u, 0, 360, deg); // button
+        p.stroke(R([[cx, crown + 4 * u], [cx + s * 3 * u, cut - 4 * u]]), 1.3 * u, shade(col, 0.6)); // seam
       }
     }
   } else if (o.hat === "tophat") {
@@ -421,6 +466,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "straw") {
+    /* a farmer's straw hat: wide brim drawn first, crown dome over it, a red band, a few weave strokes; rotates with the head */
+    const col = o.cap ?? "#e9c46a", dk = shade(col, 0.78), yb = crown + 0.2 * HH, deg = (a * 180) / Math.PI;
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.66 * W, 0.075 * HH, col, ow, 0, 360, deg);
+    p.ell(bx, by + 1.5 * u, 0.66 * W, 0.075 * HH, null, 1.4 * u, 20, 160, deg);
+    const dome: P2[] = []; for (let i = 0; i <= 20; i++) { const t = Math.PI + Math.PI * i / 20; dome.push([cx + Math.cos(t) * 0.36 * W, yb + Math.sin(t) * 0.3 * HH]); }
+    const domeR = R(dome); p.shadedFill(domeR, col, dk, light, 0.36 * W, 0.35); p.poly(domeR, null, ow);
+    p.clip(domeR, () => { p.band(R([[cx - 0.4 * W, yb - 0.06 * HH], [cx + 0.4 * W, yb - 0.06 * HH]]), o.belt ?? "#b5452f", 0.07 * HH, 1.2 * u);
+      for (const k of [-0.22, 0, 0.22]) p.stroke(R([[cx + k * W, yb - 0.27 * HH], [cx + k * 1.25 * W, yb - 0.1 * HH]]), 1.2 * u, dk); });
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -450,6 +505,8 @@ export type Costume = { torso?: (k: Kit) => void; behindHead?: (k: Kit) => void;
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** expression blending: draw a transition from exprFrom to expr, exprT 0..1; talk 0..1 opens the mouth (speech); time (s) drives shiver/sweat */
+  exprFrom?: Expr; exprT?: number; talk?: number; time?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
   costume?: Costume;
@@ -466,7 +523,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1, costume, armPose, armFront = false } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, costume, armPose, armFront = false, exprFrom, exprT = 1, talk = 0, time = 0 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -630,7 +687,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.face === "ref");
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.face === "ref", exprFrom, exprT, talk, time, hatEdge(o, hc, H));
   costume?.head?.(kit(hp));
   p.rot = null;
 };

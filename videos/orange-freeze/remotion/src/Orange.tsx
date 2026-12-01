@@ -140,20 +140,23 @@ const barnDial = (barn: THREE.Group) => { barn.updateMatrixWorld(true); const n 
   return (F: number) => { n.rotation.z = -needleZ(F); }; };
 
 // ---------- cast ----------
-const STRAW = '#e9c46a';
-const strawHat = {head: (k: {p: Pen; u: number; Ha: number; Hb: number; crown: number; head: P[]}) => { const cx = k.head.reduce((a, b) => a + b[0], 0) / k.head.length;
-  k.p.ell(cx, k.crown + .32 * k.Hb, k.Ha * .82, k.Hb * .55, STRAW, 3 * k.u, 180, 360); k.p.poly([[cx - k.Ha * .82, k.crown + .3 * k.Hb], [cx + k.Ha * .82, k.crown + .3 * k.Hb], [cx + k.Ha * .8, k.crown + .44 * k.Hb], [cx - k.Ha * .8, k.crown + .44 * k.Hb]], '#a5452f', 2 * k.u);
-  k.p.ell(cx, k.crown + .46 * k.Hb, k.Ha * 1.6, k.Hb * .2, STRAW, 3 * k.u); }};
-const GROWER = refStyle({jacket: '#c8463a', pants: '#3b5b8a', boots: '#5a3b2a', hat: 'hair', hair: '#5a3a22', buttons: '#f1e6cf'});
+const GROWER = refStyle({jacket: '#c8463a', pants: '#3b5b8a', boots: '#5a3b2a', hat: 'straw', cap: '#ecc565', belt: '#b5452f', buttons: '#f1e6cf'});
 const NEIGHBOR = refStyle({jacket: '#2f7a55', pants: '#4a4a52', boots: '#2a2a2a', hat: 'cap', cap: '#1f4e9a', buttons: '#e8e0c8'});
 const ROBE = refStyle({jacket: '#8fb6de', pants: '#8fb6de', boots: '#c9a0a0', hat: 'hair', hair: '#3a2a1c', buttons: '#6f94bd'});
 const blinkAt = (t: number) => (t % 3.1) < .12;
 type Hand = {x: number; y: number};
-type Actor = {k: Card; hand: Hand; draw: (o: Outfit, opts: Parameters<typeof bodyFront>[2]) => void};
+type Actor = {k: Card; hand: Hand; draw: (o: Outfit, opts: Parameters<typeof bodyFront>[2]) => void; cur?: Expr; from?: Expr; at: number};
 const actor = (c: Ctx, at: THREE.Vector3, h = 1.75, seed = 1, o: Outfit = GROWER): Actor => { const k = new Card(h, 1.2); k.mesh.position.copy(at); c.scene.add(k.mesh);
-  const hand = {x: 300, y: 500}; const a = {k, hand, draw: (oo: Outfit, opts: Parameters<typeof bodyFront>[2]) => { k.draw((p: Pen) => bodyFront(p, oo, {mode: 'stand', seed, ...opts})); }}; a.draw(o, {}); return a; };
-const act = (a: Actor, o: Outfit, t: number, expr: Expr, opts: Partial<Parameters<typeof bodyFront>[2]> = {}) =>
-  a.draw(o, {expr, blink: blinkAt(t + a.k.mesh.position.x * 3), ...(o === GROWER ? {costume: strawHat as never} : {}), ...opts});
+  const hand = {x: 300, y: 500}; const a: Actor = {k, hand, at: -9, draw: (oo: Outfit, opts: Parameters<typeof bodyFront>[2]) => { k.draw((p: Pen) => bodyFront(p, oo, {mode: 'stand', seed, ...opts})); }}; a.draw(o, {}); return a; };
+/** draw a character; expression changes blend over ~0.2 s (brows glide, a soft blink, the mouth squashes through);
+ *  the eyes drift a little so nobody stares like a statue (owner 2026-12-01: "more fluid, less generic") */
+const act = (a: Actor, o: Outfit, t: number, expr: Expr, opts: Partial<Parameters<typeof bodyFront>[2]> = {}) => {
+  if (a.cur !== expr) { a.from = a.cur ?? expr; a.cur = expr; a.at = t; }
+  const look = (opts.look ?? 0) + .18 * Math.sin(t * 1.3 + a.k.mesh.position.x) * Math.sin(t * .7);
+  a.draw(o, {expr, blink: blinkAt(t + a.k.mesh.position.x * 3), exprFrom: a.from, exprT: clamp01((t - a.at) / .2), time: t, ...opts, look}); };
+/** speech: mouth opening 0..1 while one of the quoted words is spoken */
+const talkAt = (sec: number, line: string, w0: number, w1: number) => { const ws = W.filter(w => w.line === line).slice(w0, w1 + 1);
+  return ws.some(w => sec >= w.start - .03 && sec <= w.end) ? .35 + .65 * Math.abs(Math.sin(sec * 17)) : 0; };
 type Arm = NonNullable<Parameters<typeof bodyFront>[2]['armPose']>;
 /** right arm (screen-right) out and up, holding something (hose nozzle, an orange); k = how high. Stores the hand point. */
 const reach = (a: Actor, k = .5, out = 1): Arm => (side, S, g) => { if (side < 0) return null; const hand: P = [S[0] + lerp(30, 46, out) * g.u, S[1] + lerp(.4, -.7, k) * g.HH];
@@ -188,7 +191,7 @@ const Z0 = -9, GROWER_AT = V(-3.4, 0, -1.85 + Z0), NB_AT = V(.75, 0, -1.9 + Z0);
 const B: Record<number, (c: Ctx) => Upd> = {
   // 1 L01 "He sprayed his orange trees with water": FRAME 0, dusk; the grower sprays a hose up into a glowing tree, breath steaming
   1: c => { const F = farm(c, 'dusk'), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 140, '', .012), jet = stream(c), hs = hose(c); void F; return (f, l) => { const t = l / FPS;
-      act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: reach(g, .75, .6), look: .3}); const h = cardPoint(c, g, g.hand.x, g.hand.y);
+      act(g, GROWER, t, t < .9 ? 'determined' : 'content', {armFront: true, armPose: reach(g, .75, .6), look: .3}); const h = cardPoint(c, g, g.hand.x, g.hand.y);
       const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, h, .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); const k = smooth(t / 1.7); c.dof = 3;
       cam(c, L3([-4.75, .75, -4.0 + Z0], [-4.45, .85, -3.55 + Z0], k), [-3.15, 1.55, -.4 + Z0], 50); }; },
   // 2 "...the night before a freeze.": close on the fruit, water beading and running off
@@ -208,12 +211,12 @@ const B: Record<number, (c: Ctx) => Upd> = {
       const k = smooth(u); c.dof = 0; cam(c, L3([-3.2, 1.3, -7.4 + Z0], [-1.5, 9, -14 + Z0], k), L3([-3.2, .7, -5.2 + Z0], [-4, 0, 4], k), 46); }; },
   // 6 L03 "His neighbor leans on the fence and laughs.": the neighbour at the rail, pointing at the grower spraying behind
   6: c => { const F = farm(c, 'dusk'), n = actor(c, NB_AT, 1.78, 7, NEIGHBOR), g = actor(c, GROWER_AT, 1.75, 3), w = drops(c, 120, '', .012), jet = stream(c), hs = hose(c); void F;
-    return (f, l) => { const t = l / FPS; act(n, NEIGHBOR, t, f >= T('L03', 6) ? 'laugh' : 'grin', {armFront: true, armPose: point, look: -.4});
-      act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: reach(g, .75, .6), look: .3}); { const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); }
+    return (f, l) => { const t = l / FPS; act(n, NEIGHBOR, t, f >= T('L03', 6) ? 'mock' : 'suspicious', {armFront: true, armPose: point, look: -.4});
+      act(g, GROWER, t, 'determined', {armFront: true, armPose: reach(g, .75, .6), look: .3}); { const v = V(.3, 3.1, 1.05), tip = hs(GROWER_AT, toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .04), v), end = jet(tip, v, .42, t)!; w(end, v.clone().multiplyScalar(.45), t, .55, .5); }
       c.dof = 3; cam(c, [2.1, 1.5, -5.0 + Z0], [.3, 1.3, -1.6 + Z0], 42); }; },
   // 7 "You're watering them? You're gonna make orange popsicles.": the neighbour close up, mocking, an imaginary popsicle up
   7: c => { farm(c, 'dusk'); const n = actor(c, NB_AT, 1.78, 7, NEIGHBOR); return (f, l) => { const t = l / FPS, pops = f >= T('L03', 11);
-      act(n, NEIGHBOR, t, pops ? 'laugh' : 'grin', {armFront: true, armPose: pops ? reach(n, .95, .3) : point, look: -.2}); c.dof = 4;
+      act(n, NEIGHBOR, t, pops ? 'mock' : 'smug', {armFront: true, armPose: pops ? reach(n, .95, .3) : point, look: -.2, talk: talkAt(f / FPS, 'L03', 8, 15)}); c.dof = 4;
       cam(c, [1.15, 1.6, -3.35 + Z0 + .1 * Math.sin(t)], [.8, 1.45, -1.9 + Z0], 40); }; },
   // 8 L04 "By midnight, his whole grove is glass.": night, dolly along the iced row, sprinklers still raining
   8: c => { const F = farm(c, 'night', 1), sp = sprinklers(c, F); return (f, l, u) => { sp(l / FPS); c.dof = 0;
@@ -225,7 +228,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       cam(c, macro(F.nhero, o, .62, .2, .08).toArray(), [o.x, o.y, o.z], 38); }; },
   // 11 "At three in the morning, he panics, and grabs a garden hose too.": bathrobe, slippers, a feeble trickle
   11: c => { const F = farm(c, 'night', 1), n = actor(c, V(1.6, 0, -2.4 + Z0), 1.78, 7, ROBE), w = drops(c, 40, '', .008), jet = stream(c, .006), hs = hose(c); void F;
-    return (f, l) => { const t = l / FPS, on = f >= T('L05', 22) ? 1 : 0; act(n, ROBE, t, 'nervous', {armFront: true, armPose: reach(n, .3, .8), look: .4});
+    return (f, l) => { const t = l / FPS, on = f >= T('L05', 22) ? 1 : 0; act(n, ROBE, t, f >= T('L05', 18) ? 'shiver' : 'worried', {armFront: true, armPose: reach(n, .3, .8), look: .4});
       const v = V(.45, .1, .6), tip = hs(n.k.mesh.position, toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .04), v), end = jet(tip, v, .32, t, on); if (end) w(end, v.clone().multiplyScalar(.3), t, .4, .4, on * .7); c.dof = 3;
       cam(c, [3.4 + .03 * kick(l % 9, 1), 1.4, -5.3 + Z0], [1.9, 1.15, -1.8 + Z0], 42); }; },
   // 12 L06 "But when the sun comes up,": dawn over both groves, our ice blazing
@@ -233,7 +236,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 13 "he shuts it off to let his trees warm up.": he twists the tap shut, then stretches in the sun, smug
   13: c => { const F = farm(c, 'dawn', 1), n = actor(c, V(1.6, 0, -2.4 + Z0), 1.78, 7, ROBE), h = N(F.tap, 'tap_handle')!, off = T('L06', 8);
     return (f, l) => { const t = l / FPS; h.rotation.y = -Math.PI * 1.5 * smooth((f - off + 8) / 10); const str = f > off + 10;
-      act(n, ROBE, t, str ? 'smile_closed' : 'grin', {armFront: true, armPose: str ? armsUp(t) : reach(n, .1, .4)}); c.dof = 3; cam(c, [2.2, 1.3, -4.6 + Z0], [1.3, 1.05, -2.6 + Z0], 42); }; },
+      act(n, ROBE, t, str ? 'content' : 'smug', {armFront: true, armPose: str ? armsUp(t) : reach(n, .1, .4)}); c.dof = 3; cam(c, [2.2, 1.3, -4.6 + Z0], [1.3, 1.05, -2.6 + Z0], 42); }; },
   // 14 L07 "Big mistake. The wind dries his wet oranges, and drying steals heat.": wind streaks, vapour, a branch thermometer
   14: c => { const F = farm(c, 'dawn', 1), o = frontFruit(F.nhero, 0), th = part('farm-props', 'branch-thermometer'); th.scale.setScalar(1.0); th.position.copy(o).add(V(-.2, -.06, -.1)); c.scene.add(th);
     const nd = N(th, 'needle')!, face = new THREE.Mesh(new THREE.CircleGeometry(.096, 40), new THREE.MeshBasicMaterial({map: dialTex(false)})); th.updateMatrixWorld(true); face.position.copy(nd.getWorldPosition(new THREE.Vector3())).add(V(0, 0, .004)); face.scale.setScalar(.62); face.rotation.y = Math.PI; c.scene.add(face);
@@ -248,17 +251,17 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 16 L08 "Meanwhile, he keeps spraying until the ice melts on its own.": coffee on the porch, sprinklers on, the ice going
   16: c => { const F = farm(c, 'day', 1), sp = sprinklers(c, F), g = actor(c, V(-11, .6, 17.6), 1.75, 3), mug = part('farm-props', 'mug'); mug.scale.setScalar(1.3); c.scene.add(mug);
     return (f, l, u) => { const t = l / FPS; sp(t); F.shells.forEach(s => s.set(lerp(1, .35, u))); const sip = smooth(clamp01((t - .8) / .5)) * (1 - smooth(clamp01((t - 2) / .5))) * .85;
-      act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: mugSip(g, sip)}); mug.position.copy(toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .06)).add(V(0, -.06, 0)); c.dof = 2;
+      act(g, GROWER, t, sip > .3 ? 'sip' : 'content', {armFront: true, armPose: mugSip(g, sip)}); mug.position.copy(toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .06)).add(V(0, -.06, 0)); c.dof = 2;
       cam(c, [-9.2, 1.9, 12.8], [-10.8, 1.6, 17.6], 40); }; },
   // 17 "By noon, he's peeling a perfect orange.": close-up, juice spraying, big satisfied face
   17: c => { farm(c, 'day'); const g = actor(c, V(-3.4, 0, -2.2 + Z0), 1.75, 3), pe = part('farm-props', 'orange-peeled'), juice = drops(c, 30, '#ffb347', .008); pe.scale.setScalar(1.6); c.scene.add(pe);
-    return (f, l) => { const t = l / FPS; act(g, GROWER, t, f >= T('L08', 16) ? 'laugh' : 'smile', {armFront: true, armPose: reach(g, .55, .25)});
+    return (f, l) => { const t = l / FPS; act(g, GROWER, t, f >= T('L08', 16) ? 'delighted' : 'content', {armFront: true, armPose: reach(g, .55, .25)});
       const h = toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .08); pe.position.copy(h).add(V(0, -.06, 0)); pe.rotation.y = t * .6; juice(h.clone().add(V(0, .05, 0)), V(.3, .8, -.4), t, .35, .8, f >= T('L08', 14) ? 1 : 0);
       c.dof = 4; cam(c, [-3.05, 1.42, -4.1 + Z0], [-3.3, 1.25, -2.2 + Z0], 42); }; },
   // 18 "The neighbor's orange splits open, full of ice.": it cracks open in his hands, ice inside; he stares
   18: c => { farm(c, 'day'); const n = actor(c, V(.9, 0, -2.2 + Z0), 1.78, 7, NEIGHBOR), sp = part('farm-props', 'orange-split-iced'); sp.scale.setScalar(1.8); c.scene.add(sp);
     const hl = N(sp, 'half_l')!, hr = N(sp, 'half_r')!, split = T('L08', 21), hl0 = hl.position.x, hr0 = hr.position.x;
-    return (f, l) => { const t = l / FPS, k = smooth((f - split) / 6); act(n, NEIGHBOR, t, f >= split + 4 ? 'shock' : 'nervous', {armFront: true, armPose: reach(n, .55, .25)});
+    return (f, l) => { const t = l / FPS, k = smooth((f - split) / 6); act(n, NEIGHBOR, t, f >= split + 4 ? 'shock' : 'suspicious', {armFront: true, armPose: reach(n, .55, .25)});
       const h = toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .08); sp.position.copy(h).add(V(0, -.05, 0)); hl.position.x = hl0 - .025 * k; hr.position.x = hr0 + .025 * k; hl.rotation.z = .5 * k; hr.rotation.z = -.5 * k;
       c.dof = 4; cam(c, [1.2, 1.42, -4.05 + Z0], [.95, 1.25, -2.2 + Z0], 42); }; },
   // 19 L09 "So how does ice keep an orange warm?": one orange alone on the table
@@ -292,8 +295,8 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 27 "The neighbor just started too late, and stopped too soon.": at the fence the grower hands him a peeled orange; he holds his frozen one
   27: c => { farm(c, 'day'); const g = actor(c, V(-.62, 0, -2.4 + Z0), 1.75, 3), n = actor(c, V(.62, 0, -2.4 + Z0), 1.78, 7, NEIGHBOR), pe = part('farm-props', 'orange-peeled'), fr = part('farm-props', 'orange-whole');
     pe.scale.setScalar(1.6); fr.scale.setScalar(1.6); c.scene.add(pe, fr); fr.traverse(q => { const m = q as THREE.Mesh; if (m.isMesh) m.material = std('#e6f0ff', .9); });
-    return (f, l) => { const t = l / FPS, give = smooth((f - T('L11', 6)) / 12); act(g, GROWER, t, 'smile_closed', {armFront: true, armPose: reach(g, .2, give)});
-      act(n, NEIGHBOR, t, f >= T('L11', 11) ? 'exhausted' : 'nervous', {armFront: true, armPose: both(n)});
+    return (f, l) => { const t = l / FPS, give = smooth((f - T('L11', 6)) / 12); act(g, GROWER, t, f >= T('L11', 8) ? 'smug' : 'content', {armFront: true, armPose: reach(g, .2, give)});
+      act(n, NEIGHBOR, t, f >= T('L11', 11) ? 'sheepish' : 'worried', {armFront: true, armPose: both(n)});
       pe.position.copy(toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .06)).add(V(0, -.05, 0)); fr.position.copy(toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .06)).add(V(0, -.05, 0));
       c.dof = 3; cam(c, [-.2, 1.5, -6.6 + Z0], [0, 1.1, -2.4 + Z0], 42); }; },
 };
