@@ -4,7 +4,7 @@ title_working: Why Pencils Have Six Sides   # alt: "Why Your Pencil Isn't Round"
 format: K13 story engine, kept deliberately simple (K22): one room, one slanted desk, pencils do the acting; two people
   who only react (no hand work). ~40 s, voice B (Qwen 1.7B) from frame 0, captions at mid-height, look v2, CC0 SFX.
 experiment: does a much simpler build (objects, not character action) hold viewers as well as orange/cow?
-script_status: draft
+script_status: approved   # owner 2026-12-02 v2
 ---
 
 # Hex pencil: fact sheet (read 2026-12-02)

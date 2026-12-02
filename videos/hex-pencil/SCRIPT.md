@@ -1,4 +1,4 @@
-# Why Pencils Have Six Sides: script v2 (draft, for owner approval)
+# Why Pencils Have Six Sides: script v2 (owner approved 2026-12-02)
 
 Voice B (+8 %), ~120 words (~40 s). One room: an architects' office with tilted drafting desks. Two people who only
 react: the ARCHITECT (her) and her COWORKER (him). The pencils do all the acting.
