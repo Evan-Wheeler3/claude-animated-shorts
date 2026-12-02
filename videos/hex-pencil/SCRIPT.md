@@ -1,4 +1,4 @@
-# Why Pencils Have Six Sides: script v1 (draft, for owner approval)
+# Why Pencils Have Six Sides: script v2 (draft, for owner approval)
 
 Voice B (+8 %), ~120 words (~40 s). One room: an architects' office with tilted drafting desks. Two people who only
 react: the ARCHITECT (her) and her COWORKER (him). The pencils do all the acting.
@@ -10,8 +10,10 @@ L03 But their desks are tilted. Every time the coworker sets his pencil down, it
 L04 Then someone slams the door. Both desks shake. His pencils roll off the edge. Hers just wobble... and stay.
 L05 Here's why. A round pencil touches the desk along one thin line. The slightest tilt, and it rolls.
 L06 Flat sides give it a face to sit on. To roll, it has to lift itself up over a corner. A little tilt can't do that.
-L07 Pencil makers loved it too. They say the wood for eight round pencils makes nine with six sides.
+L07 Pencil makers loved it too. Six-sided pencils waste less wood.
 L08 (beat) That's why most pencils today have six sides. Even the coworker's.
+
+v2 (owner 2026-12-02): L07 simplified; the 8-vs-9 slat is shown in the picture, not said.
 
 ## Sources per line
 L01 skit · L02 skit · L03 F1 · L04 F1, skit · L05 F2 · L06 F2 · L07 F3 · L08 F4, skit
