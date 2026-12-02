@@ -45,7 +45,7 @@ export const pencil = (paint: string, hex = 0): Pencil => {
   const g = new THREE.Group(), x0 = -LEN / 2, xb = LEN / 2 - TIP;            // eraser end at -X, the point at +X
   const body = prism(x0 + ERA + FER, xb, 1, 1), wood = prism(xb, LEN / 2 - LEAD, 1, .3), ferr = prism(x0 + ERA, x0 + ERA + FER, 1.04, 1.04);
   const capE = cap(x0, .95, true), eraser = prism(x0, x0 + ERA, .95, .95);
-  const paintM = mat(paint, .45), woodM = mat('#e9c08f', .8), ferM = mat('#c9ccd2', .35, .6), eraM = mat('#f08a9a', .8), leadM = mat('#2b2b30', .5);
+  const paintM = mat(paint, .45), woodM = mat('#e9c08f', .8); paintM.flatShading = true; woodM.flatShading = true; const ferM = mat('#c9ccd2', .35, .6), eraM = mat('#f08a9a', .8), leadM = mat('#2b2b30', .5);
   const bm = new THREE.Mesh(body.g, paintM);
   const parts: [ReturnType<typeof prism>, THREE.Material][] = [[wood, woodM], [ferr, ferM], [eraser, eraM]];
   g.add(bm); for (const [p, m] of parts) g.add(new THREE.Mesh(p.g, m)); g.add(new THREE.Mesh(capE.g, eraM));

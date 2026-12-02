@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
 import type {EffectComposer} from 'postprocessing';
+import {NOINK} from '../../../../templates/bridge/ink';
 import {bodyFront, INK, type Expr, type Outfit, type Pen} from '../../../../templates/bridge/toon';
 import type {LensBlur} from '../../../../templates/bridge/lensblur';
 import {Card, faceCards} from './kit/cards';
@@ -32,7 +33,7 @@ const cam = (c: Ctx, p: number[], t: number[], fov = 40) => { c.look = t; c.came
 const pop = (f: number, f0: number) => f < f0 ? 0 : 1 + .35 * Math.exp(-6 * (f - f0) / FPS) * Math.cos(18 * (f - f0) / FPS) - Math.exp(-14 * (f - f0) / FPS);
 const shadows = <O extends THREE.Object3D>(o: O) => { o.traverse(x => { const m = x as THREE.Mesh; if (m.isMesh) m.castShadow = m.receiveShadow = true; }); return o; };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const G = 9.8;
+const G = 9.8, FLOOR = .057;   // the office floor's top surface (Codex model)
 
 // ---------- models (Codex; simple stand-ins until they arrive) ----------
 let LIB: Record<string, THREE.Group> = {};
@@ -46,7 +47,7 @@ const desk = (s: THREE.Scene, x: number, z: number): Desk => {
   if (LIB['hp/drafting-desk']) { g = shadows(LIB['hp/drafting-desk'].clone(true)); top = g.getObjectByName('top') ?? g; }
   else { g = new THREE.Group(); for (const [dx, dz] of [[-.55, -.35], [.55, -.35], [-.55, .35], [.55, .35]]) g.add(box(.06, .9, .06, '#8a5a35', [dx, .45, dz]));
     top = new THREE.Group(); top.position.set(0, .86, -.4); const pl = box(1.2, .035, .82, '#e9d8b4', [0, 0, .41]); top.add(pl); top.rotation.x = -TILT; g.add(top); shadows(g); }
-  g.position.set(x, 0, z); s.add(g); g.updateMatrixWorld(true);
+  g.position.set(x, LIB['hp/drafting-office'] ? FLOOR : 0, z); s.add(g); g.updateMatrixWorld(true);
   // find the top surface by ray casts (works whatever way the model stores the tilt)
   const ray = new THREE.Raycaster(), hit = (zz: number) => { ray.set(V(x, 3, zz), V(0, -1, 0)); const h = ray.intersectObject(top, true)[0]; return h ? h.point : null; };
   const bb = new THREE.Box3().setFromObject(top); let lo = hit(bb.min.z + .03), hi = hit(bb.max.z - .03);
@@ -57,7 +58,7 @@ const desk = (s: THREE.Scene, x: number, z: number): Desk => {
 type Room = {door?: THREE.Object3D; hers: Desk; his: Desk; props?: THREE.Group};
 const HERS_X = .85, HIS_X = -.85, DESK_Z = 1.2;
 const office = (c: Ctx): Room => { const s = c.scene, rig = lightRig(c.renderer, s, c.env);
-  rig.sun.position.set(5, 7, -6); rig.sun.target.position.set(0, .8, 1.5); s.add(rig.sun.target); rig.hemi.intensity = .75; s.environmentIntensity = .5;
+  rig.sun.position.set(5, 7, -6); rig.sun.target.position.set(0, .8, 1.5); s.add(rig.sun.target); rig.hemi.intensity = 1.1; rig.hemi.color.set('#fff4e0'); s.environmentIntensity = .7; rig.sun.intensity = 5.5;
   s.background = new THREE.Color('#f4e6cf'); s.fog = null;
   let door: THREE.Object3D | undefined;
   if (LIB['hp/drafting-office']) { const o = shadows(LIB['hp/drafting-office'].clone(true)); s.add(o); door = o.getObjectByName('door') ?? undefined; }
@@ -73,7 +74,7 @@ const part = (k: string, name: string) => { const src = LIB[k]?.getObjectByName(
 
 /** put a pencil on a desk slope: u = distance up the slope from the low edge, x along the edge; roll = angle about its axis */
 const onSlope = (d: Desk, p: Pencil, x: number, u: number, roll = 0, lift = 0) => { if (p.g.parent !== d.slope) d.slope.add(p.g);
-  p.g.position.set(x, p.r() + lift, -u); p.g.rotation.set(roll, 0, 0); };
+  p.g.position.set(x, p.r() + lift, u); p.g.rotation.set(roll, 0, 0); };
 /** a round pencil let go at u0 (m up the slope) at time t0: rolls down, off the low edge, falls to the floor.
  *  Returns the world position and roll angle at time t; `gone` once it has hit the floor */
 const rollOff = (d: Desk, p: Pencil, x: number, u0: number, t: number) => {
@@ -83,8 +84,8 @@ const rollOff = (d: Desk, p: Pencil, x: number, u0: number, t: number) => {
   const v = a * tEdge, ft = t - tEdge; d.slope.updateMatrixWorld(true);
   const edge = d.slope.localToWorld(V(x, p.r(), 0));
   if (p.g.parent !== d.slope.parent) d.slope.parent!.add(p.g);
-  const vz = -v * Math.cos(TILT), vy = -v * Math.sin(TILT), y = Math.max(p.r(), edge.y + vy * ft - .5 * G * ft * ft);
-  p.g.position.set(edge.x, y, edge.z + vz * ft); p.g.rotation.set(u0 / p.r() + ft * v / p.r(), 0, 0); return y <= p.r() + 1e-3;
+  const vz = -v * Math.cos(TILT), vy = -v * Math.sin(TILT), y = Math.max(FLOOR + p.r(), edge.y + vy * ft - .5 * G * ft * ft);
+  p.g.position.set(edge.x, y, edge.z + vz * ft); p.g.rotation.set(u0 / p.r() + ft * v / p.r(), 0, 0); return y <= FLOOR + p.r() + 1e-3;
 };
 
 // ---------- cast ----------
@@ -99,56 +100,56 @@ const act = (a: Actor, t: number, expr: Expr, opts: Partial<Parameters<typeof bo
   a.k.draw((p: Pen) => bodyFront(p, a.o, {mode: 'stand', seed: a.seed, expr, blink: blinkAt(t + a.seed), exprFrom: a.from, exprT: clamp01((t - a.at) / .2), time: t, ...opts, look})); };
 const talkAt = (sec: number, line: string, w0: number, w1: number) => { const ws = W.filter(w => w.line === line).slice(w0, w1 + 1);
   return ws.some(w => sec >= w.start - .03 && sec <= w.end) ? .35 + .65 * Math.abs(Math.sin(sec * 17)) : 0; };
-const ARCH_AT = V(HERS_X + 1.05, 0, DESK_Z - .55), CO_AT = V(HIS_X - 1.05, 0, DESK_Z - .55);
+const ARCH_AT = V(HERS_X + 1.05, FLOOR, DESK_Z - .55), CO_AT = V(HIS_X - 1.05, FLOOR, DESK_Z - .55);
 
 // ---------- the 12 pictures ----------
 const B: Record<number, (c: Ctx) => Upd> = {
   // 1 L01 "An architect sanded six flat sides onto her pencil.": FRAME 0, macro: a round yellow pencil on her desk grows
   //   six flat faces one at a time (sanding "shff" each). No hands.
   1: c => { const r = office(c), p = pencil('#f2b705', 0); onSlope(r.hers, p, 0, .32);
-    const dust = Array.from({length: 18}, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.0035, 6, 4), new THREE.MeshStandardMaterial({color: '#f3d9a8', transparent: true})); c.scene.add(m); return m; });
+    const dust = Array.from({length: 18}, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.0016, 6, 4), new THREE.MeshStandardMaterial({color: '#f3d9a8', transparent: true})); c.scene.add(m); return m; });
     const t0 = T('L01', 2) / FPS - .15, step = .32;
     return (f, l) => { const sec = f / FPS, k = clamp01((sec - t0) / (step * 6)), n = Math.floor(k * 6 + 1e-6), face = clamp01((k * 6 - n) * 1.6);
       p.setHex(Math.min(1, (n + face) / 6) * .999 + (k >= 1 ? .001 : 0)); onSlope(r.hers, p, 0, .32, -n * Math.PI / 3 * .15);
       p.g.updateMatrixWorld(true); const c0 = p.g.getWorldPosition(V(0, 0, 0));
       dust.forEach((m, i) => { const age = (sec - t0 - Math.floor(i / 3) * step) % (step * 2), on = sec > t0 && k < 1.05 && age >= 0 && age < .5;
         m.visible = on; if (on) { m.position.set(c0.x + (i % 3 - 1) * .05 + age * .08 * Math.sin(i), c0.y + .012 + age * .1, c0.z - .012 - age * .05); (m.material as THREE.MeshStandardMaterial).opacity = 1 - age * 2; } });
-      c.dof = 3; const push = smooth(sec / 3); cam(c, [c0.x + .14 - .06 * push, c0.y + .075, c0.z - .2 + .05 * push], [c0.x + .01, c0.y, c0.z], 34); }; },
+      c.dof = 3; const push = smooth(sec / 3); cam(c, [c0.x - .26 + .05 * push, c0.y + .045, c0.z - .07], [c0.x - .06, c0.y, c0.z], 34); }; },
   // 2 L02 "Her coworker laughs. 'Pencils are supposed to be round.'": medium on him, laughing, then smug on the quote
   2: c => { const r = office(c), co = actor(c, CO_AT, COWORKER, 5); const q = T('L02', 3);
     return (f, l) => { const t = l / FPS, sec = f / FPS; act(co, t, f < q ? 'delighted' : 'smug', {talk: talkAt(sec, 'L02', 3, 8), look: .5});
       co.k.mesh.position.y = f < q ? .015 * Math.abs(Math.sin(t * 14)) : 0; c.dof = 3; cam(c, [CO_AT.x + .15, 1.45, CO_AT.z - 2.6], [CO_AT.x, 1.3, CO_AT.z], 40); }; },
   // 3 L03 "But their desks are tilted.": side-on, both desks in profile; a tilt arc pops on "tilted"
-  3: c => { const r = office(c); return (f, l) => { const t = l / FPS; c.dof = 0; cam(c, [3.6, 1.05, DESK_Z - .15], [0, .8, DESK_Z], 38); }; },
+  3: c => { const r = office(c); return (f, l) => { const t = l / FPS; c.dof = 0; cam(c, [2.7, 1.05, DESK_Z - 1.2], [0, .85, DESK_Z + .2], 40); }; },
   // 4 L03 "Every time the coworker sets his pencil down, it rolls right off.": his green round pencil appears on his desk
   //   ("sets ... down") and rolls down the slope, off the edge
   4: c => { const r = office(c), p = pencil('#2f8f5b', 0), go = T('L03', 13);
     return (f, l) => { const t = (f - go) / FPS; if (t < 0) { onSlope(r.his, p, 0, .5, 0, Math.max(0, .05 * (1 - smooth(l / 10)))); } else rollOff(r.his, p, 0, .5, t);
-      c.dof = 2; cam(c, [HIS_X - .55, 1.18, DESK_Z - .95], [HIS_X, .88, DESK_Z - .25], 40); }; },
+      c.dof = 2; cam(c, [HIS_X - .3, 1.12, DESK_Z - .7], [HIS_X, .9, DESK_Z - .05], 40); }; },
   // 5 L03 "Snap. Another broken tip.": floor level: the pencil lands point-first, the tip snaps off
   5: c => { const r = office(c), p = pencil('#2f8f5b', 0), tip = brokenTip(); c.scene.add(p.g, tip); const hitF = T('L03', 17) + 4;
     const X0 = HIS_X, Z0 = DESK_Z - .9;
     return (f, l) => { const t = (f - hitF) / FPS; p.tip.visible = t < 0; tip.visible = t >= 0;
-      if (t < 0) { p.g.position.set(X0, .02 + LEN * .45 * Math.sin(.6) + -t * 2.6, Z0); p.g.rotation.set(0, Math.PI / 2, -.6); }
-      else { const b = Math.max(0, Math.sin(Math.min(1, t / .25) * Math.PI)) * .03; p.g.position.set(X0, .008 + b, Z0); p.g.rotation.set(0, Math.PI / 2, -.6 * Math.max(0, 1 - t * 5));
-        tip.position.set(X0 + t * .3, .01 + Math.max(0, .12 * t * 4 - G * t * t), Z0 - LEN * .5 - t * .25); tip.rotation.set(t * 20, t * 8, 0); }
-      c.dof = 3; cam(c, [X0 + .35, .1, Z0 - .45], [X0, .05, Z0 - .12], 38); }; },
+      if (t < 0) { p.g.position.set(X0, FLOOR + .02 + LEN * .45 * Math.sin(.6) + -t * 2.6, Z0); p.g.rotation.set(0, Math.PI / 2, -.6); }
+      else { const b = Math.max(0, Math.sin(Math.min(1, t / .25) * Math.PI)) * .03; p.g.position.set(X0, FLOOR + .008 + b, Z0); p.g.rotation.set(0, Math.PI / 2, -.6 * Math.max(0, 1 - t * 5));
+        tip.position.set(X0 + t * .3, FLOOR + .01 + Math.max(0, .12 * t * 4 - G * t * t), Z0 - LEN * .5 - t * .25); tip.rotation.set(t * 20, t * 8, 0); }
+      c.dof = 3; cam(c, [X0 + .35, FLOOR + .1, Z0 - .45], [X0, FLOOR + .05, Z0 - .12], 38); }; },
   // 6 L04 "Then someone slams the door. Both desks shake.": wide; the door behind his desk slams, both desks jolt
   6: c => { const r = office(c), slam = T('L04', 2) + 3;
-    return (f, l) => { const k = clamp01((f - slam + 8) / 8); if (r.door) r.door.rotation.y = lerp(-1.1, 0, k * k);
+    return (f, l) => { const k = clamp01((f - slam + 8) / 8); if (r.door) { r.door.userData.r0 ??= r.door.rotation.y; r.door.rotation.y = r.door.userData.r0 + lerp(1.1, 0, k * k); }
       for (const d of [r.hers, r.his]) { const j = kick(f - slam, .012); d.g.position.x = (d === r.hers ? HERS_X : HIS_X) + j; d.slope.position.x = (d === r.hers ? HERS_X : HIS_X) + j; }
-      c.dof = 0; cam(c, [kick(f - slam, .02) - .3, 1.75, -3.8], [-.4, 1.1, 1.8], 44); }; },
+      c.dof = 0; cam(c, [kick(f - slam, .02) - .9, 1.7, -4.6], [-.9, 1.05, 1.8], 48); }; },
   // 7 L04 "His pencils roll off the edge. Hers just wobble... and stay.": both desk tops; his three round pencils roll off,
   //   her three hex pencils rock on their flats and settle
   7: c => { const r = office(c), mine = [-.3, 0, .3].map(() => pencil('#2f8f5b', 0)), hers = [-.3, 0, .3].map(() => pencil('#f2b705', 1));
     const go = A(7) + 4, wob = T('L04', 16);
-    return (f, l) => { const t = (f - go) / FPS; mine.forEach((p, i) => { if (t < 0) onSlope(r.his, p, [-.3, 0, .3][i], .45 + i * .08); else rollOff(r.his, p, [-.3, 0, .3][i], .45 + i * .08, t - i * .05); });
-      const w = (f - wob) / FPS; hers.forEach((p, i) => { const a = wobble(w - i * .07, .3, 5); onSlope(r.hers, p, [-.3, 0, .3][i], .45 + i * .08); p.g.position.y += p.r() * Math.sin(a) * .6; p.g.rotation.x = -a; });
-      const push = smooth(clamp01((f - T('L04', 14)) / 30)); c.dof = 2;
-      cam(c, [lerp(0, HERS_X, push), lerp(1.55, 1.3, push), lerp(DESK_Z - 1.9, DESK_Z - 1.15, push)], [lerp(0, HERS_X, push), .88, DESK_Z - .25], 42); }; },
+    return (f, l) => { const t = (f - go) / FPS; mine.forEach((p, i) => { if (t < 0) onSlope(r.his, p, [-.3, 0, .3][i], .22 + i * .07); else rollOff(r.his, p, [-.3, 0, .3][i], .22 + i * .07, t - i * .05); });
+      const w = (f - wob) / FPS; hers.forEach((p, i) => { const a = wobble(w - i * .07, .3, 5); onSlope(r.hers, p, [-.3, 0, .3][i], .22 + i * .07); p.g.position.y += p.r() * Math.sin(a) * .6; p.g.rotation.x = -a; });
+      const pan = smooth(clamp01((f - T('L04', 14) + 4) / 8)), x = lerp(HIS_X, HERS_X, pan); c.dof = 2;
+      cam(c, [x - .15, 1.1, DESK_Z - .62], [x, .9, DESK_Z + .02], 42); }; },
   // 8 L05 "Here's why.": reaction: architect smug, coworker stunned
-  8: c => { const r = office(c), a = actor(c, ARCH_AT, ARCH, 2, 1.7), co = actor(c, CO_AT, COWORKER, 5);
-    return (f, l) => { const t = l / FPS; act(a, t, 'smug', {look: -.5}); act(co, t, 'shock', {look: .6}); c.dof = 1; cam(c, [0, 1.4, -2.6], [0, 1.15, DESK_Z - .4], 50); }; },
+  8: c => { const r = office(c), a = actor(c, V(.33, FLOOR, DESK_Z - 1.0), ARCH, 2, 1.7), co = actor(c, V(-.33, FLOOR, DESK_Z - 1.0), COWORKER, 5);
+    return (f, l) => { const t = l / FPS; act(a, t, 'smug', {look: -.5}); act(co, t, 'shock', {look: .6}); c.dof = 1; cam(c, [0, 1.3, DESK_Z - 4.4], [0, 1.1, DESK_Z - 1.0], 42); }; },
   // 9-11 diagrams (SVG overlays)
   9: c => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
   10: c => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
@@ -156,13 +157,13 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 12 L08 "That's why most pencils today have six sides. Even the coworker's.": a cup of hex pencils on his desk; on
   //   "Even the coworker's" the camera rises to him, sheepish
   12: c => { const r = office(c), co = actor(c, CO_AT, COWORKER, 5); const cupAt = r.his.slope.localToWorld(V(.35, 0, -.6));
-    const cup = part('hp/desk-props', 'pencil-cup'); const holder = new THREE.Group(); holder.position.copy(cupAt); c.scene.add(holder); if (cup) holder.add(cup);
+    const cup = part('hp/desk-props', 'pencil-cup'); const holder = new THREE.Group(); holder.position.copy(cupAt); c.scene.add(holder); if (cup) { cup.scale.setScalar(2.1); holder.add(cup); }
     else holder.add(shadows(new THREE.Mesh(new THREE.CylinderGeometry(.05, .045, .11, 20, 1, true), new THREE.MeshStandardMaterial({color: '#d9573f', side: THREE.DoubleSide}))).translateY(.055));
     const cols = ['#f2b705', '#2f8f5b', '#f2b705', '#2f8f5b', '#2f8f5b', '#f2b705', '#2f8f5b'];
-    cols.forEach((col, i) => { const p = pencil(col, 1); p.g.rotation.z = Math.PI / 2 + (i - 3) * .06; p.g.rotation.y = i * .9; p.g.position.set(Math.cos(i * 2.4) * .022, .06 + LEN * .45, Math.sin(i * 2.4) * .022); holder.add(p.g); });
+    cols.forEach((col, i) => { const p = pencil(col, 1); p.g.rotation.z = Math.PI / 2 + (i - 3) * .06; p.g.rotation.y = i * .9; p.g.position.set(Math.cos(i * 2.4) * .04, .12 + LEN * .4, Math.sin(i * 2.4) * .04); holder.add(p.g); });
     const rise = T('L08', 8);
     return (f, l) => { const t = l / FPS, k = smooth(clamp01((f - rise) / 18)); act(co, t, k > .5 ? 'sheepish' : 'content', {look: .4});
-      c.dof = 2; cam(c, [lerp(cupAt.x + .1, CO_AT.x + .6, k), lerp(cupAt.y + .25, 1.45, k), lerp(cupAt.z - .7, CO_AT.z - 2.4, k)], [lerp(cupAt.x, CO_AT.x + .35, k), lerp(cupAt.y + .15, 1.25, k), lerp(cupAt.z, CO_AT.z, k)], 40); }; },
+      c.dof = 2; cam(c, [lerp(cupAt.x + .1, CO_AT.x + .25, k), lerp(cupAt.y + .3, 1.45, k), lerp(cupAt.z - .8, CO_AT.z - 2.4, k)], [lerp(cupAt.x, CO_AT.x + .1, k), lerp(cupAt.y + .15, 1.25, k), lerp(cupAt.z, CO_AT.z, k)], 40); }; },
 };
 const placeholder = (c: Ctx): Upd => { office(c); return () => cam(c, [0, 1.6, -3], [0, 1, 1], 44); };
 
@@ -225,7 +226,7 @@ export const HexShort: React.FC = () => {
     const shot = shotAt(frame);
     if (R.pic !== shot.pic) {
       R.composer?.dispose();
-      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, width / height, .01, 120);
+      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, width / height, .01, 120); camera.layers.enable(NOINK);
       const ctx: Ctx = {scene, camera, env: st.env, renderer: R.renderer, look: [0, 0, 0], dof: 0};
       R.upd = (B[shot.pic] ?? placeholder)(ctx);
       const {composer, lens} = makePost(R.renderer, scene, camera, width, height);
