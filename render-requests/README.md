@@ -8,3 +8,9 @@ repo's Releases page (full-size + 720p). Free on this public repo.
 {"story": "orange-freeze", "composition": "OrangeShort", "slices": 20}
 ```
 Optional: "width", "height" (default 1440 x 2560). From the phone: GitHub app -> Actions -> "Render a Short" -> Run workflow.
+
+## If nothing starts (2026-12-02)
+This repo is a **fork**, and GitHub can switch workflows off on forks: then pushes start no run and a dispatch answers
+"Actions has been disabled for this repository", even with Settings -> Actions -> "Allow all actions" checked. Fix: the
+repo's **Actions tab** -> "I understand my workflows, go ahead and enable them" (or "Enable workflow" on Render a Short).
+Then start it by dispatch: `gh api -X POST repos/Evan-Wheeler3/claude-animated-shorts/actions/workflows/render.yml/dispatches -f ref=<branch> -f 'inputs[story]=<id>' -f 'inputs[composition]=<Comp>'`.
