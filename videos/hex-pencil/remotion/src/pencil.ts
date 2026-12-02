@@ -52,8 +52,8 @@ export const pencil = (paint: string, hex = 0): Pencil => {
   const capB = cap(x0 + ERA + FER, 1, true); // hidden join, keeps the silhouette closed
   g.add(new THREE.Mesh(capB.g, paintM));
   // the graphite point: its own group so it can snap off
-  const tip = new THREE.Group(); const lead = new THREE.Mesh(new THREE.ConeGeometry(LEAD * .55 * 1.6, LEAD * 1.6, 12), leadM);
-  lead.rotation.z = -Math.PI / 2; lead.position.x = LEAD * .3; tip.add(lead); tip.position.x = LEN / 2 - LEAD; g.add(tip);
+  const tip = new THREE.Group(); const lead = new THREE.Mesh(new THREE.ConeGeometry(R * .32, LEAD, 12), leadM);   // as wide as the wood cone's end (was 1.6x: read as arrowheads)
+  lead.rotation.z = -Math.PI / 2; lead.position.x = LEAD / 2; tip.add(lead); tip.position.x = LEN / 2 - LEAD; g.add(tip);
   g.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   const P: Pencil = {g, body: bm, tip, k: -1, r: () => R * THREE.MathUtils.lerp(1.07, 1, P.k),
     setHex: (k: number) => { if (Math.abs(k - P.k) < 1e-4) return; P.k = k; for (const p of [body, wood, ferr, eraser, capE, capB]) p.set(k); }};
@@ -61,7 +61,7 @@ export const pencil = (paint: string, hex = 0): Pencil => {
 };
 
 /** a broken-off graphite tip, for the floor shot */
-export const brokenTip = () => { const m = new THREE.Mesh(new THREE.ConeGeometry(LEAD * .55 * 1.6, LEAD * 1.6, 10), mat('#2b2b30', .5)); m.castShadow = true; return m; };
+export const brokenTip = () => { const m = new THREE.Mesh(new THREE.ConeGeometry(R * .32, LEAD, 10), mat('#2b2b30', .5)); m.castShadow = true; return m; };
 
 /** rolling a round pencil down a slope: distance s along the slope -> roll angle (rad) */
 export const rollAngle = (s: number, r = R * 1.07) => s / r;

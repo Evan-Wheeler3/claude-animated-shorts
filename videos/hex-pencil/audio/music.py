@@ -18,7 +18,7 @@ voice, vsr = sf.read(f'{VDIR}/voice.wav', dtype='float64')
 if voice.ndim > 1:
     voice = voice.mean(1)
 voice = resample_poly(voice, SR, vsr)
-DUR = words[-1]['end'] + 1.6   # = the video length (anchors.json tail 1.6 s)
+DUR = words[-1]['end'] + 1.8   # = the video length (anchors.json tail 1.8 s)
 N = ns(DUR)
 S = lambda k: lines[k]['start']
 E = lambda k: lines[k]['end']
@@ -127,7 +127,7 @@ broken(S('L07'), E('L07'), ['Bb', 'F', 'C', 'F'], vel=.18, pattern=(0, 2, 3, 2))
 # beat, L08: held chord, then bouncy to the end, a bright button on "coworker's"
 chord('C', E('L07') - .02, vel=.14, dur=S('L08') - E('L07') + .6)
 broken(S('L08'), DUR - .3, ['F', 'Bb', 'C', 'F'], vel=.17, step=Q / 2, pattern=(0, 3, 1, 3))
-chord('F', wi('L08', 10), vel=.22, dur=2.0); note(96, wi('L08', 10) + .05, .14, 1.2, pan=.4)
+chord('F', wi('L08', 11), vel=.22, dur=2.0); note(96, wi('L08', 11) + .05, .14, 1.2, pan=.4)
 
 # ---------- mix ----------
 hall = make_ir(1.8, 5, pre=.02, hf=1.4)

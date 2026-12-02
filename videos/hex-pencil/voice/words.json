@@ -3,738 +3,744 @@
   "word": "An",
   "line": "L01",
   "start": 0.0,
-  "end": 0.139
+  "end": 0.151
  },
  {
   "word": "architect",
   "line": "L01",
-  "start": 0.139,
-  "end": 0.546
+  "start": 0.151,
+  "end": 0.593
  },
  {
   "word": "sanded",
   "line": "L01",
-  "start": 0.546,
-  "end": 1.083
+  "start": 0.593,
+  "end": 1.175
  },
  {
   "word": "six",
   "line": "L01",
-  "start": 1.083,
-  "end": 1.287
+  "start": 1.175,
+  "end": 1.396
  },
  {
   "word": "flat",
   "line": "L01",
-  "start": 1.287,
-  "end": 1.546
+  "start": 1.396,
+  "end": 1.678
  },
  {
   "word": "sides",
   "line": "L01",
-  "start": 1.546,
-  "end": 1.898
+  "start": 1.678,
+  "end": 2.059
  },
  {
   "word": "onto",
   "line": "L01",
-  "start": 1.898,
-  "end": 2.157
+  "start": 2.059,
+  "end": 2.341
  },
  {
   "word": "her",
   "line": "L01",
-  "start": 2.157,
-  "end": 2.343
+  "start": 2.341,
+  "end": 2.542
  },
  {
   "word": "pencil.",
   "line": "L01",
-  "start": 2.343,
-  "end": 2.676
+  "start": 2.542,
+  "end": 2.903
  },
  {
   "word": "Her",
   "line": "L02",
-  "start": 2.954,
-  "end": 3.139
+  "start": 3.342,
+  "end": 3.539
  },
  {
   "word": "coworker",
   "line": "L02",
-  "start": 3.139,
-  "end": 3.75
+  "start": 3.539,
+  "end": 4.189
  },
  {
   "word": "laughs.",
   "line": "L02",
-  "start": 3.75,
-  "end": 4.065
+  "start": 4.189,
+  "end": 4.523
  },
  {
   "word": "\"Pencils",
   "line": "L02",
-  "start": 4.204,
-  "end": 4.611
+  "start": 4.671,
+  "end": 5.104
  },
  {
   "word": "are",
   "line": "L02",
-  "start": 4.611,
-  "end": 4.741
+  "start": 5.104,
+  "end": 5.222
  },
  {
   "word": "supposed",
   "line": "L02",
-  "start": 4.741,
-  "end": 4.963
+  "start": 5.222,
+  "end": 5.478
  },
  {
   "word": "to",
   "line": "L02",
-  "start": 4.963,
-  "end": 5.185
+  "start": 5.478,
+  "end": 5.714
  },
  {
   "word": "be",
   "line": "L02",
-  "start": 5.185,
-  "end": 5.333
+  "start": 5.714,
+  "end": 5.871
  },
  {
   "word": "round.\"",
   "line": "L02",
-  "start": 5.333,
-  "end": 5.685
+  "start": 5.871,
+  "end": 6.245
  },
  {
   "word": "But",
   "line": "L03",
-  "start": 5.963,
-  "end": 6.0
+  "start": 6.713,
+  "end": 6.819
  },
  {
   "word": "their",
   "line": "L03",
-  "start": 6.0,
-  "end": 6.204
+  "start": 6.819,
+  "end": 7.052
  },
  {
   "word": "desks",
   "line": "L03",
-  "start": 6.204,
-  "end": 6.537
+  "start": 7.052,
+  "end": 7.433
  },
  {
   "word": "are",
   "line": "L03",
-  "start": 6.537,
-  "end": 6.778
+  "start": 7.433,
+  "end": 7.709
  },
  {
   "word": "tilted.",
   "line": "L03",
-  "start": 6.778,
-  "end": 7.185
+  "start": 7.709,
+  "end": 8.175
  },
  {
   "word": "Every",
   "line": "L03",
-  "start": 7.323,
-  "end": 7.528
+  "start": 8.335,
+  "end": 8.568
  },
  {
   "word": "time",
   "line": "L03",
-  "start": 7.528,
-  "end": 7.768
+  "start": 8.568,
+  "end": 8.843
  },
  {
   "word": "the",
   "line": "L03",
-  "start": 7.768,
-  "end": 7.934
+  "start": 8.843,
+  "end": 9.034
  },
  {
   "word": "coworker",
   "line": "L03",
-  "start": 7.934,
-  "end": 8.379
+  "start": 9.034,
+  "end": 9.564
  },
  {
   "word": "sets",
   "line": "L03",
-  "start": 8.379,
-  "end": 8.583
+  "start": 9.564,
+  "end": 9.776
  },
  {
   "word": "his",
   "line": "L03",
-  "start": 8.583,
-  "end": 8.769
+  "start": 9.776,
+  "end": 9.988
  },
  {
   "word": "pencil",
   "line": "L03",
-  "start": 8.769,
-  "end": 9.027
+  "start": 9.988,
+  "end": 10.285
  },
  {
   "word": "down,",
   "line": "L03",
-  "start": 9.027,
-  "end": 9.342
+  "start": 10.285,
+  "end": 10.646
  },
  {
   "word": "it",
   "line": "L03",
-  "start": 9.434,
-  "end": 9.528
+  "start": 10.773,
+  "end": 10.858
  },
  {
   "word": "rolls",
   "line": "L03",
-  "start": 9.528,
-  "end": 9.805
+  "start": 10.858,
+  "end": 11.176
  },
  {
   "word": "right",
   "line": "L03",
-  "start": 9.805,
-  "end": 10.028
+  "start": 11.176,
+  "end": 11.43
  },
  {
   "word": "off.",
   "line": "L03",
-  "start": 10.028,
-  "end": 10.435
+  "start": 11.43,
+  "end": 11.875
  },
  {
   "word": "Snap.",
   "line": "L03",
-  "start": 10.574,
-  "end": 10.74
+  "start": 12.034,
+  "end": 12.246
  },
  {
   "word": "Another",
   "line": "L03",
-  "start": 10.88,
-  "end": 11.156
+  "start": 12.405,
+  "end": 12.723
  },
  {
   "word": "broken",
   "line": "L03",
-  "start": 11.156,
-  "end": 11.491
+  "start": 12.723,
+  "end": 13.105
  },
  {
   "word": "tip.",
   "line": "L03",
-  "start": 11.491,
-  "end": 11.824
+  "start": 13.105,
+  "end": 13.487
  },
  {
   "word": "Then",
   "line": "L04",
-  "start": 12.102,
-  "end": 12.324
+  "start": 13.939,
+  "end": 14.235
  },
  {
   "word": "someone",
   "line": "L04",
-  "start": 12.324,
-  "end": 12.639
+  "start": 14.235,
+  "end": 14.595
  },
  {
   "word": "slams",
   "line": "L04",
-  "start": 12.639,
-  "end": 12.972
+  "start": 14.595,
+  "end": 14.976
  },
  {
   "word": "the",
   "line": "L04",
-  "start": 12.972,
-  "end": 13.25
+  "start": 14.976,
+  "end": 15.294
  },
  {
   "word": "door.",
   "line": "L04",
-  "start": 13.25,
-  "end": 13.491
+  "start": 15.294,
+  "end": 15.569
  },
  {
   "word": "Both",
   "line": "L04",
-  "start": 13.63,
-  "end": 13.796
+  "start": 15.728,
+  "end": 15.94
  },
  {
   "word": "desks",
   "line": "L04",
-  "start": 13.796,
-  "end": 14.184
+  "start": 15.94,
+  "end": 16.384
  },
  {
   "word": "shake.",
   "line": "L04",
-  "start": 14.184,
-  "end": 14.574
+  "start": 16.384,
+  "end": 16.829
  },
  {
   "word": "His",
   "line": "L04",
-  "start": 14.685,
-  "end": 14.777
+  "start": 16.956,
+  "end": 17.083
  },
  {
   "word": "pencils",
   "line": "L04",
-  "start": 14.777,
-  "end": 15.241
+  "start": 17.083,
+  "end": 17.612
  },
  {
   "word": "roll",
   "line": "L04",
-  "start": 15.241,
-  "end": 15.37
+  "start": 17.612,
+  "end": 17.718
  },
  {
   "word": "off",
   "line": "L04",
-  "start": 15.37,
-  "end": 15.556
+  "start": 17.718,
+  "end": 17.951
  },
  {
   "word": "the",
   "line": "L04",
-  "start": 15.556,
-  "end": 15.704
+  "start": 17.951,
+  "end": 18.12
  },
  {
   "word": "edge.",
   "line": "L04",
-  "start": 15.704,
-  "end": 15.888
+  "start": 18.12,
+  "end": 18.332
  },
  {
   "word": "Hers",
   "line": "L04",
-  "start": 16.0,
-  "end": 16.13
+  "start": 18.438,
+  "end": 18.628
  },
  {
   "word": "just",
   "line": "L04",
-  "start": 16.13,
-  "end": 16.444
+  "start": 18.628,
+  "end": 18.967
  },
  {
   "word": "wobble...",
   "line": "L04",
-  "start": 16.444,
-  "end": 16.889
+  "start": 18.967,
+  "end": 19.475
  },
  {
   "word": "and",
   "line": "L04",
-  "start": 16.889,
-  "end": 17.093
+  "start": 19.475,
+  "end": 19.708
  },
  {
   "word": "stay.",
   "line": "L04",
-  "start": 17.093,
-  "end": 17.407
+  "start": 19.708,
+  "end": 20.068
  },
  {
   "word": "Here's",
   "line": "L05",
-  "start": 17.685,
-  "end": 17.981
+  "start": 20.518,
+  "end": 20.84
  },
  {
   "word": "why.",
   "line": "L05",
-  "start": 17.981,
-  "end": 18.315
+  "start": 20.84,
+  "end": 21.202
  },
  {
   "word": "A",
   "line": "L05",
-  "start": 18.453,
-  "end": 18.619
+  "start": 21.353,
+  "end": 21.555
  },
  {
   "word": "round",
   "line": "L05",
-  "start": 18.619,
-  "end": 18.842
+  "start": 21.555,
+  "end": 21.796
  },
  {
   "word": "pencil",
   "line": "L05",
-  "start": 18.842,
-  "end": 19.194
+  "start": 21.796,
+  "end": 22.179
  },
  {
   "word": "touches",
   "line": "L05",
-  "start": 19.194,
-  "end": 19.527
+  "start": 22.179,
+  "end": 22.541
  },
  {
   "word": "the",
   "line": "L05",
-  "start": 19.527,
-  "end": 19.712
+  "start": 22.541,
+  "end": 22.762
  },
  {
   "word": "desk",
   "line": "L05",
-  "start": 19.712,
-  "end": 19.934
+  "start": 22.762,
+  "end": 22.984
  },
  {
   "word": "along",
   "line": "L05",
-  "start": 19.934,
-  "end": 20.194
+  "start": 22.984,
+  "end": 23.265
  },
  {
   "word": "one",
   "line": "L05",
-  "start": 20.194,
-  "end": 20.508
+  "start": 23.265,
+  "end": 23.608
  },
  {
   "word": "thin",
   "line": "L05",
-  "start": 20.508,
-  "end": 20.768
+  "start": 23.608,
+  "end": 23.889
  },
  {
   "word": "line.",
   "line": "L05",
-  "start": 20.768,
-  "end": 21.231
+  "start": 23.889,
+  "end": 24.372
  },
  {
   "word": "The",
   "line": "L05",
-  "start": 21.369,
-  "end": 21.536
+  "start": 24.523,
+  "end": 24.704
  },
  {
   "word": "slightest",
   "line": "L05",
-  "start": 21.536,
-  "end": 21.851
+  "start": 24.704,
+  "end": 25.026
  },
  {
   "word": "tilt,",
   "line": "L05",
-  "start": 21.851,
-  "end": 22.221
+  "start": 25.026,
+  "end": 25.429
  },
  {
   "word": "and",
   "line": "L05",
-  "start": 22.36,
-  "end": 22.471
+  "start": 25.58,
+  "end": 25.741
  },
  {
   "word": "it",
   "line": "L05",
-  "start": 22.471,
-  "end": 22.656
+  "start": 25.741,
+  "end": 25.942
  },
  {
   "word": "rolls.",
   "line": "L05",
-  "start": 22.656,
-  "end": 23.045
+  "start": 25.942,
+  "end": 26.325
  },
  {
   "word": "Flat",
   "line": "L06",
-  "start": 23.323,
-  "end": 23.675
+  "start": 26.789,
+  "end": 27.189
  },
  {
   "word": "sides",
   "line": "L06",
-  "start": 23.675,
-  "end": 24.064
+  "start": 27.189,
+  "end": 27.714
  },
  {
   "word": "give",
   "line": "L06",
-  "start": 24.064,
-  "end": 24.249
+  "start": 27.714,
+  "end": 27.989
  },
  {
   "word": "it",
   "line": "L06",
-  "start": 24.249,
-  "end": 24.323
+  "start": 27.989,
+  "end": 28.089
  },
  {
   "word": "a",
   "line": "L06",
-  "start": 24.323,
-  "end": 24.416
+  "start": 28.089,
+  "end": 28.239
  },
  {
   "word": "face",
   "line": "L06",
-  "start": 24.416,
-  "end": 24.675
+  "start": 28.239,
+  "end": 28.564
  },
  {
   "word": "to",
   "line": "L06",
-  "start": 24.675,
-  "end": 24.86
+  "start": 28.564,
+  "end": 28.814
  },
  {
   "word": "sit",
   "line": "L06",
-  "start": 24.86,
-  "end": 25.027
+  "start": 28.814,
+  "end": 29.039
  },
  {
   "word": "on.",
   "line": "L06",
-  "start": 25.027,
-  "end": 25.286
+  "start": 29.039,
+  "end": 29.389
  },
  {
   "word": "To",
   "line": "L06",
-  "start": 25.425,
-  "end": 25.499
+  "start": 29.576,
+  "end": 29.676
  },
  {
   "word": "roll,",
   "line": "L06",
-  "start": 25.499,
-  "end": 25.814
+  "start": 29.676,
+  "end": 30.101
  },
  {
   "word": "it",
   "line": "L06",
-  "start": 25.953,
-  "end": 25.99
+  "start": 30.289,
+  "end": 30.339
  },
  {
   "word": "has",
   "line": "L06",
-  "start": 25.99,
-  "end": 26.156
+  "start": 30.339,
+  "end": 30.564
  },
  {
   "word": "to",
   "line": "L06",
-  "start": 26.156,
-  "end": 26.323
+  "start": 30.564,
+  "end": 30.789
  },
  {
   "word": "lift",
   "line": "L06",
-  "start": 26.323,
-  "end": 26.527
+  "start": 30.789,
+  "end": 31.064
  },
  {
   "word": "itself",
   "line": "L06",
-  "start": 26.527,
-  "end": 26.805
+  "start": 31.064,
+  "end": 31.439
  },
  {
   "word": "up",
   "line": "L06",
-  "start": 26.805,
-  "end": 27.082
+  "start": 31.439,
+  "end": 31.814
  },
  {
   "word": "over",
   "line": "L06",
-  "start": 27.082,
-  "end": 27.286
+  "start": 31.814,
+  "end": 32.089
  },
  {
   "word": "a",
   "line": "L06",
-  "start": 27.286,
-  "end": 27.49
+  "start": 32.089,
+  "end": 32.364
  },
  {
   "word": "corner.",
   "line": "L06",
-  "start": 27.49,
-  "end": 27.749
+  "start": 32.364,
+  "end": 32.714
  },
  {
   "word": "A",
   "line": "L06",
-  "start": 27.888,
-  "end": 27.999
+  "start": 32.901,
+  "end": 33.051
  },
  {
   "word": "little",
   "line": "L06",
-  "start": 27.999,
-  "end": 28.166
+  "start": 33.051,
+  "end": 33.276
  },
  {
   "word": "tilt",
   "line": "L06",
-  "start": 28.166,
-  "end": 28.481
+  "start": 33.276,
+  "end": 33.701
  },
  {
   "word": "can't",
   "line": "L06",
-  "start": 28.481,
-  "end": 28.814
+  "start": 33.701,
+  "end": 34.151
  },
  {
   "word": "do",
   "line": "L06",
-  "start": 28.814,
-  "end": 28.944
+  "start": 34.151,
+  "end": 34.326
  },
  {
   "word": "that.",
   "line": "L06",
-  "start": 28.944,
-  "end": 29.258
+  "start": 34.326,
+  "end": 34.751
  },
  {
   "word": "Pencil",
   "line": "L07",
-  "start": 29.536,
-  "end": 29.852
+  "start": 35.214,
+  "end": 35.492
  },
  {
   "word": "makers",
   "line": "L07",
-  "start": 29.852,
-  "end": 30.111
+  "start": 35.492,
+  "end": 35.722
  },
  {
   "word": "loved",
   "line": "L07",
-  "start": 30.111,
-  "end": 30.444
+  "start": 35.722,
+  "end": 36.016
  },
  {
   "word": "it",
   "line": "L07",
-  "start": 30.444,
-  "end": 30.629
+  "start": 36.016,
+  "end": 36.18
  },
  {
   "word": "too.",
   "line": "L07",
-  "start": 30.769,
-  "end": 30.954
+  "start": 36.303,
+  "end": 36.483
  },
  {
   "word": "Six-sided",
   "line": "L07",
-  "start": 31.092,
-  "end": 31.592
+  "start": 36.606,
+  "end": 37.048
  },
  {
   "word": "pencils",
   "line": "L07",
-  "start": 31.592,
-  "end": 32.295
+  "start": 37.048,
+  "end": 37.67
  },
  {
   "word": "waste",
   "line": "L07",
-  "start": 32.295,
-  "end": 32.462
+  "start": 37.67,
+  "end": 37.818
  },
  {
   "word": "less",
   "line": "L07",
-  "start": 32.462,
-  "end": 32.758
+  "start": 37.818,
+  "end": 38.08
  },
  {
   "word": "wood.",
   "line": "L07",
-  "start": 32.758,
-  "end": 33.167
+  "start": 38.08,
+  "end": 38.44
  },
  {
   "word": "That's",
   "line": "L08",
-  "start": 33.583,
-  "end": 33.917
+  "start": 39.06,
+  "end": 39.346
  },
  {
   "word": "why",
   "line": "L08",
-  "start": 33.917,
-  "end": 34.028
+  "start": 39.346,
+  "end": 39.489
  },
  {
   "word": "most",
   "line": "L08",
-  "start": 34.028,
-  "end": 34.231
+  "start": 39.489,
+  "end": 39.734
  },
  {
   "word": "pencils",
   "line": "L08",
-  "start": 34.231,
-  "end": 34.694
+  "start": 39.734,
+  "end": 40.265
  },
  {
   "word": "today",
   "line": "L08",
-  "start": 34.694,
-  "end": 34.898
+  "start": 40.265,
+  "end": 40.469
  },
  {
   "word": "have",
   "line": "L08",
-  "start": 34.898,
-  "end": 35.139
+  "start": 40.469,
+  "end": 40.714
  },
  {
   "word": "six",
   "line": "L08",
-  "start": 35.139,
-  "end": 35.454
+  "start": 40.714,
+  "end": 41.041
  },
  {
   "word": "sides.",
   "line": "L08",
-  "start": 35.454,
-  "end": 35.898
+  "start": 41.041,
+  "end": 41.532
  },
  {
   "word": "Even",
   "line": "L08",
-  "start": 36.037,
-  "end": 36.222
+  "start": 41.685,
+  "end": 41.869
  },
  {
   "word": "the",
   "line": "L08",
-  "start": 36.222,
-  "end": 36.389
+  "start": 41.869,
+  "end": 42.073
  },
  {
-  "word": "coworker's.",
+  "word": "coworker",
   "line": "L08",
-  "start": 36.389,
-  "end": 36.796
+  "start": 42.073,
+  "end": 42.624
+ },
+ {
+  "word": "switched.",
+  "line": "L08",
+  "start": 42.624,
+  "end": 42.931
  }
 ]

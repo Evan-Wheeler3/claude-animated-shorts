@@ -141,29 +141,30 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 0; cam(c, [kick(f - slam, .02) - .9, 1.7, -4.6], [-.9, 1.05, 1.8], 48); }; },
   // 7 L04 "His pencils roll off the edge. Hers just wobble... and stay.": both desk tops; his three round pencils roll off,
   //   her three hex pencils rock on their flats and settle
-  7: c => { const r = office(c), mine = [-.3, 0, .3].map(() => pencil('#2f8f5b', 0)), hers = [-.3, 0, .3].map(() => pencil('#f2b705', 1));
-    const go = A(7) + 4, wob = T('L04', 16);
-    return (f, l) => { const t = (f - go) / FPS; mine.forEach((p, i) => { if (t < 0) onSlope(r.his, p, [-.3, 0, .3][i], .22 + i * .07); else rollOff(r.his, p, [-.3, 0, .3][i], .22 + i * .07, t - i * .05); });
-      const w = (f - wob) / FPS; hers.forEach((p, i) => { const a = wobble(w - i * .07, .3, 5); onSlope(r.hers, p, [-.3, 0, .3][i], .22 + i * .07); p.g.position.y += p.r() * Math.sin(a) * .6; p.g.rotation.x = -a; });
-      const pan = smooth(clamp01((f - T('L04', 14) + 4) / 8)), x = lerp(HIS_X, HERS_X, pan); c.dof = 2;
-      cam(c, [x - .15, 1.1, DESK_Z - .62], [x, .9, DESK_Z + .02], 42); }; },
-  // 8 L05 "Here's why.": reaction: architect smug, coworker stunned
-  8: c => { const r = office(c), a = actor(c, V(.33, FLOOR, DESK_Z - 1.0), ARCH, 2, 1.7), co = actor(c, V(-.33, FLOOR, DESK_Z - 1.0), COWORKER, 5);
-    return (f, l) => { const t = l / FPS; act(a, t, 'smug', {look: -.5}); act(co, t, 'shock', {look: .6}); c.dof = 1; cam(c, [0, 1.3, DESK_Z - 4.4], [0, 1.1, DESK_Z - 1.0], 42); }; },
-  // 9-11 diagrams (SVG overlays)
-  9: c => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
-  10: c => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
-  11: c => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
-  // 12 L08 "That's why most pencils today have six sides. Even the coworker's.": a cup of hex pencils on his desk; on
-  //   "Even the coworker's" the camera rises to him, sheepish
-  12: c => { const r = office(c), co = actor(c, CO_AT, COWORKER, 5); const cupAt = r.his.slope.localToWorld(V(.35, 0, -.6));
+  // 7 L04 "His pencils roll off the edge.": his three round pencils roll off
+  7: c => { const r = office(c), mine = [-.3, 0, .3].map(() => pencil('#2f8f5b', 0)), go = A(7) + 3;
+    return (f, l) => { const t = (f - go) / FPS; mine.forEach((p, i) => { if (t < 0) onSlope(r.his, p, 0, .02 + i * .15); else rollOff(r.his, p, 0, .02 + i * .15, t - i * .12); });
+      c.dof = 2; cam(c, [HIS_X + .06, 1.32, DESK_Z - 1.15], [HIS_X - .05, .86, DESK_Z - .05], 40); }; },
+  // 8 L04 "Hers just wobble... and stay.": her three hex pencils rock on their flats and settle
+  8: c => { const r = office(c), hers = [-.3, 0, .3].map(() => pencil('#f2b705', 1)), wob = T('L04', 16);
+    return (f, l) => { const w = (f - wob) / FPS; hers.forEach((p, i) => { const a = wobble(w - i * .07, .3, 5); onSlope(r.hers, p, 0, .02 + i * .15); p.g.position.y += p.r() * Math.sin(a) * .6; p.g.rotation.x = -a; });
+      c.dof = 2; cam(c, [HERS_X - .2, 1.32, DESK_Z - 1.15], [HERS_X - .1, .86, DESK_Z - .05], 40); }; },
+  // 9 L05 "Here's why.": reaction: architect smug, coworker stunned
+  9: c => { const r = office(c), a = actor(c, V(.33, FLOOR, DESK_Z - 1.0), ARCH, 2, 1.7), co = actor(c, V(-.33, FLOOR, DESK_Z - 1.0), COWORKER, 5);
+    return (f, l) => { const t = l / FPS; act(a, t, 'smug', {look: -.5}); act(co, t, 'shock', {look: .6}); c.dof = 1; cam(c, [0, 1.3, DESK_Z - 4.4 + .3 * smooth(t / 2)], [0, 1.1, DESK_Z - 1.0], 42); }; },
+  // 10-16 diagrams (SVG overlays): 10-11 round, 12-14 hexagon, 15-16 the wood strip
+  ...Object.fromEntries([10, 11, 12, 13, 14, 15, 16].map(n => [n, (c: Ctx) => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); }])),
+  // 17 L08 "That's why most pencils today have six sides.": a cup full of hex pencils on his desk
+  17: c => { const r = office(c), cupAt = r.his.slope.localToWorld(V(.35, 0, .2));
     const cup = part('hp/desk-props', 'pencil-cup'); const holder = new THREE.Group(); holder.position.copy(cupAt); c.scene.add(holder); if (cup) { cup.scale.setScalar(2.1); holder.add(cup); }
     else holder.add(shadows(new THREE.Mesh(new THREE.CylinderGeometry(.05, .045, .11, 20, 1, true), new THREE.MeshStandardMaterial({color: '#d9573f', side: THREE.DoubleSide}))).translateY(.055));
     const cols = ['#f2b705', '#2f8f5b', '#f2b705', '#2f8f5b', '#2f8f5b', '#f2b705', '#2f8f5b'];
     cols.forEach((col, i) => { const p = pencil(col, 1); p.g.rotation.z = Math.PI / 2 + (i - 3) * .06; p.g.rotation.y = i * .9; p.g.position.set(Math.cos(i * 2.4) * .04, .12 + LEN * .4, Math.sin(i * 2.4) * .04); holder.add(p.g); });
-    const rise = T('L08', 8);
-    return (f, l) => { const t = l / FPS, k = smooth(clamp01((f - rise) / 18)); act(co, t, k > .5 ? 'sheepish' : 'content', {look: .4});
-      c.dof = 2; cam(c, [lerp(cupAt.x + .1, CO_AT.x + .25, k), lerp(cupAt.y + .3, 1.45, k), lerp(cupAt.z - .8, CO_AT.z - 2.4, k)], [lerp(cupAt.x, CO_AT.x + .1, k), lerp(cupAt.y + .15, 1.25, k), lerp(cupAt.z, CO_AT.z, k)], 40); }; },
+    return (f, l) => { const t = l / FPS; c.dof = 2; cam(c, [cupAt.x + .1 - .04 * smooth(t / 2.5), cupAt.y + .3, cupAt.z - .8 + .15 * smooth(t / 2.5)], [cupAt.x, cupAt.y + .15, cupAt.z], 40); }; },
+  // 18 L08 "Even the coworker switched.": the coworker beside his desk, sheepish; his own green pencil on the slope is now
+  //   six-sided and sits still
+  18: c => { const r = office(c), co = actor(c, CO_AT.clone().add(V(.25, 0, 0)), COWORKER, 5), p = pencil('#2f8f5b', 1); onSlope(r.his, p, 0, .25);
+    return (f, l) => { const t = l / FPS; act(co, t, t > .3 ? 'sheepish' : 'content', {look: .5}); c.dof = 1.5; cam(c, [HIS_X - .7, 1.3, DESK_Z - 3.3], [HIS_X - .45, 1.0, DESK_Z - .3], 40); }; },
 };
 const placeholder = (c: Ctx): Upd => { office(c); return () => cam(c, [0, 1.6, -3], [0, 1, 1], 44); };
 
@@ -178,18 +179,19 @@ const Tag: React.FC<{s: string; col: string; x: string; y: string; sc: number; k
 const ink = '#1d1a18';
 const hexPts = (cx: number, cy: number, r: number, rot = 0) => Array.from({length: 6}, (_, i) => { const a = rot + Math.PI / 6 + i * Math.PI / 3; return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`; }).join(' ');
 /** 9: a circle on a desk line: one contact point; the line tilts a hair and the circle rolls away */
-const RoundDiag: React.FC<{f: number}> = ({f}) => { const tl = (f - T('L05', 13)) / FPS, tilt = 4 * smooth(clamp01(tl / .4)), roll = tl > .3 ? .5 * 260 * (tl - .3) ** 2 : 0;
+const RoundDiag: React.FC<{f: number; zoom: number}> = ({f, zoom}) => { const tl = (f - T('L05', 13)) / FPS, tilt = 4 * smooth(clamp01(tl / .4)), roll = tl > .3 ? .5 * 260 * (tl - .3) ** 2 : 0;
   const cx = 540 + roll, R0 = 150, glow = f >= T('L05', 9) ? 1 : 0;
-  return <AbsoluteFill style={{background: '#f4e6cf'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%">
+  return <AbsoluteFill style={{background: '#f4e6cf'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%"><g transform={`translate(540 1060) scale(${zoom}) translate(-540 -1060)`}>
     <g transform={`rotate(${tilt} 540 1100)`}><rect x={-200} y={1100} width={1480} height={60} fill="#c8955f" stroke={ink} strokeWidth={10} />
       <g transform={`translate(${cx} ${1100 - R0}) rotate(${roll / R0 * 57.3})`}><circle r={R0} fill="#f2b705" stroke={ink} strokeWidth={12} /><circle r={R0 * .55} fill="#e9c08f" stroke={ink} strokeWidth={8} /><circle r={R0 * .18} fill="#2b2b30" /></g>
       {glow > 0 && tl < .2 && <circle cx={540} cy={1100} r={26} fill="#ff5a3c" stroke={ink} strokeWidth={6} />}</g>
+  </g>
   </svg></AbsoluteFill>; };
 /** 10: a hexagon sits on a face; a ghost hexagon tips over the corner, its centre must climb (dotted arc, "UP"); the little tilt can't */
-const HexDiag: React.FC<{f: number}> = ({f}) => { const t = (f - A(10)) / FPS, R0 = 165, base = 1100, cx = 540, cy = base - R0 * Math.cos(Math.PI / 6);
+const HexDiag: React.FC<{f: number; zoom: number}> = ({f, zoom}) => { const t = (f - A(12)) / FPS, R0 = 165, base = 1100, cx = 540, cy = base - R0 * Math.cos(Math.PI / 6);
   const piv = [cx + R0 / 2, base], ghost = f >= T('L06', 14) ? smooth(clamp01((f - T('L06', 14)) / 20)) * 30 : 0;
   const tilt = f >= T('L06', 20) ? 4 * smooth(clamp01((f - T('L06', 20)) / 10)) : 0, rock = f >= T('L06', 22) ? 3 * Math.exp(-(f - T('L06', 22)) / 12) * Math.abs(Math.sin((f - T('L06', 22)) / 3)) : 0;
-  return <AbsoluteFill style={{background: '#f4e6cf'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%">
+  return <AbsoluteFill style={{background: '#f4e6cf'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%"><g transform={`translate(540 1060) scale(${zoom}) translate(-540 -1060)`}>
     <g transform={`rotate(${tilt} 540 1100)`}><rect x={-200} y={base} width={1480} height={60} fill="#c8955f" stroke={ink} strokeWidth={10} />
       {ghost > 0 && (() => { const th = ghost / 57.3, dx = cx - piv[0], dy = cy - piv[1], ex = piv[0] + dx * Math.cos(th) - dy * Math.sin(th), ey = piv[1] + dx * Math.sin(th) + dy * Math.cos(th);
         return <g opacity={.5}><path d={`M ${cx} ${cy} A ${R0} ${R0} 0 0 1 ${ex} ${ey}`} fill="none" stroke="#d64545" strokeWidth={10} strokeDasharray="20 14" />
@@ -197,15 +199,17 @@ const HexDiag: React.FC<{f: number}> = ({f}) => { const t = (f - A(10)) / FPS, R
       <g transform={`rotate(${rock} ${piv[0]} ${piv[1]})`}><polygon points={hexPts(cx, cy, R0, -Math.PI / 6)} fill="#f2b705" stroke={ink} strokeWidth={12} /><polygon points={hexPts(cx, cy, R0 * .55, -Math.PI / 6)} fill="#e9c08f" stroke={ink} strokeWidth={8} /><circle cx={cx} cy={cy} r={R0 * .18} fill="#2b2b30" /></g>
       {f >= T('L06', 0) && f < T('L06', 9) && <rect x={cx - R0 / 2} y={base - 8} width={R0} height={16} fill="#ff5a3c" />}
       <circle cx={piv[0]} cy={piv[1]} r={f >= T('L06', 17) ? 20 : 0} fill="#ff5a3c" stroke={ink} strokeWidth={6} /></g>
+  </g>
   </svg></AbsoluteFill>; };
 /** 11: the same strip of wood: 8 round pencils (waste shaded) vs 9 hexagons, packed */
-const SlatDiag: React.FC<{f: number}> = ({f}) => { const t = (f - A(11)) / FPS, W0 = 900, x0 = 90, r8 = W0 / 16, a9 = W0 / 18;
-  return <AbsoluteFill style={{background: '#f4e6cf'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%">
-    {[620, 1060].map((y, k) => <rect key={k} x={x0} y={y} width={W0} height={156} rx={8} fill="#e2b77f" stroke={ink} strokeWidth={10} />)}
+const SlatDiag: React.FC<{f: number; both: boolean}> = ({f, both}) => { const t = (f - A(15)) / FPS, W0 = 900, x0 = 90, r8 = W0 / 16, a9 = W0 / 18;
+  return <AbsoluteFill style={{background: '#f4e6cf'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%"><g transform={both ? "" : "translate(540 698) scale(1.15) translate(-540 -598)"}>
+    {[620, 1060].filter((_, k) => both || !k).map((y, k) => <rect key={k} x={x0} y={y} width={W0} height={156} rx={8} fill="#e2b77f" stroke={ink} strokeWidth={10} />)}
     {Array.from({length: 8}, (_, i) => t > .1 + i * .05 && <circle key={i} cx={x0 + r8 + i * r8 * 2} cy={620 + 78} r={r8 - 4} fill="#f2b705" stroke={ink} strokeWidth={7} />)}
-    {Array.from({length: 9}, (_, i) => f >= T('L07', 5) + i * 2 && <polygon key={i} points={hexPts(x0 + a9 + i * a9 * 2, 1060 + 78, a9 / Math.cos(Math.PI / 6) - 3, 0)} fill="#f2b705" stroke={ink} strokeWidth={7} />)}
+    {Array.from({length: 9}, (_, i) => both && f >= T('L07', 5) + i * 2 && <polygon key={i} points={hexPts(x0 + a9 + i * a9 * 2, 1060 + 78, a9 / Math.cos(Math.PI / 6) - 3, 0)} fill="#f2b705" stroke={ink} strokeWidth={7} />)}
     <text x={540} y={590} textAnchor="middle" fontFamily={FONT} fontSize={90} fill="#ffffff" stroke={ink} strokeWidth={14} paintOrder="stroke">8</text>
-    {f >= T('L07', 5) && <text x={540} y={1030} textAnchor="middle" fontFamily={FONT} fontSize={90} fill="#ffd23a" stroke={ink} strokeWidth={14} paintOrder="stroke">9</text>}
+    {both && f >= T('L07', 5) && <text x={540} y={1030} textAnchor="middle" fontFamily={FONT} fontSize={90} fill="#ffd23a" stroke={ink} strokeWidth={14} paintOrder="stroke">9</text>}
+  </g>
   </svg></AbsoluteFill>; };
 
 export const HexShort: React.FC = () => {
@@ -242,14 +246,20 @@ export const HexShort: React.FC = () => {
   const cap = captionAt(frame / FPS), capText = cap.words.join(' '), sc = width / 1080, pic = shotAt(frame).pic;
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block'}} />
-    {pic === 9 && <RoundDiag f={frame} />}
-    {pic === 10 && <HexDiag f={frame} />}
-    {pic === 11 && <SlatDiag f={frame} />}
+    {pic === 10 && <RoundDiag f={frame} zoom={1.45} />}
+    {pic === 11 && <RoundDiag f={frame} zoom={1.1} />}
+    {pic === 12 && <HexDiag f={frame} zoom={1.45} />}
+    {pic === 13 && <HexDiag f={frame} zoom={1.15} />}
+    {pic === 14 && <HexDiag f={frame} zoom={1.0} />}
+    {pic === 15 && <SlatDiag f={frame} both={false} />}
+    {pic === 16 && <SlatDiag f={frame} both />}
     {pic === 3 && frame >= T('L03', 4) && <Tag s="TILTED" col="#ffd23a" x="50%" y="22%" sc={sc} k={pop(frame, T('L03', 4))} size={96} />}
     {pic === 5 && frame >= T('L03', 17) + 4 && <Tag s="SNAP!" col="#ff5a3c" x="50%" y="24%" sc={sc} k={pop(frame, T('L03', 17) + 4)} size={110} />}
-    {pic === 9 && frame >= T('L05', 9) && <Tag s="1 THIN LINE" col="#ff5a3c" x="50%" y="24%" sc={sc} k={pop(frame, T('L05', 9))} size={84} />}
-    {pic === 10 && frame >= T('L06', 16) && <Tag s="UP" col="#d64545" x="72%" y="40%" sc={sc} k={pop(frame, T('L06', 16))} size={110} />}
-    {pic === 11 && frame >= T('L07', 7) && <Tag s="LESS WASTE" col="#ffd23a" x="50%" y="20%" sc={sc} k={pop(frame, T('L07', 7))} size={90} />}
+    {pic === 10 && frame >= T('L05', 9) && <Tag s="1 THIN LINE" col="#ff5a3c" x="50%" y="22%" sc={sc} k={pop(frame, T('L05', 9))} size={84} />}
+    {pic === 12 && frame >= T('L06', 5) && <Tag s="A FLAT FACE" col="#ffd23a" x="50%" y="22%" sc={sc} k={pop(frame, T('L06', 5))} size={84} />}
+    {pic === 13 && frame >= T('L06', 16) && <Tag s="UP" col="#d64545" x="72%" y="36%" sc={sc} k={pop(frame, T('L06', 16))} size={110} />}
+    {pic === 14 && frame >= T('L06', 23) && <Tag s="STAYS PUT" col="#ffd23a" x="50%" y="22%" sc={sc} k={pop(frame, T('L06', 23))} size={90} />}
+    {pic === 16 && frame >= T('L07', 7) && <Tag s="LESS WASTE" col="#ffd23a" x="50%" y="20%" sc={sc} k={pop(frame, T('L07', 7))} size={90} />}
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: CAPTION_MID}}><div style={{transform: `scale(${sc * 1.12})`, transformOrigin: '50% 100%', display: 'flex', justifyContent: 'center', width: '100%'}}><div style={captionCss(capText)}>
       {cap.words.map((w, i) => <span key={i} style={i === cap.active ? {...captionWord, ...captionActive} : captionWord}>{w}</span>)}</div></div></AbsoluteFill>
   </AbsoluteFill>;

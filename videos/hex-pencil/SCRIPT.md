@@ -11,8 +11,9 @@ L04 Then someone slams the door. Both desks shake. His pencils roll off the edge
 L05 Here's why. A round pencil touches the desk along one thin line. The slightest tilt, and it rolls.
 L06 Flat sides give it a face to sit on. To roll, it has to lift itself up over a corner. A little tilt can't do that.
 L07 Pencil makers loved it too. Six-sided pencils waste less wood.
-L08 (beat) That's why most pencils today have six sides. Even the coworker's.
+L08 (beat) That's why most pencils today have six sides. Even the coworker switched.
 
+v3 (owner 2026-12-02, after the first render: "ends on an incomplete sentence"): L08 ends "Even the coworker switched."
 v2 (owner 2026-12-02): L07 simplified; the 8-vs-9 slat is shown in the picture, not said.
 
 ## Sources per line
