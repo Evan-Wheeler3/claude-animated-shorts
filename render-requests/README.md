@@ -14,3 +14,5 @@ This repo is a **fork**, and GitHub can switch workflows off on forks: then push
 "Actions has been disabled for this repository", even with Settings -> Actions -> "Allow all actions" checked. Fix: the
 repo's **Actions tab** -> "I understand my workflows, go ahead and enable them" (or "Enable workflow" on Render a Short).
 Then start it by dispatch: `gh api -X POST repos/Evan-Wheeler3/claude-animated-shorts/actions/workflows/render.yml/dispatches -f ref=<branch> -f 'inputs[story]=<id>' -f 'inputs[composition]=<Comp>'`.
+Since 2026-12-02 a pushed request file has not started a run (twice); dispatch is the reliable trigger. Keep pushing the
+request file anyway as the record of what was rendered.
