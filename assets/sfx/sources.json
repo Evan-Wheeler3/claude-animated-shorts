@@ -79,6 +79,14 @@
   "title": "CRWDReac_Crowd Gasping In Surprise, Quick 02_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav",
   "url": "https://freesound.org/people/ShangusBurger/sounds/764203/"
  },
+ "door-slam": {
+  "author": "adriann",
+  "duration_s": 4.19,
+  "freesound_id": 440261,
+  "license": "CC0-1.0",
+  "title": "Door Slam - No Reverb.wav",
+  "url": "https://freesound.org/people/adriann/sounds/440261/"
+ },
  "downlifter": {
   "author": "Qvantor",
   "duration_s": 4.62,
@@ -287,6 +295,30 @@
   "title": "Orange Peel Ripping",
   "url": "https://freesound.org/people/AKkingStudio/sounds/582105/"
  },
+ "pencil-drop": {
+  "author": "radioscoopfi",
+  "duration_s": 0.53,
+  "freesound_id": 607073,
+  "license": "CC0-1.0",
+  "title": "Pencil dropping.wav",
+  "url": "https://freesound.org/people/radioscoopfi/sounds/607073/"
+ },
+ "pencil-snap": {
+  "author": "Reitanna",
+  "duration_s": 0.34,
+  "freesound_id": 215382,
+  "license": "CC0-1.0",
+  "title": "pencilsnap.wav",
+  "url": "https://freesound.org/people/Reitanna/sounds/215382/"
+ },
+ "pencils-falling": {
+  "author": "VithorMoraes",
+  "duration_s": 3.02,
+  "freesound_id": 391348,
+  "license": "CC0-1.0",
+  "title": "Pencils Falling on the Floor",
+  "url": "https://freesound.org/people/VithorMoraes/sounds/391348/"
+ },
  "rain-heavy": {
   "author": "inframatico",
   "duration_s": 2.42,
@@ -310,6 +342,14 @@
   "license": "CC0-1.0",
   "title": "Rooster Crow 1",
   "url": "https://freesound.org/people/BenjaminNelan/sounds/435508/"
+ },
+ "sandpaper": {
+  "author": "nadeemrawashdeh",
+  "duration_s": 3.9,
+  "freesound_id": 786007,
+  "license": "CC0-1.0",
+  "title": "Sandpaper",
+  "url": "https://freesound.org/people/nadeemrawashdeh/sounds/786007/"
  },
  "sip-coffee": {
   "author": "aldenroth2",
@@ -446,6 +486,22 @@
   "license": "CC0-1.0",
   "title": "SFX_wood_crack_destroy_burst_03.wav",
   "url": "https://freesound.org/people/EricsSoundschmiede/sounds/669453/"
+ },
+ "wood-creak-short": {
+  "author": "Greg_Surr",
+  "duration_s": 1.25,
+  "freesound_id": 590154,
+  "license": "CC0-1.0",
+  "title": "Creaking Wood 13.wav",
+  "url": "https://freesound.org/people/Greg_Surr/sounds/590154/"
+ },
+ "wood-roll": {
+  "author": "Rinaldobowles56",
+  "duration_s": 3.53,
+  "freesound_id": 708103,
+  "license": "CC0-1.0",
+  "title": "hard ball on table, Hard Bowls ball rolling on wooden table. recorded on  H6Zoom XY capsule",
+  "url": "https://freesound.org/people/Rinaldobowles56/sounds/708103/"
  },
  "woosh": {
   "author": "florianreichelt",
