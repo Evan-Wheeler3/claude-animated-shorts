@@ -236,7 +236,7 @@ const CowCut: React.FC<{stage: 'nail' | 'gulp' | 'drop' | 'catch'; f: number; a:
   const t = (f - a) / FPS, beat = 1 + .07 * Math.max(0, Math.sin(t * 7)), ink = '#1d1a18';
   const lump = stage === 'gulp' ? qb(THROAT[0], THROAT[1], THROAT[2], clamp01(t / 1.6)) : null;
   const drop = stage === 'drop' ? clamp01((f - T('L08', 14)) / 22) : 0, dp = drop < 1 ? qb(THROAT[0], THROAT[1], THROAT[2], drop) : [STOM[0] + 20, STOM[1] + 40];
-  const caught = stage === 'catch' ? [0, 1, 2].map(i => clamp01((t - .3 - i * .55) / .45)) : [];
+  const caught = stage === 'catch' ? [0, 1, 2].map(i => clamp01(((f - T('L09', 11)) / FPS + .45 - i * .45) / .4)) : [];
   return <AbsoluteFill style={{background: '#f3e3c4'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%">
     <defs><clipPath id="stomClip"><circle cx={STOM[0]} cy={STOM[1]} r={150} /></clipPath><filter id="blur"><feGaussianBlur stdDeviation={10} /></filter></defs>
     {/* the cow, side view */}

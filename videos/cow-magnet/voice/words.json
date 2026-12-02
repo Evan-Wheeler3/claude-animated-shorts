@@ -1,0 +1,1022 @@
+[
+ {
+  "word": "A",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.137
+ },
+ {
+  "word": "farmer",
+  "line": "L01",
+  "start": 0.137,
+  "end": 0.47
+ },
+ {
+  "word": "fed",
+  "line": "L01",
+  "start": 0.47,
+  "end": 0.748
+ },
+ {
+  "word": "his",
+  "line": "L01",
+  "start": 0.748,
+  "end": 0.952
+ },
+ {
+  "word": "cow",
+  "line": "L01",
+  "start": 0.952,
+  "end": 1.193
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 1.193,
+  "end": 1.452
+ },
+ {
+  "word": "magnet.",
+  "line": "L01",
+  "start": 1.452,
+  "end": 1.785
+ },
+ {
+  "word": "His",
+  "line": "L02",
+  "start": 2.063,
+  "end": 2.193
+ },
+ {
+  "word": "neighbor",
+  "line": "L02",
+  "start": 2.193,
+  "end": 2.452
+ },
+ {
+  "word": "stares",
+  "line": "L02",
+  "start": 2.452,
+  "end": 2.859
+ },
+ {
+  "word": "over",
+  "line": "L02",
+  "start": 2.859,
+  "end": 3.137
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 3.137,
+  "end": 3.304
+ },
+ {
+  "word": "fence.",
+  "line": "L02",
+  "start": 3.304,
+  "end": 3.6
+ },
+ {
+  "word": "\"You're",
+  "line": "L02",
+  "start": 3.739,
+  "end": 3.85
+ },
+ {
+  "word": "gonna",
+  "line": "L02",
+  "start": 3.85,
+  "end": 4.091
+ },
+ {
+  "word": "kill",
+  "line": "L02",
+  "start": 4.091,
+  "end": 4.22
+ },
+ {
+  "word": "that",
+  "line": "L02",
+  "start": 4.22,
+  "end": 4.48
+ },
+ {
+  "word": "cow.\"",
+  "line": "L02",
+  "start": 4.48,
+  "end": 4.887
+ },
+ {
+  "word": "Then",
+  "line": "L03",
+  "start": 5.165,
+  "end": 5.387
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 5.387,
+  "end": 5.572
+ },
+ {
+  "word": "storm",
+  "line": "L03",
+  "start": 5.572,
+  "end": 5.869
+ },
+ {
+  "word": "rips",
+  "line": "L03",
+  "start": 5.869,
+  "end": 6.109
+ },
+ {
+  "word": "the",
+  "line": "L03",
+  "start": 6.109,
+  "end": 6.313
+ },
+ {
+  "word": "old",
+  "line": "L03",
+  "start": 6.313,
+  "end": 6.498
+ },
+ {
+  "word": "barn",
+  "line": "L03",
+  "start": 6.498,
+  "end": 6.776
+ },
+ {
+  "word": "fence",
+  "line": "L03",
+  "start": 6.776,
+  "end": 7.054
+ },
+ {
+  "word": "apart.",
+  "line": "L03",
+  "start": 7.054,
+  "end": 7.424
+ },
+ {
+  "word": "Nails",
+  "line": "L03",
+  "start": 7.563,
+  "end": 7.804
+ },
+ {
+  "word": "and",
+  "line": "L03",
+  "start": 7.804,
+  "end": 8.081
+ },
+ {
+  "word": "wire",
+  "line": "L03",
+  "start": 8.081,
+  "end": 8.322
+ },
+ {
+  "word": "scatter",
+  "line": "L03",
+  "start": 8.322,
+  "end": 8.693
+ },
+ {
+  "word": "all",
+  "line": "L03",
+  "start": 8.693,
+  "end": 9.007
+ },
+ {
+  "word": "through",
+  "line": "L03",
+  "start": 9.007,
+  "end": 9.23
+ },
+ {
+  "word": "the",
+  "line": "L03",
+  "start": 9.23,
+  "end": 9.396
+ },
+ {
+  "word": "hay.",
+  "line": "L03",
+  "start": 9.396,
+  "end": 9.581
+ },
+ {
+  "word": "A",
+  "line": "L04",
+  "start": 9.859,
+  "end": 10.211
+ },
+ {
+  "word": "week",
+  "line": "L04",
+  "start": 10.211,
+  "end": 10.359
+ },
+ {
+  "word": "later,",
+  "line": "L04",
+  "start": 10.359,
+  "end": 10.674
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 10.767,
+  "end": 10.878
+ },
+ {
+  "word": "neighbor's",
+  "line": "L04",
+  "start": 10.878,
+  "end": 11.322
+ },
+ {
+  "word": "cow",
+  "line": "L04",
+  "start": 11.322,
+  "end": 11.507
+ },
+ {
+  "word": "won't",
+  "line": "L04",
+  "start": 11.507,
+  "end": 11.878
+ },
+ {
+  "word": "eat.",
+  "line": "L04",
+  "start": 11.878,
+  "end": 12.1
+ },
+ {
+  "word": "She",
+  "line": "L04",
+  "start": 12.239,
+  "end": 12.387
+ },
+ {
+  "word": "stands",
+  "line": "L04",
+  "start": 12.387,
+  "end": 12.757
+ },
+ {
+  "word": "with",
+  "line": "L04",
+  "start": 12.757,
+  "end": 12.906
+ },
+ {
+  "word": "her",
+  "line": "L04",
+  "start": 12.906,
+  "end": 13.054
+ },
+ {
+  "word": "elbows",
+  "line": "L04",
+  "start": 13.054,
+  "end": 13.313
+ },
+ {
+  "word": "out,",
+  "line": "L04",
+  "start": 13.313,
+  "end": 13.665
+ },
+ {
+  "word": "grunting",
+  "line": "L04",
+  "start": 13.757,
+  "end": 14.109
+ },
+ {
+  "word": "with",
+  "line": "L04",
+  "start": 14.109,
+  "end": 14.257
+ },
+ {
+  "word": "every",
+  "line": "L04",
+  "start": 14.257,
+  "end": 14.498
+ },
+ {
+  "word": "breath.",
+  "line": "L04",
+  "start": 14.498,
+  "end": 14.813
+ },
+ {
+  "word": "The",
+  "line": "L05",
+  "start": 15.091,
+  "end": 15.294
+ },
+ {
+  "word": "vet",
+  "line": "L05",
+  "start": 15.294,
+  "end": 15.443
+ },
+ {
+  "word": "finds",
+  "line": "L05",
+  "start": 15.443,
+  "end": 15.794
+ },
+ {
+  "word": "a",
+  "line": "L05",
+  "start": 15.794,
+  "end": 15.98
+ },
+ {
+  "word": "nail",
+  "line": "L05",
+  "start": 15.98,
+  "end": 16.202
+ },
+ {
+  "word": "stabbing",
+  "line": "L05",
+  "start": 16.202,
+  "end": 16.628
+ },
+ {
+  "word": "through",
+  "line": "L05",
+  "start": 16.628,
+  "end": 16.869
+ },
+ {
+  "word": "her",
+  "line": "L05",
+  "start": 16.869,
+  "end": 17.072
+ },
+ {
+  "word": "stomach,",
+  "line": "L05",
+  "start": 17.072,
+  "end": 17.406
+ },
+ {
+  "word": "inches",
+  "line": "L05",
+  "start": 17.544,
+  "end": 17.822
+ },
+ {
+  "word": "from",
+  "line": "L05",
+  "start": 17.822,
+  "end": 18.156
+ },
+ {
+  "word": "her",
+  "line": "L05",
+  "start": 18.156,
+  "end": 18.359
+ },
+ {
+  "word": "heart.",
+  "line": "L05",
+  "start": 18.359,
+  "end": 18.656
+ },
+ {
+  "word": "Meanwhile,",
+  "line": "L06",
+  "start": 18.933,
+  "end": 19.23
+ },
+ {
+  "word": "the",
+  "line": "L06",
+  "start": 19.359,
+  "end": 19.544
+ },
+ {
+  "word": "cow",
+  "line": "L06",
+  "start": 19.544,
+  "end": 19.785
+ },
+ {
+  "word": "with",
+  "line": "L06",
+  "start": 19.785,
+  "end": 20.007
+ },
+ {
+  "word": "the",
+  "line": "L06",
+  "start": 20.007,
+  "end": 20.174
+ },
+ {
+  "word": "magnet?",
+  "line": "L06",
+  "start": 20.174,
+  "end": 20.507
+ },
+ {
+  "word": "Chewing",
+  "line": "L06",
+  "start": 20.646,
+  "end": 21.017
+ },
+ {
+  "word": "away",
+  "line": "L06",
+  "start": 21.017,
+  "end": 21.369
+ },
+ {
+  "word": "like",
+  "line": "L06",
+  "start": 21.369,
+  "end": 21.609
+ },
+ {
+  "word": "nothing",
+  "line": "L06",
+  "start": 21.609,
+  "end": 21.924
+ },
+ {
+  "word": "happened.",
+  "line": "L06",
+  "start": 21.924,
+  "end": 22.369
+ },
+ {
+  "word": "So",
+  "line": "L07",
+  "start": 22.369,
+  "end": 23.017
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 23.017,
+  "end": 23.183
+ },
+ {
+  "word": "vet",
+  "line": "L07",
+  "start": 23.183,
+  "end": 23.406
+ },
+ {
+  "word": "X-rays",
+  "line": "L07",
+  "start": 23.406,
+  "end": 23.961
+ },
+ {
+  "word": "her",
+  "line": "L07",
+  "start": 23.961,
+  "end": 24.294
+ },
+ {
+  "word": "too.",
+  "line": "L07",
+  "start": 24.433,
+  "end": 24.656
+ },
+ {
+  "word": "Inside",
+  "line": "L07",
+  "start": 24.794,
+  "end": 25.109
+ },
+ {
+  "word": "her",
+  "line": "L07",
+  "start": 25.109,
+  "end": 25.369
+ },
+ {
+  "word": "stomach:",
+  "line": "L07",
+  "start": 25.369,
+  "end": 25.665
+ },
+ {
+  "word": "three",
+  "line": "L07",
+  "start": 25.804,
+  "end": 25.933
+ },
+ {
+  "word": "nails",
+  "line": "L07",
+  "start": 25.933,
+  "end": 26.322
+ },
+ {
+  "word": "and",
+  "line": "L07",
+  "start": 26.322,
+  "end": 26.6
+ },
+ {
+  "word": "a",
+  "line": "L07",
+  "start": 26.6,
+  "end": 26.767
+ },
+ {
+  "word": "twist",
+  "line": "L07",
+  "start": 26.767,
+  "end": 26.915
+ },
+ {
+  "word": "of",
+  "line": "L07",
+  "start": 26.915,
+  "end": 27.156
+ },
+ {
+  "word": "wire,",
+  "line": "L07",
+  "start": 27.156,
+  "end": 27.396
+ },
+ {
+  "word": "all",
+  "line": "L07",
+  "start": 27.526,
+  "end": 27.785
+ },
+ {
+  "word": "stuck",
+  "line": "L07",
+  "start": 27.785,
+  "end": 28.063
+ },
+ {
+  "word": "to",
+  "line": "L07",
+  "start": 28.063,
+  "end": 28.248
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 28.248,
+  "end": 28.396
+ },
+ {
+  "word": "magnet.",
+  "line": "L07",
+  "start": 28.396,
+  "end": 28.656
+ },
+ {
+  "word": "You",
+  "line": "L08",
+  "start": 28.933,
+  "end": 29.026
+ },
+ {
+  "word": "see,",
+  "line": "L08",
+  "start": 29.026,
+  "end": 29.304
+ },
+ {
+  "word": "cows",
+  "line": "L08",
+  "start": 29.443,
+  "end": 29.665
+ },
+ {
+  "word": "don't",
+  "line": "L08",
+  "start": 29.665,
+  "end": 29.98
+ },
+ {
+  "word": "chew",
+  "line": "L08",
+  "start": 29.98,
+  "end": 30.202
+ },
+ {
+  "word": "before",
+  "line": "L08",
+  "start": 30.202,
+  "end": 30.48
+ },
+ {
+  "word": "they",
+  "line": "L08",
+  "start": 30.48,
+  "end": 30.72
+ },
+ {
+  "word": "swallow.",
+  "line": "L08",
+  "start": 30.72,
+  "end": 31.035
+ },
+ {
+  "word": "So",
+  "line": "L08",
+  "start": 31.174,
+  "end": 31.396
+ },
+ {
+  "word": "anything",
+  "line": "L08",
+  "start": 31.396,
+  "end": 31.711
+ },
+ {
+  "word": "sharp",
+  "line": "L08",
+  "start": 31.711,
+  "end": 32.081
+ },
+ {
+  "word": "in",
+  "line": "L08",
+  "start": 32.081,
+  "end": 32.248
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 32.248,
+  "end": 32.378
+ },
+ {
+  "word": "hay",
+  "line": "L08",
+  "start": 32.378,
+  "end": 32.507
+ },
+ {
+  "word": "drops",
+  "line": "L08",
+  "start": 32.507,
+  "end": 32.822
+ },
+ {
+  "word": "straight",
+  "line": "L08",
+  "start": 32.822,
+  "end": 33.137
+ },
+ {
+  "word": "into",
+  "line": "L08",
+  "start": 33.137,
+  "end": 33.341
+ },
+ {
+  "word": "her",
+  "line": "L08",
+  "start": 33.341,
+  "end": 33.563
+ },
+ {
+  "word": "first",
+  "line": "L08",
+  "start": 33.563,
+  "end": 33.859
+ },
+ {
+  "word": "stomach.",
+  "line": "L08",
+  "start": 33.859,
+  "end": 34.267
+ },
+ {
+  "word": "And",
+  "line": "L08",
+  "start": 34.341,
+  "end": 34.619
+ },
+ {
+  "word": "that",
+  "line": "L08",
+  "start": 34.619,
+  "end": 34.785
+ },
+ {
+  "word": "stomach",
+  "line": "L08",
+  "start": 34.785,
+  "end": 35.044
+ },
+ {
+  "word": "sits",
+  "line": "L08",
+  "start": 35.044,
+  "end": 35.322
+ },
+ {
+  "word": "right",
+  "line": "L08",
+  "start": 35.322,
+  "end": 35.544
+ },
+ {
+  "word": "next",
+  "line": "L08",
+  "start": 35.544,
+  "end": 35.748
+ },
+ {
+  "word": "to",
+  "line": "L08",
+  "start": 35.748,
+  "end": 35.896
+ },
+ {
+  "word": "her",
+  "line": "L08",
+  "start": 35.896,
+  "end": 36.063
+ },
+ {
+  "word": "heart.",
+  "line": "L08",
+  "start": 36.063,
+  "end": 36.304
+ },
+ {
+  "word": "So",
+  "line": "L09",
+  "start": 36.563,
+  "end": 36.73
+ },
+ {
+  "word": "instead",
+  "line": "L09",
+  "start": 36.73,
+  "end": 37.044
+ },
+ {
+  "word": "of",
+  "line": "L09",
+  "start": 37.044,
+  "end": 37.193
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 37.193,
+  "end": 37.396
+ },
+ {
+  "word": "nails",
+  "line": "L09",
+  "start": 37.396,
+  "end": 37.581
+ },
+ {
+  "word": "stabbing",
+  "line": "L09",
+  "start": 37.581,
+  "end": 38.026
+ },
+ {
+  "word": "through,",
+  "line": "L09",
+  "start": 38.026,
+  "end": 38.396
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 38.535,
+  "end": 38.683
+ },
+ {
+  "word": "magnet",
+  "line": "L09",
+  "start": 38.683,
+  "end": 38.943
+ },
+ {
+  "word": "sits",
+  "line": "L09",
+  "start": 38.943,
+  "end": 39.239
+ },
+ {
+  "word": "there,",
+  "line": "L09",
+  "start": 39.239,
+  "end": 39.535
+ },
+ {
+  "word": "catching",
+  "line": "L09",
+  "start": 39.665,
+  "end": 39.924
+ },
+ {
+  "word": "them",
+  "line": "L09",
+  "start": 39.924,
+  "end": 40.128
+ },
+ {
+  "word": "as",
+  "line": "L09",
+  "start": 40.128,
+  "end": 40.276
+ },
+ {
+  "word": "they",
+  "line": "L09",
+  "start": 40.276,
+  "end": 40.461
+ },
+ {
+  "word": "enter.",
+  "line": "L09",
+  "start": 40.461,
+  "end": 40.702
+ },
+ {
+  "word": "Farmers",
+  "line": "L10",
+  "start": 40.98,
+  "end": 41.276
+ },
+ {
+  "word": "really",
+  "line": "L10",
+  "start": 41.276,
+  "end": 41.646
+ },
+ {
+  "word": "do",
+  "line": "L10",
+  "start": 41.646,
+  "end": 41.869
+ },
+ {
+  "word": "this.",
+  "line": "L10",
+  "start": 41.869,
+  "end": 42.202
+ },
+ {
+  "word": "In",
+  "line": "L10",
+  "start": 42.341,
+  "end": 42.507
+ },
+ {
+  "word": "one",
+  "line": "L10",
+  "start": 42.507,
+  "end": 42.693
+ },
+ {
+  "word": "study,",
+  "line": "L10",
+  "start": 42.693,
+  "end": 43.007
+ },
+ {
+  "word": "more",
+  "line": "L10",
+  "start": 43.146,
+  "end": 43.257
+ },
+ {
+  "word": "than",
+  "line": "L10",
+  "start": 43.257,
+  "end": 43.443
+ },
+ {
+  "word": "half",
+  "line": "L10",
+  "start": 43.443,
+  "end": 43.628
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 43.628,
+  "end": 43.85
+ },
+ {
+  "word": "cows",
+  "line": "L10",
+  "start": 43.85,
+  "end": 44.054
+ },
+ {
+  "word": "checked",
+  "line": "L10",
+  "start": 44.054,
+  "end": 44.369
+ },
+ {
+  "word": "had",
+  "line": "L10",
+  "start": 44.369,
+  "end": 44.646
+ },
+ {
+  "word": "metal",
+  "line": "L10",
+  "start": 44.646,
+  "end": 44.887
+ },
+ {
+  "word": "in",
+  "line": "L10",
+  "start": 44.887,
+  "end": 45.072
+ },
+ {
+  "word": "their",
+  "line": "L10",
+  "start": 45.072,
+  "end": 45.257
+ },
+ {
+  "word": "stomach.",
+  "line": "L10",
+  "start": 45.257,
+  "end": 45.646
+ },
+ {
+  "word": "And",
+  "line": "L11",
+  "start": 45.646,
+  "end": 46.517
+ },
+ {
+  "word": "the",
+  "line": "L11",
+  "start": 46.517,
+  "end": 46.646
+ },
+ {
+  "word": "neighbor",
+  "line": "L11",
+  "start": 46.646,
+  "end": 46.887
+ },
+ {
+  "word": "finally",
+  "line": "L11",
+  "start": 46.887,
+  "end": 47.313
+ },
+ {
+  "word": "bought",
+  "line": "L11",
+  "start": 47.313,
+  "end": 47.517
+ },
+ {
+  "word": "magnets,",
+  "line": "L11",
+  "start": 47.517,
+  "end": 47.961
+ },
+ {
+  "word": "saving",
+  "line": "L11",
+  "start": 48.072,
+  "end": 48.35
+ },
+ {
+  "word": "his",
+  "line": "L11",
+  "start": 48.35,
+  "end": 48.554
+ },
+ {
+  "word": "cows.",
+  "line": "L11",
+  "start": 48.554,
+  "end": 48.887
+ }
+]

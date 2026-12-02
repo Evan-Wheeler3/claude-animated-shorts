@@ -1,0 +1,124 @@
+[
+ {
+  "line": "L01",
+  "text": "A farmer fed his cow a magnet.",
+  "emph": [
+   6
+  ],
+  "start": 0.0,
+  "end": 1.903,
+  "take": "L01_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "His neighbor stares over the fence. \"You're gonna kill that cow.\"",
+  "emph": [
+   8
+  ],
+  "start": 1.924,
+  "end": 5.011,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "Then a storm rips the old barn fence apart. Nails and wire scatter all through the hay.",
+  "emph": [
+   9
+  ],
+  "start": 5.026,
+  "end": 9.706,
+  "take": "L03_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "A week later, the neighbor's cow won't eat. She stands with her elbows out, grunting with every breath.",
+  "emph": [
+   7
+  ],
+  "start": 9.72,
+  "end": 14.944,
+  "take": "L04_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "The vet finds a nail stabbing through her stomach, inches from her heart.",
+  "emph": [
+   12
+  ],
+  "start": 14.952,
+  "end": 18.717,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Meanwhile, the cow with the magnet? Chewing away like nothing happened.",
+  "emph": [
+   9
+  ],
+  "start": 18.772,
+  "end": 22.456,
+  "take": "L06_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "So the vet X-rays her too. Inside her stomach: three nails and a twist of wire, all stuck to the magnet.",
+  "emph": [
+   20
+  ],
+  "start": 22.511,
+  "end": 28.794,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "You see, cows don't chew before they swallow. So anything sharp in the hay drops straight into her first stomach. And that stomach sits right next to her heart.",
+  "emph": [
+   4,
+   28
+  ],
+  "start": 28.794,
+  "end": 36.333,
+  "take": "L08_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "So instead of the nails stabbing through, the magnet sits there, catching them as they enter.",
+  "emph": [
+   11
+  ],
+  "start": 36.389,
+  "end": 40.789,
+  "take": "L09_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "Farmers really do this. In one study, more than half the cows checked had metal in their stomach.",
+  "emph": [
+   9
+  ],
+  "start": 40.841,
+  "end": 45.737,
+  "take": "L10_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "And the neighbor finally bought magnets, saving his cows.",
+  "emph": [
+   8
+  ],
+  "start": 46.209,
+  "end": 49.156,
+  "take": "L11_t3.wav",
+  "heard_miss": 0
+ }
+]
