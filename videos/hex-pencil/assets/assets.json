@@ -1,0 +1,93 @@
+{
+  "assets": [
+    {
+      "id": "drafting-office",
+      "file": "drafting-office.glb",
+      "size_m": [
+        8,
+        3,
+        7
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 10000,
+      "materials": [
+        "floor_wood",
+        "wall",
+        "trim",
+        "window_glass",
+        "door_wood",
+        "shelf",
+        "books",
+        "plan_paper"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius Ultimate House Interior bookshelf resized and recoloured. Original three-wall shell, books, plans and fixtures. Looking in through the open -Z side, the window is screen-left and the door is screen-right. The matching finished door pocket allows the specified +Z swing without revealing the exterior.",
+      "source": "https://quaternius.com/packs/ultimatehomeinterior.html",
+      "parts": [
+        {
+          "pattern": "^door$",
+          "count": 1,
+          "pivot": "bottom",
+          "hinge_edge": "+X",
+          "max_rest_thickness": 0.19,
+          "open": {
+            "axis": "y",
+            "sign": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "drafting-desk",
+      "file": "drafting-desk.glb",
+      "size_m": [
+        1.2,
+        1,
+        0.8
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 3000,
+      "materials": [
+        "desk_wood",
+        "desk_top",
+        "paper",
+        "ruler"
+      ],
+      "license": "original",
+      "notes": "Catalog and CC0 candidates had flat worktops or unsuitable bases and surface detail. Original 12 degree worktop with clean low edge at Y=0.85 m and a pivot at the middle of that edge. Paper and ruler ride with the top.",
+      "parts": [
+        {
+          "pattern": "^top$",
+          "count": 1,
+          "pivot": "bottom",
+          "hinge_edge": "-Z",
+          "rest_degrees": -12,
+          "open": {
+            "axis": "x",
+            "sign": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "desk-props",
+      "file": "desk-props.glb",
+      "size_m": [
+        1.63,
+        0.5,
+        0.395
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "ceramic",
+        "lamp_metal",
+        "paper",
+        "mug"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Quaternius Ultimate House Interior desk lamp base and shade rotated, scaled and recoloured, with an original paired-link articulated stem. Original open vessels and loose-sheet stack preserve simple silhouettes and independent bottom-centred placement.",
+      "source": "https://quaternius.com/packs/ultimatehomeinterior.html"
+    }
+  ]
+}
