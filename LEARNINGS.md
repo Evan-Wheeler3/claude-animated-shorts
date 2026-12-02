@@ -39,6 +39,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K18 | **Stills catch what scripts can't:** camera inside foliage, a prop at real size that vanishes, an untextured Codex dial, a first-frame camera bug. Render a contact sheet of every shot after each pass and fix before rendering. | strong (process) | `ANIMATION-PLAYBOOK.md` 10 |
 | K19 | **Clarity rules from the orange-freeze v2 watch (owner, 2026-12-01):** (1) with two people of the same kind on screen, never a bare "he": say "the farmer" / "the neighbor" every time; (2) **one idea per video**, no side-plots (the 3 a.m. hose + evaporation twist was cut); (3) comparisons must be things everyone already knows (a hand warmer needed its own explanation, so it was cut: say the fact plainly over a picture of it); (4) short, simple sentences: long comma-heavy lines are where the cloned voice's intonation goes strange; approve the voice preview before rendering. | strong (owner rule) | `videos/orange-freeze/SCRIPT.md` v3 |
 | K20 | **Voice model: Qwen3-TTS 1.7B** (owner A/B, 2026-12-02: current 0.6B vs 1.7B vs Chatterbox calm/lively on the same lines; the 1.7B sounded most human). Same reference voice; ~25-50 s per take on 4 CPU cores. | medium (owner ear test, 3 lines) | `videos/orange-freeze/voice/voice-model-comparison.mp3`; `tools/voice/test_*.py` |
+| K21 | **The portrait frame is narrow:** at 40° vertical FOV a 1080×1920 frame shows only about 0.41 m of width per metre of distance (2 m away = 0.8 m wide). A 2 m cow card needs the camera about 6-7 m back, or frame only her head. Lay out who stands where *for the frame* (subject and partner within ~1.2 m sideways), flip cow cards so they face whoever acts on them, and check the stills of every shot: on cow-magnet's first sheet 6 of 17 shots had heads or actors off-frame. |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
 
 ## Open questions and experiments
@@ -53,6 +54,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
+- **2026-12-02: cow-magnet built** (2D cow cards in `videos/cow-magnet/remotion/src/cow.ts`, SVG stomach cutaway/X-ray/herd diagrams, 33 CC0 SFX cues). First stills: off-frame subjects in portrait -> K21.
 - **2026-12-01: orange-freeze built** on the K13 story engine with real SFX, a cartoon ice shell, blue water + hose, new
   expressions and hats (owner notes). Craft rules -> `ANIMATION-PLAYBOOK.md` section 10, code -> `templates/holdup/remotion/src/kit/water.ts`, `ice.ts`,
   `templates/bridge/toon.ts`. Log its Studio numbers here when it is up.
