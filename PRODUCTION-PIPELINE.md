@@ -93,7 +93,7 @@ Numbers from `references/reports/editing.md`:
 - **Characters** are our 2D toon cards (`toon.ts`) in the reference style: `refStyle()` = plain white faces, black stick
   limbs, bold deadpan faces; hats, wigs and clothes from `costume.ts` (fitted to the body). No character cast shadows.
 - **Read-along captions ON** (owner 2026-11-25/26): 1-3 words of the current line, Lilita One, white with a dark stroke, SMALL (74 px of 1920) at 22 % above the bottom so they never hide the action; the word being spoken turns yellow (`captionCss`, `captionWord`, `captionActive`, `CAPTION_BOTTOM`). Groups never cross a line so planned pauses stay clean.
-- English, one steady narrator: **voice B** (Qwen3-TTS clone of the Phil narrator), solo piano bed ~20 LU under the voice, -14 LUFS.
+- English, one steady narrator: **voice B** (Qwen3-TTS **1.7B** clone of the Phil narrator, `tools/voice/gen_voice_b.py`; 4 takes per line, statements must end with falling pitch), solo piano bed ~20 LU under the voice, -14 LUFS.
 
 ## Branches
 - Claude: one story branch. Codex: `codex/<story-id>`, touching only `videos/<story-id>/assets/`.
