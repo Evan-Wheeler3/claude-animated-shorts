@@ -138,15 +138,15 @@ const FARMER_AT = V(-1.2, 0, -2.6), DAISY_AT = V(-3.2, 0, -2.4), NB_AT = V(.75, 
 const B: Record<number, (c: Ctx) => Upd> = {
   // 1 L01 "A farmer fed his cow a magnet.": FRAME 0, close: the farmer slides a balling-gun tube into Daisy's mouth; the
   //   magnet pops out of the tube into her mouth on "magnet"; she blinks and gulps. Already moving on frame 0.
-  1: c => { farm(c, 'day'); const d = cow(c, DAISY_AT, DAISY), g = actor(c, FARMER_AT, 1.75, 3), gun = part('cm/vet-props', 'balling-gun'), mag = part('cm/vet-props', 'cow-magnet');
-    mag.scale.setScalar(2.2); c.scene.add(gun, mag); const plunger = N(gun, 'plunger')!, p0 = plunger.position.x, pop1 = T('L01', 6);
+  1: c => { farm(c, 'day'); const d = cow(c, DAISY_AT, DAISY, true, true), g = actor(c, V(-1.45, 0, -2.75), 1.75, 3), gun = part('cm/vet-props', 'balling-gun'), mag = part('cm/vet-props', 'cow-magnet');
+    mag.scale.setScalar(2.2); gun.scale.setScalar(1.5); c.scene.add(gun, mag); const plunger = N(gun, 'plunger')!, p0 = plunger.position.x, pop1 = T('L01', 6);
     return (f, l) => { const t = l / FPS, gulp = f > pop1 + 8; drawCow(d, gulp ? 'blink' : 'open', t, {mouth: gulp ? 0 : .7, chew: gulp ? t * 2.2 : 0});
-      act(g, GROWER, t, f < pop1 ? 'determined' : 'content', {armFront: true, armPose: reach(g, .5, .6), look: -.6});
+      act(g, GROWER, t, f < pop1 ? 'determined' : 'content', {armFront: true, armPose: reach(g, -.15, 1), look: -.6});
       const hand = toCam(c, cardPoint(c, g, g.hand.x, g.hand.y), .05), mouth = toCam(c, cowPoint(c, d, MOUTH_SIDE[0], MOUTH_SIDE[1]), .05);
       const dir = mouth.clone().sub(hand).normalize(), k = smooth(clamp01((f - pop1 + 14) / 14));
       gun.position.copy(hand).addScaledVector(dir, -.05); gun.lookAt(mouth); gun.rotateY(-Math.PI / 2); plunger.position.x = p0 + .25 * k;
       mag.visible = f < pop1 + 6; mag.position.copy(hand.clone().lerp(mouth, .35 + .65 * k)); mag.lookAt(mouth); mag.rotateY(Math.PI / 2);
-      c.dof = 4; cam(c, [lerp(-2.0, -2.15, t / 2), 1.35, -4.6], [-2.1, 1.15, -2.4], 40); }; },
+      c.dof = 4; cam(c, [lerp(-1.95, -2.05, t / 2), 1.25, -6.3], [-2.0, 1.0, -2.5], 40); }; },
   // 2 L02 "His neighbor stares over the fence. 'You're gonna kill that cow.'": horrified, pointing, mouth moving on the quote
   2: c => { farm(c, 'day'); const n = actor(c, NB_AT, 1.78, 7, NEIGHBOR); return (f, l) => { const t = l / FPS, sec = f / FPS;
       act(n, NEIGHBOR, t, f >= T('L02', 8) ? 'shock' : 'suspicious', {armFront: true, armPose: point, look: -.5, talk: talkAt(sec, 'L02', 6, 10)});
@@ -154,19 +154,20 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 3 L03 "Then a storm rips the old barn fence apart.": night storm, lightning, planks torn off and flying
   3: c => { const F = farm(c, 'night'), rain = drops(c.scene, 420, .02); const planks = F.old.flatMap(f => ['plank_0', 'plank_1', 'plank_2'].map(n => N(f, n)!));
     planks.forEach((p, i) => { p.userData.p0 = p.position.clone(); p.userData.i = i; });
-    return (f, l) => { const t = l / FPS; rain(V(-6, 9, OLD_Z - 6), V(5, -2, 2), t, .9, 1.4);
+    return (f, l) => { const t = l / FPS; rain(V(-4, 9, OLD_Z + 2), V(5, -2, 2), t, .9, 1.4);
       planks.forEach(p => { const i = p.userData.i, go = clamp01((t - .3 - (i % 6) * .12) / 1.2); p.position.copy(p.userData.p0).add(V(go * (3 + i % 3), go * (1.5 + (i % 4) * .4) - go * go * 2.2, -go * 2));
         p.rotation.set(go * (2 + i % 3), go * 1.5, go * (3 + i % 2)); });
       const flash = (t > .35 && t < .45) || (t > 1.1 && t < 1.16); F.rig.hemi.intensity = flash ? 3 : .55;
-      c.dof = 0; cam(c, [-6 + .05 * Math.sin(t * 40), 2.1, OLD_Z - 9], [-6, 1.0, OLD_Z], 44); }; },
+      c.dof = 0; cam(c, [-.7 + .05 * Math.sin(t * 40), 1.3, OLD_Z + 5.5], [-3.0, 1.3, OLD_Z], 50); }; },
   // 4 L03 "Nails and wire scatter all through the hay.": close on the hay pile, rusty nails and wire tumble in
   4: c => { farm(c, 'day'); const bits = ['nail_0', 'nail_1', 'nail_2', 'nail_3', 'nail_4', 'nail_5', 'wire_0', 'wire_1'].map((n, i) => { const b = part('cm/vet-props', n); b.scale.setScalar(2.4); c.scene.add(b); return {b, i}; });
     return (f, l) => { const t = l / FPS; bits.forEach(({b, i}) => { const t0 = .1 + i * .17, k = clamp01((t - t0) / .45), x = HAY_AT.x - .8 + (i % 4) * .5, z = HAY_AT.z - .9 + Math.floor(i / 4) * .45;
         b.position.set(x, lerp(2.6, .62 + (i % 3) * .12, k * k), z); b.rotation.set(t * 3 * (1 - k) + i, i * .7, t * 2 * (1 - k)); });
       c.dof = 3; cam(c, [HAY_AT.x - .2, 2.3, HAY_AT.z - 2.6], [HAY_AT.x, .7, HAY_AT.z - .4], 42); }; },
   // 5 L04 "A week later, the neighbor's cow won't eat.": she turns away from a full trough
-  5: c => { farm(c, 'day'); const w = cow(c, NCOW_AT, HOLSTEIN, true, true); return (f, l) => { const t = l / FPS; drawCow(w, 'worried', t, {look: -.8});
-      c.dof = 3; cam(c, [2.2, 1.35, -5.4], [3.1, 1.0, -1.2], 42); }; },
+  5: c => { const F = farm(c, 'day'), w = cow(c, NCOW_AT, HOLSTEIN); F.trough.position.set(NCOW_AT.x - 1.0, 0, NCOW_AT.z - .45); F.trough.rotation.y = 0;
+    return (f, l) => { const t = l / FPS; drawCow(w, 'worried', t, {look: -.8});
+      c.dof = 2; cam(c, [3.0, 1.4, -8.6], [3.0, .85, -1.6], 40); }; },
   // 6 L04 "She stands with her elbows out, grunting with every breath.": front view, legs splayed, breath puffs
   6: c => { farm(c, 'day'); const w = cow(c, NCOW_AT, HOLSTEIN, false); return (f, l) => { const t = l / FPS; drawCow(w, 'sick', t, {elbows: smooth(clamp01(t / .8))});
       w.k.mesh.position.y = .01 * Math.abs(Math.sin(t * 4)); c.dof = 3; cam(c, [3.4, 1.0, -4.6], [3.4, .95, -1.6], 40); }; },
@@ -174,11 +175,11 @@ const B: Record<number, (c: Ctx) => Upd> = {
   7: c => { studio(c); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
   // 8 L06 "Meanwhile, the cow with the magnet? Chewing away like nothing happened.": Daisy chewing hay, content
   8: c => { farm(c, 'day'); const d = cow(c, HAY_AT.clone().add(V(-.4, 0, -1.6)), DAISY); return (f, l) => { const t = l / FPS; drawCow(d, 'chew', t);
-      c.dof = 3; cam(c, [HAY_AT.x + .5, 1.3, HAY_AT.z - 5.2], [HAY_AT.x - .2, 1.0, HAY_AT.z - 1.6], 40); }; },
+      c.dof = 3; cam(c, [HAY_AT.x - 1.0, 1.2, HAY_AT.z - 4.6], [HAY_AT.x - 1.2, 1.05, HAY_AT.z - 1.6], 40); }; },
   // 9 L07 "So the vet X-rays her too.": the vet holds the X-ray plate to Daisy's side; flash
-  9: c => { farm(c, 'day'); const d = cow(c, DAISY_AT, DAISY), v = actor(c, DAISY_AT.clone().add(V(1.9, 0, -.5)), 1.72, 11, VET), plate = part('cm/vet-props', 'xray-plate'); plate.scale.setScalar(1.6); c.scene.add(plate);
-    return (f, l) => { const t = l / FPS; drawCow(d, t > .9 ? 'shock' : 'content', t); act(v, VET, t, 'determined', {armFront: true, armPose: reach(v, .35, .1)});
-      plate.position.copy(cowPoint(c, d, 700, 520)).add(V(0, -.35, -.25)); c.dof = 2; cam(c, [-2.0, 1.4, -6.4], [-2.4, 1.0, -2.4], 42); }; },
+  9: c => { farm(c, 'day'); const d = cow(c, DAISY_AT, DAISY), v = actor(c, DAISY_AT.clone().add(V(.75, 0, -.6)), 1.72, 11, VET), plate = part('cm/vet-props', 'xray-plate'); plate.scale.setScalar(1.25); c.scene.add(plate);
+    return (f, l) => { const t = l / FPS; drawCow(d, t > .9 ? 'shock' : 'content', t); act(v, VET, t, 'determined', {armFront: true, armPose: reach(v, -.25, 1)});
+      plate.position.copy(toCam(c, cardPoint(c, v, v.hand.x, v.hand.y), .08)).add(V(0, -.4, 0)); c.dof = 2; cam(c, [-3.15, 1.3, -8.6], [-3.15, .95, -2.4], 40); }; },
   // 10 L07 "Inside her stomach: three nails and a twist of wire, all stuck to the magnet.": the X-ray (SVG overlay)
   10: c => { studio(c); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); },
   // 11-13 L08-L09: the stomach cutaway diagrams (SVG overlay)
@@ -196,7 +197,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       c.dof = 3; cam(c, [1.0, 1.55, -5.4], [.8, 1.3, -3.4], 40); }; },
   // 17 L11 "saving his cows." + tail: the fadeaway: he leans back on one leg and lobs the magnet in a high arc into his
   //   cow's open mouth. Swish. The farmer slow-claps across the fence. (A pose only: no real player named or drawn.)
-  17: c => { farm(c, 'day'); const n = actor(c, V(4.9, 0, -2.6), 1.78, 7, NEIGHBOR), w = cow(c, V(2.4, 0, -2.2), HOLSTEIN), g = actor(c, V(-1.0, 0, -2.0), 1.75, 3), mag = part('cm/vet-props', 'cow-magnet'); mag.scale.setScalar(2.6); c.scene.add(mag);
+  17: c => { farm(c, 'day'); const n = actor(c, V(4.0, 0, -2.6), 1.78, 7, NEIGHBOR), w = cow(c, V(1.55, 0, -2.2), HOLSTEIN, true, true), g = actor(c, V(-.9, 0, -1.4), 1.75, 3), mag = part('cm/vet-props', 'cow-magnet'); mag.scale.setScalar(4.5); c.scene.add(mag);
     const shot = T('L11', 7);
     return (f, l) => { const t = l / FPS, s = (f - shot) / FPS, fly = clamp01(s / .9), landed = fly >= 1;
       act(n, NEIGHBOR, t, landed ? 'delighted' : 'determined', {armFront: true, armPose: s < 0 ? reach(n, .95, .2) : armsUp(t), tilt: s < .9 ? -8 * smooth(clamp01((s + .4) / .4)) : 0});
@@ -204,7 +205,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
       act(g, GROWER, t, landed ? 'smug' : 'content', {armFront: true, armPose: armsUp(t * (landed ? 6 : 0))});
       const hand = toCam(c, cardPoint(c, n, n.hand.x, n.hand.y), .05), mouth = toCam(c, cowPoint(c, w, MOUTH_SIDE[0], MOUTH_SIDE[1]), .05);
       if (s < 0) mag.position.copy(hand); else { const p = hand.clone().lerp(mouth, fly); p.y += 1.6 * 4 * fly * (1 - fly); mag.position.copy(p); mag.rotation.z = s * 9; }
-      mag.visible = !landed; c.dof = 0; cam(c, [2.4, 1.6, -9.5], [2.2, 1.4, -2.2], 42); }; },
+      mag.visible = !landed; const pan = smooth(clamp01((s - 1.3) / 1.0)); c.dof = 0; cam(c, [lerp(2.6, .7, pan), 1.6, -11.5], [lerp(2.6, .7, pan), 1.25, -2.2], 40); }; },
 };
 const placeholder = (c: Ctx): Upd => { farm(c, 'day'); return () => cam(c, [0, 1.6, -7], [0, 1.2, 0], 44); };
 
@@ -239,12 +240,13 @@ const CowCut: React.FC<{stage: 'nail' | 'gulp' | 'drop' | 'catch'; f: number; a:
   const caught = stage === 'catch' ? [0, 1, 2].map(i => clamp01(((f - T('L09', 11)) / FPS + .45 - i * .45) / .4)) : [];
   return <AbsoluteFill style={{background: '#f3e3c4'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%">
     <defs><clipPath id="stomClip"><circle cx={STOM[0]} cy={STOM[1]} r={150} /></clipPath><filter id="blur"><feGaussianBlur stdDeviation={10} /></filter></defs>
+    <g transform="translate(500 1000) scale(.84) translate(-540 -1010)">
     {/* the cow, side view */}
     {[230, 330, 700, 800].map(x => <rect key={x} x={x - 32} y={1150} width={64} height={330} rx={20} fill="#fbf6ee" stroke={ink} strokeWidth={10} />)}
     <ellipse cx={540} cy={1010} rx={450} ry={270} fill="#fbf6ee" stroke={ink} strokeWidth={12} />
     <path d="M 930 860 Q 990 700 1040 760 L 1010 900 Z" fill="#fbf6ee" stroke={ink} strokeWidth={12} />
     <ellipse cx={1010} cy={760} rx={110} ry={130} fill="#fbf6ee" stroke={ink} strokeWidth={12} transform="rotate(-20 1010 760)" />
-    <ellipse cx={1070} cy={845} rx={70} ry={50} fill="#f4a7a1" stroke={ink} strokeWidth={10} />
+    <ellipse cx={1070} cy={845} rx={70} ry={50} fill="#f4a7a1" stroke={ink} strokeWidth={10} /><circle cx={1015} cy={735} r={14} fill={ink} />
     {/* cutaway window */}
     <ellipse cx={700} cy={1010} rx={300} ry={210} fill="#ffe1dc" stroke={ink} strokeWidth={8} strokeDasharray="22 14" />
     <path d={`M ${THROAT[0][0]} ${THROAT[0][1]} Q ${THROAT[1][0]} ${THROAT[1][1]} ${THROAT[2][0]} ${THROAT[2][1]}`} fill="none" stroke="#e48a8f" strokeWidth={40} strokeLinecap="round" />
@@ -258,6 +260,7 @@ const CowCut: React.FC<{stage: 'nail' | 'gulp' | 'drop' | 'catch'; f: number; a:
       return <Nail key={i} x={k < 1 ? x0 : STOM[0] - 55 + i * 55} y={y} a={k < 1 ? 200 + i * 30 : 90 + (i - 1) * 25} s={.85} />; })}</>}
     {(stage === 'drop' || stage === 'catch') && <><text x={STOM[0] - 10} y={STOM[1] + 215} textAnchor="middle" fontFamily={FONT} fontSize={54} fill="#ffffff" stroke={ink} strokeWidth={9} paintOrder="stroke">1ST STOMACH</text>
       <text x={HEART[0] + 70} y={HEART[1] - 105} textAnchor="middle" fontFamily={FONT} fontSize={54} fill="#ff5a5f" stroke={ink} strokeWidth={9} paintOrder="stroke">HEART</text></>}
+    </g>
   </svg></AbsoluteFill>; };
 const XRay: React.FC<{f: number; a: number}> = ({f, a}) => { const t = (f - a) / FPS, on = clamp01(t / .25);
   return <AbsoluteFill style={{background: '#06101f'}}><svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{opacity: on}}>
