@@ -30,7 +30,8 @@ Line 1 acts it out: "An engineer hung a giant steel ball inside the top of a sky
    not a ball.
 4. **Escalation:** a typhoon rolls in (sky time-lapse: the day sky spins into storm clouds). The rival's top floor sways:
    chairs roll, coffee slides, the owner clings to his desk, green in the face.
-5. **Proved right:** in the engineer's tower the ball swings the *other* way and the floor stays calm; his coffee barely
+5. **The mocker pays:** the rival's tower collapses; he rides his desk down to the street.
+5b. **Proved right:** in the engineer's tower the ball swings the *other* way and the floor stays calm; his coffee barely
    ripples. (Show the answer before explaining it.)
 6. **Mechanism last, everyday analogy (2-4 sentences):** when the wind pushes the tower one way, the heavy ball lags
    behind and swings the other way, pulling the top back, and big shock absorbers soak up the motion. Like standing on
@@ -70,4 +71,6 @@ count, number of hydraulic dampers, maximum travel. The script avoids them.
 - Name the building (Taipei 101) in the narration.
 - Payoff: the rival first in the ticket queue.
 - The rival (a billionaire building the tower across the street) mocks the ball for being ugly.
+- The rival's tower collapses in the typhoon and he rides his desk down (owner: "It's fine"); it is an invented
+  tower in a skit, never a real building, and no one is shown hurt.
 - Stay as close to Ricks Clips' hits as possible; maximise story quality.
