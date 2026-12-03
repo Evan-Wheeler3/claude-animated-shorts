@@ -22,6 +22,8 @@ export type Outfit = {
   limbs?: string; face?: "ref";
   /** look v3 (2026-12-03): iris colour turns on eye whites + coloured iris + pupil + catchlight, and a cool cel-shaded crescent on the head */
   iris?: string;
+  /** look v3: hand-drawn ink (HAND) + painted hair */
+  hand?: boolean;
 };
 type P2 = [number, number];
 
@@ -73,6 +75,16 @@ export const townsfolk = (v = 0): Outfit => {
   return v % 2 ? { ...o, hat: "bonnet", dress: ["#d9a441", "#c25a7a", "#5a8fc2"][v % 3] } : { ...o, hat: "tophat" };
 };
 
+/** look v3 hand-drawn ink (owner 2026-12-03: "ricksclips looks more naturally pencil drawn ... ours too clinical"): thinner warm
+ *  dark-brown outlines, and every path nudged by smooth noise so shapes are a little lopsided and lines a little uneven.
+ *  Turned on per figure by Outfit.hand (bodyFront sets it); a1/f1 = shape wobble (design units / frequency), a2/f2 = line tremble. */
+export const HAND = { on: false, ink: "#2a1c17", w: 0.6, a1: 3.4, f1: 0.013, a2: 0.75, f2: 0.11, seed: 0 };
+const hn = (x: number, y: number, k: number) => {
+  const s = HAND.seed * 1.7 + k * 3.1;
+  return HAND.a1 * (Math.sin(x * HAND.f1 + y * HAND.f1 * 0.63 + s) * 0.6 + Math.sin(y * HAND.f1 * 1.37 - x * HAND.f1 * 0.41 + 2 * s) * 0.4)
+    + HAND.a2 * Math.sin(x * HAND.f2 + y * HAND.f2 * 1.21 + 5 * s);
+};
+const inkC = (c: string) => (HAND.on && c === INK ? HAND.ink : c);
 export class Pen {
   g: CanvasRenderingContext2D;
   ol = 12;
@@ -87,7 +99,7 @@ export class Pen {
   path(pts: P2[], close: boolean) {
     const g = this.g;
     g.beginPath();
-    pts.forEach((p, i) => { const [x, y] = this.P(p[0], p[1]); if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+    pts.forEach((p, i) => { const q = HAND.on ? [p[0] + hn(p[0], p[1], 0), p[1] + hn(p[0], p[1], 1)] : p, [x, y] = this.P(q[0], q[1]); if (i) g.lineTo(x, y); else g.moveTo(x, y); });
     if (close) g.closePath();
   }
   /** filled shape with an ink outline; fill=null draws the outline only */
@@ -95,7 +107,7 @@ export class Pen {
     const g = this.g, w = ol ?? this.ol;
     this.path(pts, true);
     if (fill) { g.fillStyle = fill; g.fill(); }
-    if (w) { g.lineWidth = w; g.strokeStyle = INK; g.lineJoin = "round"; g.stroke(); }
+    if (w) { g.lineWidth = HAND.on ? w * HAND.w : w; g.strokeStyle = inkC(INK); g.lineJoin = "round"; g.stroke(); }
   }
   ell(cx: number, cy: number, rx: number, ry: number, fill: string | null, ol?: number, a0 = 0, a1 = 360, rot = 0) {
     this.poly(ellPts(cx, cy, rx, ry, a0, a1, rot), fill, ol);
@@ -104,13 +116,13 @@ export class Pen {
   line(pts: P2[], fill: string, w: number, ink = true) {
     const g = this.g;
     g.lineCap = "round"; g.lineJoin = "round";
-    if (ink) { this.path(pts, false); g.strokeStyle = INK; g.lineWidth = w + 2 * this.ol * 0.9; g.stroke(); }
+    if (ink) { this.path(pts, false); g.strokeStyle = inkC(INK); g.lineWidth = w + 2 * this.ol * 0.9 * (HAND.on ? HAND.w : 1); g.stroke(); }
     this.path(pts, false); g.strokeStyle = fill; g.lineWidth = w; g.stroke();
   }
   stroke(pts: P2[], w: number, fill = INK) {
     const g = this.g;
     g.lineCap = "round"; g.lineJoin = "round";
-    this.path(pts, false); g.strokeStyle = fill; g.lineWidth = w; g.stroke();
+    this.path(pts, false); g.strokeStyle = inkC(fill); g.lineWidth = w; g.stroke();
   }
   arc(cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, w: number, fill = INK) {
     const pts: P2[] = [];
@@ -119,7 +131,7 @@ export class Pen {
   }
   dot(cx: number, cy: number, r: number, fill = INK) {
     const [x, y] = this.P(cx, cy);
-    this.g.beginPath(); this.g.arc(x, y, r, 0, Math.PI * 2); this.g.fillStyle = fill; this.g.fill();
+    this.g.beginPath(); this.g.arc(x, y, r, 0, Math.PI * 2); this.g.fillStyle = inkC(fill); this.g.fill();
   }
   /** draw with a closed shape as clip */
   clip(pts: P2[], fn: () => void) { const g = this.g; g.save(); this.path(pts, true); g.clip(); fn(); g.restore(); }
@@ -147,6 +159,7 @@ export class Pen {
   }
   /** thick-thin ink ring: w(θ) = w0 (1 + k cos(θ − thick)), θ from the contour centroid (canvas angles) */
   inkRing(pts: P2[], w0: number, thick: number, k = 0.45, col = INK) {
+    if (HAND.on) { w0 *= HAND.w; col = inkC(col); pts = pts.map(q => [q[0] + hn(q[0], q[1], 0), q[1] + hn(q[0], q[1], 1)] as P2); }
     const n = pts.length;
     let cx = 0, cy = 0;
     for (const [x, y] of pts) { cx += x / n; cy += y / n; }
@@ -166,7 +179,7 @@ export class Pen {
   /** flat strap with a thin ink rim (cross belts, sash, rifle, handles) */
   band(pts: P2[], fill: string, w: number, rim: number, cap: CanvasLineCap = "butt") {
     const g = this.g; g.lineCap = cap; g.lineJoin = "round";
-    this.path(pts, false); g.strokeStyle = INK; g.lineWidth = w + 2 * rim; g.stroke();
+    this.path(pts, false); g.strokeStyle = inkC(INK); g.lineWidth = w + 2 * rim * (HAND.on ? HAND.w : 1); g.stroke();
     this.path(pts, false); g.strokeStyle = fill; g.lineWidth = w; g.stroke();
     g.lineCap = "round";
   }
@@ -458,6 +471,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     }
     const col = o.hat === "cap" ? o.cap! : o.hair!;
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
+    if (o.hand && o.hat === "hair") p.clip(arc, () => {   // v3 painted hair: darker under-side, a soft sheen band toward the light, a few strands
+      p.shadedFill(arc, "rgba(0,0,0,0)", "rgba(20,10,30,0.35)", light, H.a, 0.25, 0.85, 1.0);
+      const lx = cx + Math.cos(light) * 0.28 * H.a, ly = crown + 0.13 * HH;
+      p.arc(lx, ly + 0.2 * HH, 0.55 * H.a, 0.2 * HH, 205, 300, 5 * u, "rgba(255,240,220,0.32)");
+      p.arc(lx, ly + 0.2 * HH, 0.55 * H.a, 0.2 * HH, 215, 285, 2.2 * u, "rgba(255,250,240,0.45)");
+      for (const dx of [-24, -6, 14, 30]) p.stroke([[cx + dx * u, crown + 0.05 * HH], [cx + (dx - 6) * u, cut - 3 * u]], 1.3 * u, mul(col, [0.6, 0.6, 0.65]));
+    });
     p.poly(arc, null, ow);
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
@@ -542,6 +562,10 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 };
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
+  HAND.on = !!o.hand; HAND.seed = opts.seed ?? 1;
+  try { bodyFront0(p, o, opts); } finally { HAND.on = false; }
+};
+const bodyFront0 = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, costume, armPose, armFront = false, exprFrom, exprT = 1, talk = 0, time = 0 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
