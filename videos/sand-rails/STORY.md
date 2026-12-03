@@ -1,17 +1,17 @@
 ---
 story_id: sand-rails
 title_working: Why Trains Carry Sand   # alt: "He Poured Sand On The Train Tracks?!"
-format: K13 story engine + K22 simple build + K23 pacing + K24 loop test. Two trains on one snowy hill (rigid objects that
-  climb, spin and slide), one wheel/rail close-up, diagrams. Two people who only react (the engineer, the rival boss);
-  the only "hand" action is a sack tipping, done as a rigid rotation with a sand stream. ~58 s at ~3.1 words/s,
+format: K13 story engine + K22 simple build + K23 pacing + K24 loop test. One engine on one snowy hill (rigid object that
+  spins, grips and climbs), one wheel/rail close-up, diagrams. Two people (driver, conductor) who mostly react;
+  the only "hand" action is a sack tipping, done as a rigid rotation with a sand stream. ~55 s at ~3.1 words/s,
   voice B (Qwen 1.7B) from frame 0, read-along captions, look v2, CC0 SFX.
 experiment: (1) does the hex recipe hold ~70 % stayed at 55-65 s with real stakes? (2) does a loop ending (the last line
-  runs back into line 1) lift average view duration above hex's ~78 %?
-script_status: draft   # v1 2026-12-03, waiting for owner approval
+  ends on line 1's picture) lift average view duration above hex's ~78 %?
+script_status: draft   # v2 2026-12-03 (v1 too confusing), waiting for owner approval
 ---
 
 # Sand on the rails: fact sheet (read 2026-12-03)
-The engineer, the rival boss, the race and the mail contract are a skit (invented). The railway facts are real.
+The driver, the conductor and the stuck train are a skit (invented). The railway facts are real.
 
 | # | Fact | Source | Use |
 |---|---|---|---|
