@@ -33,12 +33,27 @@ export class Card {
     this.mesh.userData.card = true;
     this.mesh.userData.figure = figure;
   }
+  /** look v3 painted shading: lit side (side = +1 light from the right of the card, -1 from the left) gets a warm glow, the
+   *  far side and the feet a cool shadow, plus a thin warm rim on the lit edge. Applied over the drawing only. */
+  shade?: {side: number; amt?: number; warm?: string; cool?: string};
+  private paintShade() {
+    const g = this.g, s = this.shade!, W = this.dw, H = this.dh, a = s.amt ?? 1, l = s.side > 0 ? W : 0, f = W - l;
+    g.save(); g.setTransform(this.res, 0, 0, this.res, 0, 0); g.globalCompositeOperation = 'source-atop';
+    const gx = g.createLinearGradient(l, 0, f, 0);
+    gx.addColorStop(0, `rgba(255,214,150,${.22 * a})`); gx.addColorStop(.45, 'rgba(255,214,150,0)');
+    gx.addColorStop(.6, 'rgba(40,30,90,0)'); gx.addColorStop(1, `rgba(40,30,90,${.32 * a})`);
+    g.fillStyle = gx; g.fillRect(0, 0, W, H);
+    const gy = g.createLinearGradient(0, H * .55, 0, H); gy.addColorStop(0, 'rgba(40,30,90,0)'); gy.addColorStop(1, `rgba(40,30,90,${.25 * a})`);
+    g.fillStyle = gy; g.fillRect(0, 0, W, H);
+    g.restore();
+  }
   draw(fn: (p: Pen, g: CanvasRenderingContext2D) => void) {
     const g = this.g;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, this.canvas.width, this.canvas.height);
     g.setTransform(this.res, 0, 0, this.res, 0, 0);
     fn(new Pen(g), g);
+    if (this.shade) { this.paintShade(); (this.mesh.material as THREE.MeshBasicMaterial).color.setScalar(.9); }   // keep white faces under the v3 bloom threshold
     if (!this.sized) {
       this.sized = true;
       let h = this.heightM;

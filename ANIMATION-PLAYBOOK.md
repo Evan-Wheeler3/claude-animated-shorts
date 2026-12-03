@@ -260,6 +260,13 @@ What the frames already show, against what our shorts do:
 - **Fast moves are blurred.** Several frames are smeared mid-move (the auditor turning, the camera whipping to the coin
   grid). Rule: fast moves get motion blur or a 1-2 frame smear, not a clean jump.
 
+**Look v3 (2026-12-03, owner: "so much more life ... bloom, better lighting, shading"):** `makePost(..., {v3: true})` =
+bloom 1.3 above luminance .9 (only real highlights: lamps, sparks, sun on snow; a .55 threshold made white faces glow and
+blur), ACES, saturation +.14, contrast +.1, vignette .38. Cards: `card.shade = {side}` paints a warm glow on the lit side,
+a cool shadow on the far side and at the feet, and dims the card to .9 so white faces stay under the bloom threshold.
+Before/after: `videos/sand-rails/look-v3-test.png`. Still to add per scene: a strong low key light with clear light
+patches, light shafts through windows, warm/cool colour contrast between lit and shadow areas.
+
 To measure from the 12 fps frames: anticipation length before an action, ease in and out curves, how long a pose holds,
 mouth shapes against the voice, walk-cycle period, camera move speed, and how falls and impacts are timed (a slip and a
 fall flat on the back is in the sand-rails script, L07).

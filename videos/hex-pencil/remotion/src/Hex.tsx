@@ -17,6 +17,7 @@ import {captionActive, captionCss, captionWord, lightRig, loadCaptionFont, makeP
 import {FPS, SHOTS, TOTAL, clamp01, kick, lerp, shotAt, smooth, tw} from './story';
 import {LEN, brokenTip, pencil, wobble, type Pencil} from './pencil';
 import words from '../../voice/words.json';
+const LOOK3 = false;   // hex shipped in look v2; sand-rails on uses look v3
 
 export const HEX_FRAMES = TOTAL;
 loadCaptionFont(staticFile('lib/fonts/LilitaOne.woff2'));
@@ -93,7 +94,7 @@ const ARCH = refStyle({jacket: '#2f9e9a', pants: '#3b3f5c', boots: '#4a3428', ha
 const COWORKER = refStyle({jacket: '#d9a23a', pants: '#4a4a52', boots: '#3a2a20', hat: 'hair', hair: '#b8742e', buttons: '#7a5a2a'});
 const blinkAt = (t: number) => (t % 3.1) < .12;
 type Actor = {k: Card; o: Outfit; seed: number; cur?: Expr; from?: Expr; at: number};
-const actor = (c: Ctx, at: THREE.Vector3, o: Outfit, seed: number, h = 1.75): Actor => { const k = new Card(h, 1.2); k.mesh.position.copy(at); c.scene.add(k.mesh); return {k, o, seed, at: -9}; };
+const actor = (c: Ctx, at: THREE.Vector3, o: Outfit, seed: number, h = 1.75): Actor => { const k = new Card(h, 1.2); if (LOOK3) k.shade = {side: 1}; k.mesh.position.copy(at); c.scene.add(k.mesh); return {k, o, seed, at: -9}; };
 const act = (a: Actor, t: number, expr: Expr, opts: Partial<Parameters<typeof bodyFront>[2]> = {}) => {
   if (a.cur !== expr) { a.from = a.cur ?? expr; a.cur = expr; a.at = t; }
   const look = (opts.look ?? 0) + .18 * Math.sin(t * 1.3 + a.seed) * Math.sin(t * .7);
@@ -233,7 +234,7 @@ export const HexShort: React.FC = () => {
       const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, width / height, .01, 120); camera.layers.enable(NOINK);
       const ctx: Ctx = {scene, camera, env: st.env, renderer: R.renderer, look: [0, 0, 0], dof: 0};
       R.upd = (B[shot.pic] ?? placeholder)(ctx);
-      const {composer, lens} = makePost(R.renderer, scene, camera, width, height);
+      const {composer, lens} = makePost(R.renderer, scene, camera, width, height, {v3: LOOK3});
       Object.assign(R, {pic: shot.pic, scene, camera, composer, lens, ctx});
     }
     const local = frame - shot.a;
