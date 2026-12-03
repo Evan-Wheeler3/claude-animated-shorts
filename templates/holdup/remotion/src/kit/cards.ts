@@ -92,12 +92,13 @@ export class Card {
     sg.imageSmoothingEnabled = false;
     const read = (c: HTMLCanvasElement) => { sg.clearRect(0, 0, W, H); sg.drawImage(c, 0, 0, W, H); return sg.getImageData(0, 0, W, H).data; };
     const L = read(this.lab!), LB = read(this.labB!), A = read(this.canvas);
-    const n = W * H, BIG = 1e6, idO = new Int32Array(n), idB = new Int32Array(n), ov = new Uint8Array(n);
+    const n = W * H, BIG = 1e6, idO = new Int32Array(n), idB = new Int32Array(n), ov = new Uint8Array(n), fc = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       const a = A[i * 4 + 3] > 100, k = i * 4;
       idO[i] = a ? (L[k + 2] > 128 ? L[k] + 256 * L[k + 1] + 1 : 1) : 0;
       idB[i] = a ? (LB[k + 2] > 128 ? LB[k] + 256 * LB[k + 1] + 1 : 1) : 0;
       ov[i] = a && L[k + 2] > 128 && L[k + 2] < 228 ? 1 : 0;
+      fc[i] = a && LB[k + 2] > 228 && LB[k + 2] < 250 ? 1 : 0;
     }
     const dist = (id: Int32Array) => {   // chamfer distance to the shape's edge (alpha edge or a label change)
       const d = new Float32Array(n);
@@ -129,15 +130,25 @@ export class Card {
     // shades what lies under it, never the other way round
     const ids = [...dmax.keys()].sort((a, b) => a - b), rank = new Map(ids.map((id, j) => [id, j])), hz = new Float32Array(n);
     for (let i = 0; i < n; i++) hz[i] = idB[i] ? hgt[i] + rank.get(idB[i])! * .5 * R : 0;
-    const r = Math.max(2, Math.round(.03 * W)), tmp = new Float32Array(n), hb = new Float32Array(hz);
-    for (let pass = 0; pass < 2; pass++) {
-      for (let y = 0; y < H; y++) { let acc = 0; const row = y * W;
-        for (let x = -r; x < W; x++) { if (x + r < W) acc += hb[row + x + r]; if (x - r - 1 >= 0) acc -= hb[row + x - r - 1]; if (x >= 0) tmp[row + x] = acc / (2 * r + 1); } }
-      for (let x = 0; x < W; x++) { let acc = 0;
-        for (let y = -r; y < H; y++) { if (y + r < H) acc += tmp[(y + r) * W + x]; if (y - r - 1 >= 0) acc -= tmp[(y - r - 1) * W + x]; if (y >= 0) hb[y * W + x] = acc / (2 * r + 1); } }
-    }
+    const r = Math.max(2, Math.round(.03 * W)), tmp = new Float32Array(n);
+    const blur = (src: Float32Array) => { const hb = new Float32Array(src);
+      for (let pass = 0; pass < 2; pass++) {
+        for (let y = 0; y < H; y++) { let acc = 0; const row = y * W;
+          for (let x = -r; x < W; x++) { if (x + r < W) acc += hb[row + x + r]; if (x - r - 1 >= 0) acc -= hb[row + x - r - 1]; if (x >= 0) tmp[row + x] = acc / (2 * r + 1); } }
+        for (let x = 0; x < W; x++) { let acc = 0;
+          for (let y = -r; y < H; y++) { if (y + r < H) acc += tmp[(y + r) * W + x]; if (y - r - 1 >= 0) acc -= tmp[(y - r - 1) * W + x]; if (y >= 0) hb[y * W + x] = acc / (2 * r + 1); } }
+      }
+      return hb; };
+    // depth: how far a pixel sits below its neighbourhood (the shadow, as approved on hair, clothes and face);
+    // order: whether anything around it was drawn on top of it. On the face (head skin and the features on it) the shadow
+    // is the smaller of the two, so the body under the head never shades the chin; everywhere else depth alone.
+    const m = new Float32Array(n); for (let i = 0; i < n; i++) m[i] = idB[i] > 1 ? 1 : 0;   // shapes only (ink lines carry no surface)
+    for (let i = 0; i < n; i++) hz[i] *= m[i];
+    const hb = blur(hgt), hzb = blur(hz), mb = blur(m);   // order: averaged over the figure only (empty background is not "below")
     const ao = sg.createImageData(W, H), q = ao.data;
-    for (let i = 0; i < n; i++) { const k = i * 4, occ = idB[i] ? Math.min(1, Math.max(0, hb[i] - hz[i]) / (.25 * R)) : 0, v = 255 * (1 - .4 * occ);
+    for (let i = 0; i < n; i++) { const k = i * 4;
+      const depth = Math.min(1, Math.max(0, hb[i] - hgt[i]) / (.1 * R)), order = Math.min(1, Math.max(0, hzb[i] / Math.max(mb[i], 1e-3) - hz[i]) / (.1 * R));
+      const occ = !idB[i] ? 0 : fc[i] ? Math.min(depth, order) : depth, v = 255 * (1 - .55 * occ);
       q[k] = v; q[k + 1] = v * .97; q[k + 2] = v * 1.0; q[k + 3] = idB[i] ? 255 : 0; }   // a touch cool in the crevices
     sg.putImageData(ao, 0, 0);
     const g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true;

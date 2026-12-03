@@ -104,8 +104,11 @@ export class Pen {
   labId = 0;
   /** 0 = a body surface of its own (rounded), 1 = an overlay lying on the surface under it (clothes, straps, eyes) */
   layer = 0;
+  /** a face surface: takes no contact shadow from shapes drawn before it (owner 2026-12-03: the body's shadow coming up
+   *  onto the chin read as a mistake) */
+  face = false;
   label(pts: P2[]) {
-    if (!this.lab) return; const g0 = this.g, id = ++this.labId, c = `rgb(${id & 255},${(id >> 8) & 255},${this.layer ? 200 : 255})`;
+    if (!this.lab) return; const g0 = this.g, id = ++this.labId, c = `rgb(${id & 255},${(id >> 8) & 255},${this.layer ? 200 : this.face ? 240 : 255})`;
     this.g = this.lab; this.path(pts, true); this.g.fillStyle = c; this.g.fill();
     if (this.labB && !this.layer) { this.g = this.labB; this.path(pts, true); this.g.fillStyle = c; this.g.fill(); }
     this.g = g0;
@@ -897,7 +900,7 @@ const bodyFront0 = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const hp = blobPts(300, hc, H);
   costume?.behindHead?.(kit(hp));
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
-  p.inkRing(hp, ow, thick);
+  p.face = true; p.inkRing(hp, ow, thick); p.face = false;
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   IRIS = o.iris;
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
@@ -1023,7 +1026,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);
   const hp = blobPts(hx, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
-  p.inkRing(hp, ow, thick);
+  p.face = true; p.inkRing(hp, ow, thick); p.face = false;
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
