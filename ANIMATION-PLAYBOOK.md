@@ -304,3 +304,10 @@ fall flat on the back is in the sand-rails script, L07).
 - [ ] No big translucent blobs over faces or the subject
 - [ ] With the sound off, the shot still shows the claim
 - [ ] Captions small and not covering the action
+
+### Hair, facial hair, eyes (look v3, owner 2026-12-03: "disappointed in the hair, especially facial hair. What is up with all the winking?")
+- **Eyes always match.** Every face preset in `templates/bridge/toon.ts` closes both eyes the same way. One eye shut only via the explicit `wink` expression, used only when the script calls for a wink.
+- **Hair** (`hat: 'hair'`, `hand: true`, front view): `hairStyle: 'short' | 'messy' | 'slick' | 'curly' | 'balding'`. It is built from overlapping locks. Each lock is its own outlined shape, so the lit card rounds every clump and the scene light shades it. The silhouette gets heavy ink, and lock edges get thin lines with a few strands. Balding and curly use round puffs. Nothing is painted on.
+- **Facial hair:** `stache: 'walrus' | 'handlebar' | 'chevron' | 'pencil'` (colour = `moustache`) and `beard: 'full' | 'chin' | 'stubble'`. Filled, outlined shapes with strands. Moustache lobes stay rounded, because sharp zigzags read as teeth.
+- **Bushy brows:** `brows: '<colour>'` draws one tufted, outlined brow. Give white-haired characters grey (#bcb6ad), not white, or the hair vanishes against the skin.
+- Side and profile views still use the old hair. Port them when a story needs profile shots.

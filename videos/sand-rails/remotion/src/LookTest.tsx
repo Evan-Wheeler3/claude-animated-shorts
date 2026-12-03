@@ -12,8 +12,8 @@ import {bowtie, capBadge, collar, dress, glasses, neckerchief, overalls, pocketP
 import type {Costume} from '../../../../templates/bridge/toon';
 
 export const CONDUCTOR = refStyle({jacket: '#c9d6e6', pants: '#3d5f9a', boots: '#3a2a20', hat: 'cap', cap: '#2a3a66', buttons: '#e2b64a', iris: '#7a4a2a', hand: true} as Outfit);
-export const COMPETITOR = refStyle({jacket: '#f1ece0', pants: '#3b3540', boots: '#2a1d18', hat: 'hair', hair: '#2b211c', moustache: '#2b211c', build: 'stout', iris: '#3f7a4a', hand: true} as Outfit);
-export const GRANDPA = refStyle({jacket: '#7d6a9e', pants: '#5a5048', boots: '#3a2a20', hat: 'hair', hair: '#e9e5dc', iris: '#5b86c9', hand: true} as Outfit);
+export const COMPETITOR = refStyle({jacket: '#f1ece0', pants: '#3b3540', boots: '#2a1d18', hat: 'hair', hair: '#2b211c', hairStyle: 'slick', moustache: '#2b211c', stache: 'handlebar', build: 'stout', iris: '#3f7a4a', hand: true} as Outfit);
+export const GRANDPA = refStyle({jacket: '#7d6a9e', pants: '#5a5048', boots: '#3a2a20', hat: 'hair', hair: '#bcb6ad', hairStyle: 'balding', moustache: '#bcb6ad', stache: 'walrus', brows: '#bcb6ad', iris: '#5b86c9', hand: true} as Outfit);
 export const COSTUME: Record<string, Costume> = {
   conductor: dress(collar(), overalls(), neckerchief(), capBadge()),
   competitor: dress(collar(), waistcoat('#9b3a2e'), bowtie()),
