@@ -9,7 +9,7 @@ import {RGBELoader} from 'three/examples/jsm/loaders/RGBELoader.js';
 import {NOINK} from '../../../../templates/bridge/ink';
 import {bodyFront, type Costume, type Expr, type Outfit, type Pen} from '../../../../templates/bridge/toon';
 import {Card, faceCards} from './kit/cards';
-import {lightRig, makePost, shadowAll} from './kit/world';
+import {lightRig, makePost, shadowAll, softShade} from './kit/world';
 import {dressYard, sandSpill} from './yard';
 import {CONDUCTOR, COMPETITOR, GRANDPA, COSTUME} from './LookTest';
 
@@ -39,7 +39,7 @@ export const Verify: React.FC = () => {
   useLayoutEffect(() => { const ld = new GLTFLoader();
     Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`sr/${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr')),
       Promise.all([1, 2, 3, 4, 5].map(i => ld.loadAsync(staticFile(`lib/stylized-nature-megakit/pine-${i}.glb`)).then(g => g.scene)))])
-      .then(([a, env, pines]) => { setSt({env, lib: Object.fromEntries(a), pines}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
+      .then(([a, env, pines]) => { for (const [, g] of a) softShade(g); setSt({env, lib: Object.fromEntries(a), pines}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
   useLayoutEffect(() => {
     if (!st) return; const {lib} = st;
     const renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: false, preserveDrawingBuffer: true}); renderer.setSize(width, height, false);
@@ -54,7 +54,7 @@ export const Verify: React.FC = () => {
       scene.add(dressYard(lib['rail-yard'], st.pines));
       const blue = loco(lib, '#2f5fa8'), red = loco(lib, '#b8322c'); blue.position.set(CON_X, RAIL_Y, 0); red.position.set(COMP_X, RAIL_Y, 0); scene.add(blue, red);
       for (const x of [CON_X, COMP_X]) { const f = shadowAll(lib['flatcar-crates'].clone(true)); f.position.set(x, RAIL_Y, 10.2); scene.add(f); }
-      scene.add(sandSpill(CON_X, -14, -6.2));
+      scene.add(sandSpill(CON_X, -230, 3, 3, [-16, -4]));
       const glow = new THREE.Mesh(new THREE.SphereGeometry(6, 24, 16), new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9a0').multiplyScalar(6)})); glow.layers.set(NOINK);
       if (frame === 0) {
         sun([-14, 7, -16], [0, 1, -4]); glow.position.set(-160, 30, -200); scene.add(glow);
