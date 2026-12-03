@@ -54,11 +54,12 @@ export class Card {
    *  lamps, and shadows cast by the set (it receives shadows). Cel steps come from a soft toon ramp; a little emissive keeps
    *  faces readable in deep shade. Turn on with card.light(); paper grain is added over the drawing. */
   lit = false;
-  private lab?: HTMLCanvasElement; private nrm?: HTMLCanvasElement; private ntex?: THREE.CanvasTexture;
+  private lab?: HTMLCanvasElement; private labB?: HTMLCanvasElement; private nrm?: HTMLCanvasElement; private ntex?: THREE.CanvasTexture;
   light(o: {emissive?: number; bump?: number} = {}) {
     this.lit = true;
     const S = 2, w = Math.round(this.canvas.width / S), h = Math.round(this.canvas.height / S);
     this.lab = document.createElement('canvas'); this.lab.width = this.canvas.width; this.lab.height = this.canvas.height;
+    this.labB = document.createElement('canvas'); this.labB.width = this.canvas.width; this.labB.height = this.canvas.height;
     this.nrm = document.createElement('canvas'); this.nrm.width = w; this.nrm.height = h;
     this.ntex = new THREE.CanvasTexture(this.nrm); this.ntex.colorSpace = THREE.NoColorSpace;
     const m = new THREE.MeshToonMaterial({map: this.tex, normalMap: this.ntex, gradientMap: toonRamp(), alphaTest: .5, side: THREE.DoubleSide,
@@ -79,28 +80,63 @@ export class Card {
     twin.layers.set(NOINK); this.mesh.add(twin);
     return this;
   }
+  /** surface from the labels (owner 2026-12-03: shading and procedural shadows on bodies and clothing too):
+   *  1. every BODY surface (head, torso, limbs, hair locks) is rounded from its own edges (quarter circle, R = .12 W);
+   *  2. every OVERLAY (clothes, straps, collar, eyes) lies on the body surface under it, so it wraps around the torso or
+   *     head with it, plus a small raised rim of its own (cloth thickness);
+   *  3. contact shadow / ambient occlusion: where a pixel sits below its neighbourhood (a strap's edge, under the collar,
+   *     the neck under the head) it is darkened by how deep it sits. All of it comes from the drawing's shapes; nothing painted. */
   private buildNormals() {
-    const W = this.nrm!.width, H = this.nrm!.height, lc = this.lab!.getContext('2d')!;
-    const sm = document.createElement('canvas'); sm.width = W; sm.height = H; const sg = sm.getContext('2d')!;
-    sg.imageSmoothingEnabled = false; sg.drawImage(this.lab!, 0, 0, W, H); const L = sg.getImageData(0, 0, W, H).data;
-    sg.clearRect(0, 0, W, H); sg.drawImage(this.canvas, 0, 0, W, H); const A = sg.getImageData(0, 0, W, H).data;
-    const n = W * H, id = new Int32Array(n), d = new Float32Array(n), BIG = 1e6;
-    for (let i = 0; i < n; i++) { const a = A[i * 4 + 3] > 100; id[i] = a ? (L[i * 4 + 2] > 128 ? L[i * 4] + 256 * L[i * 4 + 1] + 1 : 1) : 0; }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x;   // edge = alpha edge or a label change
-      const e = !id[i] || x === 0 || y === 0 || x === W - 1 || y === H - 1 || id[i - 1] !== id[i] || id[i + 1] !== id[i] || id[i - W] !== id[i] || id[i + W] !== id[i];
-      d[i] = !id[i] ? 0 : e ? 1 : BIG; }
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (d[i] <= 1) continue;   // chamfer 3-4 / 3
-      d[i] = Math.min(d[i], d[i - 1] + 1, d[i - W] + 1, d[i - W - 1] + 1.414, d[i - W + 1] + 1.414); }
-    for (let y = H - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) { const i = y * W + x; if (d[i] <= 1) continue;
-      d[i] = Math.min(d[i], d[i + 1] + 1, d[i + W] + 1, d[i + W + 1] + 1.414, d[i + W - 1] + 1.414); }
-    const R = .12 * W, hgt = new Float32Array(n);   // rounded shoulder: a quarter circle of radius R, flat beyond
-    for (let i = 0; i < n; i++) { const t = Math.min(d[i], R) / R; hgt[i] = R * Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t))); }
+    const W = this.nrm!.width, H = this.nrm!.height;
+    const sm = document.createElement('canvas'); sm.width = W; sm.height = H; const sg = sm.getContext('2d', {willReadFrequently: true})!;
+    sg.imageSmoothingEnabled = false;
+    const read = (c: HTMLCanvasElement) => { sg.clearRect(0, 0, W, H); sg.drawImage(c, 0, 0, W, H); return sg.getImageData(0, 0, W, H).data; };
+    const L = read(this.lab!), LB = read(this.labB!), A = read(this.canvas);
+    const n = W * H, BIG = 1e6, idO = new Int32Array(n), idB = new Int32Array(n), ov = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const a = A[i * 4 + 3] > 100, k = i * 4;
+      idO[i] = a ? (L[k + 2] > 128 ? L[k] + 256 * L[k + 1] + 1 : 1) : 0;
+      idB[i] = a ? (LB[k + 2] > 128 ? LB[k] + 256 * LB[k + 1] + 1 : 1) : 0;
+      ov[i] = a && L[k + 2] > 128 && L[k + 2] < 228 ? 1 : 0;
+    }
+    const dist = (id: Int32Array) => {   // chamfer distance to the shape's edge (alpha edge or a label change)
+      const d = new Float32Array(n);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x;
+        const e = !id[i] || x === 0 || y === 0 || x === W - 1 || y === H - 1 || id[i - 1] !== id[i] || id[i + 1] !== id[i] || id[i - W] !== id[i] || id[i + W] !== id[i];
+        d[i] = !id[i] ? 0 : e ? 1 : BIG; }
+      for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (d[i] <= 1) continue;
+        d[i] = Math.min(d[i], d[i - 1] + 1, d[i - W] + 1, d[i - W - 1] + 1.414, d[i - W + 1] + 1.414); }
+      for (let y = H - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) { const i = y * W + x; if (d[i] <= 1) continue;
+        d[i] = Math.min(d[i], d[i + 1] + 1, d[i + W] + 1, d[i + W + 1] + 1.414, d[i + W - 1] + 1.414); }
+      return d;
+    };
+    const dB = dist(idB), dO = dist(idO), R = .12 * W, Ro = .016 * W, hgt = new Float32Array(n);
+    const prof = (d: number, r: number) => { const t = Math.min(d, r) / r; return r * Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t))); };
+    // each body surface is one full rounded form scaled to its own size (its deepest point), so a torso turns from lit to
+    // shade across its whole width instead of being flat with a rounded rim
+    const dmax = new Map<number, number>(); for (let i = 0; i < n; i++) if (idB[i]) dmax.set(idB[i], Math.max(dmax.get(idB[i]) ?? 0, dB[i]));
+    for (let i = 0; i < n; i++) { if (!idB[i]) { hgt[i] = 0; continue; } const Rl = Math.max(3, Math.min(dmax.get(idB[i])!, .3 * W));
+      hgt[i] = .9 * prof(dB[i], Rl) + (ov[i] ? prof(dO[i], Ro) : 0); }
     const out = sg.createImageData(W, H), o = out.data;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, k = i * 4;
       const xl = x > 0 ? hgt[i - 1] : hgt[i], xr = x < W - 1 ? hgt[i + 1] : hgt[i], yu = y > 0 ? hgt[i - W] : hgt[i], yd = y < H - 1 ? hgt[i + W] : hgt[i];
       let nx = -(xr - xl) / 2, ny = (yd - yu) / 2, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
       o[k] = (nx * .5 + .5) * 255; o[k + 1] = (ny * .5 + .5) * 255; o[k + 2] = (nz * .5 + .5) * 255; o[k + 3] = 255; }
     this.nrm!.getContext('2d')!.putImageData(out, 0, 0); this.ntex!.needsUpdate = true;
+    // ambient occlusion: blurred height minus height (box blur, 2 separable passes), outside the figure counts as open
+    const r = Math.max(2, Math.round(.03 * W)), tmp = new Float32Array(n), hb = new Float32Array(hgt);
+    for (let pass = 0; pass < 2; pass++) {
+      for (let y = 0; y < H; y++) { let acc = 0; const row = y * W;
+        for (let x = -r; x < W; x++) { if (x + r < W) acc += hb[row + x + r]; if (x - r - 1 >= 0) acc -= hb[row + x - r - 1]; if (x >= 0) tmp[row + x] = acc / (2 * r + 1); } }
+      for (let x = 0; x < W; x++) { let acc = 0;
+        for (let y = -r; y < H; y++) { if (y + r < H) acc += tmp[(y + r) * W + x]; if (y - r - 1 >= 0) acc -= tmp[(y - r - 1) * W + x]; if (y >= 0) hb[y * W + x] = acc / (2 * r + 1); } }
+    }
+    const ao = sg.createImageData(W, H), q = ao.data;
+    for (let i = 0; i < n; i++) { const k = i * 4, occ = idB[i] ? Math.min(1, Math.max(0, hb[i] - hgt[i]) / (.1 * R)) : 0, v = 255 * (1 - .55 * occ);
+      q[k] = v; q[k + 1] = v * .97; q[k + 2] = v * 1.0; q[k + 3] = idB[i] ? 255 : 0; }   // a touch cool in the crevices
+    sg.putImageData(ao, 0, 0);
+    const g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true;
+    g.drawImage(sm, 0, 0, this.canvas.width, this.canvas.height); g.restore();
   }
   private grain() { const g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .07; g.fillStyle = grain(g); g.fillRect(0, 0, this.canvas.width, this.canvas.height); g.restore(); }
   draw(fn: (p: Pen, g: CanvasRenderingContext2D) => void) {
@@ -109,7 +145,8 @@ export class Card {
     g.clearRect(0, 0, this.canvas.width, this.canvas.height);
     g.setTransform(this.res, 0, 0, this.res, 0, 0);
     const pen = new Pen(g);
-    if (this.lit) { const lg = this.lab!.getContext('2d')!; lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, this.lab!.width, this.lab!.height); lg.setTransform(this.res, 0, 0, this.res, 0, 0); pen.lab = lg; }
+    if (this.lit) for (const [c, key] of [[this.lab!, 'lab'], [this.labB!, 'labB']] as const) {
+      const lg = c.getContext('2d')!; lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, c.width, c.height); lg.setTransform(this.res, 0, 0, this.res, 0, 0); pen[key] = lg; }
     fn(pen, g);
     if (this.lit) { this.grain(); this.buildNormals(); }
     if (!this.sized) {

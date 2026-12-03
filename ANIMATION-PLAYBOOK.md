@@ -311,3 +311,15 @@ fall flat on the back is in the sand-rails script, L07).
 - **Facial hair:** `stache: 'walrus' | 'handlebar' | 'chevron' | 'pencil'` (colour = `moustache`) and `beard: 'full' | 'chin' | 'stubble'`. Filled, outlined shapes with strands. Moustache lobes stay rounded, because sharp zigzags read as teeth.
 - **Bushy brows:** `brows: '<colour>'` draws one tufted, outlined brow. Give white-haired characters grey (#bcb6ad), not white, or the hair vanishes against the skin.
 - Side and profile views still use the old hair. Port them when a story needs profile shots.
+
+### Clothing fit and body shading (look v3, owner 2026-12-03: "clothes always fit naturally, especially straps, shoulders and necks; shading and procedural shadows on bodies/clothing too")
+- **Fit:** clothes are laid out from the torso outline (`torsoTop(k, x)`), never from fixed offsets. Edges that meet the body line (bib sides, waistcoat sides, straps over the shoulder) run past it, and the torso clip trims them exactly on the line.
+  - Straps run from the bib buckle up over the chest and past the shoulder line, following the body's curve.
+  - Neckerchiefs and scarves are a rolled band round the base of the neck along the collar line, knotted at the front.
+  - Waistcoats are open in a V to the chest, then closed and overlapping on the centre line, with buttons on the closing line.
+  - Use `band()` for straps and rolled cloth, and `qbz()` for curved edges.
+- **Body and clothing shading** is procedural, in `kit/cards.ts` `buildNormals` on lit cards:
+  1. **Body surfaces** (head, torso, limbs, hair locks) are each one full rounded form, scaled to their own size.
+  2. **Overlays** (clothes, straps, collars, eyes, facial hair) wrap around the body surface under them, plus a small raised cloth rim. Draw them inside `p.over(() => ...)`; costume torso and head hooks and the whole face already are.
+  3. **Contact shadows / ambient occlusion:** wherever a surface sits below its neighbourhood (under the collar, beside a strap, the neck under the head) it darkens by its depth.
+  Then the scene's lights shade it all. Never paint shadows onto clothes.

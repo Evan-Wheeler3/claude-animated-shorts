@@ -156,29 +156,62 @@ export const pocketPen = (col: string, pen = '#3a6fd1', side = 1): Costume => ({
   const pk: P2[] = [[x - 11 * u, y - 2 * u], [x + 11 * u, y - 2 * u], [x + 10 * u, y + 16 * u], [x - 10 * u, y + 16 * u]];
   k.p.shadedFill(pk, shade(col, .9), shade(col, .7), k.light, 14 * u, .3); k.p.poly(pk, null, k.ow * .5);
 }});
-/** denim overalls: bib over the chest, two straps to the shoulders with brass buttons, a bib pocket, legs keep the pants colour */
+/** fit helpers (owner 2026-12-03: "clothes always fit naturally, especially straps, shoulders and necks"): pieces are
+ *  laid out from the torso outline itself, never from fixed offsets, and run past the edge so the torso clip trims them
+ *  exactly on the body line */
+const torsoTop = (k: Kit, x: number): number => {   // the torso outline's top edge at canvas x
+  let best: P2 | null = null; for (const q of k.torso) if (q[1] < k.tcy && (!best || Math.abs(q[0] - x) < Math.abs(best[0] - x))) best = q;
+  return best ? best[1] : k.chin;
+};
+const qbz = (a: P2, c: P2, b: P2, n = 12): P2[] => Array.from({length: n + 1}, (_, i) => { const t = i / n, m = 1 - t; return [m * m * a[0] + 2 * m * t * c[0] + t * t * b[0], m * m * a[1] + 2 * m * t * c[1] + t * t * b[1]] as P2; });
+const band = (pts: P2[], w0: number, w1: number): P2[] => {   // a cloth strip of tapering width along a path, as one closed shape
+  const L: P2[] = [], R: P2[] = [], n = pts.length;
+  pts.forEach((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = (w0 + (w1 - w0) * i / (n - 1)) / 2;
+    L.push([q[0] - dy / l * w, q[1] + dx / l * w]); R.push([q[0] + dy / l * w, q[1] - dx / l * w]); });
+  return [...L, ...R.reverse()];
+};
+/** bib overalls: a bib with a soft curved top, flaring to the full torso below the chest (the clip fits it to the body);
+ *  straps run from the bib corners up over the chest and over the shoulder line, following the body's curve */
 export const overalls = (col = '#3d5f9a', brass = '#e2b64a'): Costume => ({torso: k => {
-  const u = k.u, top = k.chin + .38 * k.Tb, w = .62 * k.Ta;
-  const bib: P2[] = [[k.tcx - w, top], [k.tcx + w, top], [k.tcx + w * 1.05, top + .3 * k.Tb], [k.tcx + 1.3 * k.Ta, k.torsoBot + 8 * u], [k.tcx - 1.3 * k.Ta, k.torsoBot + 8 * u], [k.tcx - w * 1.05, top + .3 * k.Tb]];
-  k.p.gradFill(bib, col, shade(col, .62), k.light); k.p.poly(bib, null, k.ow * .7);
-  for (const s of [-1, 1]) { const [sx, sy] = k.shoulders[s < 0 ? 0 : 1]; k.p.band([[k.tcx + s * w * .75, top + 2 * u], [sx - s * 8 * u, sy - 4 * u]], shade(col, .85), 9 * u, 1.6 * u);
-    k.p.ell(k.tcx + s * w * .72, top + 4 * u, 4 * u, 4 * u, brass, 1.4 * u); }
-  const pk: P2[] = [[k.tcx - 15 * u, top + 10 * u], [k.tcx + 15 * u, top + 10 * u], [k.tcx + 14 * u, top + 32 * u], [k.tcx - 14 * u, top + 32 * u]];
-  k.p.poly(pk, shade(col, .82), k.ow * .5);
-  k.p.stroke([[k.tcx - 13 * u, top + 30 * u], [k.tcx + 13 * u, top + 30 * u]], 1.2 * u, '#e8c890');
+  const u = k.u, top = k.chin + .4 * k.Tb, w = .58 * k.Ta, flare = top + .3 * k.Tb, wide = 1.5 * k.Ta, bot = k.torsoBot + 12 * u;
+  const bib: P2[] = [...qbz([k.tcx - w, top + 2 * u], [k.tcx, top - 4 * u], [k.tcx + w, top + 2 * u], 10),
+    ...qbz([k.tcx + w, top + 2 * u], [k.tcx + w * 1.02, flare], [k.tcx + wide, flare + .2 * k.Tb], 8).slice(1), [k.tcx + wide, bot], [k.tcx - wide, bot],
+    ...qbz([k.tcx - wide, flare + .2 * k.Tb], [k.tcx - w * 1.02, flare], [k.tcx - w, top + 2 * u], 8).slice(0, -1)];
+  k.p.poly(bib, col, k.ow * .6);
+  for (const s of [-1, 1]) {
+    const x1 = k.tcx + s * .6 * k.Ta, y1 = torsoTop(k, x1), a: P2 = [k.tcx + s * w * .78, top + 4 * u];
+    const strap = qbz(a, [k.tcx + s * w * .92, (top + y1) / 2], [x1 + s * 3 * u, y1 - 14 * u], 12);   // runs on past the shoulder line
+    k.p.poly(band(strap, 10 * u, 8.5 * u), shade(col, .9), 1.5 * u);
+    k.p.stroke(band(strap, 6.5 * u, 5 * u).slice(0, 13), .9 * u, shade(col, .6));   // stitching
+    k.p.poly([[a[0] - 6 * u, a[1] - 4 * u], [a[0] + 6 * u, a[1] - 4 * u], [a[0] + 6 * u, a[1] + 5 * u], [a[0] - 6 * u, a[1] + 5 * u]], brass, 1.3 * u);   // buckle
+    k.p.ell(a[0], a[1] + .5 * u, 2.2 * u, 2.2 * u, shade(brass, .7), 0);
+  }
+  const pk: P2[] = [[k.tcx - 14 * u, top + 9 * u], [k.tcx + 14 * u, top + 9 * u], [k.tcx + 13 * u, top + 29 * u], [k.tcx - 13 * u, top + 29 * u]];
+  k.p.poly(pk, shade(col, .9), k.ow * .45);
+  k.p.stroke([[k.tcx - 12 * u, top + 12 * u], [k.tcx + 12 * u, top + 12 * u]], 1 * u, shade(col, .6));
 }});
-/** neckerchief knotted at the throat */
+/** neckerchief: a rolled band round the base of the neck (following the collar line), knotted at the front, the
+ *  triangle hanging from the knot onto the chest */
 export const neckerchief = (col = '#c8372d'): Costume => ({torso: k => {
-  const u = k.u, y = k.chin + 2 * u, t: P2[] = [[k.tcx - 22 * u, y - 2 * u], [k.tcx + 22 * u, y - 2 * u], [k.tcx + 3 * u, y + 26 * u], [k.tcx - 3 * u, y + 26 * u]];
-  fill(k, t, col, .7, 20 * u); k.p.ell(k.tcx, y + 4 * u, 6 * u, 5 * u, shade(col, .8), k.ow * .5);
-  for (const [dx, dy] of [[-8, 12], [6, 6], [-2, 18], [9, 16]]) k.p.dot(k.tcx + dx * u, y + dy * u, 1.4 * u, '#f4efe4');
+  const u = k.u, y = k.chin;
+  const tri: P2[] = [[k.tcx - 17 * u, y + 2 * u], [k.tcx + 17 * u, y + 2 * u], ...qbz([k.tcx + 17 * u, y + 2 * u], [k.tcx + 9 * u, y + 18 * u], [k.tcx + 2 * u, y + 29 * u], 6).slice(1),
+    ...qbz([k.tcx - 1 * u, y + 29 * u], [k.tcx - 9 * u, y + 17 * u], [k.tcx - 17 * u, y + 2 * u], 6).slice(0, -1)];
+  k.p.poly(tri, col, k.ow * .55);
+  k.p.clip(tri, () => { for (const [dx, dy] of [[-8, 9], [6, 6], [-2, 17], [9, 13], [0, 24]]) k.p.dot(k.tcx + dx * u, y + dy * u, 1.4 * u, '#f4efe4'); });
+  const roll = qbz([k.tcx - 30 * u, y - 8 * u], [k.tcx, y + 9 * u], [k.tcx + 30 * u, y - 8 * u], 14);
+  k.p.poly(band(roll, 7 * u, 7 * u), shade(col, .92), k.ow * .5);
+  k.p.ell(k.tcx, y + 3 * u, 5.5 * u, 4.5 * u, shade(col, .85), k.ow * .45);   // knot
 }});
-/** waistcoat: open V over the shirt, buttons down the front */
+/** waistcoat: open V over the shirt down to the chest, then closed (the halves overlap on the centre line), buttons on
+ *  the closing line; the outer edges run past the body line and the clip fits them */
 export const waistcoat = (col = '#a8322c', btn = '#e8c45a'): Costume => ({torso: k => {
-  const u = k.u, top = k.chin - 2 * u, w = 1.4 * k.Ta;
-  for (const s of [-1, 1]) { const half: P2[] = [[k.tcx + s * 3 * u, k.chin + .5 * k.Tb], [k.tcx + s * 26 * u, top], [k.tcx + s * w, top], [k.tcx + s * w, k.torsoBot + 8 * u], [k.tcx + s * 2 * u, k.torsoBot + 8 * u]];
-    k.p.gradFill(half, col, shade(col, .6), k.light); k.p.poly(half, null, k.ow * .7); }
-  for (let i = 0; i < 4; i++) k.p.ell(k.tcx + 6 * u, k.chin + (.6 + i * .17) * k.Tb, 3.4 * u, 3.4 * u, btn, 1.2 * u);
+  const u = k.u, top = k.chin - 6 * u, w = 1.5 * k.Ta, vY = k.chin + .42 * k.Tb, bot = k.torsoBot + 10 * u;
+  for (const s of [1, -1]) {   // the right half first, the left (button side) laps over it
+    const half: P2[] = [[k.tcx + s * 21 * u, top], ...qbz([k.tcx + s * 21 * u, top], [k.tcx + s * 12 * u, vY - 8 * u], [k.tcx - s * 2.5 * u, vY], 8).slice(1),
+      [k.tcx - s * 2.5 * u, bot - 10 * u], [k.tcx + s * 6 * u, bot], [k.tcx + s * w, bot], [k.tcx + s * w, top]];
+    k.p.poly(half, col, k.ow * .6);
+  }
+  for (let i = 0; i < 3; i++) k.p.ell(k.tcx - 1 * u, vY + 7 * u + i * .17 * k.Tb, 3.2 * u, 3.2 * u, btn, 1.2 * u);
 }});
 /** bow tie */
 export const bowtie = (col = '#1f2a44'): Costume => ({torso: k => {

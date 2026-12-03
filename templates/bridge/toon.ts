@@ -97,11 +97,21 @@ export class Pen {
   /** look v3 lit cards: a shape-label canvas. Every closed outlined shape (head, torso, hair, clothes, eyes) is filled here
    *  with its own id, so the card can build a rounded surface per shape and be lit by the scene (cards.ts). */
   lab: CanvasRenderingContext2D | null = null;
+  /** base-surface labels only (body, head, limbs, hair): overlays (clothes, face features) are not drawn here, so the card
+   *  knows which body surface sits under each overlay and can wrap the overlay around it (owner 2026-12-03: shading on
+   *  bodies and clothing too) */
+  labB: CanvasRenderingContext2D | null = null;
   labId = 0;
+  /** 0 = a body surface of its own (rounded), 1 = an overlay lying on the surface under it (clothes, straps, eyes) */
+  layer = 0;
   label(pts: P2[]) {
-    if (!this.lab) return; const g0 = this.g; this.g = this.lab; const id = ++this.labId;
-    this.path(pts, true); this.g.fillStyle = `rgb(${id & 255},${(id >> 8) & 255},255)`; this.g.fill(); this.g = g0;
+    if (!this.lab) return; const g0 = this.g, id = ++this.labId, c = `rgb(${id & 255},${(id >> 8) & 255},${this.layer ? 200 : 255})`;
+    this.g = this.lab; this.path(pts, true); this.g.fillStyle = c; this.g.fill();
+    if (this.labB && !this.layer) { this.g = this.labB; this.path(pts, true); this.g.fillStyle = c; this.g.fill(); }
+    this.g = g0;
   }
+  /** draw fn as overlays (clothes on the body, features on the face) */
+  over(fn: () => void) { const l = this.layer; this.layer = 1; fn(); this.layer = l; }
   /** [angle, cx, cy] rotation about (cx, cy), optional post-translation [.., dx, dy] */
   rot: number[] | null = null;
   constructor(g: CanvasRenderingContext2D) { this.g = g; }
@@ -175,8 +185,8 @@ export class Pen {
     this.path(pts, true); g.fillStyle = gr; g.fill();
   }
   /** thick-thin ink ring: w(θ) = w0 (1 + k cos(θ − thick)), θ from the contour centroid (canvas angles) */
-  inkRing(pts: P2[], w0: number, thick: number, k = 0.45, col = INK) {
-    this.label(pts);
+  inkRing(pts: P2[], w0: number, thick: number, k = 0.45, col = INK, lab = true) {
+    if (lab) this.label(pts);
     if (HAND.on) { w0 *= HAND.w; col = inkC(col); pts = pts.map(q => [q[0] + hn(q[0], q[1], 0), q[1] + hn(q[0], q[1], 1)] as P2); }
     const n = pts.length;
     let cx = 0, cy = 0;
@@ -839,6 +849,7 @@ const bodyFront0 = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.inkRing(sp, ow * 0.9, thick);
   } else {
     p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
+    p.label(tp);   // the torso surface goes down before the clothes that lie on it
     p.clip(tp, () => {
       if (o.belt) {
         for (const s of [-1, 1]) p.band([[tcx - s * 0.75 * T.a, chin - 0.05 * HH], [tcx + s * 0.8 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
@@ -851,10 +862,10 @@ const bodyFront0 = (p: Pen, o: Outfit, opts: FrontOpts) => {
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
       }
-      costume?.torso?.(kit());
+      p.over(() => costume?.torso?.(kit()));
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
-    p.inkRing(tp, ow, thick);
+    p.inkRing(tp, ow, thick, 0.45, INK, false);
   }
   // in front of the body: hands holding props
   costume?.hand?.(kit());
@@ -890,8 +901,8 @@ const bodyFront0 = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   IRIS = o.iris;
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.face === "ref", exprFrom, exprT, talk, time, hatEdge(o, hc, H), o);
-  costume?.head?.(kit(hp));
+  p.over(() => faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.face === "ref", exprFrom, exprT, talk, time, hatEdge(o, hc, H), o));
+  p.over(() => costume?.head?.(kit(hp)));
   IRIS = undefined;
   p.rot = null;
 };
