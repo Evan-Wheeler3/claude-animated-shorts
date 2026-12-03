@@ -235,6 +235,35 @@ Every item below was an owner correction or a defect found on stills. Treat them
   its body. Statements must fall; a rising end makes a punchline sound like a question (orange-freeze v3: "Popsicles?"
   166 -> 246 Hz rejected, a falling take used). Questions in the script are the only lines allowed to rise.
 
+## 11. Smooth movement like Ricks Clips (owner, 2026-12-03: "we want the animation much smoother, especially character actions")
+
+**Status: preliminary.** Built from the 94 frames (2 per second) of *Why Humans Can't Pick Random Numbers* in
+`refs/TgyHSIttwdM`. Two frames per second shows poses and staging, not timing. Next step: 12 frames per second of 3-4 hits
+(`MOTION=1 bash tools/refs/grab.sh <urls>` on the Mac; YouTube blocks this cloud machine and vidIQ is out of credits), then
+measure anticipation, easing, holds and blur and replace the "to measure" items below with numbers.
+
+What the frames already show, against what our shorts do:
+- **The camera never stops.** Every shot drifts: slow push-ins on faces, an orbit around the tower, a track alongside the
+  walking auditor, a pull-out from the coin grid. Ours often hold a locked camera for 2-3 s. Rule: every shot gets a slow
+  eased move (push 5-10 %, or a drift), never a dead-still frame.
+- **Limbs bend and touch things.** Arms are thin ink lines with a clear elbow; hands reach for, press and hold objects
+  (elevator buttons one by one, a magnifier, a pencil, a cheque), and the prop is attached to the hand and moves with it.
+  Ours mostly hang arms or wave them in free space. Rule: when a line names an action, the hand makes contact with the
+  object, with the prop parented to the hand.
+- **Legs bend and the weight shifts.** Knees bend in stance and in a real walk (planted feet, hips rising and falling);
+  people lean toward what they look at. Ours stand straight-legged. Rule: use the two-bone legs and `walk` in `toon.ts`
+  for any move across the set; give standing characters a weight shift (hip offset plus a knee bend) instead of a bob.
+- **The face changes about every half second.** Smug, then sweating, then wide-eyed, then gritted teeth, with sweat
+  drops, within a few words. Each change lines up with a word. Rule: an expression change on every stressed word, plus
+  blinks.
+- **Heads turn.** Characters turn three-quarter toward the thing they react to, and the head leads the body.
+- **Fast moves are blurred.** Several frames are smeared mid-move (the auditor turning, the camera whipping to the coin
+  grid). Rule: fast moves get motion blur or a 1-2 frame smear, not a clean jump.
+
+To measure from the 12 fps frames: anticipation length before an action, ease in and out curves, how long a pose holds,
+mouth shapes against the voice, walk-cycle period, camera move speed, and how falls and impacts are timed (a slip and a
+fall flat on the back is in the sand-rails script, L07).
+
 ## 9. Pre-show checklist (per shot)
 
 - [ ] **Correctness pass** (owner, 2026-11-28, after cars drove backwards in traffic-lights): render every picture with
