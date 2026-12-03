@@ -13,8 +13,9 @@ Search assets/library/catalog.json first (Kenney Train Kit, Quaternius); then CC
 Quaternius, Poly Pizza CC0); CC-BY-4.0 only with a credit line; model the rest.
 Each asset: one self-contained uncompressed GLB in videos/sand-rails/assets/, metres, +Y up, -Z forward, pivot, size,
 triangle budget, material names and separate nodes exactly as the brief says.
-The look is warm, sunny, chunky stylised low-poly. Black ink outlines turn fine detail into scribble: no rivets, thin
-pipes or wood-grain lines.
+The look is locked (STYLE-LOCK.md): chunky stylised low-poly, clean silhouettes, flat colours, golden winter morning
+on snow. No baked lighting or painted shadows: the scene's lights shade everything. Black ink outlines turn fine detail
+into scribble: no rivets, thin pipes or wood-grain lines.
 Separate nodes with origins on their pivots: every locomotive and flatcar wheel (origin on the axle centre, spins about X)
 and the cab lever; wet-floor-sign, food-tray and its burger, fries box and cup in diner; sand-sack (origin on its bottom
 front edge), beach-umbrella, bucket-shovel in beach-props.
