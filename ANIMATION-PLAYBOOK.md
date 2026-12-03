@@ -321,5 +321,5 @@ fall flat on the back is in the sand-rails script, L07).
 - **Body and clothing shading** is procedural, in `kit/cards.ts` `buildNormals` on lit cards:
   1. **Body surfaces** (head, torso, limbs, hair locks) are each one full rounded form, scaled to their own size.
   2. **Overlays** (clothes, straps, collars, eyes, facial hair) wrap around the body surface under them, plus a small raised cloth rim. Draw them inside `p.over(() => ...)`; costume torso and head hooks and the whole face already are.
-  3. **Contact shadows / ambient occlusion:** wherever a surface sits below its neighbourhood (under the collar, beside a strap, the neck under the head) it darkens by its depth.
+  3. **Contact shadows / ambient occlusion:** wherever a surface sits below its neighbourhood (under the collar, beside a strap, the neck under the head) it darkens by its depth. Shadows follow the drawing order: a later shape (head, hair, front arm) shades what lies under it, never the reverse. A shadow coming up onto the chin reads as a mistake (owner 2026-12-03).
   Then the scene's lights shade it all. Never paint shadows onto clothes.

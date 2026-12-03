@@ -124,7 +124,12 @@ export class Card {
       o[k] = (nx * .5 + .5) * 255; o[k + 1] = (ny * .5 + .5) * 255; o[k + 2] = (nz * .5 + .5) * 255; o[k + 3] = 255; }
     this.nrm!.getContext('2d')!.putImageData(out, 0, 0); this.ntex!.needsUpdate = true;
     // ambient occlusion: blurred height minus height (box blur, 2 separable passes), outside the figure counts as open
-    const r = Math.max(2, Math.round(.03 * W)), tmp = new Float32Array(n), hb = new Float32Array(hgt);
+    // shadows follow the drawing order (owner 2026-12-03: a shadow coming up onto the chin read as a mistake): every body
+    // surface is lifted by its stacking rank, so a later shape (head over torso, hair over head, a front arm over the body)
+    // shades what lies under it, never the other way round
+    const ids = [...dmax.keys()].sort((a, b) => a - b), rank = new Map(ids.map((id, j) => [id, j])), hz = new Float32Array(n);
+    for (let i = 0; i < n; i++) hz[i] = idB[i] ? hgt[i] + rank.get(idB[i])! * .5 * R : 0;
+    const r = Math.max(2, Math.round(.03 * W)), tmp = new Float32Array(n), hb = new Float32Array(hz);
     for (let pass = 0; pass < 2; pass++) {
       for (let y = 0; y < H; y++) { let acc = 0; const row = y * W;
         for (let x = -r; x < W; x++) { if (x + r < W) acc += hb[row + x + r]; if (x - r - 1 >= 0) acc -= hb[row + x - r - 1]; if (x >= 0) tmp[row + x] = acc / (2 * r + 1); } }
@@ -132,7 +137,7 @@ export class Card {
         for (let y = -r; y < H; y++) { if (y + r < H) acc += tmp[(y + r) * W + x]; if (y - r - 1 >= 0) acc -= tmp[(y - r - 1) * W + x]; if (y >= 0) hb[y * W + x] = acc / (2 * r + 1); } }
     }
     const ao = sg.createImageData(W, H), q = ao.data;
-    for (let i = 0; i < n; i++) { const k = i * 4, occ = idB[i] ? Math.min(1, Math.max(0, hb[i] - hgt[i]) / (.1 * R)) : 0, v = 255 * (1 - .55 * occ);
+    for (let i = 0; i < n; i++) { const k = i * 4, occ = idB[i] ? Math.min(1, Math.max(0, hb[i] - hz[i]) / (.25 * R)) : 0, v = 255 * (1 - .4 * occ);
       q[k] = v; q[k + 1] = v * .97; q[k + 2] = v * 1.0; q[k + 3] = idB[i] ? 255 : 0; }   // a touch cool in the crevices
     sg.putImageData(ao, 0, 0);
     const g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.imageSmoothingEnabled = true;
