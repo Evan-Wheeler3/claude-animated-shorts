@@ -160,7 +160,9 @@ const talkAt = (sec: number, line: string, w0: number, w1: number) => { const ws
 /** both hands together at one point (canvas coords); records it for prop placement */
 const handsAt = (a: Actor, hx: number, hy: number): FrontOpts['armPose'] => (side, S, g) => { const H: [number, number] = [g.tcx + hx * g.u + side * 10 * g.u, g.torsoBot + hy * g.u]; a.hand = [g.tcx + hx * g.u, g.torsoBot + hy * g.u];
   return [S, [(S[0] + H[0]) / 2 + side * 14 * g.u, (S[1] + H[1]) / 2 + 8 * g.u], H]; };
-const handWorld = (a: Actor) => { a.k.mesh.updateMatrixWorld(true); const [x, y] = a.hand ?? [300, 600]; return V(...(onCard(a.k, 600 - x, y) as [number, number, number])); };   // the billboarded card shows its drawing mirrored to onCard's x
+/** turn the cards to this frame's camera now, so props placed from a card's hands don't use last frame's (or a fresh tab's default) facing */
+const faceNow = (c: Ctx) => { c.camera.updateMatrixWorld(); c.scene.updateMatrixWorld(true); faceCards(c.scene, c.camera); };
+const handWorld = (a: Actor) => { a.k.mesh.updateMatrixWorld(true); const [x, y] = a.hand ?? [300, 600]; return V(...(onCard(a.k, x, y) as [number, number, number])); };   // call faceNow(c) first: onCard needs the card already turned to this frame's camera
 const inCab = (c: Ctx, l: Loco, o: Outfit, cos: Costume, seed: number) => actor(c, V(l.x + CAB.dx, CAB.y, CAB.z), o, cos, seed, 1.2);
 const BEACH = dress(sunHat(), towel());
 
@@ -172,15 +174,15 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const rx = CON_X + GAUGE_C, z = -9.2, a = actor(c, V(rx + .72, snowH(rx + .72, z + .1) - .08, z + .1), CONDUCTOR, COSTUME.conductor, 3, 1.2);
     return (f, l) => { const t = f / FPS, tip = lerp(1.8, 2.15, smooth(t / 1.5)) + .04 * Math.sin(t * 5);
       act(a, t, 'smug', {armPose: handsAt(a, 80, -110), armFront: true, look: .4, lift: 6});
-      s.hold(handWorld(a), 2.55 + .05 * Math.sin(t * 5), .3, c.camera.position); const m = s.mouth();
-      p(t, m, V(-1, 0, 0), RAIL_TOP + .03, 1); st(t, .8);
-      c.dof = 5; const k = smooth(t / 1.8); cam(c, [rx + 2.5 - .25 * k, .8, z - 4.4 + .6 * k], [rx, .7, z + .5], 40); }; },
+      c.dof = 5; const k = smooth(t / 1.8); cam(c, [rx + 2.5 - .25 * k, .8, z - 4.4 + .6 * k], [rx, .7, z + .5], 40); faceNow(c);
+      s.hold(handWorld(a), 2.55, .3, c.camera.position); const m = s.mouth();
+      p(t, m, V(-1, 0, 0), RAIL_TOP + .03, 1); st(t, .8); }; },
   // 2 L01 "...all over his tracks.": the conductor beside the rail, sack at his hip, still pouring; deadpan
   2: c => { const y = yard(c), s = sack(c), p = pour(c), a = actor(c, V(CON_X + 1.45, snowH(CON_X + 1.45, -10.2) - .08, -10.2), CONDUCTOR, COSTUME.conductor, 3);
     y.sunAt([-14, 7, -16], [CON_X, 1, -9]); y.glow.position.set(-160, 30, -200);
     return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, 'smug', {armPose: handsAt(a, 80, -110), armFront: true, look: .4, lift: 6});
-      s.hold(handWorld(a), 2.55 + .06 * Math.sin(t * 4), .3, c.camera.position); p(t, s.mouth(), V(-1, 0, 0), RAIL_TOP + .05, .8);
-      c.dof = 2.5; const k = smooth(lt / 1.5); cam(c, [CON_X + 4.4 - .3 * k, 1.35, -14.2 + .4 * k], [CON_X + .9, 1.0, -10.0], 40); }; },
+      c.dof = 2.5; const k = smooth(lt / 1.5); cam(c, [CON_X + 4.4 - .3 * k, 1.35, -14.2 + .4 * k], [CON_X + .9, 1.0, -10.0], 40); faceNow(c);
+      s.hold(handWorld(a), 2.55, .3, c.camera.position); p(t, s.mouth(), V(-1, 0, 0), RAIL_TOP + .05, .8); }; },
   // 3 L02 "His competitor on the next track laughs.": leaning out of his red cab, laughing, head thrown back
   3: c => { const y = yard(c), a = inCab(c, y.red, COMPETITOR, COSTUME.competitor, 5); y.sunAt([12, 6, -9], [COMP_X, 2, 1]); y.glow.position.set(150, 25, -170);
     const laugh = T('L02', 6) - 4;
@@ -264,8 +266,8 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const um = shadowAll(LIB['beach-props'].getObjectByName('beach-umbrella')!.clone(true)); um.position.set(x0 - .3, snowH(x0 - .3, z0 + 1.0) - .25, z0 + 1.0); um.rotation.set(0, .4, .12); c.scene.add(um);
     iceRails(c, COMP_X, -60, 6)(1, 0); y.sunAt([12, 6, -16], [COMP_X, 1, -9]); y.glow.position.set(150, 25, -200);
     return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, lt < 2.4 ? 'stern' : 'sheepish', {armPose: handsAt(a, -80, -110), armFront: true, look: -.4, lift: 6}, BEACH);
-      s.hold(handWorld(a), -2.55 - .06 * Math.sin(t * 4), -.3, c.camera.position); p(t, s.mouth(), V(1, 0, 0), RAIL_TOP + .05, .8);
-      c.dof = 2.5; const k = smooth(lt / 3.5); cam(c, [COMP_X - 4.6 + .5 * k, 1.5, -14.6 + .9 * k], [COMP_X - 1.5, 1.2, -9.7], 44); }; },
+      c.dof = 2.5; const k = smooth(lt / 3.5); cam(c, [COMP_X - 4.6 + .5 * k, 1.5, -14.6 + .9 * k], [COMP_X - 1.5, 1.2, -9.7], 44); faceNow(c);
+      s.hold(handWorld(a), -2.55, -.3, c.camera.position); p(t, s.mouth(), V(1, 0, 0), RAIL_TOP + .05, .8); }; },
 };
 // diagrams: a plain backdrop behind the SVG
 // ---------- the explanation (13, 16-20): the red engine's front driving wheel on the iced rail, in 3D, with magnifier bubbles ----------
