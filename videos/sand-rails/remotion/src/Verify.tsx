@@ -10,6 +10,7 @@ import {NOINK} from '../../../../templates/bridge/ink';
 import {bodyFront, type Costume, type Expr, type Outfit, type Pen} from '../../../../templates/bridge/toon';
 import {Card, faceCards} from './kit/cards';
 import {lightRig, makePost, shadowAll} from './kit/world';
+import {dressYard, sandSpill} from './yard';
 import {CONDUCTOR, COMPETITOR, GRANDPA, COSTUME} from './LookTest';
 
 const IDS = ['rail-yard', 'locomotive', 'flatcar-crates', 'diner', 'beach-props'];
@@ -24,21 +25,6 @@ const loco = (lib: Record<string, THREE.Group>, paint: string) => {
     m.material = Array.isArray(m.material) ? mats : mats[0]; });
   return g;
 };
-/** sand dumped along a track: a continuous heaped layer over each rail (a displaced strip) plus loose grains on top */
-const sandStrip = (scene: THREE.Scene, x: number, z0: number, z1: number) => {
-  const mat = new THREE.MeshStandardMaterial({color: '#d6ae74', roughness: 1}), L = z1 - z0, g = new THREE.Group();
-  const hn = (a: number, b: number) => Math.sin(a * 1.7 + b * 3.1) * .5 + Math.sin(a * 4.3 - b * 2.2) * .3 + Math.sin(a * 9.1 + b * 7.7) * .2;
-  for (const side of [-1, 1]) {
-    const geo = new THREE.PlaneGeometry(.62, L, 10, Math.round(L * 12)); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position;
-    for (let k = 0; k < p.count; k++) { const u = p.getX(k) / .31, z = p.getZ(k), prof = Math.max(0, 1 - u * u) ** .8;
-      const end = Math.min(1, (z + L / 2) / .8, (L / 2 - z) / .8); p.setY(k, (.075 + .03 * hn(z, side)) * prof * Math.max(0, end)); }
-    geo.computeVertexNormals(); const m = new THREE.Mesh(geo, mat); m.position.set(x + side * GAUGE_C, RAIL_Y - .05, (z0 + z1) / 2); m.receiveShadow = m.castShadow = true; g.add(m);
-  }
-  const geo = new THREE.SphereGeometry(1, 6, 4), n = 900, im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color: '#cfa66c', roughness: 1}), n), d = new THREE.Object3D(); let sd = 7;
-  const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-  for (let k = 0; k < n; k++) { const side = r() < .5 ? -1 : 1, w = .008 + .014 * r(); d.position.set(x + side * GAUGE_C + (r() - .5) * .7, RAIL_Y + .01 + .03 * r(), z0 + L * r()); d.scale.set(w, w * .7, w); d.updateMatrix(); im.setMatrixAt(k, d.matrix); }
-  g.add(im); scene.add(g); return g;
-};
 type Who = {o: Outfit; c: Costume; seed: number};
 const WHO: Record<string, Who> = {con: {o: CONDUCTOR, c: COSTUME.conductor, seed: 3}, comp: {o: COMPETITOR, c: COSTUME.competitor, seed: 5}, gp: {o: GRANDPA, c: COSTUME.grandpa, seed: 7}};
 const person = (scene: THREE.Scene, w: Who, at: THREE.Vector3, expr: Expr, extra: Partial<Parameters<typeof bodyFront>[2]> = {}) => {
@@ -48,11 +34,12 @@ const person = (scene: THREE.Scene, w: Who, at: THREE.Vector3, expr: Expr, extra
 
 export const Verify: React.FC = () => {
   const canvas = useRef<HTMLCanvasElement>(null), frame = useCurrentFrame(), {width, height} = useVideoConfig();
-  const [st, setSt] = useState<{env: THREE.DataTexture; lib: Record<string, THREE.Group>} | null>(null);
+  const [st, setSt] = useState<{env: THREE.DataTexture; lib: Record<string, THREE.Group>; pines: THREE.Group[]} | null>(null);
   const [handle] = useState(() => delayRender('assets'));
   useLayoutEffect(() => { const ld = new GLTFLoader();
-    Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`sr/${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr'))])
-      .then(([a, env]) => { setSt({env, lib: Object.fromEntries(a)}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
+    Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`sr/${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr')),
+      Promise.all([1, 2, 3, 4, 5].map(i => ld.loadAsync(staticFile(`lib/stylized-nature-megakit/pine-${i}.glb`)).then(g => g.scene)))])
+      .then(([a, env, pines]) => { setSt({env, lib: Object.fromEntries(a), pines}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
   useLayoutEffect(() => {
     if (!st) return; const {lib} = st;
     const renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: false, preserveDrawingBuffer: true}); renderer.setSize(width, height, false);
@@ -63,11 +50,11 @@ export const Verify: React.FC = () => {
       const sc = rig.sun.shadow.camera as THREE.OrthographicCamera; sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.near = .5; sc.far = 120; sc.updateProjectionMatrix(); rig.sun.shadow.mapSize.set(4096, 4096); rig.sun.shadow.bias = -.0004; };
     if (!diner) {
       rig.sun.color.set('#ffc07a'); rig.sun.intensity = 4.2; rig.hemi.color.set('#b9cfff'); rig.hemi.intensity = .55; rig.fill.color.set('#8fb0ff'); rig.fill.intensity = .5;
-      scene.fog = new THREE.Fog('#f2d9c0', 30, 170);
-      scene.add(shadowAll(lib['rail-yard'].clone(true)));
+      scene.fog = new THREE.Fog('#f2dcc8', 45, 480);
+      scene.add(dressYard(lib['rail-yard'], st.pines));
       const blue = loco(lib, '#2f5fa8'), red = loco(lib, '#b8322c'); blue.position.set(CON_X, RAIL_Y, 0); red.position.set(COMP_X, RAIL_Y, 0); scene.add(blue, red);
       for (const x of [CON_X, COMP_X]) { const f = shadowAll(lib['flatcar-crates'].clone(true)); f.position.set(x, RAIL_Y, 10.2); scene.add(f); }
-      sandStrip(scene, CON_X, -14, -6.2);
+      scene.add(sandSpill(CON_X, -14, -6.2));
       const glow = new THREE.Mesh(new THREE.SphereGeometry(6, 24, 16), new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9a0').multiplyScalar(6)})); glow.layers.set(NOINK);
       if (frame === 0) {
         sun([-14, 7, -16], [0, 1, -4]); glow.position.set(-160, 30, -200); scene.add(glow);
