@@ -21,6 +21,12 @@ const grain = (g: CanvasRenderingContext2D) => {
     c.putImageData(d, 0, 0); }
   return g.createPattern(GRAIN, 'repeat')!;
 };
+let RAMP: THREE.DataTexture | null = null;
+/** soft three-tone cel ramp for lit cards: shade .5, mid .78, lit 1, with soft steps */
+const toonRamp = () => { if (RAMP) return RAMP; const N = 64, d = new Uint8Array(N * 4);
+  for (let i = 0; i < N; i++) { const t = i / (N - 1), ss = (a: number, b: number) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+    const v = .5 + .28 * ss(.18, .3) + .22 * ss(.5, .62); d.set([v * 255, v * 255, v * 255, 255], i * 4); }
+  RAMP = new THREE.DataTexture(d, N, 1); RAMP.magFilter = RAMP.minFilter = THREE.LinearFilter; RAMP.needsUpdate = true; return RAMP; };
 /** A canvas card on the NOINK layer. Characters use the 600 x 1000 toon design space (soles at y = 975). */
 export class Card {
   mesh: THREE.Mesh;
@@ -41,28 +47,71 @@ export class Card {
     this.mesh.userData.card = true;
     this.mesh.userData.figure = figure;
   }
-  /** look v3 painted shading: lit side (side = +1 light from the right of the card, -1 from the left) gets a warm glow, the
-   *  far side and the feet a cool shadow, plus a thin warm rim on the lit edge. Applied over the drawing only. */
-  shade?: {side: number; amt?: number; warm?: string; cool?: string};
-  private paintShade() {
-    const g = this.g, s = this.shade!, W = this.dw, H = this.dh, a = s.amt ?? 1, l = s.side > 0 ? W : 0, f = W - l;
-    g.save(); g.setTransform(this.res, 0, 0, this.res, 0, 0); g.globalCompositeOperation = 'source-atop';
-    const gx = g.createLinearGradient(l, 0, f, 0);
-    gx.addColorStop(0, `rgba(255,214,150,${.22 * a})`); gx.addColorStop(.45, 'rgba(255,214,150,0)');
-    gx.addColorStop(.6, 'rgba(40,30,90,0)'); gx.addColorStop(1, `rgba(40,30,90,${.32 * a})`);
-    g.fillStyle = gx; g.fillRect(0, 0, W, H);
-    const gy = g.createLinearGradient(0, H * .55, 0, H); gy.addColorStop(0, 'rgba(40,30,90,0)'); gy.addColorStop(1, `rgba(40,30,90,${.25 * a})`);
-    g.fillStyle = gy; g.fillRect(0, 0, W, H);
-    g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .07 * a; g.fillStyle = grain(g); g.fillRect(0, 0, W, H); g.globalAlpha = 1;   // paper grain
-    g.restore();
+  /** look v3 LIT CARD (owner 2026-12-03: "shading must be procedural, natural based on surroundings"). The drawing is
+   *  flat colour; while drawing, every outlined shape (head, torso, hair, clothes, eyes) is also filled into a label canvas.
+   *  Each frame a height field is grown inside every shape (distance to its edge, rounded) and turned into a normal map, so
+   *  the card is lit like a set of soft domes by the scene's own lights: sun direction and colour, sky/ground ambient,
+   *  lamps, and shadows cast by the set (it receives shadows). Cel steps come from a soft toon ramp; a little emissive keeps
+   *  faces readable in deep shade. Turn on with card.light(); paper grain is added over the drawing. */
+  lit = false;
+  private lab?: HTMLCanvasElement; private nrm?: HTMLCanvasElement; private ntex?: THREE.CanvasTexture;
+  light(o: {emissive?: number; bump?: number} = {}) {
+    this.lit = true;
+    const S = 2, w = Math.round(this.canvas.width / S), h = Math.round(this.canvas.height / S);
+    this.lab = document.createElement('canvas'); this.lab.width = this.canvas.width; this.lab.height = this.canvas.height;
+    this.nrm = document.createElement('canvas'); this.nrm.width = w; this.nrm.height = h;
+    this.ntex = new THREE.CanvasTexture(this.nrm); this.ntex.colorSpace = THREE.NoColorSpace;
+    const m = new THREE.MeshToonMaterial({map: this.tex, normalMap: this.ntex, gradientMap: toonRamp(), alphaTest: .5, side: THREE.DoubleSide,
+      emissive: new THREE.Color('#ffffff'), emissiveMap: this.tex, emissiveIntensity: o.emissive ?? .22});
+    m.normalScale.set(o.bump ?? 1, o.bump ?? 1);
+    // soft ceiling on the light ratio (lit / albedo): shade and colour come from the scene, but a hard sun never blows a white
+    // face out (ratio rolls off to ~1.12, keeping its hue). Ratio below ~.9 passes through unchanged.
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+      { vec3 b = max(diffuseColor.rgb, vec3(.02)); vec3 r = outgoingLight / b; float m = max(r.r, max(r.g, r.b));
+        float k = m < .9 ? m : .9 + .22 * (1. - exp(-(m - .9) / .22)); outgoingLight = b * r * (k / max(m, 1e-3)); }
+      #include <opaque_fragment>`); };
+    this.mesh.material = m; this.mesh.receiveShadow = true; this.mesh.castShadow = false;
+    // the shadow is cast by an invisible twin 12 cm behind the card, so the card never shadows itself (no acne stripes);
+    // when the light comes from behind, the twin shades the whole card, as a real body would
+    const twin = new THREE.Mesh(this.mesh.geometry, new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}));
+    twin.position.z = -.12 / Math.max(.01, this.mesh.scale.z); twin.castShadow = true;
+    twin.customDepthMaterial = new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, map: this.tex, alphaTest: .5});
+    twin.layers.set(NOINK); this.mesh.add(twin);
+    return this;
   }
+  private buildNormals() {
+    const W = this.nrm!.width, H = this.nrm!.height, lc = this.lab!.getContext('2d')!;
+    const sm = document.createElement('canvas'); sm.width = W; sm.height = H; const sg = sm.getContext('2d')!;
+    sg.imageSmoothingEnabled = false; sg.drawImage(this.lab!, 0, 0, W, H); const L = sg.getImageData(0, 0, W, H).data;
+    sg.clearRect(0, 0, W, H); sg.drawImage(this.canvas, 0, 0, W, H); const A = sg.getImageData(0, 0, W, H).data;
+    const n = W * H, id = new Int32Array(n), d = new Float32Array(n), BIG = 1e6;
+    for (let i = 0; i < n; i++) { const a = A[i * 4 + 3] > 100; id[i] = a ? (L[i * 4 + 2] > 128 ? L[i * 4] + 256 * L[i * 4 + 1] + 1 : 1) : 0; }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x;   // edge = alpha edge or a label change
+      const e = !id[i] || x === 0 || y === 0 || x === W - 1 || y === H - 1 || id[i - 1] !== id[i] || id[i + 1] !== id[i] || id[i - W] !== id[i] || id[i + W] !== id[i];
+      d[i] = !id[i] ? 0 : e ? 1 : BIG; }
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (d[i] <= 1) continue;   // chamfer 3-4 / 3
+      d[i] = Math.min(d[i], d[i - 1] + 1, d[i - W] + 1, d[i - W - 1] + 1.414, d[i - W + 1] + 1.414); }
+    for (let y = H - 2; y > 0; y--) for (let x = W - 2; x > 0; x--) { const i = y * W + x; if (d[i] <= 1) continue;
+      d[i] = Math.min(d[i], d[i + 1] + 1, d[i + W] + 1, d[i + W + 1] + 1.414, d[i + W - 1] + 1.414); }
+    const R = .12 * W, hgt = new Float32Array(n);   // rounded shoulder: a quarter circle of radius R, flat beyond
+    for (let i = 0; i < n; i++) { const t = Math.min(d[i], R) / R; hgt[i] = R * Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t))); }
+    const out = sg.createImageData(W, H), o = out.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, k = i * 4;
+      const xl = x > 0 ? hgt[i - 1] : hgt[i], xr = x < W - 1 ? hgt[i + 1] : hgt[i], yu = y > 0 ? hgt[i - W] : hgt[i], yd = y < H - 1 ? hgt[i + W] : hgt[i];
+      let nx = -(xr - xl) / 2, ny = (yd - yu) / 2, nz = 1; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
+      o[k] = (nx * .5 + .5) * 255; o[k + 1] = (ny * .5 + .5) * 255; o[k + 2] = (nz * .5 + .5) * 255; o[k + 3] = 255; }
+    this.nrm!.getContext('2d')!.putImageData(out, 0, 0); this.ntex!.needsUpdate = true;
+  }
+  private grain() { const g = this.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .07; g.fillStyle = grain(g); g.fillRect(0, 0, this.canvas.width, this.canvas.height); g.restore(); }
   draw(fn: (p: Pen, g: CanvasRenderingContext2D) => void) {
     const g = this.g;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, this.canvas.width, this.canvas.height);
     g.setTransform(this.res, 0, 0, this.res, 0, 0);
-    fn(new Pen(g), g);
-    if (this.shade) { this.paintShade(); (this.mesh.material as THREE.MeshBasicMaterial).color.setScalar(.9); }   // keep white faces under the v3 bloom threshold
+    const pen = new Pen(g);
+    if (this.lit) { const lg = this.lab!.getContext('2d')!; lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, this.lab!.width, this.lab!.height); lg.setTransform(this.res, 0, 0, this.res, 0, 0); pen.lab = lg; }
+    fn(pen, g);
+    if (this.lit) { this.grain(); this.buildNormals(); }
     if (!this.sized) {
       this.sized = true;
       let h = this.heightM;

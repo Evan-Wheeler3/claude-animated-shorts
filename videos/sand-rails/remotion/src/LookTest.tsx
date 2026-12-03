@@ -30,7 +30,7 @@ export const LookTest: React.FC = () => {
     const renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: false, preserveDrawingBuffer: true}); renderer.setSize(width, height, false);
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, width / height, .05, 3000); camera.layers.enable(NOINK);
     const rig = lightRig(renderer, scene, env, {pal: 'sunrise'});
-    rig.sun.color.set('#ffc07a'); rig.sun.intensity = 4.2; rig.sun.position.set(-9, 5, 4); rig.hemi.color.set('#b9cfff'); rig.hemi.intensity = .55; rig.fill.color.set('#8fb0ff'); rig.fill.intensity = .5;
+    rig.sun.color.set('#ffc07a'); rig.sun.intensity = 4.2; if (frame === 0) rig.sun.position.set(-9, 5, 4); else rig.sun.position.set(-7, 6, -6);   // frame 0 sunrise behind-left, frame 1 sun in front-left rig.hemi.color.set('#b9cfff'); rig.hemi.intensity = .55; rig.fill.color.set('#8fb0ff'); rig.fill.intensity = .5;
     scene.fog = new THREE.Fog('#f2d9c0', 25, 140);
     const snow = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({color: '#e9e6ea', roughness: .8})); snow.rotation.x = -Math.PI / 2; snow.receiveShadow = true; scene.add(snow);
     const m = (c: string, r = .6, mt = 0) => new THREE.MeshStandardMaterial({color: c, roughness: r, metalness: mt});
@@ -40,7 +40,7 @@ export const LookTest: React.FC = () => {
       const b = new THREE.Mesh(new THREE.SphereGeometry(1.4, 14, 10), m('#f3f6ff', .9)); b.scale.y = .35; b.position.set(x + 1.5, 0, z - 1); scene.add(b); }
     const glow = new THREE.Mesh(new THREE.SphereGeometry(6, 24, 16), new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd9a0').multiplyScalar(6)})); glow.position.set(-120, 22, 110); glow.layers.set(NOINK); scene.add(glow);
     const cast: [Outfit, Costume, number, Expr, number][] = [[CONDUCTOR, COSTUME.conductor, -.82, 'smug', 3], [COMPETITOR, COSTUME.competitor, 0, 'mock', 5], [GRANDPA, COSTUME.grandpa, .82, 'nervous', 7]];
-    for (const [o, c, x, expr, seed] of cast) { const k = new Card(1.75, 1.2); k.shade = {side: -1}; k.mesh.position.set(x, 0, 0); scene.add(k.mesh);
+    for (const [o, c, x, expr, seed] of cast) { const k = new Card(1.75, 1.2); k.light(); k.mesh.position.set(x, 0, 0); scene.add(k.mesh);
       k.draw((p: Pen) => bodyFront(p, o, {mode: 'stand', expr, seed, costume: c, facing: 0, look: 0, time: 1})); }
     camera.position.set(0, 1.35, -5.2); camera.lookAt(V(0, 1.1, 0)); camera.updateMatrixWorld(); scene.updateMatrixWorld(true); faceCards(scene, camera);
     const {composer, lens} = makePost(renderer, scene, camera, width, height, {v3: true}); lens.focus = 5.2; lens.cInf = 4;

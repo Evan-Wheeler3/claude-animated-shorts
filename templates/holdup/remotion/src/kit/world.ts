@@ -6,7 +6,7 @@
 //   - cast: our 2D toon cards in the reference style (white faces, black stick limbs, bold lid/pupil/brow faces) with
 //     fitted costumes from kit/costume.ts; see refStyle().
 import * as THREE from 'three';
-import {BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
+import {BloomEffect, BrightnessContrastEffect, EffectComposer, HueSaturationEffect, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
 import {N8AOPostPass} from 'n8ao';
 import {INK, type Outfit} from '../../../../bridge/toon';
 import {LensBlur} from '../../../../bridge/lensblur';
@@ -17,12 +17,12 @@ export const refStyle = (o: Outfit): Outfit => ({...o, skin: '#ffffff', limbs: I
 
 export type Rig = {sun: THREE.DirectionalLight; fill: THREE.DirectionalLight; hemi: THREE.HemisphereLight; pmrem: THREE.PMREMGenerator};
 /** approved outdoor/day light rig. env = an HDRI (RGBELoader) used only as low ambient + reflections */
-export const lightRig = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, env: THREE.DataTexture, opts: {night?: boolean} = {}): Rig => {
+export const lightRig = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, env: THREE.DataTexture, opts: {night?: boolean; pal?: 'day' | 'sunrise'} = {}): Rig => {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   env.mapping = THREE.EquirectangularReflectionMapping;
   const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromEquirectangular(env).texture;
   scene.environmentIntensity = opts.night ? .08 : .32;
-  if (opts.night) scene.background = new THREE.Color('#141016'); else { skyDome(scene, 'day', false); scene.fog = new THREE.Fog('#b9d3e8', 40, 220); }
+  if (opts.night) scene.background = new THREE.Color('#141016'); else { skyDome(scene, opts.pal ?? 'day', false); scene.fog = new THREE.Fog('#b9d3e8', 40, 220); }
   const hemi = new THREE.HemisphereLight('#cfe0ff', '#6b5a40', opts.night ? .12 : .35);
   const sun = new THREE.DirectionalLight('#ffe7c4', opts.night ? .15 : 4.6); sun.position.set(-13, 8, 1.5); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
@@ -38,13 +38,18 @@ export const candle = (scene: THREE.Scene, p: number[], intensity = 14) => {
 };
 
 /** approved post chain. Set lens.focus (m) and lens.cInf (px blur at infinity: CU 6-9, MS 4-6, wide 0) per frame. */
-export const makePost = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, w: number, h: number) => {
+/** look v3 (owner 2026-12-03: "so much more life ... bloom, better lighting, shading"): strong soft bloom, a little more
+ *  saturation and contrast. Pass {v3: true}; without it the approved v2 chain is unchanged. */
+export const makePost = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, w: number, h: number, o: {v3?: boolean} = {}) => {
   const composer = new EffectComposer(renderer, {frameBufferType: THREE.HalfFloatType});
   composer.addPass(new RenderPass(scene, camera));
   const ao = new N8AOPostPass(scene, camera, w, h); ao.configuration.aoRadius = 1.0; ao.configuration.distanceFalloff = .6; ao.configuration.intensity = 2.2; composer.addPass(ao);
   const lens = new LensBlur({maxCoC: 12, nearScale: 1.0});
   composer.addPass(new EffectPass(camera, lens.pre)); composer.addPass(new EffectPass(camera, lens.main));
-  composer.addPass(new EffectPass(camera, new BloomEffect({intensity: .3, luminanceThreshold: .85, mipmapBlur: true}),
+  if (o.v3) composer.addPass(new EffectPass(camera, new BloomEffect({intensity: 1.0, luminanceThreshold: .97, luminanceSmoothing: .12, mipmapBlur: true, radius: .75}),
+    new ToneMappingEffect({mode: ToneMappingMode.ACES_FILMIC}), new HueSaturationEffect({saturation: .14}), new BrightnessContrastEffect({brightness: .02, contrast: .1}),
+    new VignetteEffect({darkness: .38, offset: .28})));
+  else composer.addPass(new EffectPass(camera, new BloomEffect({intensity: .3, luminanceThreshold: .85, mipmapBlur: true}),
     new ToneMappingEffect({mode: ToneMappingMode.ACES_FILMIC}), new VignetteEffect({darkness: .3, offset: .3})));
   return {composer, lens, ao};
 };

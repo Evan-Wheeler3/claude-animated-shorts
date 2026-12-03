@@ -20,9 +20,9 @@ export type Outfit = {
   build?: Build;
   /** opt-in 2026-11 "reference" style: limbs = colour of arms + legs (e.g. INK for black stick limbs); face = 'ref' for bold lids/pupils/brows */
   limbs?: string; face?: "ref";
-  /** look v3 (2026-12-03): iris colour turns on eye whites + coloured iris + pupil + catchlight, and a cool cel-shaded crescent on the head */
+  /** look v3 (2026-12-03): iris colour turns on eye whites + coloured iris + pupil + catchlight */
   iris?: string;
-  /** look v3: hand-drawn ink (HAND) + painted hair */
+  /** look v3: hand-drawn ink (HAND), flat fills (the scene lights the card: kit/cards.ts lit cards), hair strands */
   hand?: boolean;
 };
 type P2 = [number, number];
@@ -88,6 +88,14 @@ const inkC = (c: string) => (HAND.on && c === INK ? HAND.ink : c);
 export class Pen {
   g: CanvasRenderingContext2D;
   ol = 12;
+  /** look v3 lit cards: a shape-label canvas. Every closed outlined shape (head, torso, hair, clothes, eyes) is filled here
+   *  with its own id, so the card can build a rounded surface per shape and be lit by the scene (cards.ts). */
+  lab: CanvasRenderingContext2D | null = null;
+  labId = 0;
+  label(pts: P2[]) {
+    if (!this.lab) return; const g0 = this.g; this.g = this.lab; const id = ++this.labId;
+    this.path(pts, true); this.g.fillStyle = `rgb(${id & 255},${(id >> 8) & 255},255)`; this.g.fill(); this.g = g0;
+  }
   /** [angle, cx, cy] rotation about (cx, cy), optional post-translation [.., dx, dy] */
   rot: number[] | null = null;
   constructor(g: CanvasRenderingContext2D) { this.g = g; }
@@ -105,6 +113,7 @@ export class Pen {
   /** filled shape with an ink outline; fill=null draws the outline only */
   poly(pts: P2[], fill: string | null, ol?: number) {
     const g = this.g, w = ol ?? this.ol;
+    if (w && pts.length > 2) this.label(pts);
     this.path(pts, true);
     if (fill) { g.fillStyle = fill; g.fill(); }
     if (w) { g.lineWidth = HAND.on ? w * HAND.w : w; g.strokeStyle = inkC(INK); g.lineJoin = "round"; g.stroke(); }
@@ -139,6 +148,7 @@ export class Pen {
    *  Radial ramp centred `shift` R toward the light: flat out to ~0.6 R on the far side, full shadow by ~0.8 R. */
   shadedFill(pts: P2[], base: string, shadow: string, light: number, R: number, shift = 0.45, r0 = 1.05, r1 = 1.25) {
     const g = this.g, n = pts.length;
+    if (HAND.on) { if (!/^rgba\(.*,\s*0\)$/.test(base)) { this.path(pts, true); g.fillStyle = base; g.fill(); } return; }   // v3: flat base, the scene lights it
     let cx = 0, cy = 0;
     for (const [x, y] of pts) { cx += x / n; cy += y / n; }
     const [gx, gy] = this.P(cx + Math.cos(light) * shift * R, cy + Math.sin(light) * shift * R);
@@ -149,6 +159,7 @@ export class Pen {
   /** broad gradient across a shape along the light: lit edge = base, far edge = shadow (torsos, coats) */
   gradFill(pts: P2[], base: string, shadow: string, light: number, flat = 0.22) {
     const g = this.g, dx = Math.cos(light), dy = Math.sin(light), n = pts.length;
+    if (HAND.on) { this.path(pts, true); g.fillStyle = base; g.fill(); return; }   // v3: flat base, the scene lights it
     let cx = 0, cy = 0, lo = Infinity, hi = -Infinity;
     for (const [x, y] of pts) { cx += x / n; cy += y / n; const d = x * dx + y * dy; lo = Math.min(lo, d); hi = Math.max(hi, d); }
     const dc = cx * dx + cy * dy;
@@ -159,6 +170,7 @@ export class Pen {
   }
   /** thick-thin ink ring: w(θ) = w0 (1 + k cos(θ − thick)), θ from the contour centroid (canvas angles) */
   inkRing(pts: P2[], w0: number, thick: number, k = 0.45, col = INK) {
+    this.label(pts);
     if (HAND.on) { w0 *= HAND.w; col = inkC(col); pts = pts.map(q => [q[0] + hn(q[0], q[1], 0), q[1] + hn(q[0], q[1], 1)] as P2); }
     const n = pts.length;
     let cx = 0, cy = 0;
@@ -293,7 +305,7 @@ const irisEye = (p: Pen, x: number, ey: number, u: number, look: number, skin: s
   const rx = (big ? 10.5 : 8.5) * u, ry = (big ? 11 : 9.5) * u, ir = (big ? 4.6 : 5.6) * u, ix = x + look * 2.6 * u, iy = ey + .8 * u;
   p.ell(x, ey, rx, ry, WHITE, 0);
   p.clip(ellPts2(x, ey, rx, ry), () => {
-    p.ell(ix, iy, ir, ir, IRIS!, 0); p.ell(ix, iy + ir * .35, ir, ir * .7, mul(IRIS!, [0.72, 0.72, 0.78]), 0, 180, 360);
+    p.ell(ix, iy, ir, ir, IRIS!, 0);
     p.ell(ix, iy, ir * .52, ir * .52, INK, 0); p.ell(ix - ir * .38, iy - ir * .42, ir * .27, ir * .27, WHITE, 0);
     if (cover > 0) p.poly([[x - rx - u, ey - ry - u], [x + rx + u, ey - ry - u], [x + rx + u, ey - ry + 2 * ry * cover], [x - rx - u, ey - ry + 2 * ry * cover]], skin, 0);
   });
@@ -471,11 +483,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     }
     const col = o.hat === "cap" ? o.cap! : o.hair!;
     p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
-    if (o.hand && o.hat === "hair") p.clip(arc, () => {   // v3 painted hair: darker under-side, a soft sheen band toward the light, a few strands
-      p.shadedFill(arc, "rgba(0,0,0,0)", "rgba(20,10,30,0.35)", light, H.a, 0.25, 0.85, 1.0);
-      const lx = cx + Math.cos(light) * 0.28 * H.a, ly = crown + 0.13 * HH;
-      p.arc(lx, ly + 0.2 * HH, 0.55 * H.a, 0.2 * HH, 205, 300, 5 * u, "rgba(255,240,220,0.32)");
-      p.arc(lx, ly + 0.2 * HH, 0.55 * H.a, 0.2 * HH, 215, 285, 2.2 * u, "rgba(255,250,240,0.45)");
+    if (o.hand && o.hat === "hair") p.clip(arc, () => {   // v3 hair: a few strand lines (drawing detail; its light and shade come from the scene)
       for (const dx of [-24, -6, 14, 30]) p.stroke([[cx + dx * u, crown + 0.05 * HH], [cx + (dx - 6) * u, cut - 3 * u]], 1.3 * u, mul(col, [0.6, 0.6, 0.65]));
     });
     p.poly(arc, null, ow);
@@ -728,7 +736,6 @@ const bodyFront0 = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const hp = blobPts(300, hc, H);
   costume?.behindHead?.(kit(hp));
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
-  if (o.iris) p.shadedFill(hp, "rgba(70,55,140,0)", "rgba(70,55,140,0.3)", light, H.a, 0.3, 0.8, 0.86);   // v3 cel crescent away from the light
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   IRIS = o.iris;

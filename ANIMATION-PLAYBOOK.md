@@ -260,12 +260,30 @@ What the frames already show, against what our shorts do:
 - **Fast moves are blurred.** Several frames are smeared mid-move (the auditor turning, the camera whipping to the coin
   grid). Rule: fast moves get motion blur or a 1-2 frame smear, not a clean jump.
 
-**Look v3 (2026-12-03, owner: "so much more life ... bloom, better lighting, shading"):** `makePost(..., {v3: true})` =
-bloom 1.3 above luminance .9 (only real highlights: lamps, sparks, sun on snow; a .55 threshold made white faces glow and
-blur), ACES, saturation +.14, contrast +.1, vignette .38. Cards: `card.shade = {side}` paints a warm glow on the lit side,
-a cool shadow on the far side and at the feet, and dims the card to .9 so white faces stay under the bloom threshold.
-Before/after: `videos/sand-rails/look-v3-test.png`. Still to add per scene: a strong low key light with clear light
-patches, light shafts through windows, warm/cool colour contrast between lit and shadow areas.
+**Look v3 (2026-12-03, owner: "so much more life ... bloom, better lighting, shading"; "Ricks looks naturally pencil
+drawn, ours too clinical"; "shading must be procedural, natural based on surroundings ... make sure all changes roll over
+to the next video").** All of it lives in the shared code (`templates/bridge/toon.ts`, `templates/holdup/remotion/src/kit`);
+a new story copies the template kit, and `bash tools/kit-sync.sh <story>` pushes a story's kit improvements back.
+- **Lit cards (procedural shading), `card.light()` in `kit/cards.ts`.** No painted gradients or crescents: the character is
+  drawn in flat colours, every outlined shape (head, torso, hair, clothes, eyes) is also filled into a label canvas, and each
+  frame a height field is grown inside each shape (distance to its edge, rounded over ~12 % of the card width) and turned
+  into a normal map. The card is a `MeshToonMaterial` (soft three-tone ramp) lit by the shot's own sun, sky/ground
+  ambient and lamps, and it receives shadows from the set. An invisible twin 12 cm behind casts the character's shadow
+  (no self-shadow stripes). A soft ceiling on lit/albedo (rolls off to ~1.12) keeps white faces from blowing out under a
+  hard sun while keeping the light's colour. Backlit = cool body with a warm rim; front-lit = warm and bright; under a
+  window, blind shadows fall across the face, all without per-shot work. Test: `videos/sand-rails/remotion` LookTest.
+- **Hand-drawn ink, `Outfit.hand` (toon.ts `HAND`).** Outlines 60 % as thick, warm dark brown `#2a1c17` instead of black,
+  every path nudged by smooth noise (shape wobble ~3.4 units, line tremble ~0.75), so heads and bodies are a little
+  lopsided. With `hand`, `shadedFill`/`gradFill` draw flat colour (the scene does the shading). Paper grain (7 %) is laid
+  over lit cards.
+- **Eyes, `Outfit.iris`.** Whites with an ink rim, a coloured iris following `look`, pupil, catchlight; lid / slit / shock
+  expressions lower a skin lid over the iris with a heavy line. Happy, squeeze, dash and wink eyes keep their line style.
+- **Hair:** flat colour + a few strand lines; its light and shade come from the lit card (Ricks' hair is 2D, not 3D).
+- **Outfits (`kit/costume.ts`):** `collar`, `tie` (striped), `pocketPen`, `overalls`, `neckerchief`, `waistcoat`, `bowtie`,
+  `glasses`, `capBadge`, `sunHat`, `towel`. Every character gets 2-4 pieces; plain-colour bodies read as clinical.
+- **Post, `makePost(..., {v3: true})`:** bloom 1.0 above luminance .97 (only real highlights: sun, lamps, sparks; lower
+  thresholds made the snow and white faces glow and blurred the ink), ACES, saturation +.14, contrast +.1, vignette .38.
+- **Sky:** `lightRig(..., {pal: 'sunrise'})` (peach horizon to blue) for golden-hour exteriors.
 
 To measure from the 12 fps frames: anticipation length before an action, ease in and out curves, how long a pose holds,
 mouth shapes against the voice, walk-cycle period, camera move speed, and how falls and impacts are timed (a slip and a

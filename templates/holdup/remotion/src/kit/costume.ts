@@ -135,3 +135,81 @@ export const foam = (): Costume => ({head: k => { const u = k.u, x = 300 + .42 *
   [[0, 0, 1], [-.9, .2, .7], [.9, .15, .75], [-.4, -.6, .6], [.45, -.55, .65]].forEach(([dx, dy, r]) => { const c = ellipse(x + dx * 15 * u, y + dy * 15 * u, 15 * r * u, 15 * r * u);
     k.p.shadedFill(c, '#ffffff', '#d6dee8', k.light, 15 * u, .3); k.p.inkRing(c, k.ow * .5, k.thick); }); }});
 export {mix};
+
+// ---------------- look v3 pieces (sand-rails, 2026-12-03: "outfits could be more impressive and realistic") ----------------
+/** shirt collar: two pointed white wings under the chin */
+export const collar = (col = '#f4f1ea'): Costume => ({torso: k => {
+  const u = k.u, y = k.chin;
+  for (const s of [-1, 1]) { const w: P2[] = [[k.tcx, y + 2 * u], [k.tcx + s * 20 * u, y - 2 * u], [k.tcx + s * 15 * u, y + 15 * u]]; fill(k, w, col, .82, 14 * u); }
+}});
+/** necktie with diagonal stripes */
+export const tie = (col = '#8c2f2f', stripe = '#d9b25a'): Costume => ({torso: k => {
+  const u = k.u, y = k.chin + 6 * u, L = .62 * k.Tb, t: P2[] = [[k.tcx - 5 * u, y], [k.tcx + 5 * u, y], [k.tcx + 9 * u, y + L], [k.tcx, y + L + 10 * u], [k.tcx - 9 * u, y + L]];
+  k.p.shadedFill(t, col, shade(col, .7), k.light, 12 * u, .3);
+  k.p.clip(t, () => { for (let i = 0; i < 9; i++) k.p.stroke([[k.tcx - 14 * u, y + (i * 9 - 4) * u], [k.tcx + 14 * u, y + (i * 9 + 6) * u]], 2.6 * u, stripe); });
+  k.p.poly(t, null, k.ow * .6); k.p.poly([[k.tcx - 6 * u, y - 2 * u], [k.tcx + 6 * u, y - 2 * u], [k.tcx + 4 * u, y + 7 * u], [k.tcx - 4 * u, y + 7 * u]], shade(col, .85), k.ow * .6);
+}});
+/** chest pocket with a pen (or pencil) sticking out, on the light side */
+export const pocketPen = (col: string, pen = '#3a6fd1', side = 1): Costume => ({torso: k => {
+  const u = k.u, x = k.tcx + side * .5 * k.Ta, y = k.chin + .42 * k.Tb;
+  k.p.poly([[x - 2.5 * u, y - 14 * u], [x + 2.5 * u, y - 14 * u], [x + 2.5 * u, y + 4 * u], [x - 2.5 * u, y + 4 * u]], pen, k.ow * .45);
+  const pk: P2[] = [[x - 11 * u, y - 2 * u], [x + 11 * u, y - 2 * u], [x + 10 * u, y + 16 * u], [x - 10 * u, y + 16 * u]];
+  k.p.shadedFill(pk, shade(col, .9), shade(col, .7), k.light, 14 * u, .3); k.p.poly(pk, null, k.ow * .5);
+}});
+/** denim overalls: bib over the chest, two straps to the shoulders with brass buttons, a bib pocket, legs keep the pants colour */
+export const overalls = (col = '#3d5f9a', brass = '#e2b64a'): Costume => ({torso: k => {
+  const u = k.u, top = k.chin + .38 * k.Tb, w = .62 * k.Ta;
+  const bib: P2[] = [[k.tcx - w, top], [k.tcx + w, top], [k.tcx + w * 1.05, top + .3 * k.Tb], [k.tcx + 1.3 * k.Ta, k.torsoBot + 8 * u], [k.tcx - 1.3 * k.Ta, k.torsoBot + 8 * u], [k.tcx - w * 1.05, top + .3 * k.Tb]];
+  k.p.gradFill(bib, col, shade(col, .62), k.light); k.p.poly(bib, null, k.ow * .7);
+  for (const s of [-1, 1]) { const [sx, sy] = k.shoulders[s < 0 ? 0 : 1]; k.p.band([[k.tcx + s * w * .75, top + 2 * u], [sx - s * 8 * u, sy - 4 * u]], shade(col, .85), 9 * u, 1.6 * u);
+    k.p.ell(k.tcx + s * w * .72, top + 4 * u, 4 * u, 4 * u, brass, 1.4 * u); }
+  const pk: P2[] = [[k.tcx - 15 * u, top + 10 * u], [k.tcx + 15 * u, top + 10 * u], [k.tcx + 14 * u, top + 32 * u], [k.tcx - 14 * u, top + 32 * u]];
+  k.p.poly(pk, shade(col, .82), k.ow * .5);
+  k.p.stroke([[k.tcx - 13 * u, top + 30 * u], [k.tcx + 13 * u, top + 30 * u]], 1.2 * u, '#e8c890');
+}});
+/** neckerchief knotted at the throat */
+export const neckerchief = (col = '#c8372d'): Costume => ({torso: k => {
+  const u = k.u, y = k.chin + 2 * u, t: P2[] = [[k.tcx - 22 * u, y - 2 * u], [k.tcx + 22 * u, y - 2 * u], [k.tcx + 3 * u, y + 26 * u], [k.tcx - 3 * u, y + 26 * u]];
+  fill(k, t, col, .7, 20 * u); k.p.ell(k.tcx, y + 4 * u, 6 * u, 5 * u, shade(col, .8), k.ow * .5);
+  for (const [dx, dy] of [[-8, 12], [6, 6], [-2, 18], [9, 16]]) k.p.dot(k.tcx + dx * u, y + dy * u, 1.4 * u, '#f4efe4');
+}});
+/** waistcoat: open V over the shirt, buttons down the front */
+export const waistcoat = (col = '#a8322c', btn = '#e8c45a'): Costume => ({torso: k => {
+  const u = k.u, top = k.chin - 2 * u, w = 1.4 * k.Ta;
+  for (const s of [-1, 1]) { const half: P2[] = [[k.tcx + s * 3 * u, k.chin + .5 * k.Tb], [k.tcx + s * 26 * u, top], [k.tcx + s * w, top], [k.tcx + s * w, k.torsoBot + 8 * u], [k.tcx + s * 2 * u, k.torsoBot + 8 * u]];
+    k.p.gradFill(half, col, shade(col, .6), k.light); k.p.poly(half, null, k.ow * .7); }
+  for (let i = 0; i < 4; i++) k.p.ell(k.tcx + 6 * u, k.chin + (.6 + i * .17) * k.Tb, 3.4 * u, 3.4 * u, btn, 1.2 * u);
+}});
+/** bow tie */
+export const bowtie = (col = '#1f2a44'): Costume => ({torso: k => {
+  const u = k.u, y = k.chin + 6 * u;
+  for (const s of [-1, 1]) fill(k, [[k.tcx, y], [k.tcx + s * 16 * u, y - 8 * u], [k.tcx + s * 16 * u, y + 8 * u]], col, .7, 12 * u);
+  k.p.ell(k.tcx, y, 4.5 * u, 5 * u, shade(col, .85), k.ow * .5);
+}});
+/** round glasses (two rims + bridge), on the head hook */
+export const glasses = (col = '#2a1c17', facing = 0): Costume => ({head: k => {
+  const u = k.u, fx = 300 + 7 * u * facing, ex = 15 * u, y = k.hc;
+  for (const s of [-1, 1]) { k.p.ell(fx + s * ex, y, 13 * u, 12 * u, 'rgba(220,235,255,0.18)', 0); k.p.ell(fx + s * ex, y, 13 * u, 12 * u, null, 3 * u); k.p.arc(fx + s * ex - 4 * u, y - 4 * u, 6 * u, 5 * u, 200, 260, 1.8 * u, 'rgba(255,255,255,.8)'); }
+  k.p.arc(fx, y - 2 * u, 3 * u, 2 * u, 200, 340, 2.4 * u, col);
+}});
+/** railway cap badge (pair with Outfit hat 'cap'): a brass oval at the front of the crown */
+export const capBadge = (brass = '#e8c45a'): Costume => ({head: k => {
+  const u = k.u, y = k.crown + .2 * k.HH;
+  k.p.ell(300, y, 8 * u, 6 * u, brass, 2 * u); k.p.arc(300, y, 4 * u, 3 * u, 200, 500, 1.4 * u, shade(brass, .6));
+}});
+/** straw sun hat: wide floppy brim + low crown + ribbon */
+export const sunHat = (straw = '#e9cf8a', ribbon = '#e0566b'): Costume => ({head: k => {
+  const u = k.u, y = k.crown + .16 * k.HH;
+  fill(k, ellipse(300, y + 6 * u, 1.55 * k.Ha, 16 * u, 180, 360).concat(ellipse(300, y + 6 * u, 1.55 * k.Ha, 22 * u, 0, 180)), straw, .78, k.Ha * 1.5);
+  const cr: P2[] = ellipse(300, y - 2 * u, .78 * k.Ha, 30 * u, 180, 360); fill(k, cr, straw, .78);
+  k.p.band([[300 - .76 * k.Ha, y - 4 * u], [300 + .76 * k.Ha, y - 4 * u]], ribbon, 7 * u, 1.4 * u);
+}});
+/** beach towel over the shoulders (striped) */
+export const towel = (a = '#f2a33a', b = '#3fa7c9'): Costume => ({torso: k => {
+  const u = k.u, [L, R] = k.shoulders;
+  for (const [sx, sy, s] of [[L[0], L[1], -1], [R[0], R[1], 1]] as const) {
+    const t: P2[] = [[sx - 14 * u, sy - 6 * u], [sx + 14 * u, sy - 6 * u], [sx + 12 * u - s * 4 * u, sy + .9 * k.Tb], [sx - 12 * u - s * 4 * u, sy + .9 * k.Tb]];
+    k.p.shadedFill(t, a, shade(a, .7), k.light, 20 * u, .3);
+    k.p.clip(t, () => { for (let i = 0; i < 6; i++) k.p.stroke([[sx - 20 * u, sy + (i * 18 + 6) * u], [sx + 20 * u, sy + (i * 18 + 6) * u]], 6 * u, b); });
+    k.p.poly(t, null, k.ow * .6); }
+}});

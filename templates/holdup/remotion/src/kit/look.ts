@@ -6,10 +6,12 @@ import {NOINK} from '../../../../bridge/ink';
 import {LOOK} from '../../../../bridge/lights';
 import {untone} from '../../../../bridge/shade';
 
-export type Pal = 'day' | 'afternoon';
+export type Pal = 'day' | 'afternoon' | 'sunrise';
 const SKY: Record<Pal, {c: string[]; e: number[]; fog: string; sun: string; sunI: number; hemiSky: string; hemiGround: string; hemiI: number}> = {
   day: {...LOOK.day.sky, fog: '#b8d0ec', sun: '#fff0d8', sunI: 2.6, hemiSky: '#cfe0ff', hemiGround: '#7a6650', hemiI: 1.25},
   // 4-5 pm in August: still daylight, a touch warmer and lower than noon (not golden hour)
+  // sand-rails: winter sunrise (warm peach horizon -> clear blue), look v3
+  sunrise: {c: ['#ffd2a1', '#ffc59a', '#f4b9ae', '#9fbde8', '#5d92d8'], e: [0, 4, 10, 22, 48], fog: '#f6d6bd', sun: '#ffc27e', sunI: 3, hemiSky: '#b9cfff', hemiGround: '#e9d6c4', hemiI: .8},
   afternoon: {c: ['#d9d3c4', '#b9cde6', '#7fa9e0', '#5a8fd8', '#3a74c8'], e: [0, 3, 9, 18, 40], fog: '#cfd3d6', sun: '#ffe2b8', sunI: 2.8, hemiSky: '#d6e2ff', hemiGround: '#7d6248', hemiI: 1.15},
 };
 
