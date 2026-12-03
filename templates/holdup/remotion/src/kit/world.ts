@@ -6,6 +6,7 @@
 //   - cast: our 2D toon cards in the reference style (white faces, black stick limbs, bold lid/pupil/brow faces) with
 //     fitted costumes from kit/costume.ts; see refStyle().
 import * as THREE from 'three';
+import {toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {BloomEffect, BrightnessContrastEffect, EffectComposer, HueSaturationEffect, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
 import {N8AOPostPass} from 'n8ao';
 import {INK, type Outfit} from '../../../../bridge/toon';
@@ -57,6 +58,16 @@ export const makePost = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
 };
 
 /** cast + receive shadows on every mesh of a library model */
+/** soft shading for Codex props: smooth normals across facets (cylinders, sacks, domes read round), hard only at real
+ *  corners (> crease deg). No faceted 'panel' look. Shares geometry with clones, so run it once on the loaded library. */
+export const softShade = <T extends THREE.Object3D>(o: T, crease = 50) => { o.traverse(x => { const m = x as THREE.Mesh; if (!m.isMesh || m.geometry.userData.soft) return;
+  const g = toCreasedNormals(m.geometry, THREE.MathUtils.degToRad(crease)), n = g.attributes.normal, p = g.attributes.position;
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();   // degenerate triangles give NaN / zero normals: use the face normal (or up)
+  for (let t = 0; t < n.count; t += 3) for (let v = 0; v < 3; v++) { const k = t + v, x = n.getX(k), y = n.getY(k), z = n.getZ(k);
+    if (Number.isFinite(x + y + z) && x * x + y * y + z * z > 1e-6) continue;
+    A.fromBufferAttribute(p, t); B.fromBufferAttribute(p, t + 1); C.fromBufferAttribute(p, t + 2); C.sub(B); B.sub(A); C.cross(B).negate();
+    if (!(C.lengthSq() > 1e-12)) C.set(0, 1, 0); C.normalize(); n.setXYZ(k, C.x, C.y, C.z); }
+  g.userData.soft = true; m.geometry = g; }); return o; };
 export const shadowAll = <T extends THREE.Object3D>(o: T) => { o.traverse(x => { const m = x as THREE.Mesh; if (m.isMesh) { m.castShadow = m.receiveShadow = true; } }); return o; };
 /** clone a library model and set it on the ground: bounding box bottom at y, centred on (x, z), rotated ry, scaled s */
 export const place = (lib: Record<string, THREE.Object3D>, id: string, x: number, y: number, z: number, ry = 0, s = 1) => {

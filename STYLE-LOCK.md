@@ -73,6 +73,11 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
    - bloom 1.0 at threshold .97 (only the hottest highlights glow, never white faces)
    - saturation +.14, contrast +.1, vignette .38
 3. The world is chunky low-poly with clean shapes (Codex: `AGENTS.md`), lit by the same rig.
+   **Soft-shaded props (owner 2026-12-03: "no hard geometry edges"):** every Codex GLB goes through `softShade()`
+   (kit/world.ts) once after loading: smooth normals across facets (boilers, tanks, sacks read round), crisp only at
+   real corners (> 50 deg). No faceted "panel" look anywhere.
+   **No ends on camera:** ground runs to the horizon (endless terrain, fog), and tracks, fences, roads, spills etc.
+   continue past the frame; never a plane edge or a strip that stops.
 
 ## 4. Movement (from ANIMATION-PLAYBOOK section 11, locked)
 - The camera is always drifting.
