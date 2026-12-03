@@ -47,6 +47,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K26 | **The look is LOCKED (owner 2026-12-03: "Perfect! Lock this in ... written in stone").** `STYLE-LOCK.md` is the look for every future video: hand-drawn ink, iris eyes (always matching), hair built from locks, outlined facial hair, clothes fitted to the torso outline, procedural shading only (lit cards, overlays wrap the body, contact shadows, no chin shadow), v3 post. Never restyle it per story; extend it only in the shared kit, with owner approval. | locked (owner rule) | sand-rails look stills, `references/style-lock/` |
 | K27 | **Scenery budget (owner 2026-12-03, sand-rails):** the render farm draws without a GPU, so distant filler costs real time. sand-rails v1 placed up to 2,600 far pines for a horizon forest; the default is now ~800 slightly larger ones (same read at 55-475 m, about a third of the cost). Spend geometry where the camera is close; far bands get few, big shapes or a painted strip. | medium (render-time reasoning; v1 render as baseline) | `STYLE-LOCK.md` world rules; `videos/sand-rails/remotion/src/yard.ts` (`farTrees`) |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
+| K28 | **No cuts: one moving camera through a big set (owner 2026-12-03, after sand-rails v3).** Ricks Clips' camera glides through a large 3D set from beat to beat, holds still only once the action is framed (1-2 s), and changes place with a fade or crossfade. Smooth, never rapid. Replaces the cut rhythm in K6 and K23; sets and assets must be bigger and better since the camera travels through them. | locked (owner rule) | owner observation; `STYLE-LOCK.md` section 4 |
 
 ## Open questions and experiments
 | Question | Test | Status / result |
@@ -100,6 +101,8 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
   patterns. -> `research/vasa/REPORT.md`
 
 ## Retired beliefs
+- *"Cut to the noun, a new picture every 2-2.5 s"* (K6) and the even cut rhythm with 1.5-3 s shots (K23): replaced by K28
+  (2026-12-03): one continuous camera move through the set; fades or crossfades only.
 - *"No captions or labels in the video"* (`SKILL.md`, bridge era): replaced by read-along captions from safety-matches
   (2026-11-26); captions are now standard.
 - *"Plain backgrounds"* as a rule (`ANIMATION-PLAYBOOK.md` 1b, 2026-11-28): softened after lottery-couple (K7); keep

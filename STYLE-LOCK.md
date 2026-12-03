@@ -83,6 +83,16 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
    fewer, larger shapes or a painted treeline strip; detail goes where the camera is close.
 
 ## 4. Movement (from ANIMATION-PLAYBOOK section 11, locked)
+- **One continuous camera through one big set (owner 2026-12-03):**
+  > "there aren't really camera cuts. Rather the camera moves around in 3D space throughout the set. Bigger sets.
+  > Assets and backgrounds are higher quality. If a camera cut is needed it's more of a fade or crossfade. The camera
+  > almost doesn't stop moving until the action piece is framed. Then and only then may it hold still for a second or
+  > two. Not rapid, just smooth"
+  - The camera travels through the set from beat to beat (eased moves, no whip-pans); it reaches each beat's framing
+    as the beat lands, holds 1-2 s at most, then moves on.
+  - Stories are built on one large connected set (or a few), so the moves have somewhere to go.
+  - A change of place or time is a fade or crossfade, never a hard cut.
+  - Assets and backgrounds must hold up close, because the camera passes near them.
 - The camera is always drifting.
 - Hands touch props.
 - Knees bend on steps and landings.
