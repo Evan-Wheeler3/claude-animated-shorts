@@ -232,11 +232,15 @@ export const capBadge = (brass = '#e8c45a'): Costume => ({head: k => {
 }});
 /** straw sun hat: wide floppy brim + low crown + ribbon */
 export const sunHat = (straw = '#e9cf8a', ribbon = '#e0566b'): Costume => ({head: k => {
+  // a hat is a solid surface of its own (layer 0), not a cloth overlay: otherwise the hair's relief and contact shadow
+  // show through it (owner 2026-12-03: "the hat is see-through")
+  const lay = k.p.layer; k.p.layer = 0; try { sunHatBody(k, straw, ribbon); } finally { k.p.layer = lay; } }});
+const sunHatBody = (k: Kit, straw: string, ribbon: string) => {
   const u = k.u, y = k.crown + .16 * k.HH;
   fill(k, ellipse(300, y + 6 * u, 1.55 * k.Ha, 16 * u, 180, 360).concat(ellipse(300, y + 6 * u, 1.55 * k.Ha, 22 * u, 0, 180)), straw, .78, k.Ha * 1.5);
   const cr: P2[] = ellipse(300, y - 2 * u, .78 * k.Ha, 30 * u, 180, 360); fill(k, cr, straw, .78);
   k.p.band([[300 - .76 * k.Ha, y - 4 * u], [300 + .76 * k.Ha, y - 4 * u]], ribbon, 7 * u, 1.4 * u);
-}});
+};
 /** beach towel over the shoulders (striped) */
 export const towel = (a = '#f2a33a', b = '#3fa7c9'): Costume => ({torso: k => {
   const u = k.u, [L, R] = k.shoulders;

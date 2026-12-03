@@ -29,7 +29,7 @@ const A = (pic: number) => SHOTS.find(s => s.pic === pic)!.a;
 const FONT = 'LilitaOneLocal, Arial Black, sans-serif';
 const CAPTION_MID = '35%';
 const IDS = ['rail-yard', 'locomotive', 'flatcar-crates', 'diner', 'beach-props'];
-const CON_X = 2.25, COMP_X = -2.25, RAIL_Y = .35, CAB = {dx: 1.0, y: RAIL_Y + 1.5, z: .95};
+const CON_X = 2.25, COMP_X = -2.25, RAIL_Y = .35, CAB = {dx: .9, y: RAIL_Y + 1.5, z: .95};
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const G = 9.8;
 type Ctx = {scene: THREE.Scene; camera: THREE.PerspectiveCamera; env: THREE.DataTexture; renderer: THREE.WebGLRenderer; look: number[]; dof: number; shake: number};
@@ -58,6 +58,12 @@ const loco = (c: Ctx, paint: string, x: number, z0 = 0): Loco => {
 /** roll the engine forward (-Z) by dist metres, wheels turning to match; spin = extra driving-wheel turn (slipping) */
 const roll = (l: Loco, dist: number, spin = 0) => { l.g.position.z = l.z0 - dist; for (const w of l.wheels) w.o.rotation.x = -dist / w.r - (w.r === .67 ? spin : 0); };
 const flatcar = (c: Ctx, x: number, z = 10.2) => { const f = shadowAll(LIB['flatcar-crates'].clone(true)); f.position.set(x, RAIL_Y, z); c.scene.add(f); return f; };
+
+/** Codex loco: the cab window sill (trim_gold, y 2.3-2.45) spans the whole cab and pokes through both window posts;
+ *  clamp it to the opening (z .16-1.84) on both sides */
+const fixSill = (g: THREE.Object3D) => g.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh || (m.material as THREE.Material).name !== 'trim_gold') return;
+  const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    if (Math.abs(x) > .88 && y > 2.3 && y < 2.45 && z > -.2 && z < 2.1) p.setZ(i, THREE.MathUtils.clamp(z, .16, 1.84)); } p.needsUpdate = true; });
 
 // ---------- the yard ----------
 type Yard = {blue: Loco; red: Loco; rig: ReturnType<typeof lightRig>; sunAt: (p: number[], t: number[], ext?: number) => void; glow: THREE.Mesh};
@@ -134,7 +140,8 @@ const pour = (c: Ctx, n = 700, seed = 5) => {
 const sack = (c: Ctx) => { const src = LIB['beach-props'].getObjectByName('sand-sack')!.clone(true); src.position.set(0, 0, 0); src.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(src), g = new THREE.Group(); src.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); g.add(shadowAll(src)); c.scene.add(g);
   const top = V(0, bb.max.y - bb.min.y, 0);
-  const hold = (h: THREE.Vector3, tip: number, ry: number) => { g.rotation.set(0, ry, tip); g.position.copy(h).sub(V(0, top.y * .85, 0).applyEuler(g.rotation)); };
+  const hold = (h: THREE.Vector3, tip: number, ry: number, eye?: THREE.Vector3, at = .2) => { g.rotation.set(0, ry, tip); g.position.copy(h).sub(V(0, top.y * at, 0).applyEuler(g.rotation));   // held near its bottom, mouth down
+    if (eye) g.position.add(h.clone().sub(eye).setY(0).normalize().multiplyScalar(.14)); };   // behind the card plane: the hands overlap the neck
   return {g, hold, mouth: () => { g.updateMatrixWorld(true); return g.localToWorld(top.clone()); }, h: bb.max.y - bb.min.y}; };
 /** chimney steam puffs on an engine */
 const steam = (c: Ctx, l: Loco, n = 10) => { const s = smoke(c.scene, n, '#f4f1ee', .16);
@@ -153,7 +160,7 @@ const talkAt = (sec: number, line: string, w0: number, w1: number) => { const ws
 /** both hands together at one point (canvas coords); records it for prop placement */
 const handsAt = (a: Actor, hx: number, hy: number): FrontOpts['armPose'] => (side, S, g) => { const H: [number, number] = [g.tcx + hx * g.u + side * 10 * g.u, g.torsoBot + hy * g.u]; a.hand = [g.tcx + hx * g.u, g.torsoBot + hy * g.u];
   return [S, [(S[0] + H[0]) / 2 + side * 14 * g.u, (S[1] + H[1]) / 2 + 8 * g.u], H]; };
-const handWorld = (a: Actor) => { a.k.mesh.updateMatrixWorld(true); const [x, y] = a.hand ?? [300, 600]; return V(...(onCard(a.k, x, y) as [number, number, number])); };
+const handWorld = (a: Actor) => { a.k.mesh.updateMatrixWorld(true); const [x, y] = a.hand ?? [300, 600]; return V(...(onCard(a.k, 600 - x, y) as [number, number, number])); };   // the billboarded card shows its drawing mirrored to onCard's x
 const inCab = (c: Ctx, l: Loco, o: Outfit, cos: Costume, seed: number) => actor(c, V(l.x + CAB.dx, CAB.y, CAB.z), o, cos, seed, 1.2);
 const BEACH = dress(sunHat(), towel());
 
@@ -162,28 +169,29 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 1 L01 "A train conductor dumped sand...": FRAME 0, low on the conductor's rail: a sack tipping, sand pouring onto the
   //   rail, the blue engine steaming behind
   1: c => { const y = yard(c), s = sack(c), p = pour(c), st = steam(c, y.blue, 8); y.sunAt([-14, 7, -16], [CON_X, .5, -8]); y.glow.position.set(-160, 30, -200);
-    const rx = CON_X + GAUGE_C, z = -9.2;
-    return (f, l) => { const t = f / FPS, tip = lerp(1.55, 1.95, smooth(t / 1.5)) + .04 * Math.sin(t * 5);
-      s.g.position.set(rx + .3, 1.0 + .03 * Math.sin(t * 3), z); s.g.rotation.set(0, .3, tip); const m = s.mouth();
+    const rx = CON_X + GAUGE_C, z = -9.2, a = actor(c, V(rx + .72, snowH(rx + .72, z + .1) - .08, z + .1), CONDUCTOR, COSTUME.conductor, 3, 1.2);
+    return (f, l) => { const t = f / FPS, tip = lerp(1.8, 2.15, smooth(t / 1.5)) + .04 * Math.sin(t * 5);
+      act(a, t, 'smug', {armPose: handsAt(a, 80, -110), armFront: true, look: .4, lift: 6});
+      s.hold(handWorld(a), 2.55 + .05 * Math.sin(t * 5), .3, c.camera.position); const m = s.mouth();
       p(t, m, V(-1, 0, 0), RAIL_TOP + .03, 1); st(t, .8);
       c.dof = 5; const k = smooth(t / 1.8); cam(c, [rx + 2.5 - .25 * k, .8, z - 4.4 + .6 * k], [rx, .7, z + .5], 40); }; },
   // 2 L01 "...all over his tracks.": the conductor beside the rail, sack at his hip, still pouring; deadpan
   2: c => { const y = yard(c), s = sack(c), p = pour(c), a = actor(c, V(CON_X + 1.45, snowH(CON_X + 1.45, -10.2) - .08, -10.2), CONDUCTOR, COSTUME.conductor, 3);
     y.sunAt([-14, 7, -16], [CON_X, 1, -9]); y.glow.position.set(-160, 30, -200);
-    return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, 'smug', {armPose: handsAt(a, 40, -30), look: .4, lift: 6});
-      s.hold(handWorld(a), 1.75 + .06 * Math.sin(t * 4), .3); p(t, s.mouth(), V(-1, 0, 0), RAIL_TOP + .05, .8);
+    return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, 'smug', {armPose: handsAt(a, 80, -110), armFront: true, look: .4, lift: 6});
+      s.hold(handWorld(a), 2.55 + .06 * Math.sin(t * 4), .3, c.camera.position); p(t, s.mouth(), V(-1, 0, 0), RAIL_TOP + .05, .8);
       c.dof = 2.5; const k = smooth(lt / 1.5); cam(c, [CON_X + 4.4 - .3 * k, 1.35, -14.2 + .4 * k], [CON_X + .9, 1.0, -10.0], 40); }; },
   // 3 L02 "His competitor on the next track laughs.": leaning out of his red cab, laughing, head thrown back
   3: c => { const y = yard(c), a = inCab(c, y.red, COMPETITOR, COSTUME.competitor, 5); y.sunAt([12, 6, -9], [COMP_X, 2, 1]); y.glow.position.set(150, 25, -170);
     const laugh = T('L02', 6) - 4;
     return (f, l) => { const t = f / FPS, lt = l / FPS, on = f >= laugh; act(a, t, on ? 'laugh' : 'smug', {headTilt: on ? -10 + 4 * Math.sin(t * 9) : 0, look: .5});
       a.k.mesh.position.y = CAB.y + (on ? .02 * Math.abs(Math.sin(t * 13)) : 0);
-      c.dof = 5; const k = smooth(lt / 2.3); cam(c, [.6 - .1 * k, 2.6, -2.4 + .3 * k], [COMP_X + .9, 2.55, .9], 40); }; },
+      c.dof = 5; const k = smooth(lt / 2.3); cam(c, [.7, 2.55, -.75 + .15 * k], [COMP_X + .95, 2.75, .9], 58); }; },
   // 4 L02 "'What is this, a beach?'": close, pushing in; he points across at the sanded track, smug grin
   4: c => { const y = yard(c), a = inCab(c, y.red, COMPETITOR, COSTUME.competitor, 5); y.sunAt([12, 6, -9], [COMP_X, 2, 1]); y.glow.position.set(150, 25, -170);
     return (f, l) => { const t = f / FPS, lt = l / FPS, pt = smooth(lt / .3);
       act(a, t, 'mock', {talk: talkAt(t, 'L02', 7, 11), look: .6, headTilt: 4, armFront: true, armPose: (side, S, g) => side === -1 ? [S, [S[0] - 40 * g.u * pt - 8 * g.u, S[1] + (40 - 70 * pt) * g.u], [S[0] - 70 * g.u * pt - 10 * g.u, S[1] + (70 - 175 * pt) * g.u]] : null});
-      c.dof = 6; const k = smooth(lt / 2); cam(c, [.6 - .15 * k, 2.6, -2.3 + .35 * k], [COMP_X + .85, 2.6, .9], 40); }; },
+      c.dof = 6; const k = smooth(lt / 2); cam(c, [.68, 2.55, -.55 + .2 * k], [COMP_X + .95, 2.8, .9], 54); }; },
   // 5 L03 "That night, the ground freezes.": night, moon, frost creeping over both tracks; slow pull out
   5: c => { const y = yard(c, {night: true}); y.sunAt([-30, 40, 60], [0, 0, -4], 26); y.glow.position.set(-140, 160, 420); y.glow.scale.setScalar(2.2);
     const ice = [iceRails(c, COMP_X, -60, 6), iceRails(c, CON_X, -60, 6)], lamp = new THREE.PointLight('#ffc27a', 5, 9, 1.6); lamp.position.set(-7.2, 1.6, 3.2); c.scene.add(lamp);
@@ -198,7 +206,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
         ? [S, [S[0] + side * 26 * g.u, S[1] + 20 * g.u], [g.tcx + side * (8 + 7 * Math.sin(t * 22 + (side > 0 ? 0 : Math.PI))) * g.u, S[1] - 55 * g.u]]
         : side === 1 ? [S, [S[0] + 34 * g.u, S[1] + .18 * g.HH], [S[0] + (60 - 24 * pk) * g.u, S[1] + (.1 - .06 * pk) * g.HH]] : null});
       if (y.red.lever) y.red.lever.rotation.x = -.6 * pk; st(t, clamp01((f - pull - 6) / 10));
-      c.dof = 4; const k = smooth(lt / 3); cam(c, [1.1 - .3 * k, 2.7, -3.6 + .5 * k], [COMP_X + .9, 2.5, .9], 42); }; },
+      c.dof = 4; const k = smooth(lt / 3); cam(c, [.7, 2.55, -1.05 + .3 * k], [COMP_X + .95, 2.7, .9], 58); }; },
   // 7 L04 "But his wheels just spin in place.": low close on the red driving wheel spinning on the glazed rail
   7: c => { const y = yard(c), st = steam(c, y.red); y.sunAt([12, 5, -9], [COMP_X, .5, 0], 10); y.glow.position.set(150, 25, -170);
     const ice = iceRails(c, COMP_X, -60, 6), go = T('L04', 12);
@@ -215,7 +223,7 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const ice = iceRails(c, COMP_X, -60, 6), sp = sparks(c, 60), at = V(COMP_X + GAUGE_C, RAIL_TOP + .01, -.79);
     return (f, l) => { const t = f / FPS, lt = l / FPS; ice(1, t); roll(y.red, 0, 30 * t); sp(t, at, .35);
       act(a, t, 'worried', {headTilt: 12, look: .3, time: t}, {head: sweat(t, 1)});
-      c.dof = 3; const k = smooth(lt / 2.1); cam(c, [COMP_X + 3.4 + .1 * k, .8 + .1 * k, -2.7 + .3 * k], [COMP_X + .95, 2.0, .6], 50); }; },
+      c.dof = 3; const k = smooth(lt / 2.1); cam(c, [.62, .95 + .1 * k, -1.1 + .2 * k], [COMP_X + 1.0, 2.25, .85], 58); }; },
   // 10 L05 "Meanwhile, the conductor with the sand starts his train...": in his blue cab, calm, pushes the lever; steam
   10: c => { const y = yard(c), a = inCab(c, y.blue, CONDUCTOR, COSTUME.conductor, 3), st = steam(c, y.blue); y.sunAt([-14, 7, -10], [CON_X, 2, 1]); y.glow.position.set(-160, 30, -200);
     const push = T('L05', 6);
@@ -226,14 +234,14 @@ const B: Record<number, (c: Ctx) => Upd> = {
   // 11 L05 "...and it takes right off.": low on the sanded rail: the blue wheel grips and the engine pulls away
   11: c => { const y = yard(c), st = steam(c, y.blue, 12); y.sunAt([-14, 7, -16], [CON_X, .5, -4], 12); y.glow.position.set(-160, 30, -200);
     const go = T('L05', 11) - 3;
-    return (f, l) => { const t = f / FPS, lt = l / FPS, s = Math.max(0, (f - go) / FPS), d = .5 * 1.4 * s * s; roll(y.blue, d); st(t, 1);
-      c.dof = 3; const k = smooth(lt / 2); cam(c, [CON_X + 2.0, .7 + .3 * k, -5.6 - 1.2 * k], [CON_X + .7, .7 + .2 * k, -2 - d * .7], 40); }; },
+    return (f, l) => { const t = f / FPS, lt = l / FPS, s = Math.max(0, (f - go) / FPS), d = .5 * 3.2 * s * s; roll(y.blue, d); st(t, 1);
+      c.dof = 3; const k = smooth(lt / 2); cam(c, [CON_X + 2.5, .8 + .2 * k, -9.0], [CON_X + .5, 1.0, -2.5 - d * .8], 40); }; },
   // 12 L06 "The competitor can do nothing but watch.": jaw dropped in his cab as the blue train glides past
   12: c => { const y = yard(c), a = inCab(c, y.red, COMPETITOR, COSTUME.competitor, 5), st = steam(c, y.blue, 12); y.sunAt([12, 6, -9], [0, 2, -2], 16); y.glow.position.set(150, 25, -170);
     iceRails(c, COMP_X, -60, 6)(1, 0);
-    return (f, l) => { const t = f / FPS, lt = l / FPS, d = 2.9 + 4.2 * lt + .7 * lt * lt; roll(y.blue, d); st(t, 1);
+    return (f, l) => { const t = f / FPS, lt = l / FPS, d = 1 + 5 * lt + .8 * lt * lt; roll(y.blue, d); st(t, 1);
       act(a, t, 'shock', {look: .7, headTilt: -3});
-      c.dof = 3; const k = smooth(lt / 2.7); cam(c, [.55, 2.6, -2.9 + .3 * k], [COMP_X + .95, 2.55, .95], 44); }; },
+      c.dof = 1.5; const k = smooth(lt / 2.7); cam(c, [.35, 2.5, -1.6 + .2 * k], [COMP_X + .95, 2.7, .9], 64); }; },
   // 14 L07 "...like your grandpa on a freshly mopped floor.": diner, WET FLOOR sign, grandpa with his tray running in place
   14: c => { const d = diner(c), a = actor(c, V(.1, .03, -.9), GRANDPA, COSTUME.grandpa, 7, 1.2);
     return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, 'panic', {mode: 'march', phase: t * 3.2, lift: 60, armFront: true, armPose: trayArms});
@@ -255,12 +263,62 @@ const B: Record<number, (c: Ctx) => Upd> = {
     const a = actor(c, V(x0, snowH(x0, z0) - .08, z0), {...COMPETITOR, boots: '#e8a33c'}, COSTUME.competitor, 5);
     const um = shadowAll(LIB['beach-props'].getObjectByName('beach-umbrella')!.clone(true)); um.position.set(x0 - .3, snowH(x0 - .3, z0 + 1.0) - .25, z0 + 1.0); um.rotation.set(0, .4, .12); c.scene.add(um);
     iceRails(c, COMP_X, -60, 6)(1, 0); y.sunAt([12, 6, -16], [COMP_X, 1, -9]); y.glow.position.set(150, 25, -200);
-    return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, lt < 2.4 ? 'stern' : 'sheepish', {armPose: handsAt(a, -40, -30), look: -.4, lift: 6}, BEACH);
-      s.hold(handWorld(a), -1.75 - .06 * Math.sin(t * 4), -.3); p(t, s.mouth(), V(1, 0, 0), RAIL_TOP + .05, .8);
+    return (f, l) => { const t = f / FPS, lt = l / FPS; act(a, t, lt < 2.4 ? 'stern' : 'sheepish', {armPose: handsAt(a, -80, -110), armFront: true, look: -.4, lift: 6}, BEACH);
+      s.hold(handWorld(a), -2.55 - .06 * Math.sin(t * 4), -.3, c.camera.position); p(t, s.mouth(), V(1, 0, 0), RAIL_TOP + .05, .8);
       c.dof = 2.5; const k = smooth(lt / 3.5); cam(c, [COMP_X - 4.6 + .5 * k, 1.5, -14.6 + .9 * k], [COMP_X - 1.5, 1.2, -9.7], 44); }; },
 };
 // diagrams: a plain backdrop behind the SVG
-for (const n of [13, 16, 17, 18, 19, 20]) B[n] = c => { c.scene.background = new THREE.Color('#f4e6cf'); return () => cam(c, [0, 1, -3], [0, 1, 0], 40); };
+// ---------- the explanation (13, 16-20): the red engine's front driving wheel on the iced rail, in 3D, with magnifier bubbles ----------
+const NOZ = V(.84, .5, -2.82), PIPE = [V(.22, 3.5, -1.25), V(.7, 3.25, -1.45), V(1.02, 2.4, -2.0), V(1.08, 1.4, -2.7), V(.92, .78, -2.86), NOZ];
+const DOME = V(0, 3.55, -1.25);
+const CONTACT = V(COMP_X + GAUGE_C, RAIL_TOP + .016, -2.0), PILE_Z = -2.74;
+/** a sanding pipe from the sand dome down to a nozzle just ahead of the front driving wheel (on the engine's +X side) */
+const sandPipe = (l: Loco) => { const mat = new THREE.MeshStandardMaterial({color: '#2b2622', roughness: .45, metalness: .3, emissive: '#ffb43a', emissiveIntensity: 0});
+  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(PIPE), 80, .038, 12), mat); m.castShadow = true; l.g.add(m);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, .08, 14), mat); tip.position.copy(NOZ).add(V(0, .03, 0)); l.g.add(tip); return mat; };
+/** sand heaped on the rail head in front of the wheel; set(k) shows it, crush(zc) flattens grains the wheel has rolled over */
+const pile = (c: Ctx, n = 320, seed = 31) => {
+  const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({color: '#d9b06c', roughness: 1}), n); im.layers.set(NOINK); im.castShadow = true; c.scene.add(im);
+  const r = rng(seed), G0 = Array.from({length: n}, () => { const dz = (r() + r() + r() - 1.5) * .14, dx = (r() - .5) * .1; return {x: CONTACT.x + dx, z: PILE_Z + dz, h: Math.max(0, .035 * (1 - Math.abs(dz) / .22) * (1 - Math.abs(dx) / .07)) * r(), w: .006 + .007 * r(), a: r() * 6}; });
+  const d = new THREE.Object3D();
+  return (k: number, zc = 99) => { G0.forEach((g, i) => { const on = i / n < k, flat = g.z > zc - .015;
+    d.position.set(g.x, RAIL_TOP + .018 + (flat ? .002 : g.h) + g.w * .5, g.z); d.rotation.set(g.a, g.a * 2, 0);
+    d.scale.set(on ? g.w * (flat ? 1.8 : 1) : 0, on ? g.w * (flat ? .3 : .8) : 0, on ? g.w * (flat ? 1.8 : 1) : 0); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.instanceMatrix.needsUpdate = true; };
+};
+const explain = (c: Ctx, pipe = true) => { const y = yard(c, {blue: false}); y.sunAt([12, 5, -9], [COMP_X, .6, -2], 8); y.glow.position.set(150, 25, -170);
+  const ice = iceRails(c, COMP_X, -60, 6); ice(1, 0); const pm = pipe ? sandPipe(y.red) : null; y.red.g.updateMatrixWorld(true); return {y, ice, pm}; };
+const nozzleAt = (l: Loco) => { l.g.updateMatrixWorld(true); return l.g.localToWorld(NOZ.clone().add(V(0, -.02, 0))); };
+Object.assign(B, {
+  // 13 L07 "See, a steel wheel on an icy rail...": macro on the slipping wheel; magnifier: the wheel skating on the ice layer
+  13: (c: Ctx) => { const {y, ice} = explain(c, false), sp = sparks(c, 50);
+    return (f: number, l: number) => { const t = f / FPS, lt = l / FPS; ice(1, t); roll(y.red, 0, 26 * t); sp(t, CONTACT.clone().add(V(0, 0, -.3)), .25);
+      c.dof = 5; const k = smooth(lt / 3); cam(c, [COMP_X + 2.1 - .2 * k, .62, -3.9 + .3 * k], CONTACT.toArray(), 40); }; },
+  // 16 L08 "Sand fixes that.": the pipe drops sand onto the iced rail just ahead of the wheel
+  16: (c: Ctx) => { const {y, ice} = explain(c), p = pour(c, 500, 12), pl = pile(c);
+    return (f: number, l: number) => { const t = f / FPS, lt = l / FPS; ice(1, t); p(t, nozzleAt(y.red), V(0, 0, .25), RAIL_TOP + .03, 1); pl(clamp01(lt / 1.2));
+      c.dof = 4; const k = smooth(lt / 1.4); cam(c, [COMP_X + 1.75 - .1 * k, .78, -4.3 + .25 * k], [COMP_X + .8, .62, -2.6], 40); }; },
+  // 17 L08 "The grains get crushed between the wheel and the rail...": the wheel creeps onto the sand; magnifier: grains crushed
+  17: (c: Ctx) => { const {y, ice} = explain(c), pl = pile(c);
+    return (f: number, l: number) => { const t = f / FPS, lt = l / FPS, d = .78 * smooth(lt / 1.6); ice(1, t); roll(y.red, d); pl(1, -2 - d);
+      c.dof = 5; cam(c, [COMP_X + 2.0, .6, -4.6 - .2 * smooth(lt / 2.5)], [CONTACT.x, CONTACT.y, PILE_Z], 40); }; },
+  // 18 L08 "...and bite into both, like grit on an icy sidewalk.": the wheel grips and rolls on; GRIP
+  18: (c: Ctx) => { const {y, ice} = explain(c), pl = pile(c), st = steam(c, y.red, 10);
+    return (f: number, l: number) => { const t = f / FPS, lt = l / FPS, s = Math.max(0, lt - .25), d = .78 + .5 * 1.3 * s * s; ice(1, t); roll(y.red, d); pl(1, -2 - d); st(t, 1);
+      c.dof = 3; const z = -2 - d; cam(c, [COMP_X + 2.6, .85, z - 3.2], [COMP_X + .6, .75, z - .4], 42); }; },
+  // 19 L09 "That's why most trains today carry their own sand...": the engine side-on; the sand dome and its pipe light up
+  19: (c: Ctx) => { const {y, pm} = explain(c), on = T('L09', 7);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.62, .035, 10, 60), new THREE.MeshBasicMaterial({color: new THREE.Color('#ffd23a').multiplyScalar(3), toneMapped: false})); ring.layers.set(NOINK); c.scene.add(ring);
+    const halo = new THREE.PointLight('#ffc84a', 0, 3, 1.5); c.scene.add(halo);
+    return (f: number, l: number) => { const t = f / FPS, lt = l / FPS, g = f >= on ? (.65 + .35 * Math.sin((f - on) / 3)) * smooth((f - on) / 6) : 0;
+      pm!.emissiveIntensity = 2.2 * g; const dome = y.red.g.localToWorld(DOME.clone()); ring.position.copy(dome); ring.scale.setScalar(.6 + .4 * smooth((f - on) / 8)); ring.visible = g > 0;
+      halo.position.copy(dome).add(V(.4, .3, 0)); halo.intensity = 6 * g;
+      c.dof = 0; const k = smooth(lt / 3.3); cam(c, [COMP_X + 7.2 - .6 * k, 3.1, -6.5 + 1.2 * k], [COMP_X + .2, 2.2, -1.6], 40); ring.lookAt(c.camera.position); }; },
+  // 20 L09 "...and drop it right in front of the wheels.": macro: the nozzle puffs sand onto the rail as the wheel rolls in
+  20: (c: Ctx) => { const {y, ice} = explain(c), p = pour(c, 600, 14), puff = smoke(c.scene, 8, '#e2c08a', .05), pl = pile(c), go = T('L09', 10);
+    return (f: number, l: number) => { const t = f / FPS, lt = l / FPS, burst = f >= go ? .55 + .45 * Math.abs(Math.sin((f - go) / 5)) : .15; ice(1, t); roll(y.red, .02 * lt);
+      const nz = nozzleAt(y.red); p(t, nz, V(0, 0, .25), RAIL_TOP + .03, burst); puff.forEach(q => q(t * 1.6, nz.clone().add(V(0, -.25, .05)).toArray(), burst * (f >= go ? 1 : 0))); pl(clamp01(.4 + lt / 2));
+      c.dof = 4; const k = smooth(lt / 3.2); cam(c, [COMP_X + 1.55 - .1 * k, .8, -3.95 + .2 * k], [COMP_X + .82, .55, -2.75], 38); }; },
+});
 
 // ---------- diner ----------
 type Diner = {tray: THREE.Object3D};
@@ -279,59 +337,41 @@ const friesRain = (c: Ctx, n = 40) => { const im = new THREE.InstancedMesh(new T
     d.position.set(-.1 + vx * 1.6 * tt, Math.max(.035, y), -.9 + vz * 1.2 * tt); d.rotation.set(y > .035 ? a + 9 * tt : Math.PI / 2, b + 5 * tt, 0); d.scale.setScalar(t > .1 ? 1 : 0); d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
     im.instanceMatrix.needsUpdate = true; }; };
 
-// ---------- diagrams (SVG) ----------
-const ink = '#1d1a18', BG = '#f4e6cf', STEEL = '#9aa6b2', ICE = '#bfe6ff', SANDC = '#e0b46e';
-const wheel = (cx: number, cy: number, R: number, rot: number) => <g transform={`translate(${cx} ${cy}) rotate(${rot})`}>
-  <circle r={R} fill={STEEL} stroke={ink} strokeWidth={12} /><circle r={R * .78} fill="#7d8894" stroke={ink} strokeWidth={8} />
-  {Array.from({length: 8}, (_, i) => <line key={i} x1={0} y1={0} x2={R * .78 * Math.cos(i * Math.PI / 4)} y2={R * .78 * Math.sin(i * Math.PI / 4)} stroke={ink} strokeWidth={14} />)}
-  <circle r={R * .2} fill="#c9d1d9" stroke={ink} strokeWidth={8} /><circle cx={R * .55} cy={0} r={R * .09} fill="#b8322c" stroke={ink} strokeWidth={6} /></g>;
-const railBar = (y: number, ice: number) => <g><rect x={-60} y={y} width={1200} height={70} fill={STEEL} stroke={ink} strokeWidth={10} />
-  <rect x={-60} y={y + 70} width={1200} height={140} fill="#6b5a4a" stroke={ink} strokeWidth={10} />
-  {ice > 0 && <rect x={-60} y={y - 18 * ice} width={1200} height={18 * ice} fill={ICE} stroke={ink} strokeWidth={6} opacity={.95} />}
-  {ice > 0 && [120, 380, 700, 930].map((x, i) => <path key={i} d={`M ${x} ${y - 10 * ice} l 30 -4 l 40 3`} stroke="#ffffff" strokeWidth={6} fill="none" />)}</g>;
-const Svg: React.FC<{children: React.ReactNode; zoom?: number; zx?: number; zy?: number}> = ({children, zoom = 1, zx = 540, zy = 1060}) =>
-  <AbsoluteFill style={{background: BG}}><svg viewBox="0 0 1080 1920" width="100%" height="100%"><g transform={`translate(${zx} ${zy}) scale(${zoom}) translate(-540 -1060)`}>{children}</g></svg></AbsoluteFill>;
-const R0 = 240, RY = 960;   // wheel radius, rail top in the diagram
-/** 13: the wheel spins on an iced rail; it does not move (slip streaks at the contact) */
-const IceDiag: React.FC<{f: number}> = ({f}) => { const t = (f - A(13)) / FPS, ice = smooth(t / .4), rot = 900 * Math.max(0, t - .3) ** 1.3;
-  return <Svg zoom={1 + .05 * smooth(t / 3)}>{railBar(RY, ice)}{wheel(540, RY - 18 * ice - R0, R0, rot)}
-    {t > .4 && [0, 1, 2].map(i => <path key={i} d={`M ${560 + i * 50} ${RY - 30 - i * 14} q 40 -10 90 0`} stroke="#ffffff" strokeWidth={10} fill="none" opacity={.5 + .5 * Math.sin(t * 20 + i)} />)}
-    {t > .4 && <g opacity={.7}><path d={`M ${540 - R0 - 50} ${RY - R0 - 40} A ${R0 + 60} ${R0 + 60} 0 0 1 ${540} ${RY - 2 * R0 - 80}`} stroke={ink} strokeWidth={12} fill="none" strokeDasharray="30 20" strokeDashoffset={-t * 300} />
-      <path d={`M 520 ${RY - 2 * R0 - 98} l 40 18 l -40 18 z`} fill={ink} /></g>}</Svg>; };
-/** 16-18: sand drops in front of the wheel (+x is forward), the wheel rolls onto it and crushes it, then grips and rolls on */
-const SandDiag: React.FC<{f: number; pic: number}> = ({f, pic}) => { const t = (f - A(16)) / FPS, t17 = (f - A(17)) / FPS, t18 = (f - A(18)) / FPS;
-  const x = pic === 16 ? 420 : pic === 17 ? 420 + 200 * smooth(t17 / .9) : 620 + 240 * smooth(Math.max(0, t18 - .2) / 3.2), top = RY - 18;
-  const grains = Array.from({length: 10}, (_, i) => { const gx = 560 + i * 22 + (i % 2) * 6, ft = clamp01((t - i * .04) / .45); return {gx, gy: lerp(RY - 760, top - 14, ft * ft), crushed: pic >= 17 && gx < x + 30}; });
-  const zoom = pic === 17 ? 1 + 1.1 * smooth(t17 / .8) : pic === 18 ? 2.1 - 1.0 * smooth(t18 / 1.2) : 1, cx = pic === 16 ? 540 : Math.min(x, 680);
-  return <Svg zoom={zoom} zx={540 + (540 - cx) * (zoom - 1) * .0} zy={1060 - (top - 1060) * (zoom - 1)}>
-    <g transform={`translate(${(540 - cx) * (zoom > 1 ? 1 : 0)} 0)`}>{railBar(RY, 1)}
-    {grains.map((g, i) => g.crushed ? <ellipse key={i} cx={g.gx} cy={top - 4} rx={17} ry={5} fill={SANDC} stroke={ink} strokeWidth={4} />
-      : <circle key={i} cx={g.gx} cy={g.gy} r={13} fill={SANDC} stroke={ink} strokeWidth={5} />)}
-    {pic >= 17 && grains.filter(g => g.crushed).map((g, i) => <g key={'b' + i}><path d={`M ${g.gx - 6} ${top + 4} l 5 14 l -4 9`} stroke={ink} strokeWidth={4} fill="none" />
-      <path d={`M ${g.gx + 6} ${top - 9} l 4 -13 l -4 -8`} stroke={ink} strokeWidth={4} fill="none" /></g>)}
-    {wheel(x, top - R0, R0, (x - 420) / R0 * 57.3 + (pic === 16 ? 0 : 0))}
-    {pic === 18 && t18 > .3 && [0, 1, 2].map(i => <line key={i} x1={x - R0 - 140 + i * 25} y1={top - R0 - 70 + i * 70} x2={x - R0 - 50 + i * 25} y2={top - R0 - 70 + i * 70} stroke={ink} strokeWidth={10} strokeLinecap="round" />)}
-    </g></Svg>; };
-/** 19: a modern locomotive outline, its sandbox lights up */
-const LocoDiag: React.FC<{f: number}> = ({f}) => { const t = (f - A(19)) / FPS, on = f >= T('L09', 7), glow = on ? .6 + .4 * Math.sin((f - T('L09', 7)) / 3) : 0, slide = 1 - smooth(t / .5);
-  return <Svg zoom={1.15} zy={900}><g transform={`translate(${-700 * slide} 0)`}>
-    <rect x={-60} y={1260} width={1200} height={30} fill={STEEL} stroke={ink} strokeWidth={8} />
-    <path d="M 140 1000 L 860 1000 L 960 1080 L 960 1200 L 120 1200 L 120 1040 Z" fill="#d9443a" stroke={ink} strokeWidth={12} strokeLinejoin="round" />
-    <rect x={720} y={1015} width={170} height={70} rx={10} fill="#bfe0f5" stroke={ink} strokeWidth={9} />
-    <rect x={150} y={1120} width={810} height={30} fill="#f2c14a" stroke={ink} strokeWidth={6} />
-    <rect x={240} y={930} width={420} height={70} rx={12} fill="#7d8894" stroke={ink} strokeWidth={10} />
-    {[230, 380, 640, 790].map((x, i) => <g key={i}><circle cx={x} cy={1215} r={50} fill={STEEL} stroke={ink} strokeWidth={10} /><circle cx={x} cy={1215} r={14} fill={ink} /></g>)}
-    {[[170, 1180], [860, 1180]].map(([x, y], i) => <g key={'s' + i}><rect x={x - 32} y={y - 70} width={64} height={60} rx={8} fill={on ? '#ffd23a' : SANDC} stroke={ink} strokeWidth={9} />
-      {on && <circle cx={x} cy={y - 40} r={70 + 30 * glow} fill="none" stroke="#ffd23a" strokeWidth={10} opacity={glow} />}
-      <path d={`M ${x} ${y - 10} L ${x + (i ? -20 : 40)} ${y + 70}`} stroke={ink} strokeWidth={9} /></g>)}</g></Svg>; };
-/** 20: the sand pipe puffs sand onto the rail right in front of the wheel */
-const PipeDiag: React.FC<{f: number}> = ({f}) => { const t = (f - A(20)) / FPS, go = T('L09', 10), puffs = f >= go ? (f - go) / FPS : -1, rot = -t * 60;
-  return <Svg zoom={1.1} zx={540} zy={1000}>{railBar(RY, 0)}{wheel(600, RY - R0, R0, rot)}
-    <path d={`M 100 420 L 300 420 L 300 ${RY - 140} L 250 ${RY - 60}`} stroke={ink} strokeWidth={46} fill="none" strokeLinejoin="round" />
-    <path d={`M 100 420 L 300 420 L 300 ${RY - 140} L 250 ${RY - 60}`} stroke={SANDC} strokeWidth={28} fill="none" strokeLinejoin="round" />
-    <rect x={20} y={300} width={180} height={150} rx={14} fill={SANDC} stroke={ink} strokeWidth={10} />
-    {puffs >= 0 && Array.from({length: 26}, (_, i) => { const a = (puffs * 1.6 + i / 26) % 1, x = 250 + 60 * a + 25 * Math.sin(i * 7.1) * a, y = RY - 60 + 50 * a * a;
-      return <circle key={i} cx={x} cy={Math.min(RY - 10, y)} r={9 + 5 * (i % 3)} fill={SANDC} stroke={ink} strokeWidth={4} opacity={1 - .3 * a} />; })}</Svg>; };
+// ---------- magnifier bubbles (13: wheel on ice, 17: grains crushed) ----------
+const ink = '#1d1a18';
+/** a big round magnifier near the top, tail pointing at the screen centre (the camera looks at the contact point) */
+const Bubble: React.FC<{k: number; kind: 'ice' | 'crush'; t: number; p: number}> = ({k, kind, t, p}) => {
+  const cx = 540, cy = 560, R = 330, rot = kind === 'ice' ? t * 520 : p * 40, wy = kind === 'ice' ? 700 : 690 + 18 * p;
+  const grains = [-150, -95, -40, 15, 70, 125];
+  return <AbsoluteFill><svg viewBox="0 0 1080 1920" width="100%" height="100%"><defs>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eef2f6" /><stop offset=".45" stopColor="#aeb8c3" /><stop offset="1" stopColor="#6f7a86" /></linearGradient>
+      <radialGradient id="wheelG" cx=".5" cy=".35" r=".7"><stop offset="0" stopColor="#c9d1d9" /><stop offset="1" stopColor="#59636e" /></radialGradient>
+      <linearGradient id="iceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f4fbff" /><stop offset="1" stopColor="#8fd0ff" /></linearGradient>
+      <radialGradient id="sandG" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#f7dca6" /><stop offset="1" stopColor="#c08a45" /></radialGradient>
+      <radialGradient id="glass" cx=".35" cy=".25" r=".9"><stop offset="0" stopColor="rgba(255,255,255,.35)" /><stop offset=".5" stopColor="rgba(255,255,255,0)" /></radialGradient>
+      <clipPath id="lens"><circle cx={cx} cy={cy} r={R} /></clipPath>
+      <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#000" floodOpacity=".35" /></filter></defs>
+    <g transform={`translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})`}>
+      <path d={`M ${cx - 70} ${cy + R - 20} L 540 ${960 - 30} L ${cx + 70} ${cy + R - 20} Z`} fill="#ffffff" stroke={ink} strokeWidth={10} strokeLinejoin="round" filter="url(#drop)" />
+      <circle cx={cx} cy={cy} r={R + 14} fill="#ffffff" stroke={ink} strokeWidth={12} filter="url(#drop)" />
+      <g clipPath="url(#lens)"><rect x={cx - R} y={cy - R} width={2 * R} height={2 * R} fill="#dfe9f2" />
+        {/* rail head */}<rect x={cx - R} y={wy + (kind === 'ice' ? 44 : 30)} width={2 * R} height={400} fill="url(#steel)" stroke={ink} strokeWidth={8} />
+        {kind === 'ice' && <g><rect x={cx - R} y={wy} width={2 * R} height={44} fill="url(#iceG)" stroke={ink} strokeWidth={6} />
+          {[0, 1, 2, 3, 4].map(i => { const x = cx - R + ((i * 170 - t * 900) % (2 * R + 200) + 2 * R + 200) % (2 * R + 200) - 100; return <path key={i} d={`M ${x} ${wy + 14} l 70 0`} stroke="#ffffff" strokeWidth={8} strokeLinecap="round" />; })}
+          {[0, 1, 2].map(i => <path key={'s' + i} d={`M ${cx + 40 + i * 34} ${wy - 6 - i * 16} l 60 -6`} stroke="#ff6a3d" strokeWidth={9} strokeLinecap="round" opacity={.55 + .45 * Math.sin(t * 30 + i)} />)}</g>}
+        {kind === 'crush' && grains.map((gx, i) => { const r0 = 26, sq = clamp01(p * 1.4 - i * .05), rx = r0 * (1 + .7 * sq), ry = r0 * (1 - .62 * sq);
+          return <g key={i}><ellipse cx={cx + gx} cy={wy + 30 - ry} rx={rx} ry={ry} fill="url(#sandG)" stroke={ink} strokeWidth={6} />
+            {sq > .3 && <g stroke={ink} strokeWidth={5} fill="none" opacity={clamp01((sq - .3) * 3)}><path d={`M ${cx + gx - 8} ${wy + 32} l 6 ${22 * sq} l -7 ${16 * sq}`} /><path d={`M ${cx + gx + 10} ${wy + 30 - 2 * ry} l 5 ${-24 * sq} l -6 ${-14 * sq}`} /></g>}</g>; })}
+        {/* the wheel: only its bottom arc shows */}
+        <g transform={`translate(${cx - 40} ${wy - 560}) rotate(${rot})`}><circle r={560} fill="url(#wheelG)" stroke={ink} strokeWidth={12} />
+          {Array.from({length: 12}, (_, i) => <line key={i} x1={0} y1={0} x2={480 * Math.cos(i * Math.PI / 6)} y2={480 * Math.sin(i * Math.PI / 6)} stroke="#4a535c" strokeWidth={26} />)}<circle r={480} fill="none" stroke={ink} strokeWidth={8} /></g>
+        {kind === 'crush' && [-1, 1].map(s => <g key={s} transform={`translate(${cx + s * 150} ${cy - 210 + 14 * Math.sin(t * 9)})`}><path d="M -16 -60 L 16 -60 L 16 0 L 40 0 L 0 46 L -40 0 L -16 0 Z" fill="#ff5a3c" stroke={ink} strokeWidth={8} strokeLinejoin="round" /></g>)}
+        <circle cx={cx} cy={cy} r={R} fill="url(#glass)" /></g>
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={ink} strokeWidth={10} /></g>
+  </svg></AbsoluteFill>; };
+/** a sunburst behind a word tag */
+const Burst: React.FC<{k: number; t: number; y: string}> = ({k, t, y}) => <AbsoluteFill><svg viewBox="0 0 1080 1920" width="100%" height="100%">
+  <g transform={`translate(540 ${parseFloat(y) / 100 * 1920}) scale(${k}) rotate(${t * 20})`}>{Array.from({length: 14}, (_, i) => <path key={i} d={`M 0 0 L ${300 * Math.cos(i * .449 - .1)} ${300 * Math.sin(i * .449 - .1)} L ${300 * Math.cos(i * .449 + .1)} ${300 * Math.sin(i * .449 + .1)} Z`} fill="#ffd23a" opacity={.55} />)}</g></svg></AbsoluteFill>;
 
 // ---------- overlays ----------
 const captionAt = (t: number) => { const idx = W.findIndex(w => t >= w.start - .05 && t < w.end + .25); if (idx < 0) return {words: [] as string[], active: -1};
@@ -351,7 +391,7 @@ export const SandShort: React.FC = () => {
   useLayoutEffect(() => { const ld = new GLTFLoader();
     Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`sr/${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr')),
       Promise.all([1, 2, 3, 4, 5].map(i => ld.loadAsync(staticFile(`lib/stylized-nature-megakit/pine-${i}.glb`)).then(g => g.scene))), document.fonts.load('120px LilitaOneLocal').catch(() => null)])
-      .then(([a, env, pines]) => { for (const [, g] of a) softShade(g); LIB = Object.fromEntries(a); PINES = pines; setSt({env}); continueRender(handle); })
+      .then(([a, env, pines]) => { for (const [, g] of a) softShade(g); LIB = Object.fromEntries(a); fixSill(LIB['locomotive']); PINES = pines; setSt({env}); continueRender(handle); })
       .catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
   const S = useRef<{renderer?: THREE.WebGLRenderer; pic?: number; scene?: THREE.Scene; camera?: THREE.PerspectiveCamera; composer?: EffectComposer; lens?: LensBlur; upd?: Upd; ctx?: Ctx}>({});
   useLayoutEffect(() => () => { S.current.composer?.dispose(); S.current.renderer?.dispose(); }, []);
@@ -376,12 +416,12 @@ export const SandShort: React.FC = () => {
   const cap = captionAt(frame / FPS), capText = cap.words.join(' '), sc = width / 1080, pic = shotAt(frame).pic;
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block'}} />
-    {pic === 13 && <IceDiag f={frame} />}
-    {(pic === 16 || pic === 17 || pic === 18) && <SandDiag f={frame} pic={pic} />}
-    {pic === 19 && <LocoDiag f={frame} />}
-    {pic === 20 && <PipeDiag f={frame} />}
+    {pic === 13 && <Bubble kind="ice" k={pop(frame, A(13) + 8)} t={frame / FPS} p={0} />}
+    {pic === 17 && <Bubble kind="crush" k={pop(frame, A(17) + 4)} t={frame / FPS} p={clamp01((frame - A(17) - 10) / 40)} />}
+    {pic === 18 && frame >= T('L08', 14) && <Burst k={pop(frame, T('L08', 14))} t={frame / FPS} y="20%" />}
+    {pic === 19 && frame >= T('L09', 7) && <Tag s="SAND" col="#ffd23a" x="50%" y="30%" sc={sc} k={pop(frame, T('L09', 7))} size={110} />}
     {pic === 9 && frame >= T('L04', 25) && <Tag s="ICE" col="#bfe6ff" x="64%" y="46%" sc={sc} k={pop(frame, T('L04', 25))} size={120} />}
-    {pic === 13 && frame >= T('L07', 6) && <Tag s="ICE" col="#bfe6ff" x="50%" y="20%" sc={sc} k={pop(frame, T('L07', 6))} size={100} />}
+    {pic === 13 && frame >= T('L07', 6) && <Tag s="ICE" col="#bfe6ff" x="50%" y="12%" sc={sc} k={pop(frame, T('L07', 6))} size={100} />}
     {pic === 18 && frame >= T('L08', 14) && <Tag s="GRIP" col="#ffd23a" x="50%" y="20%" sc={sc} k={pop(frame, T('L08', 14))} size={120} />}
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: CAPTION_MID}}><div style={{transform: `scale(${sc * 1.12})`, transformOrigin: '50% 100%', display: 'flex', justifyContent: 'center', width: '100%'}}><div style={captionCss(capText)}>
       {cap.words.map((w, i) => <span key={i} style={i === cap.active ? {...captionWord, ...captionActive} : captionWord}>{w}</span>)}</div></div></AbsoluteFill>
