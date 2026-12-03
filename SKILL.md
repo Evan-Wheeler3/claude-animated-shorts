@@ -5,6 +5,8 @@ description: Make a ~45-60 s vertical cartoon story short in the "2D characters 
 
 # Cartoon 3D story short (three.js + Remotion)
 
+> **LOCKED STYLE (owner 2026-12-03): `STYLE-LOCK.md` is the look for every Hold Up video and wins over anything in this file.**
+
 > **Hold Up:** roles, approval gates and pacing targets live in `PRODUCTION-PIPELINE.md`; it wins where this file disagrees. Length is now 45-60 s (soft, the story decides). This file stays the authority on the look and the code.
 
 Proven example: **The Bridge That Fell for a Song**. It is an original 67 s short about the 1831 Broughton bridge and 74 soldiers marching in step.

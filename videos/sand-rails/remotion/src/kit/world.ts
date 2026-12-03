@@ -13,7 +13,8 @@ import {LensBlur} from '../../../../../templates/bridge/lensblur';
 import {skyDome} from './look';
 
 /** reference-style character: plain white face, black stick limbs, bold deadpan face. Hats/wigs come from costume.ts. */
-export const refStyle = (o: Outfit): Outfit => ({...o, skin: '#ffffff', limbs: INK, face: 'ref'});
+/** LOCKED STYLE (STYLE-LOCK.md, owner 2026-12-03): hand-drawn ink and iris eyes are on by default; never pass hand: false */
+export const refStyle = (o: Outfit): Outfit => ({iris: '#6b4a2e', ...o, skin: '#ffffff', limbs: INK, face: 'ref', hand: true});
 
 export type Rig = {sun: THREE.DirectionalLight; fill: THREE.DirectionalLight; hemi: THREE.HemisphereLight; pmrem: THREE.PMREMGenerator};
 /** approved outdoor/day light rig. env = an HDRI (RGBELoader) used only as low ambient + reflections */
@@ -39,8 +40,9 @@ export const candle = (scene: THREE.Scene, p: number[], intensity = 14) => {
 
 /** approved post chain. Set lens.focus (m) and lens.cInf (px blur at infinity: CU 6-9, MS 4-6, wide 0) per frame. */
 /** look v3 (owner 2026-12-03: "so much more life ... bloom, better lighting, shading"): strong soft bloom, a little more
- *  saturation and contrast. Pass {v3: true}; without it the approved v2 chain is unchanged. */
+ *  saturation and contrast. LOCKED STYLE: v3 is the default (STYLE-LOCK.md); {v3: false} only re-renders pre-lock videos. */
 export const makePost = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, w: number, h: number, o: {v3?: boolean} = {}) => {
+  o = {v3: true, ...o};
   const composer = new EffectComposer(renderer, {frameBufferType: THREE.HalfFloatType});
   composer.addPass(new RenderPass(scene, camera));
   const ao = new N8AOPostPass(scene, camera, w, h); ao.configuration.aoRadius = 1.0; ao.configuration.distanceFalloff = .6; ao.configuration.intensity = 2.2; composer.addPass(ao);

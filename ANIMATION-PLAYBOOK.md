@@ -1,5 +1,7 @@
 # Animation playbook: what the safety-matches fixes taught us
 
+> **LOCKED STYLE (owner 2026-12-03): read `STYLE-LOCK.md` first. The look v3 rules in section 11 are locked for every video.**
+
 Read this before animating any Hold Up short. It records what the owner rejected in the first cut of
 `videos/safety-matches` (2026-11-26), why, and the fix that was approved, so the next video starts where that one ended.
 Code for the reusable pieces is in `templates/holdup/remotion/src/kit/acting.ts`; full worked examples are the 16 shots in

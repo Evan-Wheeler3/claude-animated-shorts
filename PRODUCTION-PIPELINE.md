@@ -1,5 +1,9 @@
 # Hold Up — Production pipeline (source of truth)
 
+> **LOCKED STYLE: `STYLE-LOCK.md` (owner 2026-12-03, "written in stone").** Every video uses that look: hand-drawn ink,
+> iris eyes, lock-built hair, fitted clothes, procedural shading only. No story may change or switch it off.
+> `bash tools/check-style.sh <story>` must PASS before Gate B.
+
 This file wins when another doc disagrees. `SKILL.md` stays the authority on *how* to render the look
 (code, look values, gotchas). This file decides *who* does what, *in what order*, and *what must be approved*.
 Lessons behind every rule here: `videos/vasa-warship/RETRO.md`.
@@ -48,6 +52,7 @@ The owner approves by **listening**, not just reading. Narration rules: `SHORTS-
 Right after approval: merge the package to `main`, then the owner sends `CODEX-PROMPT.md`.
 
 ### 3. Look stills → **GATE B: look approved** (Codex works in parallel)
+Start from the locked style (`STYLE-LOCK.md`) and the shared kit. Run `bash tools/check-style.sh <story>` (it must PASS) before showing stills.
 Claude builds the world with the look kit and renders **six key stills in the final look** (hook frame, hero wide,
 character medium, interior/secondary set, the big effect beat, payoff). Codex assets still in flight may appear as
 labelled stand-ins. Before building any camera, run `templates/holdup/probe-ship.mjs` (or equivalent) on hero
