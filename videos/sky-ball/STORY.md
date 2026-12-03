@@ -66,6 +66,8 @@ count, number of hydraulic dampers, maximum travel. The script avoids them.
 - Set: two towers facing each other across a plaza, a lean city skyline and mountains, the engineer's damper atrium,
   the rival's top-floor office. One connected set the camera flies through.
 
-## Open questions for the owner
-- Name the real building (Taipei 101) in the narration, or keep it "a skyscraper in Taiwan"?
-- Payoff: the rival in the ticket queue, or the rival hanging a ball of his own?
+## Owner decisions (2026-12-03)
+- Name the building (Taipei 101) in the narration.
+- Payoff: the rival first in the ticket queue.
+- The rival (a billionaire building the tower across the street) mocks the ball for being ugly.
+- Stay as close to Ricks Clips' hits as possible; maximise story quality.
