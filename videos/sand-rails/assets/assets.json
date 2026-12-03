@@ -1,0 +1,203 @@
+{
+  "assets": [
+    {
+      "id": "rail-yard",
+      "file": "rail-yard.glb",
+      "size_m": [
+        30,
+        12,
+        60
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 20000,
+      "materials": [
+        "snow",
+        "rail_steel",
+        "sleeper_wood",
+        "ballast",
+        "depot_wood",
+        "depot_roof",
+        "tower_wood",
+        "pine",
+        "fence",
+        "hills"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Rail tops y = 0.350 m, sleeper tops y = 0.200 m. Track centres x = \u00b12.250 m. Gauge is 1.435 m between inside head faces; 0.084 m heads. Tracks run from z = -30 to +30 m. Custom rail and architecture geometry for exact fit and camera coverage. Quaternius pines resized and given flat colors.",
+      "parts": [],
+      "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+    },
+    {
+      "id": "locomotive",
+      "file": "locomotive.glb",
+      "size_m": [
+        2.8,
+        4,
+        11
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "body_paint",
+        "trim_gold",
+        "black_iron",
+        "wheel_paint",
+        "cab_roof",
+        "headlamp_glass",
+        "window"
+      ],
+      "license": "original",
+      "notes": "Custom steam silhouette, two clear 1.68 \u00d7 1.07 m side openings and local axle pivots. Place at yard rail-top y = 0.350 m. Wheel tread centre lines at x = \u00b10.7595 m match rail head centre lines for 1.435 m inside gauge. Wheel pairs have identical radius by axle. Static coupling rods sit over wheel hubs; animation can drive them separately in code.",
+      "parts": [
+        {
+          "pattern": "^wheel-[LR][1-3]$",
+          "count": 6,
+          "pivot": "center",
+          "axis": "x"
+        },
+        {
+          "pattern": "^wheel-lead-[LR]$",
+          "count": 2,
+          "pivot": "center",
+          "axis": "x"
+        },
+        {
+          "pattern": "^wheel-tender-[LR][12]$",
+          "count": 4,
+          "pivot": "center",
+          "axis": "x"
+        },
+        {
+          "pattern": "^lever$",
+          "count": 1,
+          "pivot": "bottom",
+          "axis": "x"
+        }
+      ]
+    },
+    {
+      "id": "flatcar-crates",
+      "file": "flatcar-crates.glb",
+      "size_m": [
+        2.6,
+        2.4,
+        8
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 5000,
+      "materials": [
+        "car_wood",
+        "black_iron",
+        "crate_wood",
+        "rope",
+        "sack"
+      ],
+      "license": "CC0-1.0",
+      "notes": "Custom gauged short car with closed, recolored Quaternius cargo crates, sacks and lashings. Wheel treads use the same \u00b10.7595 m rail centre lines as the locomotive. Lowest tread y = 0.",
+      "parts": [
+        {
+          "pattern": "^wheel-[1-4]$",
+          "count": 4,
+          "pivot": "center",
+          "axis": "x"
+        }
+      ],
+      "source": "https://quaternius.com/packs/fantasypropsmegakit.html"
+    },
+    {
+      "id": "diner",
+      "file": "diner.glb",
+      "size_m": [
+        8,
+        3.2,
+        7
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 15000,
+      "materials": [
+        "floor_tile",
+        "wall",
+        "counter",
+        "menu_board",
+        "booth",
+        "window_glass",
+        "ceiling_light",
+        "sign_yellow",
+        "tray",
+        "bun",
+        "patty",
+        "fries",
+        "fries_box",
+        "cup"
+      ],
+      "license": "original",
+      "notes": "Custom generic camera-open interior for a continuous checker floor, wordless counter wall and side daylight opening. The food sits on the service counter. Burger, fries-box and cup pivots are local to food-tray. The wet-floor-sign sits on the floor independently.",
+      "parts": [
+        {
+          "pattern": "^wet-floor-sign$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^food-tray$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^burger$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^fries-box$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^cup$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "beach-props",
+      "file": "beach-props.glb",
+      "size_m": [
+        2.68,
+        2,
+        1.88
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "burlap",
+        "umbrella_a",
+        "umbrella_b",
+        "pole",
+        "bucket",
+        "spade"
+      ],
+      "license": "original",
+      "notes": "Custom empty burlap sack, striped pointed umbrella and child-size pail and spade, with origins on the 1 m X grid. Sand-sack pivot is on its bottom front (-Z) edge; rotate about X to tip. Umbrella is 2 m tall.",
+      "parts": [
+        {
+          "pattern": "^sand-sack$",
+          "count": 1,
+          "pivot": "bottom",
+          "axis": "x"
+        },
+        {
+          "pattern": "^beach-umbrella$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^bucket-shovel$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ]
+    }
+  ]
+}
