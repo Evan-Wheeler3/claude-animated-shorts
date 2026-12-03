@@ -1,6 +1,6 @@
 # Codex prompt: sky-ball
 
-Send after the owner approves the narration (GATE A). The brief is on branch `claude/keen-brown-kfp2nk` (not yet on main).
+Script text approved by the owner 2026-12-03 (v2); narration preview to follow. The brief is on branch `claude/keen-brown-kfp2nk` (not yet on main).
 
 ```text
 Deliver assets for sky-ball.

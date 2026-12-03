@@ -6,7 +6,7 @@ format: K13 story engine + K22 simple build (rigid things: a ball swings, towers
   as a sky time-lapse around the camera. Two people (the engineer, the rival tower owner). Locked look (STYLE-LOCK.md).
 experiment: does a cut-free, continuously moving camera through one big set (K28) lift "stayed to watch" above
   hex-pencil's 70 %?
-script_status: draft   # stage 1: pitch for owner review
+script_status: approved   # v2 text, owner 2026-12-03 ("Approve text script"); narration preview still to be heard
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
