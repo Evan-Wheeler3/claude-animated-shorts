@@ -589,7 +589,9 @@ const capV3 = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, see
   const L = xl - 3 * u, Rx = xr + 3 * u, top = crown - 0.07 * HH, w = Rx - L;
   const sag = (y: number, d: number, a: number, b: number, n = 14): P2[] => Array.from({length: n + 1}, (_, i) => { const t = i / n; return [a + (b - a) * t, y + d * Math.sin(Math.PI * t)] as P2; });
   // crown: rises from the band, flares a little, a soft flat top (railway cap)
-  const crownPts: P2[] = [[L + 2 * u, yb - bh + 1 * u], [L - 3 * u, crown + 0.06 * HH], ...sag(top + 4 * u, -5 * u, L - 1 * u, Rx + 1 * u, 16), [Rx + 3 * u, crown + 0.06 * HH], [Rx - 2 * u, yb - bh + 1 * u]];
+  const crownPts: P2[] = [[L + 2 * u, yb - 2 * u], [L - 3 * u, crown + 0.06 * HH], ...sag(top + 4 * u, -5 * u, L - 1 * u, Rx + 1 * u, 16), [Rx + 3 * u, crown + 0.06 * HH], [Rx - 2 * u, yb - 2 * u]];
+  const under: P2[] = [...crownPts, ...Array.from({length: 15}, (_, i): P2 => { const t = i / 14, x = Rx - 2 * u - (Rx - L - 4 * u) * t; return [x, yb + 3 * u * Math.sin(Math.PI * t)]; })];
+  p.path(R(under), true); p.g.fillStyle = shade(col, 0.5); p.g.fill();
   p.poly(R(crownPts), col, 3.4 * u);
   p.stroke(R(sag(top + 7 * u, -4 * u, L + 4 * u, Rx - 4 * u, 12)), 1.1 * u, dk);   // the top's front seam
   p.stroke(R([[ox, top + 6 * u], [ox + s * 2 * u, yb - bh - 1 * u]]), 1.1 * u, dk);   // front seam
@@ -597,9 +599,9 @@ const capV3 = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, see
   const band: P2[] = [...sag(yb - bh, 3 * u, L + 1 * u, Rx - 1 * u), ...sag(yb, 3.5 * u, Rx - 1 * u, L + 1 * u)];
   p.poly(R(band), bandCol, 2.4 * u);
   // bill: hinged under the band (its top edge tucked 2 u under the band's lower edge), projecting toward the viewer
-  const bw = 0.46 * w, bc = ox, bill: P2[] = [...sag(yb + 1.5 * u, 3.5 * u, bc - bw, bc + bw, 14), ...Array.from({length: 15}, (_, i): P2 => { const t = i / 14, x = bc + bw - 2 * bw * t; return [x, yb + 2 * u + 11 * u * Math.sin(Math.PI * t) ** 0.7]; })];
+  const bw = 0.46 * w, bc = ox, bill: P2[] = [...sag(yb - bh / 2, 3.5 * u, bc - bw, bc + bw, 14), ...Array.from({length: 15}, (_, i): P2 => { const t = i / 14, x = bc + bw - 2 * bw * t; return [x, yb + 2 * u + 11 * u * Math.sin(Math.PI * t) ** 0.7]; })];
   p.poly(R(bill), billCol, 2.6 * u);
-  p.stroke(R(sag(yb + 4.5 * u, 7 * u, bc - bw * 0.8, bc + bw * 0.8, 12)), 1 * u, mix(billCol, '#ffffff', 0.25));   // the bill's stitched edge
+  p.stroke(R(sag(yb + 4.5 * u, 7 * u, bc - bw * 0.8, bc + bw * 0.8, 12)), 0.9 * u, mix(billCol, col, 0.45));   // the bill's stitched edge
   p.poly(R(band), bandCol, 2.4 * u);   // the band over the bill's hinge
 };
 // ---------------- hats ----------------

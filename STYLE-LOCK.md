@@ -38,6 +38,7 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
    - A hat has its own crown with volume, standing above and a little wider than the skull, plus a band round the head.
    - A peak or bill is hinged under the band (never floating, never clipping) and projects over the forehead. It shades the forehead.
    - Each piece is its own outlined surface, so the scene light shades it. Brows stay visible below the bill.
+   - Pieces overlap (the crown runs down under the band, the bill tucks under the band) over a solid dark underlay, so the hand-drawn wobble never opens a gap to the face. Stitch lines are a darker tone, never pale.
    - Done for the peaked `cap` (`capV3` in toon.ts). Build any new hat the same way, in the shared kit.
 7. **Outfits are layered and believable:** collar, tie, waistcoat, overalls, neckerchief, glasses, badges and so on, from `kit/costume.ts`.
    - Add new pieces there, never inline in a story.
