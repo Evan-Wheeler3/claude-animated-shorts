@@ -201,8 +201,10 @@ export const faceCards = (scene: THREE.Scene, camera: THREE.Camera) => {
     q.setFromAxisAngle(up, Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z) + flip);
     o.parent!.getWorldQuaternion(pq);
     o.quaternion.copy(pq.invert().multiply(q));
+    if (o.userData.roll) o.quaternion.multiply(ROLL.setFromAxisAngle(ZAX, o.userData.roll));   // a card tipping over in its own plane (falls)
   }
 };
+const ROLL = new THREE.Quaternion(), ZAX = new THREE.Vector3(0, 0, 1);
 const SHADOW_GEO = new THREE.CircleGeometry(.5, 24);
 const SHADOW_MAT = new THREE.MeshBasicMaterial({color: '#1a1030', transparent: true, opacity: .32, depthWrite: false, toneMapped: false});
 

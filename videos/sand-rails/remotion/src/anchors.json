@@ -1,0 +1,28 @@
+{
+ "_": "sand-rails v1 (script v5, shot list v1). Each picture starts LEAD frames before word `w` (0-based) of script line `line` in ../../voice/words.json.",
+ "lead": 2,
+ "tail": 1.8,
+ "pics": [
+  {"pic": 1, "line": "L01", "w": 0, "env": "yard"},
+  {"pic": 2, "line": "L01", "w": 5, "env": "yard"},
+  {"pic": 3, "line": "L02", "w": 0, "env": "yard"},
+  {"pic": 4, "line": "L02", "w": 7, "env": "yard"},
+  {"pic": 5, "line": "L03", "w": 0, "env": "night"},
+  {"pic": 6, "line": "L04", "w": 0, "env": "yard"},
+  {"pic": 7, "line": "L04", "w": 11, "env": "yard"},
+  {"pic": 8, "line": "L04", "w": 18, "env": "yard"},
+  {"pic": 9, "line": "L04", "w": 20, "env": "yard"},
+  {"pic": 10, "line": "L05", "w": 0, "env": "yard"},
+  {"pic": 11, "line": "L05", "w": 9, "env": "yard"},
+  {"pic": 12, "line": "L06", "w": 0, "env": "yard"},
+  {"pic": 13, "line": "L07", "w": 0, "env": "diagram"},
+  {"pic": 14, "line": "L07", "w": 9, "env": "diner"},
+  {"pic": 15, "line": "L07", "w": 15, "env": "diner"},
+  {"pic": 16, "line": "L08", "w": 0, "env": "diagram"},
+  {"pic": 17, "line": "L08", "w": 3, "env": "diagram"},
+  {"pic": 18, "line": "L08", "w": 13, "env": "diagram"},
+  {"pic": 19, "line": "L09", "w": 0, "env": "diagram"},
+  {"pic": 20, "line": "L09", "w": 9, "env": "diagram"},
+  {"pic": 21, "line": "L10", "w": 0, "env": "yard"}
+ ]
+}
