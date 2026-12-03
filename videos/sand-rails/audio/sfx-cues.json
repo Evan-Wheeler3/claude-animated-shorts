@@ -1,0 +1,282 @@
+[
+ {
+  "t": 0.0,
+  "name": "sand-pour",
+  "db": -9,
+  "start": 0,
+  "dur": 2.6,
+  "fade": 0.5,
+  "rate": 1.0,
+  "pan": -0.1
+ },
+ {
+  "t": 7.689,
+  "name": "wind-cold",
+  "db": -16,
+  "start": 0,
+  "dur": 1.8,
+  "fade": 0.6,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 8.478,
+  "name": "frost-crackle",
+  "db": -14,
+  "start": 0,
+  "dur": 1.6,
+  "fade": 0.4,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 9.664,
+  "name": "rooster-crow",
+  "db": -20,
+  "start": 0,
+  "dur": 1.2,
+  "fade": 0.4,
+  "rate": 1.0,
+  "pan": 0.4
+ },
+ {
+  "t": 11.245,
+  "name": "steam-hiss",
+  "db": -14,
+  "start": 0,
+  "dur": 1.0,
+  "fade": 0.3,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 13.446,
+  "name": "wheel-spin-flap",
+  "db": -11,
+  "start": 0,
+  "dur": 2.0,
+  "fade": 0.4,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 15.352,
+  "name": "sparks-long",
+  "db": -11,
+  "start": 0,
+  "dur": 1.2,
+  "fade": 0.3,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 17.846,
+  "name": "ice-crack",
+  "db": -16,
+  "start": 0,
+  "dur": 0.8,
+  "fade": 0.2,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 20.456,
+  "name": "steam-hiss",
+  "db": -14,
+  "start": 0,
+  "dur": 1.0,
+  "fade": 0.3,
+  "rate": 1.0,
+  "pan": -0.2
+ },
+ {
+  "t": 22.066,
+  "name": "train-chuff",
+  "db": -10,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": -0.2
+ },
+ {
+  "t": 22.396,
+  "name": "train-chuff",
+  "db": -9,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.04,
+  "pan": -0.2
+ },
+ {
+  "t": 22.726,
+  "name": "train-chuff",
+  "db": -8,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.08,
+  "pan": -0.2
+ },
+ {
+  "t": 23.056,
+  "name": "train-chuff",
+  "db": -7,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.12,
+  "pan": -0.2
+ },
+ {
+  "t": 22.33,
+  "name": "steam-whistle",
+  "db": -13,
+  "start": 0,
+  "dur": 1.6,
+  "fade": 0.4,
+  "rate": 1.0,
+  "pan": -0.2
+ },
+ {
+  "t": 23.829,
+  "name": "wheel-spin-flap",
+  "db": -17,
+  "start": 0,
+  "dur": 1.2,
+  "fade": 0.4,
+  "rate": 1.0,
+  "pan": 0.2
+ },
+ {
+  "t": 26.196,
+  "name": "woosh-quick",
+  "db": -16,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 29.655,
+  "name": "shoe-squeak",
+  "db": -12,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.1
+ },
+ {
+  "t": 29.935,
+  "name": "shoe-squeak",
+  "db": -12,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.06,
+  "pan": 0.1
+ },
+ {
+  "t": 30.175,
+  "name": "shoe-squeak",
+  "db": -12,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.1
+ },
+ {
+  "t": 30.455,
+  "name": "shoe-squeak",
+  "db": -12,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.06,
+  "pan": 0.1
+ },
+ {
+  "t": 31.539,
+  "name": "body-fall-cartoon",
+  "db": -8,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 31.689,
+  "name": "metal-clang-light",
+  "db": -16,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.3
+ },
+ {
+  "t": 32.223,
+  "name": "sand-pour",
+  "db": -15,
+  "start": 0,
+  "dur": 1.0,
+  "fade": 0.3,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 34.311,
+  "name": "ice-chunk-crunch",
+  "db": -16,
+  "start": 0,
+  "dur": 0.5,
+  "fade": 0.15,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 36.495,
+  "name": "metal-click-quick",
+  "db": -14,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 43.862,
+  "name": "sand-pour",
+  "db": -17,
+  "start": 0,
+  "dur": 0.8,
+  "fade": 0.3,
+  "rate": 1.0,
+  "pan": 0.0
+ },
+ {
+  "t": 46.978,
+  "name": "seagull",
+  "db": -12,
+  "start": 0,
+  "dur": null,
+  "fade": 0.05,
+  "rate": 1.0,
+  "pan": 0.4
+ },
+ {
+  "t": 48.659,
+  "name": "sand-pour",
+  "db": -11,
+  "start": 0,
+  "dur": 1.8,
+  "fade": 0.5,
+  "rate": 1.0,
+  "pan": 0.0
+ }
+]

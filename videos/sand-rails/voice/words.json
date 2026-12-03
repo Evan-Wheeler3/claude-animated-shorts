@@ -1,0 +1,854 @@
+[
+ {
+  "word": "A",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.294
+ },
+ {
+  "word": "train",
+  "line": "L01",
+  "start": 0.294,
+  "end": 0.593
+ },
+ {
+  "word": "conductor",
+  "line": "L01",
+  "start": 0.593,
+  "end": 1.071
+ },
+ {
+  "word": "dumped",
+  "line": "L01",
+  "start": 1.071,
+  "end": 1.449
+ },
+ {
+  "word": "sand",
+  "line": "L01",
+  "start": 1.449,
+  "end": 1.867
+ },
+ {
+  "word": "all",
+  "line": "L01",
+  "start": 1.867,
+  "end": 2.106
+ },
+ {
+  "word": "over",
+  "line": "L01",
+  "start": 2.106,
+  "end": 2.306
+ },
+ {
+  "word": "his",
+  "line": "L01",
+  "start": 2.306,
+  "end": 2.485
+ },
+ {
+  "word": "tracks.",
+  "line": "L01",
+  "start": 2.485,
+  "end": 2.903
+ },
+ {
+  "word": "His",
+  "line": "L02",
+  "start": 3.362,
+  "end": 3.585
+ },
+ {
+  "word": "competitor",
+  "line": "L02",
+  "start": 3.585,
+  "end": 4.074
+ },
+ {
+  "word": "on",
+  "line": "L02",
+  "start": 4.074,
+  "end": 4.341
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 4.341,
+  "end": 4.497
+ },
+ {
+  "word": "next",
+  "line": "L02",
+  "start": 4.497,
+  "end": 4.764
+ },
+ {
+  "word": "track",
+  "line": "L02",
+  "start": 4.764,
+  "end": 5.075
+ },
+ {
+  "word": "laughs.",
+  "line": "L02",
+  "start": 5.075,
+  "end": 5.52
+ },
+ {
+  "word": "\"What",
+  "line": "L02",
+  "start": 5.687,
+  "end": 5.91
+ },
+ {
+  "word": "is",
+  "line": "L02",
+  "start": 5.91,
+  "end": 6.199
+ },
+ {
+  "word": "this,",
+  "line": "L02",
+  "start": 6.199,
+  "end": 6.533
+ },
+ {
+  "word": "a",
+  "line": "L02",
+  "start": 6.699,
+  "end": 6.855
+ },
+ {
+  "word": "beach?\"",
+  "line": "L02",
+  "start": 6.855,
+  "end": 7.233
+ },
+ {
+  "word": "That",
+  "line": "L03",
+  "start": 7.689,
+  "end": 7.917
+ },
+ {
+  "word": "night,",
+  "line": "L03",
+  "start": 7.917,
+  "end": 8.25
+ },
+ {
+  "word": "the",
+  "line": "L03",
+  "start": 8.25,
+  "end": 8.478
+ },
+ {
+  "word": "ground",
+  "line": "L03",
+  "start": 8.478,
+  "end": 8.829
+ },
+ {
+  "word": "freezes.",
+  "line": "L03",
+  "start": 8.829,
+  "end": 9.302
+ },
+ {
+  "word": "In",
+  "line": "L04",
+  "start": 9.764,
+  "end": 10.025
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 10.025,
+  "end": 10.2
+ },
+ {
+  "word": "morning,",
+  "line": "L04",
+  "start": 10.2,
+  "end": 10.505
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 10.505,
+  "end": 10.744
+ },
+ {
+  "word": "competitor",
+  "line": "L04",
+  "start": 10.744,
+  "end": 11.245
+ },
+ {
+  "word": "heads",
+  "line": "L04",
+  "start": 11.245,
+  "end": 11.529
+ },
+ {
+  "word": "out",
+  "line": "L04",
+  "start": 11.529,
+  "end": 11.768
+ },
+ {
+  "word": "to",
+  "line": "L04",
+  "start": 11.768,
+  "end": 11.942
+ },
+ {
+  "word": "make",
+  "line": "L04",
+  "start": 11.942,
+  "end": 12.117
+ },
+ {
+  "word": "his",
+  "line": "L04",
+  "start": 12.117,
+  "end": 12.335
+ },
+ {
+  "word": "deliveries.",
+  "line": "L04",
+  "start": 12.335,
+  "end": 12.901
+ },
+ {
+  "word": "But",
+  "line": "L04",
+  "start": 12.901,
+  "end": 13.206
+ },
+ {
+  "word": "his",
+  "line": "L04",
+  "start": 13.206,
+  "end": 13.446
+ },
+ {
+  "word": "wheels",
+  "line": "L04",
+  "start": 13.446,
+  "end": 13.772
+ },
+ {
+  "word": "just",
+  "line": "L04",
+  "start": 13.772,
+  "end": 14.23
+ },
+ {
+  "word": "spin",
+  "line": "L04",
+  "start": 14.23,
+  "end": 14.578
+ },
+ {
+  "word": "in",
+  "line": "L04",
+  "start": 14.578,
+  "end": 14.862
+ },
+ {
+  "word": "place.",
+  "line": "L04",
+  "start": 14.862,
+  "end": 15.188
+ },
+ {
+  "word": "Sparks",
+  "line": "L04",
+  "start": 15.352,
+  "end": 15.766
+ },
+ {
+  "word": "fly.",
+  "line": "L04",
+  "start": 15.766,
+  "end": 16.289
+ },
+ {
+  "word": "His",
+  "line": "L04",
+  "start": 16.452,
+  "end": 16.67
+ },
+ {
+  "word": "tracks",
+  "line": "L04",
+  "start": 16.67,
+  "end": 17.062
+ },
+ {
+  "word": "are",
+  "line": "L04",
+  "start": 17.062,
+  "end": 17.323
+ },
+ {
+  "word": "covered",
+  "line": "L04",
+  "start": 17.323,
+  "end": 17.606
+ },
+ {
+  "word": "in",
+  "line": "L04",
+  "start": 17.606,
+  "end": 17.846
+ },
+ {
+  "word": "ice.",
+  "line": "L04",
+  "start": 17.846,
+  "end": 18.151
+ },
+ {
+  "word": "Meanwhile,",
+  "line": "L05",
+  "start": 18.607,
+  "end": 18.967
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 18.967,
+  "end": 19.279
+ },
+ {
+  "word": "conductor",
+  "line": "L05",
+  "start": 19.279,
+  "end": 19.76
+ },
+ {
+  "word": "with",
+  "line": "L05",
+  "start": 19.76,
+  "end": 19.976
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 19.976,
+  "end": 20.24
+ },
+ {
+  "word": "sand",
+  "line": "L05",
+  "start": 20.24,
+  "end": 20.456
+ },
+ {
+  "word": "starts",
+  "line": "L05",
+  "start": 20.456,
+  "end": 20.889
+ },
+ {
+  "word": "his",
+  "line": "L05",
+  "start": 20.889,
+  "end": 21.129
+ },
+ {
+  "word": "train...",
+  "line": "L05",
+  "start": 21.129,
+  "end": 21.561
+ },
+ {
+  "word": "and",
+  "line": "L05",
+  "start": 21.561,
+  "end": 21.898
+ },
+ {
+  "word": "it",
+  "line": "L05",
+  "start": 21.898,
+  "end": 22.066
+ },
+ {
+  "word": "takes",
+  "line": "L05",
+  "start": 22.066,
+  "end": 22.33
+ },
+ {
+  "word": "right",
+  "line": "L05",
+  "start": 22.33,
+  "end": 22.642
+ },
+ {
+  "word": "off.",
+  "line": "L05",
+  "start": 22.642,
+  "end": 23.123
+ },
+ {
+  "word": "The",
+  "line": "L06",
+  "start": 23.588,
+  "end": 23.829
+ },
+ {
+  "word": "competitor",
+  "line": "L06",
+  "start": 23.829,
+  "end": 24.267
+ },
+ {
+  "word": "can",
+  "line": "L06",
+  "start": 24.267,
+  "end": 24.552
+ },
+ {
+  "word": "do",
+  "line": "L06",
+  "start": 24.552,
+  "end": 24.684
+ },
+ {
+  "word": "nothing",
+  "line": "L06",
+  "start": 24.684,
+  "end": 25.035
+ },
+ {
+  "word": "but",
+  "line": "L06",
+  "start": 25.035,
+  "end": 25.32
+ },
+ {
+  "word": "watch.",
+  "line": "L06",
+  "start": 25.32,
+  "end": 25.846
+ },
+ {
+  "word": "See,",
+  "line": "L07",
+  "start": 26.296,
+  "end": 27.051
+ },
+ {
+  "word": "a",
+  "line": "L07",
+  "start": 27.205,
+  "end": 27.245
+ },
+ {
+  "word": "steel",
+  "line": "L07",
+  "start": 27.245,
+  "end": 27.633
+ },
+ {
+  "word": "wheel",
+  "line": "L07",
+  "start": 27.633,
+  "end": 28.001
+ },
+ {
+  "word": "on",
+  "line": "L07",
+  "start": 28.001,
+  "end": 28.246
+ },
+ {
+  "word": "an",
+  "line": "L07",
+  "start": 28.246,
+  "end": 28.45
+ },
+ {
+  "word": "icy",
+  "line": "L07",
+  "start": 28.45,
+  "end": 28.777
+ },
+ {
+  "word": "rail",
+  "line": "L07",
+  "start": 28.777,
+  "end": 29.124
+ },
+ {
+  "word": "is",
+  "line": "L07",
+  "start": 29.124,
+  "end": 29.308
+ },
+ {
+  "word": "like",
+  "line": "L07",
+  "start": 29.308,
+  "end": 29.472
+ },
+ {
+  "word": "your",
+  "line": "L07",
+  "start": 29.472,
+  "end": 29.655
+ },
+ {
+  "word": "grandpa",
+  "line": "L07",
+  "start": 29.655,
+  "end": 30.248
+ },
+ {
+  "word": "on",
+  "line": "L07",
+  "start": 30.248,
+  "end": 30.411
+ },
+ {
+  "word": "a",
+  "line": "L07",
+  "start": 30.411,
+  "end": 30.595
+ },
+ {
+  "word": "freshly",
+  "line": "L07",
+  "start": 30.595,
+  "end": 30.901
+ },
+ {
+  "word": "mopped",
+  "line": "L07",
+  "start": 30.901,
+  "end": 31.289
+ },
+ {
+  "word": "floor.",
+  "line": "L07",
+  "start": 31.289,
+  "end": 31.78
+ },
+ {
+  "word": "Sand",
+  "line": "L08",
+  "start": 32.223,
+  "end": 32.587
+ },
+ {
+  "word": "fixes",
+  "line": "L08",
+  "start": 32.587,
+  "end": 33.079
+ },
+ {
+  "word": "that.",
+  "line": "L08",
+  "start": 33.079,
+  "end": 33.443
+ },
+ {
+  "word": "The",
+  "line": "L08",
+  "start": 33.604,
+  "end": 33.732
+ },
+ {
+  "word": "grains",
+  "line": "L08",
+  "start": 33.732,
+  "end": 34.096
+ },
+ {
+  "word": "get",
+  "line": "L08",
+  "start": 34.096,
+  "end": 34.311
+ },
+ {
+  "word": "crushed",
+  "line": "L08",
+  "start": 34.311,
+  "end": 34.675
+ },
+ {
+  "word": "between",
+  "line": "L08",
+  "start": 34.675,
+  "end": 34.996
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 34.996,
+  "end": 35.21
+ },
+ {
+  "word": "wheel",
+  "line": "L08",
+  "start": 35.21,
+  "end": 35.467
+ },
+ {
+  "word": "and",
+  "line": "L08",
+  "start": 35.467,
+  "end": 35.66
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 35.66,
+  "end": 35.767
+ },
+ {
+  "word": "rail",
+  "line": "L08",
+  "start": 35.767,
+  "end": 36.152
+ },
+ {
+  "word": "and",
+  "line": "L08",
+  "start": 36.152,
+  "end": 36.495
+ },
+ {
+  "word": "bite",
+  "line": "L08",
+  "start": 36.495,
+  "end": 36.752
+ },
+ {
+  "word": "into",
+  "line": "L08",
+  "start": 36.752,
+  "end": 36.987
+ },
+ {
+  "word": "both,",
+  "line": "L08",
+  "start": 36.987,
+  "end": 37.394
+ },
+ {
+  "word": "like",
+  "line": "L08",
+  "start": 37.394,
+  "end": 37.865
+ },
+ {
+  "word": "grit",
+  "line": "L08",
+  "start": 37.865,
+  "end": 38.25
+ },
+ {
+  "word": "on",
+  "line": "L08",
+  "start": 38.25,
+  "end": 38.486
+ },
+ {
+  "word": "an",
+  "line": "L08",
+  "start": 38.486,
+  "end": 38.679
+ },
+ {
+  "word": "icy",
+  "line": "L08",
+  "start": 38.679,
+  "end": 39.043
+ },
+ {
+  "word": "sidewalk.",
+  "line": "L08",
+  "start": 39.043,
+  "end": 39.642
+ },
+ {
+  "word": "That's",
+  "line": "L09",
+  "start": 40.098,
+  "end": 40.467
+ },
+ {
+  "word": "why",
+  "line": "L09",
+  "start": 40.467,
+  "end": 40.639
+ },
+ {
+  "word": "most",
+  "line": "L09",
+  "start": 40.639,
+  "end": 41.008
+ },
+ {
+  "word": "trains",
+  "line": "L09",
+  "start": 41.008,
+  "end": 41.5
+ },
+ {
+  "word": "today",
+  "line": "L09",
+  "start": 41.5,
+  "end": 41.869
+ },
+ {
+  "word": "carry",
+  "line": "L09",
+  "start": 41.869,
+  "end": 42.263
+ },
+ {
+  "word": "their",
+  "line": "L09",
+  "start": 42.263,
+  "end": 42.509
+ },
+ {
+  "word": "own",
+  "line": "L09",
+  "start": 42.509,
+  "end": 42.73
+ },
+ {
+  "word": "sand,",
+  "line": "L09",
+  "start": 42.73,
+  "end": 43.37
+ },
+ {
+  "word": "and",
+  "line": "L09",
+  "start": 43.37,
+  "end": 43.862
+ },
+ {
+  "word": "drop",
+  "line": "L09",
+  "start": 43.862,
+  "end": 44.157
+ },
+ {
+  "word": "it",
+  "line": "L09",
+  "start": 44.157,
+  "end": 44.403
+ },
+ {
+  "word": "right",
+  "line": "L09",
+  "start": 44.403,
+  "end": 44.625
+ },
+ {
+  "word": "in",
+  "line": "L09",
+  "start": 44.625,
+  "end": 44.871
+ },
+ {
+  "word": "front",
+  "line": "L09",
+  "start": 44.871,
+  "end": 45.092
+ },
+ {
+  "word": "of",
+  "line": "L09",
+  "start": 45.092,
+  "end": 45.314
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 45.314,
+  "end": 45.461
+ },
+ {
+  "word": "wheels.",
+  "line": "L09",
+  "start": 45.461,
+  "end": 45.904
+ },
+ {
+  "word": "By",
+  "line": "L10",
+  "start": 46.604,
+  "end": 46.814
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 46.814,
+  "end": 46.978
+ },
+ {
+  "word": "next",
+  "line": "L10",
+  "start": 46.978,
+  "end": 47.211
+ },
+ {
+  "word": "morning,",
+  "line": "L10",
+  "start": 47.211,
+  "end": 47.608
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 47.608,
+  "end": 47.865
+ },
+ {
+  "word": "competitor",
+  "line": "L10",
+  "start": 47.865,
+  "end": 48.355
+ },
+ {
+  "word": "was",
+  "line": "L10",
+  "start": 48.355,
+  "end": 48.659
+ },
+ {
+  "word": "pouring",
+  "line": "L10",
+  "start": 48.659,
+  "end": 49.056
+ },
+ {
+  "word": "his",
+  "line": "L10",
+  "start": 49.056,
+  "end": 49.289
+ },
+ {
+  "word": "own",
+  "line": "L10",
+  "start": 49.289,
+  "end": 49.546
+ },
+ {
+  "word": "sand.",
+  "line": "L10",
+  "start": 49.546,
+  "end": 50.153
+ }
+]

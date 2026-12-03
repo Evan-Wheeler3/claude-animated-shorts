@@ -1,0 +1,113 @@
+[
+ {
+  "line": "L01",
+  "text": "A train conductor dumped sand all over his tracks.",
+  "emph": [
+   4
+  ],
+  "start": 0.03,
+  "end": 2.903,
+  "take": "L01_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "His competitor on the next track laughs. \"What is this, a beach?\"",
+  "emph": [
+   11
+  ],
+  "start": 3.362,
+  "end": 7.233,
+  "take": "L02_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "That night, the ground freezes.",
+  "emph": [
+   4
+  ],
+  "start": 7.689,
+  "end": 9.302,
+  "take": "L03_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "In the morning, the competitor heads out to make his deliveries. But his wheels just spin in place. Sparks fly. His tracks are covered in ice.",
+  "emph": [
+   17,
+   25
+  ],
+  "start": 9.764,
+  "end": 18.151,
+  "take": "L04_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Meanwhile, the conductor with the sand starts his train... and it takes right off.",
+  "emph": [
+   13
+  ],
+  "start": 18.607,
+  "end": 23.123,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "The competitor can do nothing but watch.",
+  "emph": [
+   4
+  ],
+  "start": 23.588,
+  "end": 25.846,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "See, a steel wheel on an icy rail is like your grandpa on a freshly mopped floor.",
+  "emph": [
+   11
+  ],
+  "start": 26.296,
+  "end": 31.78,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "Sand fixes that. The grains get crushed between the wheel and the rail and bite into both, like grit on an icy sidewalk.",
+  "emph": [
+   14
+  ],
+  "start": 32.223,
+  "end": 39.642,
+  "take": "L08_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "That's why most trains today carry their own sand, and drop it right in front of the wheels.",
+  "emph": [
+   17
+  ],
+  "start": 40.098,
+  "end": 45.904,
+  "take": "L09_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "By the next morning, the competitor was pouring his own sand.",
+  "emph": [
+   10
+  ],
+  "start": 46.604,
+  "end": 50.153,
+  "take": "L10_t0.wav",
+  "heard_miss": 0
+ }
+]
