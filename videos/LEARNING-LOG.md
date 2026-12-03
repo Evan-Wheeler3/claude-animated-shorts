@@ -44,6 +44,9 @@ One row per upload. Add a row after every release and re-pull at 48 h and 7 d. R
 | 24 Nov | "November 23, 2026" = **Vasa** | "Sweden's largest warship only sailed for twenty minutes!" | 58 s | none | am_puck (Kokoro) | (pending) | (pending) | | (pending) | (pending) | (pending) | (pending) | — | Public counter 193 views at about 1.5 days. Analytics has no data yet. Re-pull 27 Nov |
 | 26 Nov | How Matches Were Invented! (safety-matches) | "The oldest way to make fire is to rub two sticks together." | 57 s | **read-along (yellow active word)** | voice B (Qwen3 clone) | 1.2K at 8 h (flat after ~4 h) | (pending) | **60.5%** | (pending) | **~139%** (AVD 1:19 on 57 s; Studio: "0:41 more than usual") | (pending) | (pending) | (pending) | First Short in look v2 + Fix-Fail Chain + captions. Best hold by far (loops/rewatches); views still one test batch. 98.3% Shorts feed. Retention curve pending (2 days) |
 | 1 Dec | Can A Penny Off The Empire State Building Kill You? (penny-drop) | "A man tosses a penny off the Empire State Building and makes a wish." + on-screen "COULD THIS PENNY KILL SOMEONE?" from frame 0 | 47 s | read-along | voice B (Qwen3 clone, +8 % speed) | (pending) | (pending) | **55.6%** | (pending) | **~118%** (AVD 0:55 on 46.8 s; Studio: "0:15 more than usual") | (pending) | (pending) | (pending) | First upload with the full new opening: frame-0 penny close-up already moving, big hook question from frame 0, voice on frame 0, loops to the start. Codex 3D assets. Screenshot at ~4 h |
+| 2 Dec | Why Farmers Spray Water Be… (orange-freeze) | (repo: `videos/orange-freeze/SCRIPT.md`) | 48 s | read-along | voice B (Qwen3 clone) | 1.0K at 23 h (flat after ~4 h) | (pending) | **62.9%** | (pending) | ~63% (AVD 0:30 on 48 s; Studio: "about the same as usual") | (pending) | (pending) | (pending) | First K13 story-engine upload with real SFX. 97.1% Shorts feed. Screenshot 3 Dec, 7:49 AM |
+| 2 Dec | Feed Your Cows Magnets! (cow-magnet) | (repo: `videos/cow-magnet/SCRIPT.md`) | 52 s | read-along | voice B (Qwen3 clone) | 998 at 19 h (two steps: ~550 in the first hours, ~400 more around 12-14 h) | (pending) | **62.6%** | (pending) | **~86%** (AVD 0:45 on 52 s; Studio: "0:03 more than usual") | (pending) | (pending) | (pending) | Owner: animation weak (K22). 97.9% Shorts feed. Screenshot 3 Dec, 7:49 AM |
+| 2 Dec | Why Pencils Have 6 Sides?! (hex-pencil v3) | "An architect sanded six flat sides onto her pencil." | 45 s | read-along | voice B (Qwen3 clone), even ~3.1 words/s | 1.2K at 16 h (no views for ~9 h, then one batch) | (pending) | **70.2%** (best so far) | (pending) | ~78% (AVD 0:35 on 45 s; Studio: "about the same as usual") | (pending) | (pending) | (pending) | K22 simple build + K23 fixes (even pacing, 18 shots of 1.4-3.7 s). 97.4% Shorts feed. Screenshot 3 Dec, 7:48 AM |
 
 Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. Views: median **1,248**. Totals:
 3 shares and 26 subscribers gained on about 23k views.
@@ -107,6 +110,12 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     The hits are cause-and-effect stories that escalate to an ironic payoff, carry many sound effects plus music, and do not loop.
     GrubWick ran nearly our Elevator premise ("A cable snaps, and Alcides Moreno has 47 floors left to fall.") and that was one of
     its weakest Shorts (26K).
+
+15. **orange-freeze, cow-magnet, hex-pencil (16-23 h, screenshots 3 Dec).** Stayed to watch: orange 62.9 %, cow 62.6 %,
+    **hex 70.2 %**, the first upload over 61 % (safety-matches 60.5 %, penny 55.6 %). AVD: orange ~63 %, cow ~86 %, hex ~78 %
+    of length, all below safety-matches (~139 %). Views are still one ~1.0-1.2K test batch each, 97-98 % from the Shorts
+    feed. Hex got the most views (1.2K) after ~9 h with none. So: the simple, evenly paced hex opening (a physical action
+    plus the mockery in line 2) cut the swipe from ~37 % to ~30 %, but 70 % stayed did not by itself earn a second push.
 
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
