@@ -90,8 +90,8 @@ const rollOff = (d: Desk, p: Pencil, x: number, u0: number, t: number) => {
 };
 
 // ---------- cast ----------
-const ARCH = refStyle({jacket: '#2f9e9a', pants: '#3b3f5c', boots: '#4a3428', hat: 'hair', hair: '#4a2f22', buttons: '#f1e6cf', dress: '#2f9e9a'});
-const COWORKER = refStyle({jacket: '#d9a23a', pants: '#4a4a52', boots: '#3a2a20', hat: 'hair', hair: '#b8742e', buttons: '#7a5a2a'});
+const ARCH = refStyle({jacket: '#2f9e9a', pants: '#3b3f5c', boots: '#4a3428', hat: 'hair', hair: '#4a2f22', buttons: '#f1e6cf', dress: '#2f9e9a', ...(LOOK3 ? {iris: '#4f8a3a'} : {})});
+const COWORKER = refStyle({jacket: '#d9a23a', pants: '#4a4a52', boots: '#3a2a20', hat: 'hair', hair: '#b8742e', buttons: '#7a5a2a', ...(LOOK3 ? {iris: '#5b86c9'} : {})});
 const blinkAt = (t: number) => (t % 3.1) < .12;
 type Actor = {k: Card; o: Outfit; seed: number; cur?: Expr; from?: Expr; at: number};
 const actor = (c: Ctx, at: THREE.Vector3, o: Outfit, seed: number, h = 1.75): Actor => { const k = new Card(h, 1.2); if (LOOK3) k.shade = {side: 1}; k.mesh.position.copy(at); c.scene.add(k.mesh); return {k, o, seed, at: -9}; };

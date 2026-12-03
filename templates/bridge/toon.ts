@@ -20,6 +20,8 @@ export type Outfit = {
   build?: Build;
   /** opt-in 2026-11 "reference" style: limbs = colour of arms + legs (e.g. INK for black stick limbs); face = 'ref' for bold lids/pupils/brows */
   limbs?: string; face?: "ref";
+  /** look v3 (2026-12-03): iris colour turns on eye whites + coloured iris + pupil + catchlight, and a cool cel-shaded crescent on the head */
+  iris?: string;
 };
 type P2 = [number, number];
 
@@ -272,8 +274,26 @@ const eyeKind = (k: EyeK, lid: number): EyeK =>
   lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
 const lidOf = (b: boolean | number | undefined) => (b === true ? 1 : Number(b) || 0);
 
+let IRIS: string | undefined;   // set per figure by bodyFront from Outfit.iris
+/** v3 eye: white with ink rim, coloured iris looking toward `look`, pupil, catchlight; cover = 0..1 how far the upper lid is down */
+const irisEye = (p: Pen, x: number, ey: number, u: number, look: number, skin: string, cover: number, big = false) => {
+  const rx = (big ? 10.5 : 8.5) * u, ry = (big ? 11 : 9.5) * u, ir = (big ? 4.6 : 5.6) * u, ix = x + look * 2.6 * u, iy = ey + .8 * u;
+  p.ell(x, ey, rx, ry, WHITE, 0);
+  p.clip(ellPts2(x, ey, rx, ry), () => {
+    p.ell(ix, iy, ir, ir, IRIS!, 0); p.ell(ix, iy + ir * .35, ir, ir * .7, mul(IRIS!, [0.72, 0.72, 0.78]), 0, 180, 360);
+    p.ell(ix, iy, ir * .52, ir * .52, INK, 0); p.ell(ix - ir * .38, iy - ir * .42, ir * .27, ir * .27, WHITE, 0);
+    if (cover > 0) p.poly([[x - rx - u, ey - ry - u], [x + rx + u, ey - ry - u], [x + rx + u, ey - ry + 2 * ry * cover], [x - rx - u, ey - ry + 2 * ry * cover]], skin, 0);
+  });
+  p.ell(x, ey, rx, ry, null, 2.6 * u);
+  if (cover > 0) { const ly = ey - ry + 2 * ry * cover; const hw = rx * Math.sqrt(Math.max(0, 1 - ((ly - ey) / ry) ** 2)); p.stroke([[x - hw - 2.5 * u, ly], [x + hw + 2.5 * u, ly]], 5.2 * u); }
+};
+const ellPts2 = (x: number, y: number, rx: number, ry: number): P2[] => Array.from({length: 32}, (_, i) => [x + rx * Math.cos(i / 32 * Math.PI * 2), y + ry * Math.sin(i / 32 * Math.PI * 2)] as P2);
 const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number, look: number, skin: string, ref = false) => {
   const lx = x + look * 3 * u, lw = ref ? 5.6 * u : 3.8 * u;
+  if (IRIS) {
+    const cov: Partial<Record<EyeK, number>> = {dot: 0, small: 0.05, lid: 0.42, slit: 0.68, shock: 0, shockHalf: 0.5};
+    if (kind in cov) { irisEye(p, x, ey, u, look, skin, cov[kind]!, kind === "shock" || kind === "shockHalf"); return; }
+  }
   if (ref && (kind === "lid" || kind === "slit")) {   // reference style: heavy flat lid over a big half-round pupil
     p.ell(lx, ey - u, 8.5 * u, kind === "slit" ? 3.6 * u : 7.5 * u, INK, 0, 0, 180); p.stroke([[x - 11.5 * u, ey - u], [x + 11.5 * u, ey - u]], lw); return;
   }
@@ -684,11 +704,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const hp = blobPts(300, hc, H);
   costume?.behindHead?.(kit(hp));
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+  if (o.iris) p.shadedFill(hp, "rgba(70,55,140,0)", "rgba(70,55,140,0.3)", light, H.a, 0.3, 0.8, 0.86);   // v3 cel crescent away from the light
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
+  IRIS = o.iris;
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.face === "ref", exprFrom, exprT, talk, time, hatEdge(o, hc, H));
   costume?.head?.(kit(hp));
+  IRIS = undefined;
   p.rot = null;
 };
 
