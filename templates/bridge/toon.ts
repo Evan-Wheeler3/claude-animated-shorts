@@ -541,10 +541,23 @@ const facialHair = (p: Pen, o: Outfit, cx: number, cy: number, mx: number, u: nu
     const pts: P2[] = [...qb([mx - hw * 0.85, y1 - 1 * u], [mx, y0 - 5 * u], [mx + hw * 0.85, y1 - 1 * u], 10), ...qb([mx + hw * 0.85, y1 - 1 * u], [mx, y1 - 3 * u], [mx - hw * 0.85, y1 - 1 * u], 8).slice(1, -1)];
     p.poly(pts, col, ow); strands(mx - hw * 0.6, mx + hw * 0.6, y0 + 0.5 * u, y1 - 3 * u);
   } else if (o.stache === "handlebar") {
-    p.poly([...qb([mx - hw * 0.55, y1 - 2 * u], [mx, y0 - 5 * u], [mx + hw * 0.55, y1 - 2 * u], 8), ...qb([mx + hw * 0.55, y1 - 2 * u], [mx, y1 + 1 * u], [mx - hw * 0.55, y1 - 2 * u], 6).slice(1, -1)], col, ow);
-    for (const k of [-1, 1]) {   // waxed ends: out, then curling up
-      const c: P2[] = Array.from({length: 12}, (_, i) => { const t = i / 11, a = rad(90 - k * 0) + k * t * rad(250); return [mx + k * (hw * 0.45 + hw * 0.6 * t) + k * 5 * u * Math.sin(t * 2.6), y1 - 2 * u - 7 * u * t ** 1.6 + 0 * a] as P2; });
-      p.poly(ribbon(c, 6 * u, 1.2 * u), col, 1.4 * u);
+    /* two halves parted under the nose, each one tapered sweep: full at the philtrum, along the lip, out and curling up
+       to a thin waxed tip (owner 2026-12-03: the old centre block + stuck-on curls read as unrealistic shapes) */
+    for (const k of [-1, 1]) {
+      const path: P2[] = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24, x = mx + k * (1.2 * u + hw * 1.05 * Math.sin((Math.PI / 2) * Math.min(1, t * 1.15)));
+        const y = y0 + 3 * u + 4.5 * u * Math.sin(Math.PI * Math.min(1, t * 1.6) / 1.2) - 8 * u * Math.max(0, (t - 0.62) / 0.38) ** 1.7;
+        path.push([x + k * 3 * u * Math.max(0, t - 0.8) * 5 * (1 - t) * 4, y]);
+      }
+      const w = (t: number) => (t < 0.18 ? 5 + 9 * (t / 0.18) : 14 * (1 - (t - 0.18) / 0.82) ** 1.3 + 0.9) * u * (stout ? 1 : 0.85);
+      const L: P2[] = [], Rr: P2[] = [];
+      path.forEach((q, i) => {
+        const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, h = w(i / 24) / 2;
+        L.push([q[0] - (dy / l) * h * k, q[1] + (dx / l) * h * k * 0.9]); Rr.push([q[0] + (dy / l) * h * k, q[1] - (dx / l) * h * k * 0.7]);
+      });
+      p.poly([...L, ...Rr.reverse()], col, ow);
+      for (let i = 0; i < 4; i++) { const q = path[3 + i * 3], r = path[5 + i * 3]; p.stroke([[q[0], q[1] - 1.5 * u], [r[0], r[1] + 1.2 * u]], 0.9 * u, dk); }
     }
   } else {
     p.poly(ribbon(qb([mx - hw * 0.7, y1 - 1 * u], [mx, y0 + 2 * u], [mx + hw * 0.7, y1 - 1 * u], 10), 2.6 * u, 2.6 * u), col, 1.2 * u);
