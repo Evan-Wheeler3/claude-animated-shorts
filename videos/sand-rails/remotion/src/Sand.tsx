@@ -41,7 +41,7 @@ const pop = (f: number, f0: number) => f < f0 ? 0 : 1 + .35 * Math.exp(-6 * (f -
 // ---------- library (loaded once) ----------
 let LIB: Record<string, THREE.Group> = {}, PINES: THREE.Group[] = [];
 let YARD: THREE.Group | null = null; const SANDS: Record<string, THREE.Group> = {};
-const yardGroup = () => (YARD ??= dressYard(LIB['rail-yard'], PINES));
+const yardGroup = () => (YARD ??= dressYard(LIB['rail-yard'], PINES, {farTrees: 2600}));   // as rendered in v1
 const sand = (key: string, make: () => THREE.Group) => (SANDS[key] ??= make());
 
 // ---------- engines ----------

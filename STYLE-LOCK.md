@@ -78,6 +78,9 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
    real corners (> 50 deg). No faceted "panel" look anywhere.
    **No ends on camera:** ground runs to the horizon (endless terrain, fog), and tracks, fences, roads, spills etc.
    continue past the frame; never a plane edge or a strip that stops.
+   **Lean distant scenery (owner 2026-12-03):** far forests/crowds of props are a few hundred bigger instances (default
+   ~800 tries, `farTrees` in sand-rails `yard.ts`), never thousands: the render farm has no GPU. Beyond ~150 m use
+   fewer, larger shapes or a painted treeline strip; detail goes where the camera is close.
 
 ## 4. Movement (from ANIMATION-PLAYBOOK section 11, locked)
 - The camera is always drifting.

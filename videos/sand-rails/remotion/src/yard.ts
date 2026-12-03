@@ -79,7 +79,9 @@ const forest = (pines: THREE.Group[], spots: {x: number; z: number; s: number; r
   return g;
 };
 
-export type YardOpts = {seed?: number};
+/** farTrees: placement tries for the distant forest band (55-475 m). Default 800 (owner 2026-12-03: leaner, same look:
+ *  fewer, slightly bigger trees; the farm renders without a GPU). sand-rails v1 shipped with 2600 and passes it explicitly. */
+export type YardOpts = {seed?: number; farTrees?: number};
 /** Codex's 7 yard pines (centre x, z, height): their trunks share tower_wood, so they are cut out by position */
 const CODEX_PINES = [[-12.28, -13.08, 5.4], [-11.08, -7.79, 4.1], [-12.06, 16.11, 6.3], [-10.46, 22.09, 4.8], [12.8, -11.97, 5], [12.9, 18.93, 6], [9.41, 22.92, 4.1]];
 export const FENCE_X = 11.2;
@@ -122,8 +124,9 @@ export const dressYard = (yard: THREE.Group, pines: THREE.Group[], o: YardOpts =
   const clear = (x: number, z: number) => trackD(x) < 9 || Math.abs(x - FENCE_X) < 3.5 || (Math.abs(x) < 26 && z > -50 && z < 40);
   for (let c = 0; c < 46; c++) { const side = r() < .5 ? -1 : 1, cx = side * (16 + 45 * r() ** 1.3), cz = -160 + 320 * r(), n = 3 + Math.floor(7 * r());
     for (let i = 0; i < n; i++) { const x = cx + (r() - .5) * 12, z = cz + (r() - .5) * 12; if (clear(x, z)) continue; near.push({x, z, s: 5 + 6 * r(), r: r() * 6.28, k: Math.floor(r() * pines.length)}); } }
-  for (let i = 0; i < 2600; i++) { const a = r() * Math.PI * 2, d = 55 + 420 * r() ** .7, x = Math.cos(a) * d * 1.3, z = Math.sin(a) * d;
-    if (trackD(x) < 25 || Math.abs(x - FENCE_X) < 4 || (Math.abs(x) < 60 && z > -70 && z < 60) || fbm(x * .012, z * .012, 2) < -.15) continue; far.push({x, z, s: 8 + 8 * r(), r: r() * 6.28, k: Math.floor(r() * pines.length)}); }
+  const nFar = o.farTrees ?? 800, big = Math.sqrt(2600 / nFar);   // fewer trees -> each a little bigger, so the band still reads solid
+  for (let i = 0; i < nFar; i++) { const a = r() * Math.PI * 2, d = 55 + 420 * r() ** .7, x = Math.cos(a) * d * 1.3, z = Math.sin(a) * d;
+    if (trackD(x) < 25 || Math.abs(x - FENCE_X) < 4 || (Math.abs(x) < 60 && z > -70 && z < 60) || fbm(x * .012, z * .012, 2) < -.15) continue; far.push({x, z, s: (8 + 8 * r()) * Math.min(1.5, big), r: r() * 6.28, k: Math.floor(r() * pines.length)}); }
   for (const [x, z, h] of CODEX_PINES) near.push({x, z, s: h * 1.15, r: r() * 6.28, k: Math.floor(r() * pines.length)});
   g.add(forest(pines, near, false), forest(pines, far, true));
   return g;
