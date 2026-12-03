@@ -227,7 +227,7 @@ export const glasses = (col = '#2a1c17', facing = 0): Costume => ({head: k => {
 }});
 /** railway cap badge (pair with Outfit hat 'cap'): a brass oval at the front of the crown */
 export const capBadge = (brass = '#e8c45a'): Costume => ({head: k => {
-  const u = k.u, y = k.crown + .2 * k.HH;
+  const u = k.u, y = k.crown + .065 * k.HH;   // on the crown front, just above the band (look v3 cap)
   k.p.ell(300, y, 8 * u, 6 * u, brass, 2 * u); k.p.arc(300, y, 4 * u, 3 * u, 200, 500, 1.4 * u, shade(brass, .6));
 }});
 /** straw sun hat: wide floppy brim + low crown + ribbon */

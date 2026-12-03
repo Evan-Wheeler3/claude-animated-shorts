@@ -34,9 +34,14 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
    - Walrus lobes are rounded (zigzags read as teeth).
    - A handlebar is two tapered halves parted under the nose, with waxed tips curling up to cheek height.
    - White-haired characters are grey (#bcb6ad), never pure white.
-6. **Outfits are layered and believable:** collar, tie, waistcoat, overalls, neckerchief, glasses, badges and so on, from `kit/costume.ts`.
+6. **Hats sit ON the head, almost 3D, like the hair** (owner 2026-12-03: "not filled in skin tight").
+   - A hat has its own crown with volume, standing above and a little wider than the skull, plus a band round the head.
+   - A peak or bill is hinged under the band (never floating, never clipping) and projects over the forehead. It shades the forehead.
+   - Each piece is its own outlined surface, so the scene light shades it. Brows stay visible below the bill.
+   - Done for the peaked `cap` (`capV3` in toon.ts). Build any new hat the same way, in the shared kit.
+7. **Outfits are layered and believable:** collar, tie, waistcoat, overalls, neckerchief, glasses, badges and so on, from `kit/costume.ts`.
    - Add new pieces there, never inline in a story.
-7. **Clothes fit the body:**
+8. **Clothes fit the body:**
    - Every piece is laid out from the torso outline (`torsoTop(k, x)`), never from fixed offsets.
    - Edges that meet the body line run past it, and the torso clip trims them exactly on the line.
    - Straps go from the buckle over the chest and past the shoulder line.

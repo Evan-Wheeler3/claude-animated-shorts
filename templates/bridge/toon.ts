@@ -577,6 +577,31 @@ const facialHair = (p: Pen, o: Outfit, cx: number, cy: number, mx: number, u: nu
   }
 };
 
+/** look v3 peaked cap (owner 2026-12-03: "hats need to sit on top of the head naturally, not filled in skin tight; almost
+ *  3D like the hair"): a crown with its own volume standing above and a little wider than the skull, a band round the
+ *  head at the brow, and a bill hinged under the band, projecting over the forehead. Each piece is its own outlined
+ *  surface, so the scene light rounds and shades it, and the bill shades the forehead under it. */
+const CAP_BAND = 0.16;
+const capV3 = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, seed: number, facing: number, R: (q: P2[]) => P2[]) => {
+  const u = (2 * H.a) / 100, HH = 2 * H.b, crown = hc - H.b, col = o.cap!, dk = shade(col, 0.55), bandCol = shade(col, 0.72), billCol = mix(col, '#101014', 0.7);
+  const yb = crown + CAP_BAND * HH, bh = 8 * u, s = facing || (rnd(seed, 21) < 0.5 ? -1 : 1), ox = cx + s * 3 * u;
+  const near = hp.filter(([, y]) => Math.abs(y - yb) < 0.06 * HH), xl = Math.min(...near.map(q => q[0])), xr = Math.max(...near.map(q => q[0]));
+  const L = xl - 3 * u, Rx = xr + 3 * u, top = crown - 0.07 * HH, w = Rx - L;
+  const sag = (y: number, d: number, a: number, b: number, n = 14): P2[] => Array.from({length: n + 1}, (_, i) => { const t = i / n; return [a + (b - a) * t, y + d * Math.sin(Math.PI * t)] as P2; });
+  // crown: rises from the band, flares a little, a soft flat top (railway cap)
+  const crownPts: P2[] = [[L + 2 * u, yb - bh + 1 * u], [L - 3 * u, crown + 0.06 * HH], ...sag(top + 4 * u, -5 * u, L - 1 * u, Rx + 1 * u, 16), [Rx + 3 * u, crown + 0.06 * HH], [Rx - 2 * u, yb - bh + 1 * u]];
+  p.poly(R(crownPts), col, 3.4 * u);
+  p.stroke(R(sag(top + 7 * u, -4 * u, L + 4 * u, Rx - 4 * u, 12)), 1.1 * u, dk);   // the top's front seam
+  p.stroke(R([[ox, top + 6 * u], [ox + s * 2 * u, yb - bh - 1 * u]]), 1.1 * u, dk);   // front seam
+  // band: wraps the head at the brow line (curves down at the middle: it is round)
+  const band: P2[] = [...sag(yb - bh, 3 * u, L + 1 * u, Rx - 1 * u), ...sag(yb, 3.5 * u, Rx - 1 * u, L + 1 * u)];
+  p.poly(R(band), bandCol, 2.4 * u);
+  // bill: hinged under the band (its top edge tucked 2 u under the band's lower edge), projecting toward the viewer
+  const bw = 0.46 * w, bc = ox, bill: P2[] = [...sag(yb + 1.5 * u, 3.5 * u, bc - bw, bc + bw, 14), ...Array.from({length: 15}, (_, i): P2 => { const t = i / 14, x = bc + bw - 2 * bw * t; return [x, yb + 2 * u + 11 * u * Math.sin(Math.PI * t) ** 0.7]; })];
+  p.poly(R(bill), billCol, 2.6 * u);
+  p.stroke(R(sag(yb + 4.5 * u, 7 * u, bc - bw * 0.8, bc + bw * 0.8, 12)), 1 * u, mix(billCol, '#ffffff', 0.25));   // the bill's stitched edge
+  p.poly(R(band), bandCol, 2.4 * u);   // the band over the bill's hinge
+};
 // ---------------- hats ----------------
 /** hair line as a fraction of head height from the crown (was 0.42: low enough that brows landed on the hair) */
 const HAIR_CUT = 0.3;
@@ -585,7 +610,7 @@ const hatEdge = (o: Outfit, hc: number, H: Blob): number | undefined => {
   const HH = 2 * H.b, u = (2 * H.a) / 100, crown = hc - H.b;
   switch (o.hat) {
     case "hair": return o.hand ? hairEdgeV3(o, hc, H) : crown + HAIR_CUT * HH + 4 * u;
-    case "cap": return crown + 0.27 * HH + 5 * u;
+    case "cap": return o.hand ? crown + CAP_BAND * HH + 13 * u : crown + 0.27 * HH + 5 * u;   // v3: the bill's lowest point
     case "straw": return crown + 0.2 * HH + 0.075 * HH;
     case "tophat": return crown + 0.22 * HH + 0.05 * HH;
     case "shako": case "shako_tall": return crown + 0.25 * HH + 0.045 * HH + 3 * u;
@@ -630,6 +655,8 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const [tx, ty] = R([[cx, yb - ht - 6 * u]])[0];
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
     }
+  } else if (o.hat === "cap" && o.hand && !side) {
+    capV3(p, o, hp, H, cx, hc, seed, facing, R);
   } else if (o.hat === "hair" && o.hand && !side) {
     hairV3(p, o, hp, H, cx, hc, seed, facing, R);
   } else if (o.hat === "cap" || o.hat === "hair") {
