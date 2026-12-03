@@ -7,7 +7,7 @@ format: K13 story engine + K22 simple build + K23 pacing + K24 loop test. Two tr
   voice B (Qwen 1.7B) from frame 0, read-along captions, look v2, CC0 SFX.
 experiment: (1) does the hex recipe hold ~70 % stayed at 55-65 s with real stakes? (2) does a loop ending (the last line
   ends on line 1's picture) lift average view duration above hex's ~78 %?
-script_status: draft   # v3 2026-12-03 (owner beat board), waiting for owner approval
+script_status: draft   # v4 2026-12-03 (owner notes on v3), waiting for owner approval
 ---
 
 # Sand on the rails: fact sheet (read 2026-12-03)
