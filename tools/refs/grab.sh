@@ -2,6 +2,7 @@
 # Grab reference Shorts on the Mac (YouTube blocks the cloud) and push a small study pack for Claude to analyse.
 # Usage (from anywhere):  bash tools/refs/grab.sh URL [URL ...]
 # Motion study (12 fps frames too):  MOTION=1 bash tools/refs/grab.sh URL [URL ...]
+# Detail study (1 sharp 720 px still per second too):  DETAIL=1 (combine: MOTION=1 DETAIL=1)
 # Per video it pushes refs/<id>/: info.json (title, channel, views, likes, length, date), frames/ (2 per second, 360 px
 # wide), audio.m4a (for transcription), cuts.txt (scene-change times). The full video is NOT pushed (it stays in
 # ~/Downloads/holdup-refs). Needs: brew install yt-dlp ffmpeg deno (deno solves YouTube's download check; without it: HTTP 403).
@@ -28,6 +29,8 @@ for url in "$@"; do
   ffmpeg -v error -y -i "$VID/$id.mp4" -vf "fps=2,scale=360:-2" -q:v 4 "$out/frames/f%04d.jpg"
   # MOTION=1: also 12 frames per second (270 px wide) so Claude can measure timing, easing and character movement
   if [ "${MOTION:-0}" = 1 ]; then mkdir -p "$out/motion"; ffmpeg -v error -y -i "$VID/$id.mp4" -vf "fps=12,scale=270:-2" -q:v 6 "$out/motion/m%04d.jpg"; fi
+  # DETAIL=1: one sharp 720 px still per second, to judge set size, asset detail and character size in frame
+  if [ "${DETAIL:-0}" = 1 ]; then mkdir -p "$out/detail"; ffmpeg -v error -y -i "$VID/$id.mp4" -vf "fps=1,scale=720:-2" -q:v 3 "$out/detail/d%03d.jpg"; fi
   ffmpeg -v error -y -i "$VID/$id.mp4" -vn -c:a aac -b:a 64k -ac 1 "$out/audio.m4a"
   ffmpeg -v info -i "$VID/$id.mp4" -vf "select='gt(scene,0.3)',showinfo" -f null - 2>&1 \
     | grep -o 'pts_time:[0-9.]*' | cut -d: -f2 > "$out/cuts.txt" || true
