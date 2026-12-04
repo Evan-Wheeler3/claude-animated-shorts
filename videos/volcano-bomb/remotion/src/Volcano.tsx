@@ -297,8 +297,23 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   const H = (x: number, z: number, dflt = 0) => Math.abs(x) < RX && Math.abs(z) < RZ ? H0(x, z, dflt) : apronH(x, z);
   // Hilo Bay: an irregular coast well clear of the town's buildings (only the wharf reaches the water); the land shelves
   // gently under the sea, so the shoreline is wherever the land dips below the water (no cut edges)
-  const seaD = (x: number, z: number) => Math.max(z - (155 + 60 * Math.sin(x * .0031 + .8) * Math.min(1, Math.abs(x + 1330) / 300) + 14 * Math.sin(x * .017 + 1) + .0011 * (x + 1330) ** 2 + .12 * Math.max(0, x + 1320) ** 2),
-    (-1760 + 90 * Math.sin(z * .0027 + 1) + 25 * Math.sin(z * .013 + 2)) - x);
+  // coast: a hand-drawn island outline (smoothed), the town on a bay's south shore with its wharf in the water, the sea
+  // wrapping north and west of the mountain; plus layered wiggles so no stretch of shore runs straight
+  const COAST = (() => { let p: [number, number][] = [[-2300, -9000], [-1950, -2600], [-1880, -1300], [-1790, -450], [-1740, -120], [-1700, 130], [-1610, 200], [-1460, 195], [-1335, 172],
+    [-1280, 250], [-1325, 560], [-1300, 930], [-1120, 1090], [-760, 1150], [-250, 1210], [400, 1290], [1150, 1240], [2000, 1330], [3000, 1100], [9000, 0], [3000, -9000]];
+    for (let it = 0; it < 4; it++) { const q: [number, number][] = []; for (let k = 0; k < p.length; k++) { const a = p[k], b = p[(k + 1) % p.length];
+      q.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]); } p = q; } return p; })();
+  const coastSD = (x: number, z: number) => { let d = 1e9, inside = false;   // + outside the island (sea), - on land
+    for (let k = 0, n = COAST.length; k < n; k++) { const [ax, az] = COAST[k], [bx, bz] = COAST[(k + 1) % n];
+      const ex = bx - ax, ez = bz - az, t = clamp01(((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez)); d = Math.min(d, Math.hypot(x - ax - ex * t, z - az - ez * t));
+      if ((az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * ex) inside = !inside; }
+    return inside ? -d : d; };
+  const seaD = (x: number, z: number) => {
+    const rd = Math.hypot(Math.max(Math.abs(x) - RX, 0), Math.max(Math.abs(z) - RZ, 0));
+    const tw = Math.hypot((x - TOWN.x) / 1.3, z - TOWN.z - 120);
+    const amp = clamp01((tw - 60) / 200) * (.35 + .65 * clamp01(rd / 250));   // calm at the wharf, gentler by the shield's foot
+    return coastSD(x, z) + amp * (55 * Math.sin(x * .0042 + z * .0029 + .7) + 32 * Math.sin(x * .0093 - z * .0071 + 2.1) + 16 * Math.sin(x * .021 + z * .017 + 4)
+      + 7 * Math.sin(x * .047 - z * .039 + 1.3) + 26 * Math.sin(x * .0057 - z * .0049 + 3.3)); };
   const TL = (x: number, z: number) => { const lx = x - TOWN.x, lz = z - TOWN.z; return Math.abs(lx) < 205 && lz > -150 && lz < 112; };   // town footprint
   const hills = (x: number, z: number) => { const td = Math.hypot(x - TOWN.x, z - TOWN.z), sd = -seaD(x, z);
     const k = clamp01((td - 260) / 700) * clamp01(sd / 260);
@@ -307,7 +322,7 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   const landH = (x: number, z: number) => { let h = Math.max(apronH(x, z), hills(x, z)); if (TL(x, z)) h = Math.max(h, .1); const d = seaD(x, z); if (d > -150) h *= smoothstep01(clamp01(-d / 150)); if (d > 0) h = Math.min(h, Math.max(-60, -d * .08)); return h; };
   
   { const xs: number[] = [], zs: number[] = []; const axis = (lo: number, hi: number, out: number[]) => { for (let v = -16000; v < lo; v += 800) out.push(v); for (let v = lo; v <= hi; v += 25) out.push(v); for (let v = hi + 800; v <= 16000; v += 800) out.push(v); };
-    axis(-2600, 4800, xs); axis(-3400, 3200, zs);
+    axis(-4400, 4800, xs); axis(-3400, 4600, zs);
     const pos: number[] = [], idx: number[] = [], nx = xs.length, nz = zs.length;
     for (const z of zs) for (const x of xs) pos.push(x, Math.abs(x) < RX && Math.abs(z) < RZ ? H0(x, z, 0) - .6 : landH(x, z), z);
     for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, e = c + 1;
