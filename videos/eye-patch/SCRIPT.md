@@ -1,4 +1,4 @@
-# eye-patch script (draft v1, waiting on owner approval)
+# eye-patch script (v1, owner-approved 2026-12-04)
 
 L01 Pirates might have worn eye patches over a perfectly *good* eye.
 L02 Watch. This pirate's up on deck, in blazing sun.

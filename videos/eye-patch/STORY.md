@@ -5,7 +5,7 @@ story_id: eye-patch
 title_working: Why Pirates Wore Eye Patches
 target_duration_seconds: 38-45
 format: 9:16
-script_status: draft        # owner 2026-12-04: "Then we will do eyepatch next"; waiting on script approval
+script_status: approved   # owner 2026-12-04: "Script approved, go ahead with eyepatch"
 look_status: not_started
 assets_status: not_started  # built in code from the libraries (pirate-kit ship, barrels, cannon); no Codex round
 animatic_status: not_started
