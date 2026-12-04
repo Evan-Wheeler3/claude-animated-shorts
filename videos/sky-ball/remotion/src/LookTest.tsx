@@ -22,6 +22,9 @@ const VIEWS: View[] = [
   {pos: V(4, 1.7, -55), look: V(0, 160, 10), fov: 55, focus: 60, blur: 0, fog: [600, 3500], sunAt: V(0, 0, 0), shadow: 120},
   {pos: V(25, 380, -70), look: V(-40, 370, 0), fov: 40, focus: 90, blur: 0, fog: [600, 3500], sunAt: V(-40, 370, 0), shadow: 60},
   {pos: V(260, 520, -620), look: V(0, 230, 0), fov: 40, focus: 700, blur: 0, fog: [900, 5000], sunAt: V(0, 200, 0), shadow: 500},
+  {pos: V(0, 1.7, -95), look: V(10, 12, 0), fov: 50, focus: 40, blur: 1, fog: [500, 3500], sunAt: V(0, 0, -60), shadow: 90},
+  {pos: V(75, 1.7, -110), look: V(40, 6, -30), fov: 50, focus: 35, blur: 1, fog: [500, 3500], sunAt: V(55, 0, -70), shadow: 90},
+  {pos: V(-30, 28, -150), look: V(10, 0, -40), fov: 48, focus: 110, blur: 0, fog: [600, 3500], sunAt: V(0, 0, -80), shadow: 140},
   {pos: V(12, 1.75, -75.2), look: V(12, 1.4, -64), fov: 55, focus: 5, blur: 2, fog: [400, 4000], sunAt: BUS, shadow: 16, interior: true},
 ];
 
@@ -59,7 +62,7 @@ export const LookTest: React.FC = () => {
       if (frame <= 1) { const k = new THREE.PointLight('#ffcf8a', 300, 30, 1.6); k.position.copy(ATR).add(V(0, 20, 0)); scene.add(k); }
       if (frame === 2) { const ch = off.getObjectByName('chandelier'), p = V(0, 0, 0); ch ? ch.getWorldPosition(p) : p.copy(OFF).add(V(0, 3.2, 0));
         const k = new THREE.PointLight('#ffc98a', 120, 16, 1.6); k.position.copy(p).add(V(0, -.4, 0)); k.castShadow = true; scene.add(k); }
-      if (frame === 6) { const k = new THREE.PointLight('#fff1d6', 8, 14, 1.6); k.position.copy(BUS).add(V(0, 2.6, 0)); scene.add(k); }
+      if (frame === 9) { const k = new THREE.PointLight('#fff1d6', 8, 14, 1.6); k.position.copy(BUS).add(V(0, 2.6, 0)); scene.add(k); }
     }
     camera.position.copy(v.pos); camera.lookAt(v.look); camera.updateMatrixWorld();
     const {composer, lens} = makePost(renderer, scene, camera, width, height); lens.focus = v.focus; lens.cInf = v.blur;

@@ -126,5 +126,6 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | rival-tower v2 | PASS | in-scene LookTest 2026-12-04 | **accept** | Fins and glowing crown read; facade a bit flat close up, fine at the distances we use. |
 | rival-office v2 | PASS | in-scene LookTest 2026-12-04 | **accept** | Marble, chandelier, glass desk, art: reads as a penthouse. |
 | city-plaza v2 | PASS | in-scene LookTest 2026-12-04 | **redo (street level only)** | Aerial massing and hills OK. At eye level the plaza is still an empty beige slab with plain box blocks: no shopfronts, parked cars, signs, lamps, kiosks or trees dense enough. Claude will dress the near field with the library downtown kit unless Codex v3 lands first. |
+| city-plaza v3 | PASS | in-scene LookTest 2026-12-04 | **accept** | Street level now has crosswalks, lane paint, parked cars, lamps, signals, trees, kiosks and a bus. Still a little sparse and the trees are low-poly; Claude adds near-camera dressing per shot from the library. |
 | tower-crane | PASS | preview 2026-12-04 | **accept** | |
 | small-props | PASS | preview 2026-12-04 | **accept** | Bus reads well. |
