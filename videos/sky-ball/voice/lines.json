@@ -1,0 +1,148 @@
+[
+ {
+  "line": "L01",
+  "text": "He hung a 660-ton steel ball near the top of a skyscraper.",
+  "emph": [
+   5
+  ],
+  "start": 0.05,
+  "end": 4.328,
+  "take": "L01_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "You see, it is Taipei 101, the tallest building in the world, and typhoons hit Taiwan every year.",
+  "emph": [
+   7
+  ],
+  "start": 4.388,
+  "end": 10.293,
+  "take": "L02_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "The top floors should be the fanciest offices in town. Instead, he fills them with one giant ball.",
+  "emph": [
+   17
+  ],
+  "start": 10.353,
+  "end": 16.273,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "The billionaire across the street laughs. \"You hung a meatball in the penthouse. It is the ugliest thing in Taiwan.\"",
+  "emph": [
+   9,
+   16
+  ],
+  "start": 16.333,
+  "end": 22.791,
+  "take": "L04_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "His own top floor gets marble, gold, and a perfect view of the meatball.",
+  "emph": [
+   13
+  ],
+  "start": 22.851,
+  "end": 27.15,
+  "take": "L05_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Then the sky turns black, and the biggest typhoon in years slams into both towers.",
+  "emph": [
+   4
+  ],
+  "start": 27.21,
+  "end": 32.144,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "The billionaire's floor starts to sway. His chair rolls one way, his coffee slides the other, and he hugs his desk, turning green.",
+  "emph": [
+   5,
+   22
+  ],
+  "start": 32.454,
+  "end": 39.779,
+  "take": "L07_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "The billionaire grabs his binoculars to watch the engineer's tower fall. But over there, the ball is swinging, and the engineer is sipping tea.",
+  "emph": [
+   10,
+   23
+  ],
+  "start": 39.839,
+  "end": 48.056,
+  "take": "L08_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "Then his own tower groans, tips, and comes crashing down, with the billionaire riding his desk all the way to the street.",
+  "emph": [
+   2
+  ],
+  "start": 48.117,
+  "end": 55.337,
+  "take": "L09_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "You see, when the wind shoves the tower one way, the heavy ball swings the other way and pulls the top back.",
+  "emph": [
+   15
+  ],
+  "start": 55.697,
+  "end": 62.08,
+  "take": "L10_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "It is like standing on a bus. When it turns, you lean the other way and stay on your feet.",
+  "emph": [
+   6
+  ],
+  "start": 62.14,
+  "end": 67.24,
+  "take": "L11_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L12",
+  "text": "That cuts the sway by up to forty percent.",
+  "emph": [
+   8
+  ],
+  "start": 67.3,
+  "end": 70.069,
+  "take": "L12_t0.wav",
+  "heard_miss": 2
+ },
+ {
+  "line": "L13",
+  "text": "Today, people pay to see that ball. And first in line, still covered in dust, is the billionaire.",
+  "emph": [
+   14
+  ],
+  "start": 70.129,
+  "end": 75.842,
+  "take": "L13_t0.wav",
+  "heard_miss": 0
+ }
+]
