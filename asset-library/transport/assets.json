@@ -1,0 +1,291 @@
+{
+  "kit_id": "transport",
+  "assets": [
+    {
+      "id": "rounded-vintage-sedan",
+      "file": "rounded-vintage-sedan.glb",
+      "category": "road",
+      "size_m": [
+        1.84,
+        1.54,
+        4.49
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "navy",
+        "rubber",
+        "steel",
+        "tail_lamp",
+        "window_blue",
+        "window_trim"
+      ],
+      "license": "original",
+      "notes": "Two-tone road sedan with chrome trim and four pivoted wheels.",
+      "animation_nodes": [
+        "wheel_left_front",
+        "wheel_left_rear",
+        "wheel_right_front",
+        "wheel_right_rear"
+      ]
+    },
+    {
+      "id": "short-bed-pickup",
+      "file": "short-bed-pickup.glb",
+      "category": "road",
+      "size_m": [
+        2.01,
+        1.7,
+        4.78
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "deck",
+        "iron",
+        "paint_red",
+        "rubber",
+        "steel",
+        "tail_lamp",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Red pickup with an open cargo bed and pivoted wheels.",
+      "animation_nodes": [
+        "wheel_left_front",
+        "wheel_left_rear",
+        "wheel_right_front",
+        "wheel_right_rear"
+      ]
+    },
+    {
+      "id": "panel-delivery-van",
+      "file": "panel-delivery-van.glb",
+      "category": "road",
+      "size_m": [
+        1.99,
+        2.12,
+        4.56
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas_white",
+        "cream",
+        "paint_teal",
+        "rubber",
+        "steel",
+        "tail_lamp",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Two-tone van with blank side panels for story graphics.",
+      "animation_nodes": [
+        "wheel_left_front",
+        "wheel_left_rear",
+        "wheel_right_front",
+        "wheel_right_rear"
+      ]
+    },
+    {
+      "id": "single-deck-town-bus",
+      "file": "single-deck-town-bus.glb",
+      "category": "road",
+      "size_m": [
+        2.57,
+        3.09,
+        9.42
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "navy",
+        "ochre",
+        "rubber",
+        "steel",
+        "tail_lamp",
+        "window_blue",
+        "window_trim"
+      ],
+      "license": "original",
+      "notes": "City bus with split windshield and blank destination board.",
+      "animation_nodes": [
+        "wheel_left_front",
+        "wheel_left_rear",
+        "wheel_right_front",
+        "wheel_right_rear"
+      ]
+    },
+    {
+      "id": "fabric-wing-biplane",
+      "file": "fabric-wing-biplane.glb",
+      "category": "air",
+      "size_m": [
+        9.06,
+        2.69,
+        6.25
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "iron",
+        "oak_dark",
+        "paint_red",
+        "rubber",
+        "steel",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Stacked wings, bracing, cockpit wells and a pivoted nose propeller.",
+      "animation_nodes": [
+        "propeller_nose",
+        "wheel_main_-1",
+        "wheel_main_1",
+        "wheel_tail"
+      ]
+    },
+    {
+      "id": "twin-prop-airliner",
+      "file": "twin-prop-airliner.glb",
+      "category": "air",
+      "size_m": [
+        18.4,
+        4.61,
+        13.54
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "iron",
+        "navy",
+        "rubber",
+        "steel",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Period passenger aircraft with twin pivoted propellers and visible landing gear.",
+      "animation_nodes": [
+        "propeller_left",
+        "propeller_right",
+        "wheel_main_-1",
+        "wheel_main_1",
+        "wheel_tail"
+      ]
+    },
+    {
+      "id": "short-haul-passenger-jet",
+      "file": "short-haul-passenger-jet.glb",
+      "category": "air",
+      "size_m": [
+        31.4,
+        9.65,
+        33.12
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas_white",
+        "cream",
+        "iron",
+        "navy",
+        "rubber",
+        "steel",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Swept-wing twin turbofan jet with landing gear in the extended pose.",
+      "animation_nodes": [
+        "wheel_main_-1",
+        "wheel_main_1",
+        "wheel_nose"
+      ]
+    },
+    {
+      "id": "coastal-fishing-boat",
+      "file": "coastal-fishing-boat.glb",
+      "category": "marine",
+      "size_m": [
+        3.08,
+        4.3,
+        9.49
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas_white",
+        "cream",
+        "deck",
+        "iron",
+        "oak",
+        "paint_teal",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Teal fishing hull with net crate, raised bow and wheelhouse."
+    },
+    {
+      "id": "harbor-tugboat",
+      "file": "harbor-tugboat.glb",
+      "category": "marine",
+      "size_m": [
+        5.04,
+        5.8,
+        12.24
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas_white",
+        "cream",
+        "deck",
+        "iron",
+        "navy",
+        "paint_red",
+        "rubber",
+        "window_blue",
+        "window_trim"
+      ],
+      "license": "original",
+      "notes": "Stubby tug with tire fenders, tow post and a tall red funnel."
+    },
+    {
+      "id": "two-deck-passenger-ferry",
+      "file": "two-deck-passenger-ferry.glb",
+      "category": "marine",
+      "size_m": [
+        7.3,
+        8.0,
+        24.58
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas_white",
+        "cream",
+        "deck",
+        "iron",
+        "navy",
+        "paint_red",
+        "paint_teal",
+        "window_blue"
+      ],
+      "license": "original",
+      "notes": "Passenger ferry with an observation deck, wheelhouse and railings."
+    }
+  ]
+}

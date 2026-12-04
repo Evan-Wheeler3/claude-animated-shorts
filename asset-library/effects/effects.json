@@ -1,0 +1,248 @@
+{
+  "kit_id": "effects",
+  "assets": [
+    {
+      "id": "chimney-smoke",
+      "file": "chimney-smoke.png",
+      "frames": 24,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": true,
+      "license": "original"
+    },
+    {
+      "id": "rolling-black-smoke",
+      "file": "rolling-black-smoke.png",
+      "frames": 24,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": true,
+      "license": "original"
+    },
+    {
+      "id": "steam-jet",
+      "file": "steam-jet.png",
+      "frames": 24,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": true,
+      "license": "original"
+    },
+    {
+      "id": "ground-fog",
+      "file": "ground-fog.png",
+      "frames": 24,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": true,
+      "license": "original"
+    },
+    {
+      "id": "metal-strike-sparks",
+      "file": "metal-strike-sparks.png",
+      "frames": 15,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "grinding-spark-shower",
+      "file": "grinding-spark-shower.png",
+      "frames": 18,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "drifting-embers",
+      "file": "drifting-embers.png",
+      "frames": 24,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": true,
+      "license": "original"
+    },
+    {
+      "id": "footstep-dust",
+      "file": "footstep-dust.png",
+      "frames": 15,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "wheel-dust",
+      "file": "wheel-dust.png",
+      "frames": 20,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "collapse-plume",
+      "file": "collapse-plume.png",
+      "frames": 30,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "cartoon-fireball",
+      "file": "cartoon-fireball.png",
+      "frames": 24,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "mushroom-cloud",
+      "file": "mushroom-cloud.png",
+      "frames": 40,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original",
+      "layers": [
+        "mushroom-cloud-base.png",
+        "mushroom-cloud-stem.png",
+        "mushroom-cloud-cap.png"
+      ]
+    },
+    {
+      "id": "water-splash",
+      "file": "water-splash.png",
+      "frames": 18,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    },
+    {
+      "id": "impact-starburst",
+      "file": "impact-starburst.png",
+      "frames": 12,
+      "fps": 30,
+      "columns": 4,
+      "frame_size": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        153
+      ],
+      "loop": false,
+      "license": "original"
+    }
+  ]
+}

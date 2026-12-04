@@ -1,0 +1,328 @@
+{
+  "kit_id": "sky-space",
+  "assets": [
+    {
+      "id": "sky-clear-noon",
+      "file": "sky-clear-noon.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "sky-rose-dawn",
+      "file": "sky-rose-dawn.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "sky-golden-hour",
+      "file": "sky-golden-hour.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "sky-violet-dusk",
+      "file": "sky-violet-dusk.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "sky-silver-overcast",
+      "file": "sky-silver-overcast.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "sky-storm-front",
+      "file": "sky-storm-front.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "sky-moonlit-night",
+      "file": "sky-moonlit-night.jpg",
+      "category": "sky",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Portrait backdrop. Add the light source and foreground in the scene."
+    },
+    {
+      "id": "mercury",
+      "file": "mercury.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Gray-brown cratered disk.",
+      "model": "models/mercury.glb"
+    },
+    {
+      "id": "venus",
+      "file": "venus.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Warm cloud-covered disk with mottled bands.",
+      "model": "models/venus.glb"
+    },
+    {
+      "id": "earth",
+      "file": "earth.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Stylized Atlantic-facing Earth. Layers share one center.",
+      "model": "models/earth.glb",
+      "layers": [
+        {
+          "role": "surface",
+          "file": "earth-surface.png"
+        },
+        {
+          "role": "atmosphere",
+          "file": "earth-atmosphere.png"
+        },
+        {
+          "role": "clouds",
+          "file": "earth-clouds.png"
+        },
+        {
+          "role": "night-lights",
+          "file": "earth-night-lights.png"
+        }
+      ]
+    },
+    {
+      "id": "mars",
+      "file": "mars.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Rust-colored rocky disk with shaded terrain.",
+      "model": "models/mars.glb"
+    },
+    {
+      "id": "jupiter",
+      "file": "jupiter.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Banding and a stylized Great Red Spot.",
+      "model": "models/jupiter.glb"
+    },
+    {
+      "id": "saturn",
+      "file": "saturn.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Warm disk with foreground and background rings composited.",
+      "model": "models/saturn.glb"
+    },
+    {
+      "id": "uranus",
+      "file": "uranus.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Pale cyan disk and muted rings.",
+      "model": "models/uranus.glb"
+    },
+    {
+      "id": "neptune",
+      "file": "neptune.png",
+      "category": "planet",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Deep blue disk with faint atmospheric bands.",
+      "model": "models/neptune.glb"
+    },
+    {
+      "id": "sun",
+      "file": "sun.png",
+      "category": "celestial",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Warm solar disk and corona.",
+      "model": "models/sun.glb"
+    },
+    {
+      "id": "moon",
+      "file": "moon.png",
+      "category": "celestial",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Full Moon with seven phase variants.",
+      "model": "models/moon.glb",
+      "variants": [
+        {
+          "phase": "new",
+          "file": "moon-new.png"
+        },
+        {
+          "phase": "waxing-crescent",
+          "file": "moon-waxing-crescent.png"
+        },
+        {
+          "phase": "first-quarter",
+          "file": "moon-first-quarter.png"
+        },
+        {
+          "phase": "waxing-gibbous",
+          "file": "moon-waxing-gibbous.png"
+        },
+        {
+          "phase": "waning-gibbous",
+          "file": "moon-waning-gibbous.png"
+        },
+        {
+          "phase": "last-quarter",
+          "file": "moon-last-quarter.png"
+        },
+        {
+          "phase": "waning-crescent",
+          "file": "moon-waning-crescent.png"
+        }
+      ]
+    },
+    {
+      "id": "starfield",
+      "file": "starfield.jpg",
+      "category": "space",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Quiet portrait starfield."
+    },
+    {
+      "id": "violet-nebula",
+      "file": "violet-nebula.jpg",
+      "category": "space",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Diagonal violet and rose nebula with a starfield."
+    },
+    {
+      "id": "rocky-asteroid",
+      "file": "rocky-asteroid.png",
+      "category": "celestial",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Irregular transparent rocky silhouette.",
+      "model": "models/rocky-asteroid.glb"
+    },
+    {
+      "id": "comet",
+      "file": "comet.png",
+      "category": "celestial",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Pale blue comet with a tapered dust tail."
+    },
+    {
+      "id": "meteor-streak",
+      "file": "meteor-streak.png",
+      "category": "celestial",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Warm orange meteor streak."
+    },
+    {
+      "id": "total-solar-eclipse",
+      "file": "total-solar-eclipse.png",
+      "category": "celestial",
+      "size": [
+        640,
+        640
+      ],
+      "license": "original",
+      "notes": "Dark occulting disk with a visible corona."
+    },
+    {
+      "id": "lunar-horizon",
+      "file": "lunar-horizon.jpg",
+      "category": "space",
+      "size": [
+        1080,
+        1920
+      ],
+      "license": "original",
+      "notes": "Cratered lunar foreground beneath a portrait starfield."
+    }
+  ]
+}

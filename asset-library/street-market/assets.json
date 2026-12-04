@@ -1,0 +1,614 @@
+{
+  "kit_id": "street-market",
+  "assets": [
+    {
+      "id": "market-counter",
+      "file": "market-counter.glb",
+      "category": "street-market",
+      "size_m": [
+        1.66,
+        0.96,
+        0.78
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light",
+        "paint_teal"
+      ],
+      "license": "original",
+      "notes": "Teal plank counter with lower storage."
+    },
+    {
+      "id": "striped-market-canopy",
+      "file": "striped-market-canopy.glb",
+      "category": "street-market",
+      "size_m": [
+        2.25,
+        2.68,
+        1.42
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "oak",
+        "oak_dark",
+        "paint_red"
+      ],
+      "license": "original",
+      "notes": "Freestanding red and cream canopy with a hanging valance."
+    },
+    {
+      "id": "tiered-produce-stand",
+      "file": "tiered-produce-stand.glb",
+      "category": "street-market",
+      "size_m": [
+        1.07,
+        1.18,
+        0.75
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Three angled display shelves with retaining lips."
+    },
+    {
+      "id": "blank-hanging-shop-sign",
+      "file": "blank-hanging-shop-sign.glb",
+      "category": "street-market",
+      "size_m": [
+        0.14,
+        0.52,
+        0.8
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "oak_light",
+        "paint_teal"
+      ],
+      "license": "original",
+      "notes": "Blank teal board on a braced iron hanger. Add lettering per story."
+    },
+    {
+      "id": "cobblestone-market-tile",
+      "file": "cobblestone-market-tile.glb",
+      "category": "street-market",
+      "size_m": [
+        2,
+        0.158,
+        2
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "stone",
+        "stone_light"
+      ],
+      "license": "original",
+      "notes": "Seam-compatible two-metre paving tile. Repeat every 2 m along X or Z.",
+      "tile": {
+        "axis": "x",
+        "length": 2
+      }
+    },
+    {
+      "id": "plaster-shop-window",
+      "file": "plaster-shop-window.glb",
+      "category": "street-market",
+      "size_m": [
+        1.65,
+        1.8,
+        0.48
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "glass_blue",
+        "oak",
+        "oak_dark",
+        "plaster"
+      ],
+      "license": "original",
+      "notes": "Timber mullions and painted blue panes set into warm plaster. Front faces +Z."
+    },
+    {
+      "id": "teal-shop-door",
+      "file": "teal-shop-door.glb",
+      "category": "street-market",
+      "size_m": [
+        1.06,
+        2.12,
+        0.22
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "brass",
+        "glass_blue",
+        "iron",
+        "oak_dark",
+        "paint_teal"
+      ],
+      "license": "original",
+      "notes": "Closed shop door with jamb, iron hardware and brass knob. Front faces +Z."
+    },
+    {
+      "id": "picket-fence-tile",
+      "file": "picket-fence-tile.glb",
+      "category": "street-market",
+      "size_m": [
+        2,
+        1.08,
+        0.16
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Two-metre straight fence with pointed pickets.",
+      "tile": {
+        "axis": "x",
+        "length": 2
+      }
+    },
+    {
+      "id": "market-serving-tray",
+      "file": "market-serving-tray.glb",
+      "category": "street-market",
+      "size_m": [
+        0.62,
+        0.15,
+        0.39
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Shallow board tray with raised grips."
+    },
+    {
+      "id": "woven-market-basket",
+      "file": "woven-market-basket.glb",
+      "category": "street-market",
+      "size_m": [
+        0.56,
+        0.53,
+        0.46
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas",
+        "oak_light",
+        "rope"
+      ],
+      "license": "original",
+      "notes": "Open handled basket with broad wicker bands."
+    },
+    {
+      "id": "wooden-market-handcart",
+      "file": "wooden-market-handcart.glb",
+      "category": "street-market",
+      "size_m": [
+        1.16,
+        0.79,
+        1.54
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "oak",
+        "oak_dark",
+        "oak_light",
+        "paint_teal"
+      ],
+      "license": "original",
+      "notes": "Two-wheel cart with a teal bed and timber spokes."
+    },
+    {
+      "id": "scored-country-loaf",
+      "file": "scored-country-loaf.glb",
+      "category": "food",
+      "size_m": [
+        0.42,
+        0.18,
+        0.21
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "bread",
+        "crust"
+      ],
+      "license": "original",
+      "notes": "Rounded loaf with three bold scores."
+    },
+    {
+      "id": "long-crust-baguette",
+      "file": "long-crust-baguette.glb",
+      "category": "food",
+      "size_m": [
+        0.7,
+        0.14,
+        0.17
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "bread",
+        "crust"
+      ],
+      "license": "original",
+      "notes": "Long loaf with five baked scores."
+    },
+    {
+      "id": "cheese-wheel-wedge",
+      "file": "cheese-wheel-wedge.glb",
+      "category": "food",
+      "size_m": [
+        0.19,
+        0.107,
+        0.181
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cheese",
+        "crust"
+      ],
+      "license": "original",
+      "notes": "Cut wheel wedge with orange rind."
+    },
+    {
+      "id": "red-market-apple",
+      "file": "red-market-apple.glb",
+      "category": "food",
+      "size_m": [
+        0.12,
+        0.132,
+        0.116
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "apple",
+        "leaf",
+        "oak_dark"
+      ],
+      "license": "original",
+      "notes": "Red apple with stem and green leaf."
+    },
+    {
+      "id": "golden-market-pear",
+      "file": "golden-market-pear.glb",
+      "category": "food",
+      "size_m": [
+        0.103,
+        0.16,
+        0.101
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak_dark",
+        "pear"
+      ],
+      "license": "original",
+      "notes": "Gold pear with narrow neck and short stem."
+    },
+    {
+      "id": "three-market-carrots",
+      "file": "three-market-carrots.glb",
+      "category": "food",
+      "size_m": [
+        0.26,
+        0.09,
+        0.32
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "carrot",
+        "leaf"
+      ],
+      "license": "original",
+      "notes": "Three loosely arranged carrots with leafy ends."
+    },
+    {
+      "id": "whole-market-fish",
+      "file": "whole-market-fish.glb",
+      "category": "food",
+      "size_m": [
+        0.55,
+        0.19,
+        0.13
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "cream",
+        "fish_belly",
+        "fish_blue",
+        "iron"
+      ],
+      "license": "original",
+      "notes": "Whole silver-blue fish with forked tail and pale belly."
+    },
+    {
+      "id": "wood-tray-of-eggs",
+      "file": "wood-tray-of-eggs.glb",
+      "category": "food",
+      "size_m": [
+        0.62,
+        0.17,
+        0.39
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "bread",
+        "cream",
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Six eggs in a timber serving tray."
+    },
+    {
+      "id": "earthenware-market-jug",
+      "file": "earthenware-market-jug.glb",
+      "category": "food",
+      "size_m": [
+        0.262,
+        0.31,
+        0.216
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "clay"
+      ],
+      "license": "original",
+      "notes": "Clay jug with open neck and thick loop handle."
+    },
+    {
+      "id": "teal-pottery-mug",
+      "file": "teal-pottery-mug.glb",
+      "category": "food",
+      "size_m": [
+        0.15,
+        0.106,
+        0.112
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "paint_teal"
+      ],
+      "license": "original",
+      "notes": "Glazed-style mug with visible interior."
+    },
+    {
+      "id": "brass-balance-scale",
+      "file": "brass-balance-scale.glb",
+      "category": "workshop",
+      "size_m": [
+        0.7,
+        0.48,
+        0.29
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "brass",
+        "iron"
+      ],
+      "license": "original",
+      "notes": "Two-pan market scale with suspension rods and iron base."
+    },
+    {
+      "id": "trio-of-scale-weights",
+      "file": "trio-of-scale-weights.glb",
+      "category": "workshop",
+      "size_m": [
+        0.36,
+        0.134,
+        0.144
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "brass",
+        "iron"
+      ],
+      "license": "original",
+      "notes": "Three graduated weights with brass grips."
+    },
+    {
+      "id": "teal-bench-vise",
+      "file": "teal-bench-vise.glb",
+      "category": "workshop",
+      "size_m": [
+        0.42,
+        0.23,
+        0.28
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "paint_teal",
+        "steel"
+      ],
+      "license": "original",
+      "notes": "Open resting jaws, slide rail and screw handle."
+    },
+    {
+      "id": "open-joiners-toolbox",
+      "file": "open-joiners-toolbox.glb",
+      "category": "workshop",
+      "size_m": [
+        0.58,
+        0.31,
+        0.33
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Open caddy with raised end plates and carry grip."
+    },
+    {
+      "id": "joiners-hand-saw",
+      "file": "joiners-hand-saw.glb",
+      "category": "workshop",
+      "size_m": [
+        0.51,
+        0.163,
+        0.034
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "steel"
+      ],
+      "license": "original",
+      "notes": "Hand saw with a chunky toothed edge and loop grip."
+    },
+    {
+      "id": "red-workshop-oil-can",
+      "file": "red-workshop-oil-can.glb",
+      "category": "workshop",
+      "size_m": [
+        0.33,
+        0.21,
+        0.17
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "brass",
+        "iron",
+        "paint_red"
+      ],
+      "license": "original",
+      "notes": "Round oil can with brass spout and finger loop."
+    },
+    {
+      "id": "leather-forge-bellows",
+      "file": "leather-forge-bellows.glb",
+      "category": "workshop",
+      "size_m": [
+        0.7,
+        0.17,
+        0.23
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "brass",
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Closed wooden boards with visible leather folds and brass tube."
+    },
+    {
+      "id": "straw-shop-broom",
+      "file": "straw-shop-broom.glb",
+      "category": "workshop",
+      "size_m": [
+        0.39,
+        1.39,
+        0.103
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas",
+        "oak",
+        "oak_dark",
+        "rope"
+      ],
+      "license": "original",
+      "notes": "Full-size broom with fanned straw bundle."
+    },
+    {
+      "id": "closed-market-ledger",
+      "file": "closed-market-ledger.glb",
+      "category": "workshop",
+      "size_m": [
+        0.276,
+        0.083,
+        0.35
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas",
+        "oak_dark",
+        "paint_red",
+        "paper"
+      ],
+      "license": "original",
+      "notes": "Red binding, layered page edges and a blank paper label."
+    }
+  ]
+}

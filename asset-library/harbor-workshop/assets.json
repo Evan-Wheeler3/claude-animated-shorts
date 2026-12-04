@@ -1,0 +1,249 @@
+{
+  "kit_id": "harbor-workshop",
+  "assets": [
+    {
+      "id": "timber-pier-straight",
+      "file": "timber-pier-straight.glb",
+      "category": "harbor",
+      "size_m": [
+        3,
+        1.1,
+        2
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light",
+        "stone"
+      ],
+      "license": "original",
+      "notes": "Repeatable timber span with plank deck, stone footings and diagonal braces.",
+      "tile": {
+        "axis": "x",
+        "length": 3
+      }
+    },
+    {
+      "id": "timber-gangway",
+      "file": "timber-gangway.glb",
+      "category": "harbor",
+      "size_m": [
+        3.1,
+        1.6,
+        1.1
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Sloped tread bridge with two handrails for quay-to-boat blocking."
+    },
+    {
+      "id": "cast-iron-bollard",
+      "file": "cast-iron-bollard.glb",
+      "category": "harbor",
+      "size_m": [
+        0.48,
+        0.63,
+        0.48
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "steel"
+      ],
+      "license": "original",
+      "notes": "Flanged mooring post with an overhanging cap and four bolt heads."
+    },
+    {
+      "id": "dock-ladder",
+      "file": "dock-ladder.glb",
+      "category": "harbor",
+      "size_m": [
+        0.73,
+        2.4,
+        0.335
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "oak",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Eight-rung wooden ladder with four wall brackets."
+    },
+    {
+      "id": "painted-oar",
+      "file": "painted-oar.glb",
+      "category": "harbor",
+      "size_m": [
+        0.23,
+        0.065,
+        2.2
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "paint_teal"
+      ],
+      "license": "original",
+      "notes": "Chunky teal blade, straight shaft and widened grip. Blade points forward."
+    },
+    {
+      "id": "joiners-workbench",
+      "file": "joiners-workbench.glb",
+      "category": "workshop",
+      "size_m": [
+        1.74,
+        0.94,
+        0.84
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak",
+        "oak_dark",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Full-size workbench with thick top boards and a supported storage shelf."
+    },
+    {
+      "id": "stump-anvil",
+      "file": "stump-anvil.glb",
+      "category": "workshop",
+      "size_m": [
+        0.85,
+        0.77,
+        0.66
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "oak_dark",
+        "oak_light",
+        "steel"
+      ],
+      "license": "original",
+      "notes": "Tapered horn, steel strike face and faceted stump plinth."
+    },
+    {
+      "id": "banded-mallet",
+      "file": "banded-mallet.glb",
+      "category": "workshop",
+      "size_m": [
+        0.28,
+        0.16,
+        0.515
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "oak",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Square timber head with iron end bands and a long tapered-looking grip."
+    },
+    {
+      "id": "candle-lantern",
+      "file": "candle-lantern.glb",
+      "category": "set-dressing",
+      "size_m": [
+        0.264,
+        0.48,
+        0.264
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "brass",
+        "iron",
+        "oak_dark",
+        "sail"
+      ],
+      "license": "original",
+      "notes": "Open cage with geometric chimney, loop handle and an unlit candle."
+    },
+    {
+      "id": "tied-canvas-sack",
+      "file": "tied-canvas-sack.glb",
+      "category": "set-dressing",
+      "size_m": [
+        0.52,
+        0.76,
+        0.43
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "canvas",
+        "rope"
+      ],
+      "license": "original",
+      "notes": "Faceted gathered fabric with a rope tie and hanging end."
+    },
+    {
+      "id": "staved-wood-bucket",
+      "file": "staved-wood-bucket.glb",
+      "category": "set-dressing",
+      "size_m": [
+        0.44,
+        0.55,
+        0.43
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "iron",
+        "oak",
+        "oak_light"
+      ],
+      "license": "original",
+      "notes": "Open stave bucket with a modeled interior, iron hoops and raised carry handle."
+    },
+    {
+      "id": "linked-wheel-chocks",
+      "file": "linked-wheel-chocks.glb",
+      "category": "set-dressing",
+      "size_m": [
+        0.82,
+        0.13,
+        0.14
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "oak_light",
+        "rope"
+      ],
+      "license": "original",
+      "notes": "Pair of wooden wedges connected by rope for parked wagons and carts."
+    }
+  ]
+}

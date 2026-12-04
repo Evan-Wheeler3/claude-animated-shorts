@@ -1,0 +1,189 @@
+{
+  "kit_id": "celestial-models",
+  "assets": [
+    {
+      "id": "mercury",
+      "file": "mercury.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "mercury_surface"
+      ],
+      "license": "original",
+      "notes": "Cratered gray-brown surface."
+    },
+    {
+      "id": "venus",
+      "file": "venus.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "venus_surface"
+      ],
+      "license": "original",
+      "notes": "Warm atmospheric bands."
+    },
+    {
+      "id": "earth",
+      "file": "earth.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "earth_surface"
+      ],
+      "license": "original",
+      "notes": "Painted full-sphere oceans, continents and polar ice."
+    },
+    {
+      "id": "mars",
+      "file": "mars.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "mars_surface"
+      ],
+      "license": "original",
+      "notes": "Rust terrain and crater markings."
+    },
+    {
+      "id": "jupiter",
+      "file": "jupiter.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "jupiter_surface"
+      ],
+      "license": "original",
+      "notes": "Atmospheric bands and Great Red Spot."
+    },
+    {
+      "id": "saturn",
+      "file": "saturn.glb",
+      "size_m": [
+        3.727,
+        2.0,
+        4.08
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "ring_band_1",
+        "ring_band_2",
+        "ring_band_3",
+        "ring_band_4",
+        "saturn_surface"
+      ],
+      "license": "original",
+      "notes": "Separate four-band ring node."
+    },
+    {
+      "id": "uranus",
+      "file": "uranus.glb",
+      "size_m": [
+        3.783,
+        2.0,
+        4.08
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "ring_band_1",
+        "ring_band_2",
+        "ring_band_3",
+        "ring_band_4",
+        "uranus_surface"
+      ],
+      "license": "original",
+      "notes": "Separate muted ring node."
+    },
+    {
+      "id": "neptune",
+      "file": "neptune.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "neptune_surface"
+      ],
+      "license": "original",
+      "notes": "Deep blue atmospheric bands."
+    },
+    {
+      "id": "moon",
+      "file": "moon.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "moon_surface"
+      ],
+      "license": "original",
+      "notes": "Full sphere for practical scene-lit phases."
+    },
+    {
+      "id": "sun",
+      "file": "sun.glb",
+      "size_m": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "sun_surface"
+      ],
+      "license": "original",
+      "notes": "Warm surface with modest emissive contribution."
+    },
+    {
+      "id": "rocky-asteroid",
+      "file": "rocky-asteroid.glb",
+      "size_m": [
+        2.463,
+        1.855,
+        2.173
+      ],
+      "pivot": "center",
+      "max_tris": 6000,
+      "materials": [
+        "rocky_asteroid_surface"
+      ],
+      "license": "original",
+      "notes": "Uneven faceted silhouette with craters."
+    }
+  ]
+}

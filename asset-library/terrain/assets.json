@@ -1,0 +1,311 @@
+{
+  "kit_id": "terrain",
+  "assets": [
+    {
+      "id": "riverbank-straight",
+      "file": "riverbank-straight.glb",
+      "category": "river",
+      "size_m": [
+        6,
+        1.1,
+        4
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "earth",
+        "earth_light",
+        "grass",
+        "sand",
+        "silt"
+      ],
+      "license": "original",
+      "notes": "Six-metre grassy bank with an exposed silt shelf.",
+      "tile": {
+        "axis": "x",
+        "length": 6
+      }
+    },
+    {
+      "id": "riverbank-inner-bend",
+      "file": "riverbank-inner-bend.glb",
+      "category": "river",
+      "size_m": [
+        6,
+        1.1,
+        6
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "earth",
+        "earth_light",
+        "grass",
+        "sand",
+        "silt"
+      ],
+      "license": "original",
+      "notes": "Quarter-turn bank with its landward edge toward the center of the curve."
+    },
+    {
+      "id": "riverbank-outer-bend",
+      "file": "riverbank-outer-bend.glb",
+      "category": "river",
+      "size_m": [
+        10,
+        1.1,
+        10
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "earth",
+        "earth_light",
+        "grass",
+        "sand",
+        "silt"
+      ],
+      "license": "original",
+      "notes": "Quarter-turn bank with its landward edge away from the center of the curve."
+    },
+    {
+      "id": "gravel-road-straight",
+      "file": "gravel-road-straight.glb",
+      "category": "roadside",
+      "size_m": [
+        6,
+        0.19,
+        4.1
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "earth",
+        "grass",
+        "gravel"
+      ],
+      "license": "original",
+      "notes": "Six-metre road with a crowned center, gravel lane and grassy shoulders.",
+      "tile": {
+        "axis": "x",
+        "length": 6
+      }
+    },
+    {
+      "id": "gravel-road-quarter-turn",
+      "file": "gravel-road-quarter-turn.glb",
+      "category": "roadside",
+      "size_m": [
+        8.05,
+        0.19,
+        8.05
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "earth",
+        "grass",
+        "gravel"
+      ],
+      "license": "original",
+      "notes": "Ninety-degree section for the matching straight gravel road."
+    },
+    {
+      "id": "low-stone-retaining-wall",
+      "file": "low-stone-retaining-wall.glb",
+      "category": "roadside",
+      "size_m": [
+        4,
+        1.03,
+        0.67
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "basalt",
+        "slate",
+        "slate_light"
+      ],
+      "license": "original",
+      "notes": "Dry-stacked masonry face with three stone courses and coping.",
+      "tile": {
+        "axis": "x",
+        "length": 4
+      }
+    },
+    {
+      "id": "layered-river-bluff",
+      "file": "layered-river-bluff.glb",
+      "category": "rock",
+      "size_m": [
+        6,
+        4.14,
+        4.05
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "basalt",
+        "grass",
+        "slate",
+        "slate_light"
+      ],
+      "license": "original",
+      "notes": "Repeatable rock bluff with horizontal layers and grass cap.",
+      "tile": {
+        "axis": "x",
+        "length": 6
+      }
+    },
+    {
+      "id": "moss-capped-boulder",
+      "file": "moss-capped-boulder.glb",
+      "category": "rock",
+      "size_m": [
+        2.92,
+        1.39,
+        1.98
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "basalt",
+        "moss",
+        "slate",
+        "slate_light"
+      ],
+      "license": "original",
+      "notes": "Large faceted boulder with olive moss and a smaller rock at its foot."
+    },
+    {
+      "id": "scattered-fieldstones",
+      "file": "scattered-fieldstones.glb",
+      "category": "rock",
+      "size_m": [
+        2.28,
+        0.55,
+        1.6
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "basalt",
+        "slate",
+        "slate_light"
+      ],
+      "license": "original",
+      "notes": "Five low rocks for dressings along a path or field edge."
+    },
+    {
+      "id": "layered-pine-tree",
+      "file": "layered-pine-tree.glb",
+      "category": "vegetation",
+      "size_m": [
+        3.1,
+        6.12,
+        3.1
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "needle",
+        "needle_dark",
+        "needle_light",
+        "trunk"
+      ],
+      "license": "original",
+      "notes": "High conifer with a visible trunk and layered needle skirts."
+    },
+    {
+      "id": "broadleaf-roadside-tree",
+      "file": "broadleaf-roadside-tree.glb",
+      "category": "vegetation",
+      "size_m": [
+        4.44,
+        5.45,
+        3.31
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "leaf",
+        "leaf_dark",
+        "leaf_light",
+        "trunk"
+      ],
+      "license": "original",
+      "notes": "Branching roadside tree with six overlapping canopy volumes."
+    },
+    {
+      "id": "cut-stump-with-roots",
+      "file": "cut-stump-with-roots.glb",
+      "category": "vegetation",
+      "size_m": [
+        1.51,
+        0.74,
+        1.51
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "bark_light",
+        "earth",
+        "trunk"
+      ],
+      "license": "original",
+      "notes": "Low stump with five roots and modeled growth rings."
+    },
+    {
+      "id": "river-reed-clump",
+      "file": "river-reed-clump.glb",
+      "category": "vegetation",
+      "size_m": [
+        0.88,
+        1.23,
+        0.57
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "earth",
+        "grass",
+        "grass_light",
+        "reed"
+      ],
+      "license": "original",
+      "notes": "Twelve reed stalks with seed heads and angular leaves."
+    },
+    {
+      "id": "wayside-grass-clump",
+      "file": "wayside-grass-clump.glb",
+      "category": "vegetation",
+      "size_m": [
+        1.6,
+        0.62,
+        0.9
+      ],
+      "size_tolerance": 0.12,
+      "pivot": "bottom-center",
+      "max_tris": 4000,
+      "materials": [
+        "grass",
+        "grass_light"
+      ],
+      "license": "original",
+      "notes": "Short patch of tapered grass blades and varied ochre-green tips."
+    }
+  ]
+}

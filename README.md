@@ -13,6 +13,7 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `PRODUCTION-PIPELINE.md` | Hold Up workflow: roles (owner / Claude / Codex), approval gates, pacing targets. Wins over other docs |
 | `AGENTS.md`, `ASSET-BRIEF-TEMPLATE.md` | Codex's asset-only instructions and the brief Claude writes for it |
 | `tools/check-assets.mjs` | Checks delivered GLBs: size in metres, pivot, axes, triangle budget, material names, licence, moving parts (count, hinge edge, rest pose, opening direction), tiling length |
+| `asset-library/` | Shared Hold Up models, manifests, build source, and kit backlog |
 | `tools/check-pacing.py` | Checks an animatic's timing: voice start, words/s, pauses, how often the picture changes |
 | `tools/voice/` | Narration: Kokoro TTS with emphasis (`gen_voice.py`), word timing (`align.py`), emphasis lift (`emph_gain.py`), per-line mishearing check (`check_lines.py`) |
 | `templates/holdup/` | Starter kit for every new story: Remotion project with the look kit, asset preview for Codex, model probe, music template, Mac render script |
