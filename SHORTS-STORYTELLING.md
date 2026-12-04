@@ -55,6 +55,11 @@ word timings. Do not change the established narrator without permission.
   strong gust hit." Never make the viewer infer the link.
 - **Hook = one bold, concrete claim with a number** ("Sweden's largest warship only sailed for twenty minutes.").
   Propose the boldest defensible version; flag risk once; the owner decides.
+- **Bigger hook, bigger payoff** (owner, 2026-12-04). The more outrageous the opening claim, the more the viewer
+  thinks "well, now I *have* to see this", so push the hook to the most outrageous claim the facts still defend (state
+  it flat, as advice or a fact, not hedged). The bigger the claim, the harder it must be paid off: show it happening
+  on screen, show the mechanism plainly, show the contrast (what happens without it), and make any caveat smaller
+  than the payoff, never the last word.
 - **Mark emphasis while writing** in `voice/SCRIPT-emphasis.md`: 1-3 `*stressed*` words on lines that land a point
   (numbers, the twist word, the punchline). End punch lines with "!".
 - **Read it aloud before approval:** the owner approves the recorded narration with the music bed, not text.
