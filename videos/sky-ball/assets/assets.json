@@ -175,7 +175,7 @@
         3000
       ],
       "pivot": "bottom-center",
-      "max_tris": 120000,
+      "max_tris": 160000,
       "license": "CC0-1.0",
       "materials": [
         "paving",
@@ -191,9 +191,25 @@
         "mountain",
         "stanchion",
         "rope_red",
-        "ticket_desk"
+        "ticket_desk",
+        "plaza_granite",
+        "plaza_inlay",
+        "curb_granite",
+        "tactile",
+        "garden_soil",
+        "bark",
+        "canopy_light",
+        "canopy_dark",
+        "kiosk_wood",
+        "kiosk_metal",
+        "kiosk_glass",
+        "shop_glass",
+        "shop_trim",
+        "awning_canvas",
+        "street_sign",
+        "window_facade"
       ],
-      "notes": "Original plaza, city massing and mountain ring with adapted CC0 Quaternius bench geometry, remapped to plaza PBR materials. Footprint centers tower-101 [+40,0,0], rival-tower [\u221240,0,0]. Queue origin [0,0,\u221244] for preview; extract ticket-queue and place at atrium-local [8.55,5.4,0]. Keep it hidden on the street in the scene. Embedded PBR maps authored for Sky Ball.",
+      "notes": "Street-level additions are under street-level-v3. Existing city massing, hills and ticket-queue geometry are retained. Tower footprints are centered at [+40,0,0] and [\u221240,0,0]. Extract ticket-queue from [0,0,\u221244] and place at atrium-local [8.55,5.4,0]. Original modeled vehicles and kiosks with adapted CC0 Quaternius benches. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^ticket-queue$",
@@ -202,7 +218,8 @@
         }
       ],
       "source": "https://quaternius.com/packs/fantasypropsmegakit.html",
-      "credit": "Bench geometry by Quaternius, Fantasy Props MegaKit (CC0 1.0). Other geometry modeled for Sky Ball."
+      "credit": "Bench geometry by Quaternius, Fantasy Props MegaKit (CC0 1.0). Other geometry modeled for Sky Ball.",
+      "max_mb": 20
     },
     {
       "id": "tower-crane",
