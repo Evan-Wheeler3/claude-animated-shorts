@@ -36,7 +36,7 @@ const rnd = (i: number, k = 0) => { const x = Math.sin(i * 127.1 + k * 311.7) * 
 const lw = (line: string) => W.filter(w => w.line === line);
 /** start (or end) of word i of a line (clamped, so a different split in words.json still lands near the right word) */
 const ev = (line: string, i: number, end = false) => { const ws = lw(line); const w = ws[Math.max(0, Math.min(ws.length - 1, i < 0 ? ws.length + i : i))]; return end ? w.end : w.start; };
-export const END = W[W.length - 1].end + 1.6;
+export const END = W[W.length - 1].end + 1.8;   // = audio/music.py DUR
 export const MH_FRAMES = Math.ceil(END * FPS);
 
 const T = {
@@ -307,7 +307,7 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
     while (x < 110) { const id = B[i++ % B.length], o = lib[id].clone(true); o.rotation.y = side > 0 ? Math.PI : 0; scene.add(o); o.updateMatrixWorld(true);
       const b = new THREE.Box3().setFromObject(o); o.position.set(x - b.min.x, 0, side < 0 ? -6.05 - b.max.z : 6.05 - b.min.z); x += b.max.x - b.min.x + .05; } }
   // ---- work site: cones, barriers, the crew's van; lamps, bollards, planters; parked cars ----
-  for (const [x, z] of [[-3.4, .45], [-3.6, 2.75], [3.4, .5], [3.5, 2.7], [0, 2.75], [-.1, .3], [5.6, 1.6], [-6.2, 1.5]]) add('cone', x, ROAD, z, rnd(x * 7 + z, 1) * 3, 1.15);
+  for (const [x, z] of [[-3.4, .45], [-3.6, 2.75], [3.4, .35], [0, 2.75], [-.1, .3], [-6.2, 1.5], [13.5, .6]]) add('cone', x, ROAD, z, rnd(x * 7 + z, 1) * 3, 1.15);
   const van = add('van', -8.6, ROAD, -1.45, Math.PI / 2, 1.65); van.position.y = ROAD;
   for (let x = -96; x <= 96; x += 16) { add('light-square', x + 4, 0, -5.4, Math.PI, 9.5); add('light-square', x - 4, 0, 5.4, 0, 9.5); }
   for (let x = -60; x <= 60; x += 4.5) if (Math.abs(x - 2) > 7) { if (rnd(x, 3) > .45) add('prop-bollard', x, 0, -3.45); }

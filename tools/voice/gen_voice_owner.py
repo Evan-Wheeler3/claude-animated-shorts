@@ -76,7 +76,7 @@ if sys.argv[1] == "takes":
             torch.manual_seed(int(os.environ.get("SEED0", 3000)) + k)
             t0 = time.time()
             w, sr = m.generate_voice_clone(text=L["text"], language="English", voice_clone_prompt=prompt)
-            sf.write(os.path.join(tdir, f"{L['line']}_t{k}.wav"), np.asarray(w[0], dtype=np.float32).reshape(-1), sr)
+            sf.write(os.path.join(tdir, f"{L['line']}_t{k + int(os.environ.get('K0', 0))}.wav"), np.asarray(w[0], dtype=np.float32).reshape(-1), sr)
             print(L["line"], k, round(time.time() - t0, 1), "s", flush=True)
 
 elif sys.argv[1] == "pick":
@@ -105,7 +105,7 @@ elif sys.argv[1] == "pick":
             off = abs(12 * np.log2(np.median(p) / ref_f0)) if len(p) > 10 else 99
             live = float(np.std(12 * np.log2(p / np.median(p)))) if len(p) > 10 else 0
             print(L["line"], os.path.basename(f), "miss", miss, "off-voice st", round(off, 2), "range", round(live, 2))
-            score = (miss > 1, off > 1.5, -live)
+            score = (miss > 1, off > 1.5, off if off > 1.5 else 0, -live)   # all off-voice: the closest to the owner, not the liveliest
             if best is None or score < best[0]:
                 best = (score, b, f, miss, off)
         (_, b, f, miss, off) = best

@@ -36,8 +36,8 @@
   "emph": [
    6
   ],
-  "start": 10.132,
-  "end": 13.384,
+  "start": 10.582,
+  "end": 13.834,
   "take": "L04_t1.wav",
   "heard_miss": 0
  },
@@ -45,8 +45,8 @@
   "line": "L05",
   "text": "Stand the lid up along that long diagonal, and it slips right through.",
   "emph": [],
-  "start": 13.504,
-  "end": 16.544,
+  "start": 13.954,
+  "end": 16.994,
   "take": "L05_t2.wav",
   "heard_miss": 0
  },
@@ -56,8 +56,8 @@
   "emph": [
    6
   ],
-  "start": 16.664,
-  "end": 19.615,
+  "start": 17.114,
+  "end": 20.065,
   "take": "L06_t1.wav",
   "heard_miss": 0
  },
@@ -67,8 +67,8 @@
   "emph": [
    3
   ],
-  "start": 19.735,
-  "end": 20.78,
+  "start": 20.535,
+  "end": 21.58,
   "take": "L07_t1.wav",
   "heard_miss": 0
  },
@@ -78,8 +78,8 @@
   "emph": [
    12
   ],
-  "start": 20.9,
-  "end": 24.475,
+  "start": 21.7,
+  "end": 25.275,
   "take": "L08_t1.wav",
   "heard_miss": 0
  },
@@ -89,8 +89,8 @@
   "emph": [
    13
   ],
-  "start": 24.595,
-  "end": 28.299,
+  "start": 25.695,
+  "end": 29.399,
   "take": "L09_t1.wav",
   "heard_miss": 0
  },
@@ -98,9 +98,9 @@
   "line": "L10",
   "text": "Plus, any way you drop it, it fits. No lining it up.",
   "emph": [],
-  "start": 28.419,
-  "end": 31.059,
-  "take": "L10_t0.wav",
+  "start": 29.519,
+  "end": 32.319,
+  "take": "L10_t7.wav",
   "heard_miss": 0
  },
  {
@@ -109,9 +109,9 @@
   "emph": [
    8
   ],
-  "start": 31.179,
-  "end": 33.161,
-  "take": "L11_t0.wav",
+  "start": 32.689,
+  "end": 34.585,
+  "take": "L11_t4.wav",
   "heard_miss": 0
  },
  {
@@ -120,8 +120,8 @@
   "emph": [
    5
   ],
-  "start": 33.281,
-  "end": 34.926,
+  "start": 34.905,
+  "end": 36.549,
   "take": "L12_t1.wav",
   "heard_miss": 1
  }
