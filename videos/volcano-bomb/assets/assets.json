@@ -9,7 +9,7 @@
         1600
       ],
       "pivot": "bottom-center",
-      "max_tris": 160000,
+      "max_tris": 220000,
       "license": "original",
       "materials": [
         "basalt",
@@ -24,7 +24,9 @@
         "ohia",
         "fern",
         "forest",
-        "steam_vent"
+        "steam_vent",
+        "crust_seam",
+        "grass"
       ],
       "parts": [
         {
@@ -82,7 +84,7 @@
           "motion": "break away"
         }
       ],
-      "notes": "Vent lip (950, 517.28, 36.88); secret spot centre (720, 424.00, 0); channel lower end (-1050, 4.66, 42.50). Town edge faces -X. Channel floor is approximately 20 m across, cuts down to its deepest point on centreline. Slide cut-near toward -Z. Eight shared-edge sections cover X 690\u2013750. For the section view hide roof-foreground-01 through roof-foreground-08 while cut-near slides; each foreground slice is parented to its corresponding crust piece for the intact and breakaway views. Original landscape geometry built around the channel and cutaway.",
+      "notes": "Vent lip (950, 517.28, 36.88); secret spot centre (720, 424.00, 0); channel lower end (-1050, 4.66, 42.50). Town edge faces -X. The channel floor is flat across 20 m, between centreline offsets -10 and +10 m. Slide cut-near toward -Z. Eight shared-edge sections cover X 690\u2013750. For the section view hide roof-foreground-01 through roof-foreground-08 while cut-near slides; each foreground slice is parented to its corresponding crust piece for the intact and breakaway views. The recessed strips between slabs use crust_seam for lighting in the scene. Original clinker and ropy pahoehoe PBR maps and geological forms.",
       "sources": [
         {
           "asset": "fern-1",

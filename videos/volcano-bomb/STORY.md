@@ -7,7 +7,7 @@ experiment: the 80 % stayed-to-watch push (owner 2026-12-04). Hook picked by the
   caption from frame 0, a second surprise by ~6 s, the owner's own cloned voice (K30).
 script_status: approved   # v3, owner 2026-12-04 ("Yes approved")
 look_status: not_started
-assets_status: briefed   # CODEX-PROMPT.md ready 2026-12-04
+assets_status: accepted
 final_status: not_started
 claude_branch: claude/keen-brown-kfp2nk
 ---

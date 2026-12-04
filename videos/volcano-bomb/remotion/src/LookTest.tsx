@@ -54,7 +54,7 @@ export const LookTest: React.FC = () => {
     const put = (o: THREE.Object3D, p: THREE.Vector3) => { o.position.copy(p); scene.add(o); added.push(o); return o; };
     if (v.ids.includes('mauna-loa')) { const m = put(lib['mauna-loa'], V(0, 0, 0)); const c = m.getObjectByName('cut-near'); if (c) c.visible = !v.cut;
       m.traverse(x => { const mm = x as THREE.Mesh; if (!mm.isMesh) return; for (const mt of ([] as THREE.Material[]).concat(mm.material)) {
-        const s = mt as THREE.MeshStandardMaterial; if (s.name === 'channel_floor') { s.emissive = new THREE.Color(v.lava ? '#ff5a10' : '#000000'); s.emissiveIntensity = v.lava ? 1.6 : 0; } } }); }
+        const s = mt as THREE.MeshStandardMaterial; if (s.name === 'channel_floor' || s.name === 'crust_seam') { s.emissive = new THREE.Color(v.lava ? '#ff5a10' : '#000000'); s.emissiveIntensity = v.lava ? 1.6 : 0; } } }); }
     if (v.ids.includes('hilo-town')) put(lib['hilo-town'], TOWN);
     if (v.ids.includes('observatory-hut')) put(lib['observatory-hut'], HUT);
     if (v.ids.includes('luke-field')) put(lib['luke-field'], FIELD);
