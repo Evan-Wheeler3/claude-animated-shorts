@@ -38,7 +38,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | What it is | The inside of tower-101's top section, sized to sit exactly inside it (same pivot convention, placed at the atrium height noted for tower-101): a 5-storey open atrium; **the golden damper ball** (a 5.5 m sphere built from stacked horizontal steel discs, so it reads as layered plates) hanging from 8 thick cables to anchors in the ceiling; 8 chunky piston dampers under the ball angled down to the floor; a walkway with a waist-high glass railing around the ball at the lower two levels (visitors stand here); simple floor, ceiling beams, window wall facing the rival tower (-X side). |
 | Size (m) | ~45 x 30 x 45 |
 | Pivot | `bottom-center` (atrium floor) |
-| Triangle budget | 20,000 |
+| Triangle budget | 40,000 (raised 2026-12-04) |
 | Materials (named) | `ball_gold`, `cable_steel`, `piston`, `floor`, `railing_glass`, `railing_metal`, `ceiling`, `wall` |
 | Moving parts | `damper-ball` node = ball + its 8 cables, **origin at the cables' top anchor point (the swing pivot)**, swings about X and Z, rest = hanging straight down. Each piston `piston-1`..`piston-8` its own node, origin at its floor end |
 
@@ -49,7 +49,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | What it is | The billionaire's invented tower, clearly NOT a real building: a slim, flashy glass tower with gold fins and a crown on top, about 400 m tall, standing ~80 m from tower-101 across the plaza (Claude places it). **The top ~60 m is split into 12-20 separate chunk nodes** (floor slabs and facade pieces that fit together seamlessly at rest) so Claude can tip it, break it and drop it. The top floor is his office: glass all round, matching `rival-office`. |
 | Size (m) | ~40 x 400 x 40 |
 | Pivot | `bottom-center` |
-| Triangle budget | 20,000 |
+| Triangle budget | 30,000 (raised 2026-12-04) |
 | Materials (named) | `glass_rival`, `gold_fin`, `crown`, `frame_rival`, `base_rival` |
 | Moving parts | `chunk-01`..`chunk-NN` (origin at each chunk's centre), `top` (a parent node of all chunks, origin at the base of the top section, tips about Z) |
 
@@ -57,10 +57,10 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | Field | Value |
 |---|---|
 | Used in | L04, L05, L07-L09 |
-| What it is | The billionaire's top-floor penthouse office, sized to sit inside rival-tower's top floor: white **marble** floor with veins as big simple shapes, gold everything (gold taps on a small marble wet bar, a gold chandelier, gold trim), a **glass desk**, a big leather **office chair on wheels**, a **coffee mug**, **binoculars** on the desk, floor-to-ceiling window facing tower-101 (+X side). Open on one side or roof for cameras. |
+| What it is | The billionaire's top-floor penthouse office, sized to sit inside rival-tower's top floor: white **marble** floor with veins as big simple shapes, gold everything (gold taps on a small marble wet bar, a gold chandelier, gold trim), a **glass desk**, a big leather **office chair on wheels**, a **coffee mug**, **binoculars** on the desk, floor-to-ceiling window facing tower-101 (+X side). Open on one side or roof for cameras. **Dense luxury dressing (Ricks Clips level):** veined marble floor and bar, gold-framed paintings, a crystal chandelier with drops, gold taps and bottles at the bar, a gold statue, a leather sofa and rug, potted palms, bookshelves, panelled walls with gold trim, a coffered ceiling with recessed lights. |
 | Size (m) | ~14 x 4 x 10 |
 | Pivot | `bottom-center` (floor) |
-| Triangle budget | 12,000 |
+| Triangle budget | 40,000 (raised 2026-12-04) |
 | Materials (named) | `marble`, `gold`, `leather`, `desk_glass`, `mug`, `binoculars`, `wall_rival`, `window_rival` |
 | Moving parts | separate nodes, origin bottom-center: `chair` (rolls), `desk`, `mug`, `binoculars`, `chandelier` (origin at its ceiling hook, swings) |
 
@@ -71,7 +71,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | What it is | The ground around both towers: a wide plaza with paving bands, a street with lane lines, planters with leafy trees, lamp posts, benches; **low and mid-rise city blocks** around it out to ~1.5 km (big simple boxes with window bands, a few distinct roof shapes), green **mountains** as a ring backdrop. The observation-deck **ticket queue**: a ticket desk and 8 stanchions with ropes, as a separate node to place inside tower-101 (it is indoors). Lean: far blocks are few and big (K27). |
 | Size (m) | ~3000 x 300 x 3000 (mountains to 300 m) |
 | Pivot | `bottom-center`; leave two empty footprints ~80 m apart for the towers and note their centres |
-| Triangle budget | 30,000 |
+| Triangle budget | 120,000 (raised 2026-12-04) |
 | Materials (named) | `paving`, `road`, `lane_paint`, `tree`, `planter`, `lamp`, `block_a`, `block_b`, `block_c`, `roof`, `mountain`, `stanchion`, `rope_red`, `ticket_desk` |
 | Moving parts | `ticket-queue` node (origin bottom-center) |
 
@@ -117,3 +117,10 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 ## Acceptance (Claude fills in at stage 3)
 | Asset | Checker | Rough still (our scene) | Verdict | Notes / fix requested |
 |---|---|---|---|---|
+| tower-101 | PASS | preview 2026-12-04 | **accept** | Good stepped silhouette. Optional: more facade texture (mullions, glass reflections) at the atrium height where the camera passes close. |
+| damper-atrium | PASS | preview 2026-12-04 | **redo** | Reads as an open steel frame with one glass wall; the ball is lost in the middle. Make it a closed, tight void (~22 x 30 x 22 m) the 5.5 m ball fills: glass curtain wall on two sides, steel-plate and column walls on two, two ring walkways with railings, spotlights on the ball, ceiling machinery, info boards (no real text/brands). Ball must read as stacked discs with weld seams. Budget raised to 40,000. |
+| rival-tower | PASS | preview 2026-12-04 | **redo** | A plain blue obelisk: needs to be flashy and clearly not Taipei 101: glass curtain wall with mullions, bold gold vertical fins, setbacks, a glowing gold crown. Keep the chunk nodes. Budget raised to 30,000. |
+| rival-office | PASS | preview 2026-12-04 | **redo** | Far too sparse for "a billionaire's penthouse". Dense luxury dressing (see the brief). Budget raised to 40,000. |
+| city-plaza | PASS | preview 2026-12-04 | **redo** | Reads as a thin disc of scattered boxes and cone mountains. Within ~150 m of the towers: real street level (sidewalks, crosswalks, parked cars, signs, lamps, trees, benches, shopfronts with awnings, no real brands). Mid blocks with window textures and varied roofs; far skyline as fewer big blocks; mountains as smooth textured hills, not cones. Budget raised to 120,000. |
+| tower-crane | PASS | preview 2026-12-04 | **accept** | |
+| small-props | PASS | preview 2026-12-04 | **accept** | Bus reads well. |
