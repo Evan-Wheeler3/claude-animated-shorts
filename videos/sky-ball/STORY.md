@@ -7,10 +7,10 @@ format: K13 story engine + K22 simple build (rigid things: a ball swings, towers
 experiment: does a cut-free, continuously moving camera through one big set (K28) lift "stayed to watch" above
   hex-pencil's 70 %?
 script_status: approved   # v2 text, owner 2026-12-03 ("Approve text script"); narration preview still to be heard
-look_status: not_started
-assets_status: not_started
-animatic_status: not_started
-final_status: not_started
+look_status: approved
+assets_status: accepted
+animatic_status: skipped
+final_status: published   # v1 render 2026-12-04; ~4 h: 1,105 views, 69.9 % stayed, AVD 0:49 (LEARNING-LOG 16)
 claude_branch: claude/keen-brown-kfp2nk
 codex_branch: codex/sky-ball
 ---

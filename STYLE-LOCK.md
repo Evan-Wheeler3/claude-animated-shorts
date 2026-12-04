@@ -98,6 +98,11 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
     cut-away), a fast blurred whip, a 0.3-0.5 s crossfade, or a full-frame wipe made of story stuff (dust, smoke, a
     flash). Hard cuts are rare.
   - Change of time: animate it in place (the sky turns, the light changes) rather than cutting.
+  - **No wall clipping (owner 2026-12-04, after sky-ball):** the camera must never visibly slice through a wall, floor,
+    window frame or prop: no half-wall, cross-section or interior of a mesh on screen, not even for a few frames. When
+    a move has to pass through a wall, make it a clean pass: hide or cut away that wall (or a hole in it) for the moment
+    the camera crosses, or hide the crossing in a whip blur, crossfade or full-frame wipe. Check every move with debug
+    stills along the path (sample the camera every ~0.1 s through each crossing), not just the stops.
 - **Framing:** faces big. Medium shots with the head 25-40 % of the frame width, frequent face close-ups, extreme
   close-ups for reactions. Wides are short (a place, a crowd, a reveal). Use crowds of extras where the story allows.
 - The camera is never dead still for long: even a hold has a slight drift.

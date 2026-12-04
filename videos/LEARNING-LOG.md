@@ -117,6 +117,13 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     feed. Hex got the most views (1.2K) after ~9 h with none. So: the simple, evenly paced hex opening (a physical action
     plus the mockery in line 2) cut the swipe from ~37 % to ~30 %, but 70 % stayed did not by itself earn a second push.
 
+16. **sky-ball (~4 h, screenshots 4 Dec; title "Why Skyscrapers Hang Steel..."). One continuous camera, no hard cuts (K28),
+    rich textured sets, Ricks Clips story shape.** 1,105 views (usual range 890-1,100), **69.9 % stayed to watch** (hex 70.2 %),
+    **AVD 0:49 = ~63 % of 77 s**, 0:03 above the channel's usual; the AVD line was still climbing at hour 4. 0 subscribers.
+    So the cut-free camera held the swipe rate at hex's level but did not lift it; the test batch is the same size.
+    Retention curve not processed yet. Owner: "Perfect, that video looks great"; one note for next time: the camera must
+    not clip through walls (now in STYLE-LOCK section 4).
+
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
   but their sets are rich (painted desert office, real 3D grocery aisles); ours were flat colour walls. The playbook 1b
