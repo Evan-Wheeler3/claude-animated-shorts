@@ -5,9 +5,9 @@ format: K13 story engine + K22 rigid things (biplanes, bombs, a crust that break
 experiment: the 80 % stayed-to-watch push (owner 2026-12-04). Hook picked by the owner as a "test swipe" from 20 hooks.
   Stacked: hook line <= 2.5 s, frame 0 = the action up close (bomb falling on glowing lava), a BOOM on frame 0,
   caption from frame 0, a second surprise by ~6 s, the owner's own cloned voice (K30).
-script_status: draft
+script_status: approved   # v3, owner 2026-12-04 ("Yes approved")
 look_status: not_started
-assets_status: not_started
+assets_status: briefed   # CODEX-PROMPT.md ready 2026-12-04
 final_status: not_started
 claude_branch: claude/keen-brown-kfp2nk
 ---
