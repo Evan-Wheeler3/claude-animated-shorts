@@ -20,8 +20,7 @@ Scope rule K31: one object, one place, the object shows the reason. One suit of 
 road winds past the foot of the hill (the car beat happens there, same place).
 
 ## Premise / hook
-Spoken: "If you're ever about to get hit by lightning, wear a full suit of metal armor." (v2: the most outrageous
-defensible claim, stated as advice; scoped to "about to get hit" so it is about surviving a strike, not attracting one.)
+Spoken: "Want to survive a lightning strike? Wear a suit of armor." (owner pick, option 5 of 10: stated flat as advice; scoped to surviving a strike, never to attracting one.)
 Frame 0: a knight in full plate on a hilltop in a black storm, a bolt already forking down at him.
 
 ## Arc

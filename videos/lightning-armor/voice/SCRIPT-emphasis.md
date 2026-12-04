@@ -1,4 +1,4 @@
-L01 If you're ever about to get hit by *lightning*, wear a full suit of *metal* armor.
+L01 Want to *survive* a lightning strike? Wear a suit of *armor*.
 L02 Watch. This knight's stuck on a hilltop in a *thunderstorm*.
 L03 He's the *tallest* thing up here... and he just raised his *sword*.
 L04 *Thirty thousand* amps... and he's *still standing*.
