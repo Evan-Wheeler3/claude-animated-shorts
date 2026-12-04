@@ -30,6 +30,8 @@ L13 Today, people pay to see that ball. And first in line, still covered in dust
 - L08: through his binoculars, glide across the gap: the ball swings, the engineer sips tea, the cup barely ripples.
 - L09: back across the gap: the billionaire's tower leans, folds and drops in a dust cloud; the camera follows him down,
   riding his desk like a sled, to land in the rubble (cartoon: unhurt, dusty, hair standing up).
-- L10-L12: rise back up to the engineer's floor and orbit the swinging ball while the tower leans; simple arrows: wind
-  one way, ball the other. L11: the bus beat as a small inset bubble in the same move (no second set).
+- L10-L12: rise back up to the engineer's floor and swoop around the swinging ball while the tower leans (wind streaks
+  one way, the ball the other: in-world, no arrows or overlays). L11: a fast whip into a city bus on the street below:
+  it turns, the engineer leans the other way and stays standing, passengers topple; whip back to the ball for L12.
 - L13: storm cleared, sunny; the camera sinks to the observation-deck queue, finds the dusty billionaire at the front.
+(Camera rhythm per STYLE-LOCK section 4: eased 0.5-2 s moves onto each beat, 0.5-1.5 s holds; captions 1-2 words.)

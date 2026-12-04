@@ -13,7 +13,7 @@
 - **Camera: smooth swoops through one big set (K28, K29).** The camera flies from the plaza, up the facade, in through the glass to the ball,
   out and across to the rival's office, down with the collapse, back up, and down to the ticket queue. Every surface on
   that route must hold up close; there is no hard cut to hide a weak spot. See the route table below.
-- **Not Codex:** people, the sky, clouds, rain, wind streaks, dust clouds, debris particles, arrows, the inset bubble.
+- **Not Codex:** people, the sky, clouds, rain, wind streaks, dust clouds, debris particles.
 - **Hero shots:** the golden damper ball (frame 0, and the explanation orbit); the rival's office (marble, gold, chair,
   coffee, desk); the rival tower's top breaking into chunks.
 
@@ -90,7 +90,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | Field | Value |
 |---|---|
 | Used in | L08, L11 |
-| What it is | One GLB, nodes 1 m apart along X: `tea-cup` (cup + saucer, real size), `city-bus` (a simple cartoon bus interior from the side: seats, a grab pole, windows; ~10 x 3 x 2.5 m, used inside a magnifier bubble), `hard-hat` (yellow, for reference only) |
+| What it is | One GLB, nodes 1 m apart along X: `tea-cup` (cup + saucer, real size), `city-bus` (a cartoon city bus, ~12 x 3.2 x 2.5 m, with a full interior: seats, grab poles, windows; the camera whips into it on the street below the towers; `bus-body` and `wheel-1`..`wheel-4` nodes), `hard-hat` (yellow, for reference only) |
 | Triangle budget | 6,000 total |
 | Materials (named) | `porcelain`, `tea`, `bus_paint`, `bus_seat`, `bus_pole`, `bus_window` |
 
