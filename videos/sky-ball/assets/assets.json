@@ -27,12 +27,12 @@
       "id": "damper-atrium",
       "file": "damper-atrium.glb",
       "size_m": [
-        45,
+        22,
         30,
-        45
+        22
       ],
       "pivot": "bottom-center",
-      "max_tris": 20000,
+      "max_tris": 40000,
       "license": "original",
       "materials": [
         "ball_gold",
@@ -44,7 +44,7 @@
         "ceiling",
         "wall"
       ],
-      "notes": "Place at tower-101 local [0,380,0]. Floor y=0; lower balcony y=5; ceiling y=30. Ball center [0,6.55,0], pivot [0,28.9,0]. Swing on X/Z; align each piston to ball contact during the swing. Window wall on \u2212X. Place ticket-queue on lower balcony at [12,5.4,0]. Hide installation-ceiling for the construction opening. Embedded PBR maps authored for Sky Ball.",
+      "notes": "Place at tower-101 local [0,380,0], centered in its wider outer shell. Tight inner chamber; glass on \u2212X and \u2212Z, plated steel on +X and +Z. Floor y=0, ring decks y=5 and 11, ceiling y=30. Ball center [0,6.55,0], swing pivot [0,28.9,0]. Piston pivots stay at their floor ends. Hide installation-ceiling when lowering the ball. Fixture nodes spot-01..08: point scene spotlights at [0,6.55,0]. Stage ticket-queue at atrium-local [8.55,5.4,0]. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^damper-ball$",
@@ -60,6 +60,21 @@
           "count": 8,
           "pivot": "bottom"
         }
+      ],
+      "spotlight_target_m": [
+        0,
+        6.55,
+        0
+      ],
+      "spotlight_nodes": [
+        "spot-01",
+        "spot-02",
+        "spot-03",
+        "spot-04",
+        "spot-05",
+        "spot-06",
+        "spot-07",
+        "spot-08"
       ]
     },
     {
@@ -71,7 +86,7 @@
         40
       ],
       "pivot": "bottom-center",
-      "max_tris": 20000,
+      "max_tris": 30000,
       "license": "original",
       "materials": [
         "glass_rival",
@@ -106,7 +121,7 @@
         10
       ],
       "pivot": "bottom-center",
-      "max_tris": 12000,
+      "max_tris": 40000,
       "license": "original",
       "materials": [
         "marble",
@@ -160,7 +175,7 @@
         3000
       ],
       "pivot": "bottom-center",
-      "max_tris": 30000,
+      "max_tris": 120000,
       "license": "CC0-1.0",
       "materials": [
         "paving",
@@ -178,7 +193,7 @@
         "rope_red",
         "ticket_desk"
       ],
-      "notes": "Original plaza, city massing and mountain ring with adapted CC0 Quaternius bench geometry, remapped to the plaza PBR materials. Footprint centers tower-101 [+40,0,0], rival-tower [\u221240,0,0]. Queue origin [0,0,\u221244] for preview; extract ticket-queue and place at atrium-local [12,5.4,0]. Keep it hidden on the street in the scene. Embedded PBR maps authored for Sky Ball.",
+      "notes": "Original plaza, city massing and mountain ring with adapted CC0 Quaternius bench geometry, remapped to plaza PBR materials. Footprint centers tower-101 [+40,0,0], rival-tower [\u221240,0,0]. Queue origin [0,0,\u221244] for preview; extract ticket-queue and place at atrium-local [8.55,5.4,0]. Keep it hidden on the street in the scene. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^ticket-queue$",
