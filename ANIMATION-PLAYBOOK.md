@@ -291,6 +291,48 @@ To measure from the 12 fps frames: anticipation length before an action, ease in
 mouth shapes against the voice, walk-cycle period, camera move speed, and how falls and impacts are timed (a slip and a
 fall flat on the back is in the sand-rails script, L07).
 
+
+## 12. Outdoor worlds: ground, coast and sky (volcano-bomb, owner 2026-12-04)
+Owner notes: "no wide shots with floor drop-offs... the ground must not look like a flat plane with hard corners";
+"the town is very clearly a random green square on the edge of the ocean"; "the sky should look more realistic";
+"this angle looks unnatural, add a more curved randomized coast line". Getting there took about ten render rounds.
+The rules below would have got it right on the first pass. The reference code is `videos/volcano-bomb/remotion/src/Volcano.tsx`:
+search for `COAST`, `coastSD`, `seaD`, `landH`, `hills`, `grassify` and `SKY_FS`.
+
+**Rules (plan these before the first wide shot)**
+- **One shared ground, not one per asset.** Hide every asset's own ground slab (for example `coastal-ground` in a town
+  kit). All sets stand on one procedural land mesh that runs out to the fog distance (±16 km). It is 25 m grid
+  everywhere the camera can see the shore, and coarse only beyond the fog.
+- **Hero terrain ends with an apron, never an edge.** Where a GLB terrain (the mountain) stops, the land mesh carries on
+  from its edge heights and eases down over a distance that grows with the drop (`apronH`). The colour blends from rock
+  to grass across a **noisy, irregular** line in both materials (`grassify` patches the GLB's own material too).
+  Otherwise the GLB's rectangle shows.
+- **Draw the coastline as a map first.** Write it as a closed island outline of hand-placed points, smoothed (Chaikin
+  ×4), as a signed distance (`coastSD`), plus 4-5 layered sine wiggles. Calm the wiggles only at the wharf. Never build
+  a coast from half-planes or `max()` of shore functions: they leave long straight lines the owner spots at once.
+  Check it **before rendering** by printing an ASCII map of sea / land / hero footprint / town footprint (node, 1 s). It
+  must show a sea gap of at least 50 m from every hero footprint, every town building on land, and the wharf end in
+  the water.
+- **Shores shelve.** Ease land height down to 0 over about 150 m before the shoreline, then −0.08 per metre under the
+  water. Add a sand band by height (y < 0.05). Keep the sea plane 1 m below land level so it never z-fights.
+- **Far land is never at sea level.** Gentle rolling hills (0.3 m base plus 10-30 m sines) away from the town and coast.
+  Otherwise any grass-at-sea-level rule paints it all as beach.
+- **Grass needs texture.** Multiply the procedural colour by the GLB's grass map at about 3 m tiling; flat colour reads cheap.
+- **Sky:** a gradient from zenith `#2b67c0` to horizon `#c3d6e6` (power 0.4), sun glow and disc, sparse lit cumulus
+  (coverage smoothstep .56-.76) with blue-grey bases fading at the horizon, a few cirrus streaks. Set fog to the horizon
+  colour (1.5-10 km), and use a 6 km sky sphere with camera far 14 km. The night version adds stars.
+
+**Pitfalls that cost rounds**
+- **A cloned GLB material on your own geometry renders black.** It carries an aoMap, normalMap etc. that expect UV
+  channels your mesh lacks. Use a fresh `MeshStandardMaterial({map})`. Test with a forced red albedo, then hide the mesh:
+  if it stays black, it's lighting or material, not colour.
+- `dbg.sh` used to hide bundle errors; it now prints them. A silent bundle failure renders the *old* code.
+- ShaderMaterial colours are linear: put hex values through `untone()`, or pale colours wash out to cream.
+
+**Required check for every outdoor story:** render far orbit views from 4 sides plus top-down at 0.3 scale (one contact
+sheet), and the high wides from the shot list, before showing the owner. Look for straight shorelines, rectangle corners,
+square ground patches, cliffs into the sea and black ground.
+
 ## 9. Pre-show checklist (per shot)
 
 - [ ] **Correctness pass** (owner, 2026-11-28, after cars drove backwards in traffic-lights): render every picture with

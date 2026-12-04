@@ -58,6 +58,8 @@ character medium, interior/secondary set, the big effect beat, payoff). Codex as
 labelled stand-ins. Before building any camera, run `templates/holdup/probe-ship.mjs` (or equivalent) on hero
 models: deck heights, mast positions, hull width, part positions. The owner approves colour, water, backgrounds,
 characters and mood here, from stills.
+Outdoor stories: build the shared ground, coast and sky by `ANIMATION-PLAYBOOK.md` section 12 *before* the look stills,
+and include its far-orbit contact sheet (4 sides + top-down) among the stills.
 
 ### 4. Assets (Codex → Claude): no owner gate
 1. Codex delivers on `codex/<story-id>`: GLBs, `assets.json`, checker PASS, `asset-preview` stills it has looked at,

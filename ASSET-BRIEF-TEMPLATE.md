@@ -58,6 +58,7 @@ building around the shaft should be.
 - Containers left open-topped (a crate without a lid reads as an empty frame).
 - Tiling pieces that don't meet (a quay reads as floating slabs).
 - Flat untextured colour on sets that the camera passes close to (sets must read as real materials up close).
+- A set that ships its own ground slab or ends in a hard rectangle edge or cliff (Claude supplies the shared land, coast and sea; terrain edges must be low, about 0-3 m, so the land can carry on from them; any ground slab is its own named node so it can be hidden). (volcano-bomb)
 
 ## Copy-paste prompt for Codex
 Claude fills this into `videos/<story-id>/CODEX-PROMPT.md`. The owner pastes it into Codex.
