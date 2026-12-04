@@ -1,0 +1,508 @@
+{
+  "assets": [
+    {
+      "id": "mauna-loa",
+      "file": "mauna-loa.glb",
+      "size_m": [
+        2400,
+        600,
+        1600
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 160000,
+      "license": "original",
+      "materials": [
+        "basalt",
+        "aa_rubble",
+        "pahoehoe",
+        "cinder",
+        "channel_floor",
+        "levee",
+        "crust",
+        "tube_lining",
+        "strata",
+        "ohia",
+        "fern",
+        "forest",
+        "steam_vent"
+      ],
+      "parts": [
+        {
+          "pattern": "^cut-near$",
+          "count": 1,
+          "pivot": "bottom",
+          "motion": "translate -Z"
+        },
+        {
+          "pattern": "^crust-01$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-02$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-03$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-04$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-05$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-06$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-07$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        },
+        {
+          "pattern": "^crust-08$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "break away"
+        }
+      ],
+      "notes": "Vent lip (950, 517.28, 36.88); secret spot centre (720, 424.00, 0); channel lower end (-1050, 4.66, 42.50). Town edge faces -X. Channel floor is approximately 20 m across, cuts down to its deepest point on centreline. Slide cut-near toward -Z. Eight shared-edge sections cover X 690\u2013750. For the section view hide roof-foreground-01 through roof-foreground-08 while cut-near slides; each foreground slice is parented to its corresponding crust piece for the intact and breakaway views. Original landscape geometry built around the channel and cutaway.",
+      "sources": [
+        {
+          "asset": "fern-1",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "source": "https://quaternius.com/packs/stylizednaturemegakit.html"
+        }
+      ]
+    },
+    {
+      "id": "hilo-town",
+      "file": "hilo-town.glb",
+      "size_m": [
+        400,
+        40,
+        300
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 150000,
+      "license": "original",
+      "materials": [
+        "wood_plank",
+        "wood_painted",
+        "corrugated_iron",
+        "veranda_roof",
+        "awning",
+        "sign_blank",
+        "brass_fittings",
+        "dirt_road",
+        "boardwalk",
+        "grass",
+        "palm",
+        "steeple_white",
+        "smokestack_brick",
+        "chalkboard",
+        "picket",
+        "hose_green",
+        "newspaper",
+        "clapboard_sea",
+        "clapboard_coral",
+        "clapboard_sage",
+        "clapboard_cream",
+        "glass_shop",
+        "iron_trim",
+        "canopy_cream",
+        "canopy_blue",
+        "fruit_gold",
+        "fruit_leaf",
+        "sackcloth",
+        "glass_vehicle",
+        "black_rubber",
+        "car_paint",
+        "road_ruts"
+      ],
+      "parts": [
+        {
+          "pattern": "^newspaper$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-crate$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-1$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-2$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-3$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-4$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-5$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pineapple-6$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^fence-post-1$",
+          "count": 1,
+          "pivot": "bottom",
+          "open": {
+            "axis": "z",
+            "sign": -1
+          }
+        },
+        {
+          "pattern": "^fence-post-2$",
+          "count": 1,
+          "pivot": "bottom",
+          "open": {
+            "axis": "z",
+            "sign": -1
+          }
+        },
+        {
+          "pattern": "^fence-post-3$",
+          "count": 1,
+          "pivot": "bottom",
+          "open": {
+            "axis": "z",
+            "sign": -1
+          }
+        },
+        {
+          "pattern": "^fence-post-4$",
+          "count": 1,
+          "pivot": "bottom",
+          "open": {
+            "axis": "z",
+            "sign": -1
+          }
+        },
+        {
+          "pattern": "^fence-post-5$",
+          "count": 1,
+          "pivot": "bottom",
+          "open": {
+            "axis": "z",
+            "sign": -1
+          }
+        },
+        {
+          "pattern": "^fence-post-6$",
+          "count": 1,
+          "pivot": "bottom",
+          "open": {
+            "axis": "z",
+            "sign": -1
+          }
+        },
+        {
+          "pattern": "^hose-nozzle$",
+          "count": 1,
+          "motion": "free at hose joint"
+        }
+      ],
+      "notes": "Main street runs along X; east/uphill fence X +112, y 0.175, near street centreline. Schoolroom opens toward -Z. Lawn hose begins at (52.38, 0.65, -29.30); moving brass nozzle starts at (54.44, 0.204, -27.68). Wharf extends toward +Z, with scene water beyond the bank. Signs, chalkboard and newspaper are blank. Custom 1935 shopfronts, church, mill, cart and car.",
+      "sources": [
+        {
+          "asset": "barrel",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "source": "https://quaternius.com/packs/fantasypropsmegakit.html"
+        },
+        {
+          "asset": "environment-palmtree-1",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "source": "https://quaternius.com/packs/piratekit.html"
+        }
+      ]
+    },
+    {
+      "id": "observatory-hut",
+      "file": "observatory-hut.glb",
+      "size_m": [
+        7,
+        4.5,
+        6
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 40000,
+      "license": "original",
+      "materials": [
+        "stone",
+        "timber",
+        "tin_roof",
+        "desk_wood",
+        "map_paper",
+        "brass",
+        "bakelite",
+        "glass_jar",
+        "rock_sample",
+        "canvas"
+      ],
+      "parts": [
+        {
+          "pattern": "^map$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^phone-crank$",
+          "count": 1,
+          "spin_axis": "x"
+        },
+        {
+          "pattern": "^drum$",
+          "count": 1,
+          "pivot": "center",
+          "spin_axis": "x"
+        },
+        {
+          "pattern": "^pen-arm$",
+          "count": 1,
+          "spin_axis": "y"
+        }
+      ],
+      "notes": "Original stone-and-timber observatory. Crater window faces -Z, clear aperture X -1.56 to 1.56 and Y 1.22 to 2.76. Desk is beneath the sill. Window-wall, shutters, door and roof can be addressed separately. Seismograph drum and pen arm are independent; map has contour lines only.",
+      "sources": [
+        {
+          "asset": "stool",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "source": "https://quaternius.com/packs/ultimatehouseinterior.html"
+        }
+      ]
+    },
+    {
+      "id": "luke-field",
+      "file": "luke-field.glb",
+      "size_m": [
+        300,
+        25,
+        150
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 70000,
+      "license": "original",
+      "materials": [
+        "grass_field",
+        "dirt",
+        "hangar_iron",
+        "hangar_wood",
+        "concrete",
+        "sign_blank",
+        "drum_metal",
+        "truck_paint",
+        "windsock",
+        "sock_cream",
+        "highland",
+        "glass_vehicle",
+        "rubber",
+        "leaf_palm",
+        "mown_light"
+      ],
+      "parts": [
+        {
+          "pattern": "^windsock$",
+          "count": 1,
+          "pivot": "top",
+          "spin_axis": "y"
+        }
+      ],
+      "notes": "Runway runs along X. Hangar door plane Z +22, with ~38 m open centre span and a clear interior. Workbenches and tools line the sides. Park the five aircraft along the unobstructed apron near Z +5, between X -70 and +70. Windsock rotates about pole top. Custom grass field, hangar, shack and period fuel truck.",
+      "sources": [
+        {
+          "asset": "environment-palmtree-1",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "source": "https://quaternius.com/packs/piratekit.html"
+        }
+      ]
+    },
+    {
+      "id": "biplane-bomber",
+      "file": "biplane-bomber.glb",
+      "size_m": [
+        22,
+        5,
+        15
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 35000,
+      "license": "original",
+      "materials": [
+        "fabric_olive",
+        "fabric_yellow",
+        "cowling_metal",
+        "strut_wood",
+        "wire",
+        "tyre",
+        "bomb_steel",
+        "cockpit_leather",
+        "glass_windscreen"
+      ],
+      "parts": [
+        {
+          "pattern": "^aileron-l$",
+          "count": 1,
+          "hinge_axis": "x"
+        },
+        {
+          "pattern": "^prop-left$",
+          "count": 1,
+          "pivot": "center",
+          "spin_axis": "z"
+        },
+        {
+          "pattern": "^aileron-r$",
+          "count": 1,
+          "hinge_axis": "x"
+        },
+        {
+          "pattern": "^prop-right$",
+          "count": 1,
+          "pivot": "center",
+          "spin_axis": "z"
+        },
+        {
+          "pattern": "^bomb-1$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "drop -Y"
+        },
+        {
+          "pattern": "^bomb-2$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "drop -Y"
+        },
+        {
+          "pattern": "^bomb-3$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "drop -Y"
+        },
+        {
+          "pattern": "^bomb-4$",
+          "count": 1,
+          "pivot": "center",
+          "motion": "drop -Y"
+        }
+      ],
+      "notes": "Original Keystone-era visual interpretation. Nose toward -Z. Open cockpit centres at Z -6.65, -3.92 and -1.74. Propellers spin about local Z. Bomb-rack is separate and remains aboard. No markings. Ribbed cloth, fasteners and bracing are authored geometry and PBR maps."
+    },
+    {
+      "id": "small-props",
+      "file": "small-props.glb",
+      "size_m": [
+        7.422,
+        0.88,
+        3
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 10000,
+      "license": "original",
+      "materials": [
+        "helmet_cloth",
+        "wood_stick",
+        "pencil_paint",
+        "brass",
+        "hose_green",
+        "clock_face",
+        "straw"
+      ],
+      "parts": [
+        {
+          "pattern": "^pith-helmet$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^walking-stick$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pencil$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^pocket-watch$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^garden-hose$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^hose-straight$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^clock$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^hand-hour$",
+          "count": 1,
+          "pivot": "center",
+          "spin_axis": "z"
+        },
+        {
+          "pattern": "^hand-minute$",
+          "count": 1,
+          "pivot": "center",
+          "spin_axis": "z"
+        },
+        {
+          "pattern": "^hat-straw$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ],
+      "notes": "Original prop set. Top-level props start with pith-helmet and proceed at 1 m X intervals through walking-stick, pencil, pocket-watch, garden-hose, hose-straight, clock and hat-straw. The clock hands share the face axle. Hose-straight runs three metres along Z. Clock indices are blank of characters."
+    }
+  ]
+}
