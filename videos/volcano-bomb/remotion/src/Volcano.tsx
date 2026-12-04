@@ -181,19 +181,32 @@ type World = {
 };
 
 const SKY_VS = 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-const SKY_FS = `uniform float night, rot; uniform vec3 dH, dZ, nH, nZ; varying vec3 vP;
+const SKY_FS = `uniform float night, rot; uniform vec3 zen, hor, nH, nZ, cW, cB, sunDir; varying vec3 vP;
   float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-  float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * n(p); p = p * 2.03 + 7.1; a *= .5; } return s; }
+  float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 6; i++){ s += a * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.1; a *= .5; } return s; }
   void main(){ vec3 d = normalize(vP); float c = cos(rot), s = sin(rot); vec3 r = vec3(c * d.x - s * d.z, d.y, s * d.x + c * d.z);
     float el = max(d.y, 0.);
-    vec3 col = mix(mix(dH, dZ, smoothstep(0., .5, el)), mix(nH, nZ, smoothstep(0., .5, el)), night);
-    vec2 uv = r.xz / (max(r.y, 0.) + .22) * 1.3; float cl = fbm(uv);
-    float m = smoothstep(.56, .62, cl) * smoothstep(-.03, .12, d.y);
-    vec3 cc = mix(mix(vec3(1.), vec3(.82, .86, .92), smoothstep(.6, .8, cl)), vec3(.12, .13, .2), night);
-    col = mix(col, cc, m * .92);
-    float st = step(.9965, h(floor(r.xz / (r.y + .3) * 220.))) * night * smoothstep(.05, .3, d.y) * (1. - m);
-    col += st * vec3(1.);
+    // daylight: deep blue zenith to a pale hazy horizon; sun glow (Mie) + disc
+    vec3 day = mix(hor, zen, pow(smoothstep(0., 1., el), .4));
+    float sd = max(dot(d, normalize(sunDir)), 0.);
+    day += vec3(1., .93, .8) * (.18 * pow(sd, 6.) + .5 * pow(sd, 64.) + 6. * smoothstep(.9994, .9997, sd));
+    // cumulus: soft, lumpy, lit on the sun side with blue-grey bases, thinning into the haze at the horizon
+    vec2 uv = r.xz / (r.y + .1) * .55;
+    float base = fbm(uv), det = fbm(uv * 3.3 + 2.);
+    float den = smoothstep(.56, .76, base + .22 * det - .1);
+    float lit = clamp(.55 + 3.2 * (base - fbm(uv + normalize(sunDir.xz) * .06)), 0., 1.);
+    vec3 cc = mix(cB, cW, lit) + vec3(1., .95, .85) * .25 * pow(sd, 4.) * (1. - den);
+    den *= smoothstep(.0, .22, d.y) * (1. - .5 * smoothstep(.0, .08, -d.y));
+    // high cirrus streaks
+    float ci = smoothstep(.56, .9, fbm(vec2(uv.x * .35, uv.y * 2.2) + 9.)) * smoothstep(.05, .35, d.y) * .35;
+    day = mix(day, cW, ci);
+    day = mix(day, cc, den * .96);
+    day = mix(day, hor, smoothstep(.06, -.02, d.y));
+    vec3 nite = mix(nH, nZ, smoothstep(0., .5, el));
+    nite = mix(nite, vec3(.05, .055, .08), den * .8);
+    float st = step(.9965, h(floor(r.xz / (r.y + .3) * 220.))) * smoothstep(.05, .3, d.y) * (1. - den);
+    vec3 col = mix(day, nite + st, night);
     gl_FragColor = vec4(col, 1.); }`;
 
 // ---- lava: flowing hot surface with dark crust plates; cools to grey; mode 0 surface, 1 tongue, 2 spill disc ----
@@ -258,9 +271,10 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   const scene = new THREE.Scene();
   const rig = lightRig(renderer, scene, env, {pal: 'day'});
   scene.children.filter(o => (o as THREE.Mesh).material instanceof THREE.ShaderMaterial).forEach(o => scene.remove(o));
-  scene.fog = new THREE.Fog('#bcd2e6', 1400, 9000);
+  scene.fog = new THREE.Fog('#c3d6e6', 1500, 10000);
   const skyU: Record<string, THREE.IUniform> = {night: {value: 0}, rot: {value: 0}};
-  for (const [k, c] of Object.entries({dH: '#d9ebf7', dZ: '#3f8fdc', nH: '#1d2240', nZ: '#070a1a'})) skyU[k] = {value: untone(c)};
+  for (const [k, c] of Object.entries({zen: '#2b67c0', hor: '#c3d6e6', nH: '#1d2240', nZ: '#070a1a', cW: '#ffffff', cB: '#8592a6'})) skyU[k] = {value: untone(c)};
+  skyU.sunDir = {value: V(-.5, .66, -.56).normalize()};
   const sky = new THREE.Mesh(new THREE.SphereGeometry(6000, 48, 24), new THREE.ShaderMaterial({uniforms: skyU, vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide, depthWrite: false, fog: false}));
   sky.renderOrder = -1; sky.frustumCulled = false; sky.layers.set(NOINK); scene.add(sky);
   const lavaU: Record<string, THREE.IUniform>[] = [];
@@ -271,13 +285,69 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   ml.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return;
     if (Array.isArray(m.material)) m.material = m.material.map(x => x.name === 'channel_floor' ? chan.m : x.name === 'crust_seam' ? seam.m : x);
     else if (m.material.name === 'channel_floor') m.material = chan.m; else if (m.material.name === 'crust_seam') m.material = seam.m; });
-  const H = heightField(ml.getObjectByName('shield')!);
+  const H0 = heightField(ml.getObjectByName('shield')!);
+  // ---- the land around the mountain (no drop-offs anywhere): the model stops at a 2400 x 1600 m rectangle, so an apron
+  // continues its edge heights outward and eases them down to the plain (a short natural bank on the town side, a long
+  // shield slope on the summit side); out past it the plain runs to the horizon; Hilo Bay lies behind the town.
+  const RX = 1200, RZ = 800;
+  const edgeH = new Map<string, number>(); const eh = (qx: number, qz: number) => { const k = Math.round(qx / 25) + ',' + Math.round(qz / 25); let v = edgeH.get(k);
+    if (v === undefined) { v = H0(Math.max(-RX + 1, Math.min(RX - 1, qx)), Math.max(-RZ + 1, Math.min(RZ - 1, qz)), 2); edgeH.set(k, v); } return v; };
+  const apronH = (x: number, z: number) => { const qx = Math.max(-RX, Math.min(RX, x)), qz = Math.max(-RZ, Math.min(RZ, z)), d = Math.hypot(x - qx, z - qz);
+    const he = eh(qx, qz), D = Math.max(16, Math.min(3200, he * 5.5)); const k = clamp01(d / D); return he * (1 - k * k * (3 - 2 * k)) * (1 - k) ** .4 - .06; };
+  const H = (x: number, z: number, dflt = 0) => Math.abs(x) < RX && Math.abs(z) < RZ ? H0(x, z, dflt) : apronH(x, z);
+  // Hilo Bay: an irregular coast well clear of the town's buildings (only the wharf reaches the water); the land shelves
+  // gently under the sea, so the shoreline is wherever the land dips below the water (no cut edges)
+  const seaD = (x: number, z: number) => Math.max(z - (155 + 60 * Math.sin(x * .0031 + .8) * Math.min(1, Math.abs(x + 1330) / 300) + 14 * Math.sin(x * .017 + 1) + .0011 * (x + 1330) ** 2 + .12 * Math.max(0, x + 1320) ** 2),
+    (-1760 + 90 * Math.sin(z * .0027 + 1) + 25 * Math.sin(z * .013 + 2)) - x);
+  const TL = (x: number, z: number) => { const lx = x - TOWN.x, lz = z - TOWN.z; return Math.abs(lx) < 205 && lz > -150 && lz < 112; };   // town footprint
+  const hills = (x: number, z: number) => { const td = Math.hypot(x - TOWN.x, z - TOWN.z), sd = -seaD(x, z);
+    const k = clamp01((td - 260) / 700) * clamp01(sd / 260);
+    return .3 + k * (14 + 9 * Math.sin(x * .0021 + 1.3) * Math.sin(z * .0017 + .4) + 6 * Math.sin(x * .0053 + z * .0031) + 3 * Math.sin(x * .011 - z * .013 + 2)); };
+  const smoothstep01 = (k: number) => k * k * (3 - 2 * k);
+  const landH = (x: number, z: number) => { let h = Math.max(apronH(x, z), hills(x, z)); if (TL(x, z)) h = Math.max(h, .1); const d = seaD(x, z); if (d > -150) h *= smoothstep01(clamp01(-d / 150)); if (d > 0) h = Math.min(h, Math.max(-60, -d * .08)); return h; };
+  
+  { const xs: number[] = [], zs: number[] = []; const axis = (lo: number, hi: number, out: number[]) => { for (let v = -16000; v < lo; v += 800) out.push(v); for (let v = lo; v <= hi; v += 25) out.push(v); for (let v = hi + 800; v <= 16000; v += 800) out.push(v); };
+    axis(-2600, 4800, xs); axis(-3400, 3200, zs);
+    const pos: number[] = [], idx: number[] = [], nx = xs.length, nz = zs.length;
+    for (const z of zs) for (const x of xs) pos.push(x, Math.abs(x) < RX && Math.abs(z) < RZ ? H0(x, z, 0) - .6 : landH(x, z), z);
+    for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, c = a + nx, e = c + 1;
+      const inside = [a, b, c, e].every(q => Math.abs(pos[q * 3]) < RX - 1 && Math.abs(pos[q * 3 + 2]) < RZ - 1); if (inside) continue;
+      idx.push(a, c, b, b, c, e); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(pos.flatMap((v, q) => q % 3 === 0 ? [v / 17] : q % 3 === 2 ? [v / 17] : []), 2)); g.setIndex(idx); g.computeVertexNormals();
+    let basalt: THREE.MeshStandardMaterial | null = null, grass: THREE.MeshStandardMaterial | null = null;
+    ml.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return; for (const x of ([] as THREE.Material[]).concat(m.material)) { if (x.name === 'basalt' && !basalt) basalt = x as THREE.MeshStandardMaterial; if (x.name === 'grass' && !grass) grass = x as THREE.MeshStandardMaterial; } });
+    const gm = new THREE.MeshStandardMaterial({map: basalt ? (basalt as THREE.MeshStandardMaterial).map!.clone() : null, roughness: .95, metalness: 0});
+    const gmap = grass ? (grass as THREE.MeshStandardMaterial).map : null;
+    for (const t of [gm.map, gm.normalMap, gm.roughnessMap, gm.aoMap, gmap]) if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; }
+    const grassify = (mat: THREE.MeshStandardMaterial, apron: boolean) => { mat.onBeforeCompile = sh => { sh.uniforms.grassTint = {value: untone('#7f9a4a')}; sh.uniforms.gMap = {value: gmap};
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vG;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG = (modelMatrix * vec4(transformed, 1.)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+        varying vec3 vG; uniform vec3 grassTint; uniform sampler2D gMap;
+        float gh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float gn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }
+        float gf(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a * gn(p); p = p * 2.1 + 3.7; a *= .5; } return s; }`)
+        .replace('#include <map_fragment>', `#include <map_fragment>
+        vec2 q = vec2(max(abs(vG.x) - ${RX}.0, 0.), max(abs(vG.z) - ${RZ}.0, 0.)); float dr = length(q);
+        float de = min(${RX}.0 - abs(vG.x), ${RZ}.0 - abs(vG.z)); float sd = dr > 0. ? dr : -max(de, 0.);
+        float nz = gf(vG.xz * .004) + .5 * gf(vG.xz * .03);
+        float g = smoothstep(.25, .65, clamp((sd + 160.) / 520., 0., 1.) + (vG.y < 35. ? .2 : -.7) + .7 * (nz - .75));
+        vec3 gc = mix(grassTint * .55, grassTint * 1.15, gf(vG.xz * .05)) * mix(vec3(1.), vec3(.82, .78, .6), smoothstep(.55, .8, gf(vG.xz * .011 + 4.)));
+        float lum = dot(diffuseColor.rgb, vec3(.33)); vec3 gt = texture2D(gMap, vG.xz * .31).rgb; gc *= .45 + 2.2 * dot(gt, vec3(.33));
+        diffuseColor.rgb = mix(diffuseColor.rgb, gc * (.8 + .8 * lum), g);
+        ${apron ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .55, .42) * (.8 + .4 * gf(vG.xz * .08)), smoothstep(.05, -.25, vG.y));' : ''}`); };
+      mat.customProgramCacheKey = () => 'grass' + apron; mat.needsUpdate = true; };
+    grassify(gm, true); if (basalt) grassify(basalt as THREE.MeshStandardMaterial, false);
+    const land = new THREE.Mesh(g, gm); land.receiveShadow = true; scene.add(land);
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000), new THREE.MeshStandardMaterial({color: '#123a52', roughness: .5, metalness: .05, envMapIntensity: .6}));
+    sea.rotation.x = -Math.PI / 2; sea.position.set(-1300, -1.0, 0); scene.add(sea);
+  }
   const cut = ml.getObjectByName('cut-near')!;
   const crust = [1, 2, 3, 4, 5, 6, 7, 8].map(i => { const o = ml.getObjectByName(`crust-0${i}`)!; return {o, p0: o.position.clone(), r0: o.rotation.clone(), i}; });
   // tongue: from the channel's lower end down over the shield's edge to the town fence (town-local x 112)
   const tongue = lavaMat(1); lavaU.push(tongue.U); tongue.U.glow.value = .8; tongue.U.sc.value = .32;
   const t0x = -1050, tx = (u: number) => TOWN.x + u;      // u = town-local x
-  const tg = patch((x, z) => x > -1199 ? H(x, z, 0) : x > -1203 ? lerp(.2, H(-1199, z, 3.9), (x + 1203) / 4) : .2, 90, 12,
+  const tg = patch((x, z) => Math.max(.2, H(x, z, 0)), 90, 12,
     (u, v) => { const x = tx(u), k = clamp01((x - (-1205)) / 150); return [x, TOWN.z + lerp(0, 2, k) + v * lerp(15, 9, k)]; }, t0x - TOWN.x, FENCE_X - 4);
   const tongueM = new THREE.Mesh(tg, tongue.m); tongueM.frustumCulled = false; scene.add(tongueM);
   // the lava inside the tube (back half of its floor; the near half is the cut-away): the channel's own lava material
@@ -290,6 +360,7 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
 
   // ---- Hilo ----
   const town = lib['hilo-town']; town.position.copy(TOWN); scene.add(town);
+  { const cg = town.getObjectByName('coastal-ground'); if (cg) cg.visible = false; }   // the town stands on the shared land, not its own square
   const post = town.getObjectByName('fence-post-3')!;
   const pine = [1, 2, 3, 4, 5, 6].map(i => { const o = town.getObjectByName(`pineapple-${i}`)!; return {o, p0: o.position.clone(), i}; });
   // newsboard "LAVA NEARS HILO" (a standing A-board beside the newspaper stack)
@@ -387,10 +458,10 @@ const rollY = (i: number, t: number) => { const dt = Math.max(0, t - (22.8 + .35
 
 const setWorld = (w: World, t: number, cam: THREE.Vector3) => {
   const night = NIGHT(t);
-  w.skyU.night.value = night; w.skyU.rot.value = SPIN(t);
+  w.skyU.night.value = night; w.skyU.rot.value = SPIN(t); w.skyU.sunDir.value.set(-.5, .66, -.56).normalize().applyAxisAngle(V(0, 1, 0), -SPIN(t) + .01 * t);
   const r = w.rig; r.sun.intensity = lerp(4.4, .05, night); r.hemi.intensity = lerp(.35, .06, night); r.fill.intensity = lerp(.35, .05, night);
   r.sun.color.set('#ffe2b8'); w.scene.environmentIntensity = lerp(.42, .04, night);
-  const fog = w.scene.fog as THREE.Fog; fog.color.copy(untone('#c6d8e8')).lerp(untone('#141a30'), night);
+  const fog = w.scene.fog as THREE.Fog; fog.color.copy(untone('#c3d6e6')).lerp(untone('#141a30'), night);
   for (const U of w.lavaU) { U.time.value = t; }
   // channel lava: flows; in the L11 cut-away the tube below the crack drains (downstream end goes dry)
   const L11 = t > HIT2 && t < 42.4; w.lavaU[0].dryX.value = L11 ? lerp(640, 731, ss(HIT2 + .9, 41.9, t)) : -1e9; w.lavaU[0].dryLo.value = 600;
