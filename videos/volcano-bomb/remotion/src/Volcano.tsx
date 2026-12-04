@@ -52,8 +52,8 @@ const T7 = 26.0, REL1 = 28.1, HIT1 = 28.9;   // L07 formation, release on "dropp
 const CUT0 = 35.9, HIT2 = 39.25;         // L10 cut-away opens; L11 bomb cracks the roof on "roof"
 const NIGHT = (t: number) => bump(t, 32.15, 32.6, 33.05, 33.5);          // L09 "For days": the sky spins day-night-day
 const SPIN = (t: number) => .01 * t + 4.2 * smooth((t - 32.1) / 1.4);
-const FLASHES = [HIT0, HIT1, HIT1 + .1, HIT1 + .2, HIT2];
-const flashAt = (t: number) => FLASHES.reduce((m, f) => Math.max(m, t >= f && t < f + .3 ? 1 - (t - f) / .3 : 0), 0);
+const FLASHES: [number, number][] = [[HIT0, 1], [HIT1, .35], [HIT1 + .1, .25], [HIT1 + .2, .25], [HIT2, .3]];   // [time, strength]: L07/L11 hits stay readable
+const flashAt = (t: number) => FLASHES.reduce((m, [f, k]) => Math.max(m, t >= f && t < f + .3 ? k * (1 - (t - f) / .3) : 0), 0);
 /** lava front of the tongue (town-local x of its nose) */
 const frontX = (t: number) => t < 29.5 ? 230 : t < 31.2 ? lerp(124, 113.5, ss(29.5, 31.2, t)) : lerp(113.5, 110.8, ss(31.2, 34.4, t));
 const tongueCool = (t: number) => ss(33.7, 34.75, t);
@@ -107,15 +107,17 @@ const KEYS: Key[] = [
   // L07 whip up to the formation; tip into the dive beside the lead plane; drop with the bombs onto the spot
   K(25.97, 'P', [15, 6, 13], [-2, 0, -22], 54),
   K(27.3, 'P', [13, 5, 6], [0, -6, -60], 52, {thru: true}),
-  K(28.1, 'P', [8, 4.5, 3], [0, -14, -70], 50),
-  K(28.55, 'B', [10, 18, 24], [-8, -8, -8], 50, {thru: true}),
-  K(28.95, 'W', S_(70, 48, -70), S_(0, 0, 0), 52),
-  K(29.6, 'W', S_(80, 56, -78), S_(0, 2, 0), 52),
+  K(27.75, 'P', [8, 4.5, 3], [0, -14, -70], 50),
+  // swing out ahead of the dive, downhill of the spot with the lava river leading up to it: the bombs fall in and hit
+  // in clear view (nothing between the lens and the spot); hold on the blasts through "Direct hit"
+  K(28.4, 'W', [590, 496, -56], [722, 426, 0], 46, {thru: true}),
+  K(28.85, 'W', [565, 500, -60], [722, 425, 0], 44),
+  K(30.22, 'W', [555, 503, -64], [722, 426, 0], 44),
   // L08 whip down to the edge of town: the lava front comes on at the fence
-  K(29.66, 'T', [94, 3.4, -6.5], [113, .6, .5], 42),
-  K(31.6, 'T', [100.5, 2.4, -4.2], [113, .5, -.8], 40),
-  // L09 locked on the street while the sky spins; push to the front as it stops; a kid pokes it
-  K(31.68, 'T', [52, 2.6, -2.5], [112, 3.5, 0], 46),
+  K(30.28, 'T', [94, 3.4, -6.5], [113, .6, .5], 42),
+  K(31.8, 'T', [100.5, 2.4, -4.2], [113, .5, -.8], 40),
+  // L09 pull back (no cut) to the street while the sky spins; push to the front as it stops; a kid pokes it
+  K(32.6, 'T', [52, 2.6, -2.5], [112, 3.5, 0], 46),
   K(33.5, 'T', [54, 2.6, -2.4], [112, 3.2, 0], 46),
   K(34.6, 'T', [104.8, 1.25, -2.4], [110.6, .7, .8], 44),
   K(35.3, 'T', [105.3, 1.2, -2.2], [110.6, .7, .8], 42),
@@ -123,17 +125,23 @@ const KEYS: Key[] = [
   K(35.36, 'W', [612, 452, -80], [720, 420, 0], 46),
   K(36.4, 'W', [626, 446, -70], [720, 420, 0], 46),
   K(37.5, 'W', [742.4, 422.6, -42.5], [722, 415.1, 3.9], 50, {thru: true}),
-  K(38.7, 'W', [742.1, 419.6, -31.6], [726, 416.1, 5.8], 52),
-  // L11 the bomb cracks the roof near the top; track down the tube as its far end runs dry
-  K(39.6, 'W', [748.0, 421.9, -31.0], [731, 417.4, 8.2], 52),
-  K(40.7, 'W', [729.3, 416.0, -35.4], [714, 413.0, .2], 50, {thru: true}),
+  // L11 rise to frame the roof with sky above it: the bomb's blast and the hole on "roof", the tube lava below
+  K(38.7, 'W', [745, 443, -66], [731, 425, 4], 48),
+  K(40.4, 'W', [743, 441, -64], [730, 424, 4], 48),
+  // track down the tube as its far end runs dry
+  K(41.2, 'W', [729.3, 416.0, -35.4], [714, 413.0, .2], 50, {thru: true}),
   K(42.3, 'W', [708.5, 410.5, -43.0], [694, 408.0, -9.2], 48),
   // L12 crossfade to the garden hose on a Hilo lawn
-  K(42.31, 'T', [53.9, 1.0, -31.9], [53.8, .45, -28.2], 46),
-  K(44.5, 'T', [54.0, 1.4, -33.0], [54.1, .85, -27.8], 46),
-  K(46.4, 'T', [54.0, 1.5, -33.3], [54.2, .95, -27.8], 46),
-  // L13 crane up over the cheering street; whip to the skeptic geologist at his chalkboard
-  K(46.95, 'T', [-4, 2.0, -1.5], [8, 2.0, 0], 48),
+  // (camera inside the yard fence, on the open lawn side: low on the hose and the kid's pencil, back to show the jet
+  // hitting the man's face, then in on the man and the dry nozzle)
+  K(42.31, 'T', [50.0, 1.0, -26.8], [53.3, .45, -28.4], 42),
+  K(43.6, 'T', [49.8, 1.05, -26.7], [53.3, .5, -28.4], 40),
+  K(44.4, 'T', [48.0, 1.45, -26.4], [54.3, .9, -28.2], 50),
+  K(45.4, 'T', [48.2, 1.45, -26.4], [54.4, .9, -28.1], 50),
+  K(46.2, 'T', [50.6, 1.4, -26.3], [55.2, .8, -27.6], 44),
+  K(46.69, 'T', [50.7, 1.4, -26.3], [55.2, .8, -27.6], 44),
+  // L13 crossfade to the street, crane up over the cheering crowd; whip to the skeptic geologist at his chalkboard
+  K(46.7, 'T', [-4, 2.0, -1.5], [8, 2.0, 0], 48),
   K(48.25, 'T', [-12, 15, 0], [8, 1.2, 0], 48),
   K(48.3, 'T', [71.9, 1.9, 25.5], [72.6, 1.8, 38], 48),
   K(49.4, 'T', [72.3, 1.78, 31.0], [72.9, 1.72, 38], 46),
@@ -141,15 +149,15 @@ const KEYS: Key[] = [
   // L14 the two of them argue; pull back up and out over the town to the volcano, still smoking
   K(52.4, 'T', [72.4, 1.78, 32.6], [72.4, 1.65, 38], 46),
   K(53.8, 'T', [72.4, 1.8, 32.2], [72.4, 1.65, 38], 46),
-  K(54.6, 'T', [68, 20, 5], [300, 30, 10], 50, {thru: true}),
-  K(55.4, 'W', [-1600, 330, -260], [850, 380, 40], 44),
-  K(57.36, 'W', [-1640, 345, -280], [850, 390, 40], 43),
+  K(55.0, 'T', [60, 26, 0], [300, 40, 10], 50, {thru: true}),
+  K(56.3, 'W', [-1380, 190, -150], [850, 380, 40], 44),
+  K(57.36, 'W', [-1400, 200, -160], [850, 390, 40], 43),
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
 // crossfades [t0, t1]: the frame before t0 holds as A while B (the camera after t0) fades in
-const XFADES: [number, number][] = [[21.205, 21.55], [21.855, 22.3], [42.305, 42.75]];
-const WHIPS = [9.64, 25.95, 29.63, 31.64, 35.33, 48.28];
+const XFADES: [number, number][] = [[21.205, 21.55], [21.855, 22.3], [42.305, 42.75], [46.695, 47.05]];
+const WHIPS = [9.64, 25.95, 30.25, 35.33, 48.28];
 const whipBlur = (t: number) => WHIPS.reduce((m, c) => Math.max(m, Math.max(0, 1 - Math.abs(t - c) / .16)), 0);
 
 // ---------------- the lead plane, its bombs, the formation ----------------
@@ -605,7 +613,7 @@ const setCast = (w: World, t: number, cam: THREE.Vector3) => {
   // Patton salutes (L06)
   if (show(C.patton, t > 23.6 && t < 26.0)) act(C.patton, t, t > 25.25 ? 'proud' : 'determined', {armPose: t > 25.2 ? salute : hipsOn, look: .1});
   // the town: stares up at the glow (L02), waits through the nights (L09), cheers (L13)
-  const L02 = t > 6.8 && t < 9.7, L09 = t > 31.6 && t < 35.4, L13 = t > 46.8 && t < 48.35;
+  const L02 = t > 6.8 && t < 9.7, L09 = t > 31.6 && t < 35.4, L13 = t > 46.65 && t < 48.35;
   w.crowd.forEach((a, i) => { const on = (L02 || (L09 && i < 7) || L13) && near(a, 90); if (!show(a, on)) return;
     const baseX = [-15, -13, -11.5, -16.5, -9.5, -8, -7, -12.5, -14.5][i];
     if (L09) { a.k.mesh.position.x = 60 + 6 * i + 2 * Math.sin(t * 1.3 + i); a.k.mesh.position.z = (i % 2 ? -3 : 3) + Math.sin(t * .9 + i); }
