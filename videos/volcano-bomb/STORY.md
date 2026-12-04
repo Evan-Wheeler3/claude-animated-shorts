@@ -19,7 +19,7 @@ quoted line from a named person is real.
 
 | # | Fact | Source | Use |
 |---|---|---|---|
-| F1 | Mauna Loa erupted 21 Nov 1935; the flow turned toward Hilo, advancing about a mile a day | nps.gov/havo/learn/nature/mauna-loa-1935.htm; usgs.gov 1935-eruption-threatened-hilo | L02 (speed, not distance: the flow was ~19 mi from Hilo the day after the bombing, bigislandnow.com; never say "a mile away") |
+| F1 | Mauna Loa erupted 21 Nov 1935; the flow turned toward Hilo, advancing about a mile a day | nps.gov/havo/learn/nature/mauna-loa-1935.htm; usgs.gov 1935-eruption-threatened-hilo | L02 is dramatised by owner decision (2026-12-04: "It doesn't have to be 100% historically accurate"): it says "a mile away"; the real flow moved ~a mile a day and was ~19 mi from Hilo the day after the bombing (bigislandnow.com) |
 | F2 | Volcanologist Thomas Jaggar (Hawaiian Volcano Observatory) proposed bombing the flow near its source | USGS Volcano Watch "Did aerial bombing stop the 1935 Mauna Loa lava flow?" | L03 |
 | F3 | Lt. Col. George S. Patton planned the operation | airandspace.si.edu (Air & Space Quarterly 13); thisdayinaviation.com/27-december-1935 | L05 |
 | F4 | 27 Dec 1935: Army Air Corps Keystone B-3/B-4 biplane bombers dropped 600 lb bombs; the first two missed by a few hundred feet, later runs hit | same; counts differ (20 vs 40 bombs, so the script gives none) | L06-L07 |
