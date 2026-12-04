@@ -85,14 +85,14 @@ const KEYS: Key[] = [
   K(10.6, 'H', [.4, 2.1, -9], [0, 1.9, 0], 46, {thru: true}),
   K(11.25, 'H', [0, 1.95, -2.75], [-.6, 1.8, 0], 52, {thru: true}),
   K(11.9, 'H', [-.55, 1.78, -.45], [-2.2, 1.6, -2.0], 50),
-  K(13.9, 'H', [-.65, 1.75, -.55], [-2.2, 1.62, -2.0], 46),
-  // L04 back out of the window, swing to the crowd outside: they laugh
-  K(14.6, 'H', [0, 1.95, -2.75], [0, 1.6, 0], 52, {thru: true}),
-  K(15.5, 'H', [2.2, 2.4, -14.5], [-.2, 1.5, -5.5], 42),
-  K(17.5, 'H', [1.8, 2.3, -14], [-.2, 1.5, -5.5], 42),
-  // L05 push in to Jaggar's sly smile, then over his shoulder down onto the map
-  K(18.6, 'H', [.15, 1.95, -4.7], [.3, 1.62, -1.4], 36),
-  K(19.6, 'H', [.15, 1.9, -4.4], [.3, 1.6, -1.4], 36),
+  K(13.75, 'H', [-.6, 1.78, -.7], [-2.2, 1.62, -2.0], 46),
+  // L04 out of the open window (looking out, through the middle of the opening) to the crowd on the terrace: they laugh
+  K(14.5, 'H', [.3, 1.95, -2.7], [.2, 1.6, -9], 50, {thru: true}),
+  K(15.45, 'H', [.5, 2.1, -3.5], [.2, 1.5, -8.2], 50),
+  K(17.55, 'H', [.5, 2.1, -3.55], [.2, 1.5, -8.2], 50),
+  // L05 turn back to Jaggar at the window: his sly smile; then down onto the map
+  K(18.6, 'H', [.2, 1.95, -4.5], [-.75, 1.62, -1.6], 38),
+  K(19.6, 'H', [.2, 1.9, -4.3], [-.75, 1.6, -1.6], 38),
   K(20.25, 'H', [.05, 2.15, -2.35], [.05, 1.22, -2.0], 54),
   K(21.2, 'H', [.05, 1.75, -2.15], [.05, 1.22, -2.02], 50),
   // crossfade: the map becomes the real mountain from above, the spot glowing
@@ -351,7 +351,7 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   const pilots = [pilot, ...[0, 1].map(i => { const a = mk(wing[i], [0, 1.95, -3.92], PILOT(i + 1), PIL(false, ['#d9443a', '#f2c230'][i]), 32 + i, .7); a.k.mesh.userData.fixed = true; return a; })];
   const cast: Record<string, Actor> = {
     jagHut: mk(hut, [-2.05, .37, -1.7], JAGGAR, JAG, 5),
-    jagWin: mk(hut, [.3, .37, -1.35], JAGGAR, JAG, 5),
+    jagWin: mk(hut, [-.9, .37, -1.6], JAGGAR, JAG, 5),
     jagTown: mk(town, [16, .2, 1.2], JAGGAR, JAG, 5),
     jagSchool: mk(town, [71.0, .2, 36.6], JAGGAR, JAG, 5),
     patton: mk(field, [-58, .16, 15.5], PATTON, PAT, 9),
@@ -509,12 +509,12 @@ const setCast = (w: World, t: number, cam: THREE.Vector3) => {
     act(a, t, t > 26 && t < 27 ? 'determined' : yank ? 'strain' : after ? 'grin' : t < 12 ? 'determined' : 'determined',
       {armPose: yank ? handsTo(30, -40) : handsTo(0, -46), armFront: true, look: -.3}); });
   // Jaggar in the hut: cranks the phone and shouts (L03)
-  if (show(C.jagHut, t > 9.6 && t < 14.3 && near(C.jagHut, 30))) act(C.jagHut, t, t < 12.0 ? 'determined' : t < 13.1 ? 'grin' : 'smug', {armPose: phone, armFront: true, talk: t > 12.0 && t < 13.9 ? .4 + .6 * Math.abs(Math.sin(t * 15)) : 0, look: -.35}, receiver());
+  if (show(C.jagHut, t > 9.6 && t < 14.05 && near(C.jagHut, 30))) act(C.jagHut, t, t < 12.0 ? 'determined' : t < 13.1 ? 'grin' : 'smug', {armPose: phone, armFront: true, talk: t > 12.0 && t < 13.9 ? .4 + .6 * Math.abs(Math.sin(t * 15)) : 0, look: -.35}, receiver());
   // Jaggar at the window with the map (L04-L05)
-  if (show(C.jagWin, t > 14.0 && t < 21.3)) { const laugh = t > 15.5 && t < 17.6;
+  if (show(C.jagWin, t > 14.05 && t < 21.3)) { const laugh = t > 15.5 && t < 17.6;
     act(C.jagWin, t, t < 15.5 ? 'determined' : laugh ? 'sheepish' : t < 19.3 ? 'smug' : 'wink', {armPose: handsTo(0, -60), armFront: true, talk: t < 15.2 ? talkAt(t, 'L04', 0, 4) : 0, look: .15}, t < 19.3 ? mapHeld() : pencil(1)); }
   // the crowd outside the hut laughs (L04)
-  w.crowdHut.forEach((a, i) => { if (!show(a, t > 14.3 && t < 17.9 && near(a, 60))) return; const laugh = t > 15.62 + .07 * i;
+  w.crowdHut.forEach((a, i) => { if (!show(a, t > 13.9 && t < 17.9 && near(a, 60))) return; const laugh = t > 15.62 + .07 * i;
     act(a, t, laugh ? (i % 3 === 1 ? 'mock' : 'laugh') : 'suspicious', {armPose: laugh ? (i % 2 ? hipsOn : handsTo(0, -40)) : folded, look: .3 * (i % 3 - 1), talk: laugh ? .3 + .5 * Math.abs(Math.sin(t * 14 + i)) : 0}); });
   // Patton salutes (L06)
   if (show(C.patton, t > 23.6 && t < 26.0)) act(C.patton, t, t > 25.25 ? 'proud' : 'determined', {armPose: t > 25.2 ? salute : hipsOn, look: .1});
