@@ -1,21 +1,24 @@
-# volcano-bomb: script v1.1 (draft, 2026-12-04; owner: L02 'You see' too weak, wants the lava-closing-in line)
-Owner hook (test-swipe pick): "They bombed a volcano to save the city." Facts in STORY.md (F1-F9).
-~195 words, ~62 s at ~3.1 words/s. Narrator: the owner's cloned voice (K30).
+# volcano-bomb: script v2 (draft, 2026-12-04)
+Owner direction: keep the hook; every line must leave "what happens next?"; lines chain with "but / so / and then"
+(cause and effect, never "and also"). Facts in STORY.md (F1-F9); L02 and some drama (L09-L10) dramatised by owner
+decision. ~213 words, ~68 s at ~3.1 words/s. Narrator: the owner's cloned voice (K30).
 
 L01 They bombed a volcano to save the city.
 L02 The lava was a mile away from swallowing a town in Hawaii.
-L03 So in 1935, a volcano scientist named Thomas Jaggar had a crazy idea: drop bombs on it.
-L04 People laughed. "You can't blow up a volcano."
-L05 But the Army said yes, and the officer who planned the raid was a young George Patton.
-L06 Biplane bombers dove at the mountain and dropped six-hundred-pound bombs into the lava.
-L07 The first two missed. The next ones hit.
-L08 And within a week, the lava stopped.
-L09 You see, he was never trying to blow up the volcano. The lava ran through a tunnel under a hard crust.
-L10 Smash the roof near the top, and the lava spills out up there instead of running all the way to town.
-L11 It's like poking a hole in a garden hose. The water sprays out at the hole, and the far end goes dry.
-L12 Jaggar said there was "no question whatever" that the bombs stopped it.
-L13 But a geologist who flew on the raid said, "I am sure it was a coincidence."
-L14 Scientists are still arguing about it today. And Hilo is still there.
+L03 Nothing could stop it, so a volcano scientist named Thomas Jaggar called the Army with a crazy plan.
+L04 Drop bombs on the lava. People laughed: "You can't blow up a volcano."
+L05 But Jaggar didn't want to blow it up. He wanted to hit one secret spot near the top.
+L06 So ten Army biplane bombers took off, in a raid planned by a young George Patton.
+L07 The pilots dove straight at the glowing mountain, and the first two bombs missed.
+L08 So they circled back through the smoke and dropped again. Direct hit.
+L09 And the lava... kept coming.
+L10 For days, the town waited. Then the river of fire finally stopped.
+L11 That secret spot? The lava ran through a tunnel under a hard crust.
+L12 Crack the roof near the top, and the lava spills out there instead of reaching town.
+L13 It's like poking a hole in a garden hose: the water sprays out, and the far end goes dry.
+L14 Jaggar said there was "no question whatever" the bombs worked.
+L15 But a geologist who flew on the raid said, "I am sure it was a coincidence."
+L16 Scientists are still arguing about it today. But the town is still there.
 
 ## Opening, frame by frame (the 80 % push)
 - 0.00 s: tight on a biplane's belly as a fat bomb drops away; pilot's goggled face in the corner; BOOM cue lands
