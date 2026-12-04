@@ -7,7 +7,7 @@ L06 So ten Army biplane bombers took off, in a raid planned by a young George *P
 L07 They dove straight at the glowing mountain and dropped their bombs. *Direct* hit.
 L08 And the lava... kept *coming*.
 L09 For days, the town waited. Then the river of fire finally *stopped*.
-L10 That secret spot? The lava ran through a *tunnel* under a hard crust.
+L10 Why did it *work*? See, the lava ran through a *tunnel* under a hard crust.
 L11 Crack the roof near the top, and the lava spills out *there* instead of reaching town.
 L12 It's like poking a hole in a garden hose: the water sprays out, and the far end goes *dry*.
 L13 The town was saved! But geologists argued the volcano stopped on its *own*, not because of the bombing.

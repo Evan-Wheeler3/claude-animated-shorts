@@ -762,93 +762,105 @@
   "end": 35.08
  },
  {
-  "word": "That",
+  "word": "Why",
   "line": "L10",
-  "start": 35.28,
-  "end": 35.42
+  "start": 35.34,
+  "end": 35.44
  },
  {
-  "word": "secret",
+  "word": "did",
   "line": "L10",
-  "start": 35.42,
-  "end": 35.68
+  "start": 35.44,
+  "end": 35.6
  },
  {
-  "word": "spot?",
+  "word": "it",
   "line": "L10",
-  "start": 35.68,
-  "end": 36.06
+  "start": 35.6,
+  "end": 35.72
  },
  {
-  "word": "The",
+  "word": "work?",
   "line": "L10",
-  "start": 36.26,
-  "end": 36.34
+  "start": 35.72,
+  "end": 35.96
+ },
+ {
+  "word": "See,",
+  "line": "L10",
+  "start": 36.2,
+  "end": 36.3
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 36.3,
+  "end": 36.46
  },
  {
   "word": "lava",
   "line": "L10",
-  "start": 36.34,
-  "end": 36.7
+  "start": 36.46,
+  "end": 36.76
  },
  {
   "word": "ran",
   "line": "L10",
-  "start": 36.7,
-  "end": 36.98
+  "start": 36.76,
+  "end": 37.02
  },
  {
   "word": "through",
   "line": "L10",
-  "start": 36.98,
-  "end": 37.14
+  "start": 37.02,
+  "end": 37.2
  },
  {
   "word": "a",
   "line": "L10",
-  "start": 37.14,
-  "end": 37.32
+  "start": 37.2,
+  "end": 37.38
  },
  {
   "word": "tunnel",
   "line": "L10",
-  "start": 37.32,
-  "end": 37.52
+  "start": 37.38,
+  "end": 37.6
  },
  {
   "word": "under",
   "line": "L10",
-  "start": 37.52,
-  "end": 37.8
+  "start": 37.6,
+  "end": 37.86
  },
  {
   "word": "a",
   "line": "L10",
-  "start": 37.8,
-  "end": 37.98
+  "start": 37.86,
+  "end": 38.02
  },
  {
   "word": "hard",
   "line": "L10",
-  "start": 37.98,
-  "end": 38.2
+  "start": 38.02,
+  "end": 38.22
  },
  {
   "word": "crust.",
   "line": "L10",
-  "start": 38.2,
+  "start": 38.22,
   "end": 38.58
  },
  {
   "word": "Crack",
   "line": "L11",
-  "start": 38.84,
-  "end": 39.04
+  "start": 38.88,
+  "end": 39.0
  },
  {
   "word": "the",
   "line": "L11",
-  "start": 39.04,
+  "start": 39.0,
   "end": 39.2
  },
  {
@@ -861,12 +873,12 @@
   "word": "near",
   "line": "L11",
   "start": 39.34,
-  "end": 39.5
+  "end": 39.52
  },
  {
   "word": "the",
   "line": "L11",
-  "start": 39.5,
+  "start": 39.52,
   "end": 39.68
  },
  {
@@ -897,18 +909,18 @@
   "word": "spills",
   "line": "L11",
   "start": 40.56,
-  "end": 40.86
+  "end": 40.84
  },
  {
   "word": "out",
   "line": "L11",
-  "start": 40.86,
-  "end": 41.06
+  "start": 40.84,
+  "end": 41.08
  },
  {
   "word": "there",
   "line": "L11",
-  "start": 41.06,
+  "start": 41.08,
   "end": 41.28
  },
  {
@@ -927,12 +939,12 @@
   "word": "reaching",
   "line": "L11",
   "start": 41.78,
-  "end": 41.96
+  "end": 41.98
  },
  {
   "word": "town.",
   "line": "L11",
-  "start": 41.96,
+  "start": 41.98,
   "end": 42.32
  },
  {
@@ -945,30 +957,30 @@
   "word": "like",
   "line": "L12",
   "start": 42.74,
-  "end": 42.86
+  "end": 42.88
  },
  {
   "word": "poking",
   "line": "L12",
-  "start": 42.86,
+  "start": 42.88,
   "end": 43.14
  },
  {
   "word": "a",
   "line": "L12",
   "start": 43.14,
-  "end": 43.28
+  "end": 43.3
  },
  {
   "word": "hole",
   "line": "L12",
-  "start": 43.28,
-  "end": 43.44
+  "start": 43.3,
+  "end": 43.46
  },
  {
   "word": "in",
   "line": "L12",
-  "start": 43.44,
+  "start": 43.46,
   "end": 43.58
  },
  {
@@ -981,18 +993,18 @@
   "word": "garden",
   "line": "L12",
   "start": 43.7,
-  "end": 43.92
+  "end": 43.94
  },
  {
   "word": "hose:",
   "line": "L12",
-  "start": 43.92,
+  "start": 43.94,
   "end": 44.2
  },
  {
   "word": "the",
   "line": "L12",
-  "start": 44.34,
+  "start": 44.32,
   "end": 44.42
  },
  {
@@ -1023,12 +1035,12 @@
   "word": "the",
   "line": "L12",
   "start": 45.34,
-  "end": 45.46
+  "end": 45.48
  },
  {
   "word": "far",
   "line": "L12",
-  "start": 45.46,
+  "start": 45.48,
   "end": 45.68
  },
  {
@@ -1041,13 +1053,13 @@
   "word": "goes",
   "line": "L12",
   "start": 45.88,
-  "end": 46.12
+  "end": 46.14
  },
  {
   "word": "dry.",
   "line": "L12",
-  "start": 46.12,
-  "end": 46.5
+  "start": 46.14,
+  "end": 46.52
  },
  {
   "word": "The",
@@ -1076,13 +1088,13 @@
  {
   "word": "But",
   "line": "L13",
-  "start": 48.26,
-  "end": 48.34
+  "start": 48.28,
+  "end": 48.36
  },
  {
   "word": "geologists",
   "line": "L13",
-  "start": 48.34,
+  "start": 48.36,
   "end": 48.88
  },
  {
@@ -1101,12 +1113,12 @@
   "word": "volcano",
   "line": "L13",
   "start": 49.42,
-  "end": 49.76
+  "end": 49.78
  },
  {
   "word": "stopped",
   "line": "L13",
-  "start": 49.76,
+  "start": 49.78,
   "end": 50.16
  },
  {
@@ -1119,18 +1131,18 @@
   "word": "its",
   "line": "L13",
   "start": 50.32,
-  "end": 50.46
+  "end": 50.48
  },
  {
   "word": "own,",
   "line": "L13",
-  "start": 50.46,
+  "start": 50.48,
   "end": 50.68
  },
  {
   "word": "not",
   "line": "L13",
-  "start": 50.88,
+  "start": 50.92,
   "end": 51.1
  },
  {
@@ -1167,12 +1179,12 @@
   "word": "did",
   "line": "L14",
   "start": 52.28,
-  "end": 52.42
+  "end": 52.44
  },
  {
   "word": "the",
   "line": "L14",
-  "start": 52.42,
+  "start": 52.44,
   "end": 52.62
  },
  {
@@ -1221,12 +1233,12 @@
   "word": "over",
   "line": "L14",
   "start": 54.9,
-  "end": 55.12
+  "end": 55.14
  },
  {
   "word": "it",
   "line": "L14",
-  "start": 55.12,
+  "start": 55.14,
   "end": 55.28
  },
  {

@@ -100,13 +100,14 @@
  },
  {
   "line": "L10",
-  "text": "That secret spot? The lava ran through a tunnel under a hard crust.",
+  "text": "Why did it work? See, the lava ran through a tunnel under a hard crust.",
   "emph": [
-   8
+   3,
+   10
   ],
   "start": 35.198,
-  "end": 38.676,
-  "take": "L10_t0.wav",
+  "end": 38.682,
+  "take": "L10_t1.wav",
   "heard_miss": 0
  },
  {
@@ -115,8 +116,8 @@
   "emph": [
    11
   ],
-  "start": 38.796,
-  "end": 42.425,
+  "start": 38.802,
+  "end": 42.431,
   "take": "L11_t1.wav",
   "heard_miss": 0
  },
@@ -126,8 +127,8 @@
   "emph": [
    18
   ],
-  "start": 42.545,
-  "end": 46.582,
+  "start": 42.551,
+  "end": 46.588,
   "take": "L12_t2.wav",
   "heard_miss": 0
  },
@@ -137,8 +138,8 @@
   "emph": [
    12
   ],
-  "start": 47.002,
-  "end": 51.882,
+  "start": 47.008,
+  "end": 51.888,
   "take": "L13_t0.wav",
   "heard_miss": 0
  },
@@ -148,8 +149,8 @@
   "emph": [
    9
   ],
-  "start": 52.002,
-  "end": 55.677,
+  "start": 52.008,
+  "end": 55.683,
   "take": "L14_t2.wav",
   "heard_miss": 0
  }
