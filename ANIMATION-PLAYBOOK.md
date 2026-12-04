@@ -333,6 +333,16 @@ search for `COAST`, `coastSD`, `seaD`, `landH`, `hills`, `grassify` and `SKY_FS`
 sheet), and the high wides from the shot list, before showing the owner. Look for straight shorelines, rectangle corners,
 square ground patches, cliffs into the sea and black ground.
 
+- **Downtown City megakit (manhole-covers, 2026-12-04):** several of its materials ship without textures as flat
+  yellow placeholders (`MI_Asphalt`, `MI_StreetDecals`, `MI_RedBrick_Pale`, `MI_FakeInterior_*`, `MI_InteriorFloor`,
+  `MI_Trim_MetalConcrete`), and its `COLOR_0` vertex colours are blend masks that tint facades red if used as colour.
+  Run `fixMats()` from `videos/manhole-covers/remotion/src/Manhole.tsx` on the loaded library (it also turns vertex
+  colours off) and build streets yourself (asphalt, paint, curbs, slab sidewalks): the kit's street tiles are untextured.
+  When replacing materials, keep a single material single: an array on a mesh without geometry groups draws nothing.
+- **Holes in the ground** (manholes, pits): cut them out of the ground shape (`ShapeGeometry` with `holes`), add an
+  inward-facing shaft (`BackSide`) and a lamp inside; a card standing in a shaft may lean back at most ~25 degrees
+  toward a camera above, or it pokes through the walls.
+
 ## 9. Pre-show checklist (per shot)
 
 - [ ] **Correctness pass** (owner, 2026-11-28, after cars drove backwards in traffic-lights): render every picture with
