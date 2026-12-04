@@ -20,7 +20,7 @@
         "spire",
         "base_stone"
       ],
-      "notes": "Original stepped landmark shell. Atrium floor y=380 m, ceiling y=410 m. Place damper-atrium at [0,380,0]. Inner clear box 45 \u00d7 30 \u00d7 45 m. Clear glass_top for fly-through. For the installation shot hide upper-tower and lift damper-ball independently. Crane root [\u221211,410,0], mast center [\u221221,410,0] on the roof ring.",
+      "notes": "Original stepped landmark shell. Atrium floor y=380 m, ceiling y=410 m. Place damper-atrium at [0,380,0]. Inner clear box 45 \u00d7 30 \u00d7 45 m. Clear glass_top for fly-through. For the installation shot hide upper-tower and lift damper-ball independently. Crane root [\u221211,410,0], mast center [\u221221,410,0] on the roof ring. Embedded PBR maps authored for Sky Ball.",
       "parts": []
     },
     {
@@ -44,7 +44,7 @@
         "ceiling",
         "wall"
       ],
-      "notes": "Place at tower-101 local [0,380,0]. Floor y=0; lower balcony y=5; ceiling y=30. Ball center [0,6.55,0], pivot [0,28.9,0]. Swing on X/Z; align each piston to ball contact during the swing. Window wall on \u2212X. Place ticket-queue on lower balcony at [12,5.4,0]. Hide installation-ceiling for the construction opening.",
+      "notes": "Place at tower-101 local [0,380,0]. Floor y=0; lower balcony y=5; ceiling y=30. Ball center [0,6.55,0], pivot [0,28.9,0]. Swing on X/Z; align each piston to ball contact during the swing. Window wall on \u2212X. Place ticket-queue on lower balcony at [12,5.4,0]. Hide installation-ceiling for the construction opening. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^damper-ball$",
@@ -80,7 +80,7 @@
         "frame_rival",
         "base_rival"
       ],
-      "notes": "Original fictional tower with offset gold shoulder fins and a split crown. top pivot [0,340,0]. Chunks 01\u201313 are closed stacked sections; 13 is the hollow penthouse. 14\u201317 are the crown. Place rival-office at [0.7,392,0] under top (top-local [0.7,52,0]); Rival pane on +X can be cleared for entry. Tower center at [\u221240,0,0] on plaza. Penthouse pane node: office-glazing, using glass_rival with per-vertex opacity.",
+      "notes": "Original fictional tower with offset gold shoulder fins and a split crown. top pivot [0,340,0]. Chunks 01\u201313 are closed stacked sections; 13 is the hollow penthouse. 14\u201317 are the crown. Place rival-office at [0.7,392,0] under top (top-local [0.7,52,0]); Rival pane on +X can be cleared for entry. Tower center at [\u221240,0,0] on plaza. Penthouse pane node: office-glazing, using glass_rival with per-vertex opacity. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^top$",
@@ -118,7 +118,7 @@
         "wall_rival",
         "window_rival"
       ],
-      "notes": "Original close-up furnishings designed around desk riding and sliding props. Place at rival-tower [0.7,392,0], child of top if the office should sway. +X is the picture window, \u2212Z is a full open camera side. Mug and binoculars are independent siblings; parent them to desk with world position preserved when the desk breaks loose. Marble vein facets share the marble material and carry integral stone color only.",
+      "notes": "Original close-up furnishings designed around desk riding and sliding props. Place at rival-tower [0.7,392,0], child of top if the office should sway. +X is the picture window, \u2212Z is a full open camera side. Mug and binoculars are independent siblings; parent them to desk with world position preserved when the desk breaks loose. Marble veins come from an embedded albedo map. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^chair$",
@@ -178,7 +178,7 @@
         "rope_red",
         "ticket_desk"
       ],
-      "notes": "Original plaza, city massing and mountain ring with adapted CC0 Quaternius bench geometry, stripped of textures and recolored. Footprint centers tower-101 [+40,0,0], rival-tower [\u221240,0,0]. Queue origin [0,0,\u221244] for preview; extract ticket-queue and place at atrium-local [12,5.4,0]. Keep it hidden on the street in the scene.",
+      "notes": "Original plaza, city massing and mountain ring with adapted CC0 Quaternius bench geometry, remapped to the plaza PBR materials. Footprint centers tower-101 [+40,0,0], rival-tower [\u221240,0,0]. Queue origin [0,0,\u221244] for preview; extract ticket-queue and place at atrium-local [12,5.4,0]. Keep it hidden on the street in the scene. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^ticket-queue$",
@@ -205,7 +205,7 @@
         "crane_steel",
         "hook"
       ],
-      "notes": "Original roof crane proportioned to lower the 5.5 m damper. Jib pivot [\u221210,41,0] turns on Y; hook is a child of jib and lowers on local Y. At tower installation set crane root [\u221211,410,0]; the rest hook [11,38.3,0] is then directly above the ball. Extend the separate hoist-line mesh along Y as the hook descends.",
+      "notes": "Original roof crane proportioned to lower the 5.5 m damper. Jib pivot [\u221210,41,0] turns on Y; hook is a child of jib and lowers on local Y. At tower installation set crane root [\u221211,410,0]; the rest hook [11,38.3,0] is then directly above the ball. Extend the separate hoist-line mesh along Y as the hook descends. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^jib$",
@@ -233,9 +233,9 @@
       "id": "small-props",
       "file": "small-props.glb",
       "size_m": [
-        10,
-        3,
-        2.5
+        2.5,
+        3.2,
+        12
       ],
       "pivot": "bottom-center",
       "max_tris": 6000,
@@ -248,7 +248,7 @@
         "bus_pole",
         "bus_window"
       ],
-      "notes": "Original miniature pack. Origins are one metre apart on X: tea-cup [\u22121,0,0], city-bus [0,0,0], hard-hat [1,0,0]. Extract nodes before staging as the bus overlaps the two smaller props in the GLB overview. The \u2212Z side of the bus is an open cutaway.",
+      "notes": "Original prop pack. Extract tea-cup [\u22121,0,0], city-bus [0,0,0], or hard-hat [1,0,0] before staging. The full bus is 12 m along Z with its nose toward \u2212Z. It has a clear center aisle and glazed entry on +X near z=\u22125.06. Hide bus-door or slide it +Z for the camera entry. Wheels turn about local X. Embedded PBR maps authored for Sky Ball.",
       "parts": [
         {
           "pattern": "^tea-cup$",
@@ -264,8 +264,28 @@
           "pattern": "^hard-hat$",
           "count": 1,
           "pivot": "bottom"
+        },
+        {
+          "pattern": "^bus-body$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^wheel-[1-4]$",
+          "count": 4,
+          "pivot": "center",
+          "axes": [
+            "x"
+          ]
+        },
+        {
+          "pattern": "^bus-door$",
+          "count": 1,
+          "pivot": "bottom",
+          "translate_axis": "z"
         }
       ]
     }
-  ]
+  ],
+  "set_rendering": "Use the NOINK layer for sets. Preserve glTF metallic-roughness materials and supply environment lighting for reflections. No lights are embedded."
 }
