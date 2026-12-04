@@ -327,7 +327,7 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
     const k = clamp01((td - 260) / 700) * clamp01(sd / 260);
     return .3 + k * (14 + 9 * Math.sin(x * .0021 + 1.3) * Math.sin(z * .0017 + .4) + 6 * Math.sin(x * .0053 + z * .0031) + 3 * Math.sin(x * .011 - z * .013 + 2)); };
   const smoothstep01 = (k: number) => k * k * (3 - 2 * k);
-  const landH = (x: number, z: number) => { let h = Math.max(apronH(x, z), hills(x, z)); if (TL(x, z)) h = Math.max(h, .1); const d = seaD(x, z); if (d > -150) h *= smoothstep01(clamp01(-d / 150)); if (d > 0) h = Math.min(h, Math.max(-60, -d * .08)); return h; };
+  const landH = (x: number, z: number) => { let h = Math.max(apronH(x, z), hills(x, z)); if (TL(x, z)) h = .1;   // the town's lot is flat, just under its 0.16 m ground level (paths, props and people sit on it) const d = seaD(x, z); if (d > -150) h *= smoothstep01(clamp01(-d / 150)); if (d > 0) h = Math.min(h, Math.max(-60, -d * .08)); return h; };
   
   { const xs: number[] = [], zs: number[] = []; const axis = (lo: number, hi: number, out: number[]) => { for (let v = -16000; v < lo; v += 800) out.push(v); for (let v = lo; v <= hi; v += 25) out.push(v); for (let v = hi + 800; v <= 16000; v += 800) out.push(v); };
     axis(-4400, 4800, xs); axis(-3400, 4600, zs);
@@ -395,6 +395,13 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   for (const dz of [-.42, .42]) { const l = legs.clone(); l.position.set(-17.52 - dz * Math.sin(.25), .65, 4.9 + dz * Math.cos(.25)); town.add(l); }
   // hose: the hole (where the kid pokes it) and the nozzle
   const nozzle = TOWN.clone().add(V(54.52, .22, -27.66)), hole = TOWN.clone().add(V(53.35, .2, -28.55));
+  { // the hose itself (small-props): a coil by the porch, and one green line across the lawn, under the kid's pencil, to the nozzle
+    const sp = lib['small-props'], coil = sp.getObjectByName('garden-hose')!.clone(true), hb = new THREE.Box3().setFromObject(coil), hc = hb.getCenter(V(0, 0, 0));
+    coil.position.sub(V(hc.x, hb.min.y, hc.z)); const cg = new THREE.Group(); cg.add(coil); cg.position.set(50.9, .16, -29.7); cg.rotation.y = .6; town.add(cg);
+    let hm: THREE.Material | null = null; sp.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) for (const x of ([] as THREE.Material[]).concat(m.material)) if (x.name === 'hose_green') hm = x; });
+    const pts = [[51.25, -29.45], [51.9, -29.15], [52.6, -28.85], [53.35, -28.55], [53.85, -28.2], [54.2, -27.85], [54.45, -27.68]].map(([x, z]) => V(x, .185, z));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .02, 8), hm ?? new THREE.MeshStandardMaterial({color: '#2f7a2a', roughness: .5}));
+    tube.castShadow = tube.receiveShadow = true; town.add(tube); }
   // chalkboard writing (schoolroom)
   let cb: THREE.Box3 | null = null; town.updateMatrixWorld(true);
   town.getObjectByName('schoolroom')?.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && ([] as THREE.Material[]).concat(m.material).some(x => x.name === 'chalkboard')) { const b = new THREE.Box3().setFromObject(m); cb = cb ? cb.union(b) : b; } });
