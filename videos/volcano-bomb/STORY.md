@@ -8,7 +8,7 @@ experiment: the 80 % stayed-to-watch push (owner 2026-12-04). Hook picked by the
 script_status: approved   # v3, owner 2026-12-04 ("Yes approved")
 look_status: not_started
 assets_status: accepted
-final_status: not_started
+final_status: uploaded   # 2026-12-04 by the owner (farm render v4)
 claude_branch: claude/keen-brown-kfp2nk
 ---
 
