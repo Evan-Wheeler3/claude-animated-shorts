@@ -13,8 +13,9 @@ Search assets/library/catalog.json first; then CC0 sources (Kenney City Kit, Pol
 CC-BY-4.0 only with a credit line; model the rest (the towers and the damper will need modelling).
 Each asset: one self-contained uncompressed GLB in videos/sky-ball/assets/, metres, +Y up, -Z forward, pivot, size,
 triangle budget, material names and separate nodes exactly as the brief says.
-The look is locked (STYLE-LOCK.md): chunky stylised low-poly, clean silhouettes, flat colours. No baked lighting or
-painted shadows. Black ink outlines turn fine detail into scribble: big glass panels and colour bands, never window grids.
+The look is locked (STYLE-LOCK.md section 3, Ricks Clips): textured, richly detailed sets with real materials and PBR
+texture maps (Poly Haven textures are CC0), dense set dressing, cartoon proportions. Sets are not inked, so window
+mullions, panel seams and texture are welcome. No baked lighting or painted shadows.
 The camera never cuts: it flies through the whole set (see the camera route table). Every surface on the route must
 hold up close, and damper-atrium must fit exactly inside tower-101's top section.
 Separate nodes with origins on their pivots: damper-ball (origin at the cables' top anchor), piston-1..8; rival-tower's

@@ -6,10 +6,11 @@
   tower (a stylised Taipei 101: stacked, flared "pagoda" segments, green-blue glass, a spire) and the billionaire's
   invented rival tower (a sleek, flashy glass-and-gold tower). Plus their top-floor interiors.
 - Feel: bright comedy, then a typhoon (Claude does the sky, rain and lighting), then sunny again.
-- Look (locked, STYLE-LOCK.md): chunky stylised low-poly, clean silhouettes, flat or simply painted colours. Black ink is
-  drawn on every edge, so no fine noise (no window mullion grids of thousands of lines: use big panels and colour
-  bands). Our 2D characters are 1.75 m adults; size interiors against them.
-- **Camera: ONE continuous take (K28).** The camera flies from the plaza, up the facade, in through the glass to the ball,
+- Look (locked, STYLE-LOCK.md section 3, owner 2026-12-04: "copy ricksclips as closely as possible"): textured,
+  richly detailed sets with real materials (PBR texture maps: glass with reflections, steel, marble, wood, paving,
+  asphalt), dense set dressing, cartoon proportions. Sets are NOT inked, so window mullions, panel seams and texture
+  are welcome. Our 2D characters are 1.75 m adults; size interiors against them.
+- **Camera: smooth swoops through one big set (K28, K29).** The camera flies from the plaza, up the facade, in through the glass to the ball,
   out and across to the rival's office, down with the collapse, back up, and down to the ticket queue. Every surface on
   that route must hold up close; there is no hard cut to hide a weak spot. See the route table below.
 - **Not Codex:** people, the sky, clouds, rain, wind streaks, dust clouds, debris particles, arrows, the inset bubble.
@@ -67,7 +68,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | Field | Value |
 |---|---|
 | Used in | L01-L02, L09, L13 (the plaza, the street, the skyline from above) |
-| What it is | The ground around both towers: a wide plaza with paving bands, a street with lane lines, planters with chunky trees, lamp posts, benches; **low and mid-rise city blocks** around it out to ~1.5 km (big simple boxes with window bands, a few distinct roof shapes), green **mountains** as a ring backdrop. The observation-deck **ticket queue**: a ticket desk and 8 stanchions with ropes, as a separate node to place inside tower-101 (it is indoors). Lean: far blocks are few and big (K27). |
+| What it is | The ground around both towers: a wide plaza with paving bands, a street with lane lines, planters with leafy trees, lamp posts, benches; **low and mid-rise city blocks** around it out to ~1.5 km (big simple boxes with window bands, a few distinct roof shapes), green **mountains** as a ring backdrop. The observation-deck **ticket queue**: a ticket desk and 8 stanchions with ropes, as a separate node to place inside tower-101 (it is indoors). Lean: far blocks are few and big (K27). |
 | Size (m) | ~3000 x 300 x 3000 (mountains to 300 m) |
 | Pivot | `bottom-center`; leave two empty footprints ~80 m apart for the towers and note their centres |
 | Triangle budget | 30,000 |
@@ -78,7 +79,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | Field | Value |
 |---|---|
 | Used in | L01 |
-| What it is | A chunky yellow tower crane that stands on the roof of tower-101's top section; its hook lowers the ball in (the camera opens close on the ball and hook). |
+| What it is | A yellow lattice tower crane that stands on the roof of tower-101's top section; its hook lowers the ball in (the camera opens close on the ball and hook). |
 | Size (m) | ~40 x 45 x 4 (jib along X) |
 | Pivot | `bottom-center` |
 | Triangle budget | 5,000 |
@@ -108,7 +109,7 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 - The ball's origin not at the cables' top anchor (it would spin about its own centre instead of swinging).
 - The atrium not fitting inside tower-101's top (the camera flies through both: walls must line up).
 - Rival-tower chunks with gaps or overlaps at rest, or one chunk too big to break convincingly.
-- Window grids of thin lines (ink turns them to scribble): use big panels and bands.
+- Flat, untextured colour anywhere the camera passes close (it must read as real glass, steel, marble, wood).
 - Any real brand, logo or words; the rival tower looking like a real building.
 - A Sanrio "Damper Baby" or any other character design: no characters at all.
 - Any camera on the route seeing an unfinished edge, back face or empty void.

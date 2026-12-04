@@ -10,8 +10,8 @@ Every rule below exists because a Vasa asset came back for it (`videos/vasa-wars
 ## Story
 - story-id / branch for Codex: `<story-id>` → `codex/<story-id>`
 - Setting and period: <place, year, what it should feel like>
-- Look: chunky stylised low-poly, clean readable silhouettes, simple flat or painted colours. Black ink is drawn
-  on every edge, so avoid fine noisy detail. Our 2D characters are ~1.6-1.8 m tall (adults); size props to match.
+- Look (STYLE-LOCK.md section 3, Ricks Clips): textured, richly dressed sets with real materials and texture maps;
+  sets are not inked. Our 2D characters are ~1.6-1.8 m tall (adults); size props to match.
 
 ## Assets
 One block per asset. Size is width (X) × height (Y) × depth (Z) in metres, +Y up, −Z forward = the side that faces the camera most.
@@ -57,7 +57,7 @@ building around the shaft should be.
 - Parts the wrong size for a person (2 m gunports on a 1.75 m sailor make a warship look small).
 - Containers left open-topped (a crate without a lid reads as an empty frame).
 - Tiling pieces that don't meet (a quay reads as floating slabs).
-- Detail too fine for black ink outlines (busy geometry turns to scribble at phone size).
+- Flat untextured colour on sets that the camera passes close to (sets must read as real materials up close).
 
 ## Copy-paste prompt for Codex
 Claude fills this into `videos/<story-id>/CODEX-PROMPT.md`. The owner pastes it into Codex.

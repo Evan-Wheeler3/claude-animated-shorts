@@ -21,9 +21,10 @@ Claude has to fake with boxes: you are the biggest lever on how the video looks.
 1. Prefer CC0: Kenney (kenney.nl), Poly Haven, Quaternius, Poly Pizza (CC0 filter only).
 2. CC-BY (3.0 or 4.0) is allowed with a `credit` line (owner decision 2026-11-25). Nothing else: no "free for personal use", unclear licences or ripped game assets.
 3. Model it yourself (`"license": "original"`) when nothing suitable exists; say why in `notes`. Modifying a CC0 base is encouraged.
-4. Pick for the **silhouette at phone size** and the **period/setting in the brief**: chunky stylised low-poly, clean
-   shapes, flat or simply painted colours. Avoid photoreal scans and fine noisy detail: black ink outlines are drawn
-   on every edge, so busy geometry turns to scribble.
+4. Pick for the **period/setting in the brief** and the **Ricks Clips look** (STYLE-LOCK.md section 3, owner 2026-12-04):
+   textured, richly detailed sets with real materials (PBR texture maps for rock, wood, grass, asphalt, metal, glass),
+   dense set dressing, stylised-cartoon proportions. Sets are NOT inked, so texture and fine detail are welcome; keep
+   moving parts and hero props readable at phone size. Avoid raw photogrammetry scans with baked light.
 
 ## Every GLB must
 - be a single self-contained `.glb` (glTF 2.0, embedded textures, no Draco/meshopt/KTX compression)

@@ -72,10 +72,15 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
 2. **Post:** `makePost(...)` uses the look v3 chain by default:
    - bloom 1.0 at threshold .97 (only the hottest highlights glow, never white faces)
    - saturation +.14, contrast +.1, vignette .38
-3. The world is chunky low-poly with clean shapes (Codex: `AGENTS.md`), lit by the same rig.
-   **Soft-shaded props (owner 2026-12-03: "no hard geometry edges"):** every Codex GLB goes through `softShade()`
-   (kit/world.ts) once after loading: smooth normals across facets (boilers, tanks, sacks read round), crisp only at
-   real corners (> 50 deg). No faceted "panel" look anywhere.
+3. **Sets match Ricks Clips (owner 2026-12-04, replaces the old "chunky low-poly, flat colours" rule):**
+> "Yes, copy ricksclips as closely as possible." (owner, 2026-12-04, after the frame study
+> `research/ricksclips/2026-12-04-frame-study.md`)
+   - Textured, richly dressed 3D sets: real materials (rock, wood planks, grass blades, asphalt, metal, glass) with
+     texture maps, not flat colours. Dense set dressing (lamps, crates, posters, signs, tables of props, crowds).
+   - Rich light: warm lamp pools, moonlight, light shafts, bloom, soft depth of field. The mood light changes with the
+     story beat (the explanation may go dark and stormy).
+   - **No ink outlines on sets** (NOINK layer): only characters and the props they hold are inked.
+   - Props still go through `softShade()` (no faceted panels).
    **No ends on camera:** ground runs to the horizon (endless terrain, fog), and tracks, fences, roads, spills etc.
    continue past the frame; never a plane edge or a strip that stops.
    **Lean distant scenery (owner 2026-12-03):** far forests/crowds of props are a few hundred bigger instances (default
@@ -83,22 +88,31 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
    fewer, larger shapes or a painted treeline strip; detail goes where the camera is close.
 
 ## 4. Movement (from ANIMATION-PLAYBOOK section 11, locked)
-- **One continuous camera through one big set (owner 2026-12-03):**
-  > "there aren't really camera cuts. Rather the camera moves around in 3D space throughout the set. Bigger sets.
-  > Assets and backgrounds are higher quality. If a camera cut is needed it's more of a fade or crossfade. The camera
-  > almost doesn't stop moving until the action piece is framed. Then and only then may it hold still for a second or
-  > two. Not rapid, just smooth"
-  - The camera travels through the set from beat to beat (eased moves, no whip-pans); it reaches each beat's framing
-    as the beat lands, holds 1-2 s at most, then moves on.
-  - Stories are built on one large connected set (or a few), so the moves have somewhere to go.
-  - A change of place or time is a fade or crossfade, never a hard cut.
-  - Assets and backgrounds must hold up close, because the camera passes near them.
-- The camera is always drifting.
+- **Camera: smooth swoops between framings, measured on Ricks Clips (owner 2026-12-03 and 2026-12-04):**
+  > "there aren't really camera cuts. Rather the camera moves around in 3D space throughout the set ... If a camera cut
+  > is needed it's more of a fade or crossfade ... Not rapid, just smooth"
+  - The camera moves about two thirds of the time. Each move is eased, 0.5-2 s long, and lands on a new framing as
+    that beat's word is spoken. Then it holds 0.5-1.5 s (never more than ~3 s) while something happens in the frame.
+    A new framing every 2-3 s.
+  - Each story visits 3-6 places. Get between them with a move that carries through (fly through a wall or a 3D
+    cut-away), a fast blurred whip, a 0.3-0.5 s crossfade, or a full-frame wipe made of story stuff (dust, smoke, a
+    flash). Hard cuts are rare.
+  - Change of time: animate it in place (the sky turns, the light changes) rather than cutting.
+- **Framing:** faces big. Medium shots with the head 25-40 % of the frame width, frequent face close-ups, extreme
+  close-ups for reactions. Wides are short (a place, a crowd, a reveal). Use crowds of extras where the story allows.
+- The camera is never dead still for long: even a hold has a slight drift.
 - Hands touch props.
 - Knees bend on steps and landings.
 - A face change on every stressed word.
 - Motion blur on fast moves.
 - Characters act the line while it is spoken.
+
+## 5. Captions and explanations (owner 2026-12-04, to match Ricks Clips)
+- **Captions:** one or two words at a time, white bold with a black outline, centred about 70 % down the frame,
+  changing with the voice. No read-along line.
+- **Explanations live in the world:** 3D macro shots of the real object, 3D cut-aways (the ground in layers, a wall
+  sliced open), and words written on things in the scene (road signs, screens, newspapers, boards). No 2D diagram
+  boards, magnifier bubbles or floating tags.
 
 ## How to keep it locked
 - The code defaults are the locked look: `refStyle` turns on `hand` and iris eyes, and `makePost` uses v3. A story that needs

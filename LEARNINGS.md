@@ -48,6 +48,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | K27 | **Scenery budget (owner 2026-12-03, sand-rails):** the render farm draws without a GPU, so distant filler costs real time. sand-rails v1 placed up to 2,600 far pines for a horizon forest; the default is now ~800 slightly larger ones (same read at 55-475 m, about a third of the cost). Spend geometry where the camera is close; far bands get few, big shapes or a painted strip. | medium (render-time reasoning; v1 render as baseline) | `STYLE-LOCK.md` world rules; `videos/sand-rails/remotion/src/yard.ts` (`farTrees`) |
 | K11 | **YouTube's own line:** the swipe works like a thumbnail impression; Shorts that lose their seed batch's swipe test don't get pushed. There is no ideal length; posting time and volume are not levers. | strong (official) | `research/vasa/REPORT.md` |
 | K28 | **No cuts: one moving camera through a big set (owner 2026-12-03, after sand-rails v3).** Ricks Clips' camera glides through a large 3D set from beat to beat, holds still only once the action is framed (1-2 s), and changes place with a fade or crossfade. Smooth, never rapid. Replaces the cut rhythm in K6 and K23; sets and assets must be bigger and better since the camera travels through them. | locked (owner rule) | owner observation; `STYLE-LOCK.md` section 4 |
+| K29 | **Copy Ricks Clips as closely as possible (owner 2026-12-04), from the first frame study of 5 of their Shorts:** the camera moves ~2/3 of the time in eased 0.5-2 s swoops that land on a new framing every 2-3 s, holds 0.5-1.5 s; places change by carry-through moves, whips, short crossfades or story-material wipes; textured, richly lit, densely dressed sets with no ink on them; explanations as 3D macros, cut-aways and words on things in the world; 1-2-word captions; big faces and crowds. | locked (owner rule) + measured | `research/ricksclips/2026-12-04-frame-study.md`; `STYLE-LOCK.md` sections 3-5 |
 
 ## Open questions and experiments
 | Question | Test | Status / result |
@@ -101,6 +102,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
   patterns. -> `research/vasa/REPORT.md`
 
 ## Retired beliefs
+- *"Chunky low-poly, flat colours"* sets (STYLE-LOCK world rule 3) and read-along captions: replaced by K29 (2026-12-04).
 - *"Cut to the noun, a new picture every 2-2.5 s"* (K6) and the even cut rhythm with 1.5-3 s shots (K23): replaced by K28
   (2026-12-03): one continuous camera move through the set; fades or crossfades only.
 - *"No captions or labels in the video"* (`SKILL.md`, bridge era): replaced by read-along captions from safety-matches
