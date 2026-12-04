@@ -122,5 +122,9 @@ Size is width (X) x height (Y) x depth (Z) in metres, +Y up, -Z forward. Toleran
 | rival-tower | PASS | preview 2026-12-04 | **redo** | A plain blue obelisk: needs to be flashy and clearly not Taipei 101: glass curtain wall with mullions, bold gold vertical fins, setbacks, a glowing gold crown. Keep the chunk nodes. Budget raised to 30,000. |
 | rival-office | PASS | preview 2026-12-04 | **redo** | Far too sparse for "a billionaire's penthouse". Dense luxury dressing (see the brief). Budget raised to 40,000. |
 | city-plaza | PASS | preview 2026-12-04 | **redo** | Reads as a thin disc of scattered boxes and cone mountains. Within ~150 m of the towers: real street level (sidewalks, crosswalks, parked cars, signs, lamps, trees, benches, shopfronts with awnings, no real brands). Mid blocks with window textures and varied roofs; far skyline as fewer big blocks; mountains as smooth textured hills, not cones. Budget raised to 120,000. |
+| damper-atrium v2 | PASS | in-scene LookTest 2026-12-04 | **accept** | Tight void, plated disc ball, cables, pistons, ring decks all read. Lighting it is our job. |
+| rival-tower v2 | PASS | in-scene LookTest 2026-12-04 | **accept** | Fins and glowing crown read; facade a bit flat close up, fine at the distances we use. |
+| rival-office v2 | PASS | in-scene LookTest 2026-12-04 | **accept** | Marble, chandelier, glass desk, art: reads as a penthouse. |
+| city-plaza v2 | PASS | in-scene LookTest 2026-12-04 | **redo (street level only)** | Aerial massing and hills OK. At eye level the plaza is still an empty beige slab with plain box blocks: no shopfronts, parked cars, signs, lamps, kiosks or trees dense enough. Claude will dress the near field with the library downtown kit unless Codex v3 lands first. |
 | tower-crane | PASS | preview 2026-12-04 | **accept** | |
 | small-props | PASS | preview 2026-12-04 | **accept** | Bus reads well. |
