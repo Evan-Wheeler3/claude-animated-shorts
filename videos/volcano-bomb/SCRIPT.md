@@ -1,10 +1,10 @@
-# volcano-bomb: script v2 (draft, 2026-12-04)
+# volcano-bomb: script v2.1 (draft, 2026-12-04; owner: hook in Ricks' "If you ever see this tree at the beach, sitting under it can kill you" form)
 Owner direction: keep the hook; every line must leave "what happens next?"; lines chain with "but / so / and then"
 (cause and effect, never "and also"). Facts in STORY.md (F1-F9); L02 and some drama (L09-L10) dramatised by owner
 decision. ~213 words, ~68 s at ~3.1 words/s. Narrator: the owner's cloned voice (K30).
 
-L01 They bombed a volcano to save the city.
-L02 The lava was a mile away from swallowing a town in Hawaii.
+L01 If you ever see lava about to swallow a city, dropping bombs on it might save everyone.
+L02 Because in 1935, the lava was a mile away from swallowing a town in Hawaii.
 L03 Nothing could stop it, so a volcano scientist named Thomas Jaggar called the Army with a crazy plan.
 L04 Drop bombs on the lava. People laughed: "You can't blow up a volcano."
 L05 But Jaggar didn't want to blow it up. He wanted to hit one secret spot near the top.
