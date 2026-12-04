@@ -1,0 +1,271 @@
+{
+  "story": "sky-ball",
+  "assets": [
+    {
+      "id": "tower-101",
+      "file": "tower-101.glb",
+      "size_m": [
+        60,
+        508,
+        60
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 25000,
+      "license": "original",
+      "materials": [
+        "glass",
+        "glass_top",
+        "band",
+        "frame_green",
+        "spire",
+        "base_stone"
+      ],
+      "notes": "Original stepped landmark shell. Atrium floor y=380 m, ceiling y=410 m. Place damper-atrium at [0,380,0]. Inner clear box 45 \u00d7 30 \u00d7 45 m. Clear glass_top for fly-through. For the installation shot hide upper-tower and lift damper-ball independently. Crane root [\u221211,410,0], mast center [\u221221,410,0] on the roof ring.",
+      "parts": []
+    },
+    {
+      "id": "damper-atrium",
+      "file": "damper-atrium.glb",
+      "size_m": [
+        45,
+        30,
+        45
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 20000,
+      "license": "original",
+      "materials": [
+        "ball_gold",
+        "cable_steel",
+        "piston",
+        "floor",
+        "railing_glass",
+        "railing_metal",
+        "ceiling",
+        "wall"
+      ],
+      "notes": "Place at tower-101 local [0,380,0]. Floor y=0; lower balcony y=5; ceiling y=30. Ball center [0,6.55,0], pivot [0,28.9,0]. Swing on X/Z; align each piston to ball contact during the swing. Window wall on \u2212X. Place ticket-queue on lower balcony at [12,5.4,0]. Hide installation-ceiling for the construction opening.",
+      "parts": [
+        {
+          "pattern": "^damper-ball$",
+          "count": 1,
+          "pivot": "top",
+          "axes": [
+            "x",
+            "z"
+          ]
+        },
+        {
+          "pattern": "^piston-[1-8]$",
+          "count": 8,
+          "pivot": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "rival-tower",
+      "file": "rival-tower.glb",
+      "size_m": [
+        40,
+        400,
+        40
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 20000,
+      "license": "original",
+      "materials": [
+        "glass_rival",
+        "gold_fin",
+        "crown",
+        "frame_rival",
+        "base_rival"
+      ],
+      "notes": "Original fictional tower with offset gold shoulder fins and a split crown. top pivot [0,340,0]. Chunks 01\u201313 are closed stacked sections; 13 is the hollow penthouse. 14\u201317 are the crown. Place rival-office at [0.7,392,0] under top (top-local [0.7,52,0]); Rival pane on +X can be cleared for entry. Tower center at [\u221240,0,0] on plaza. Penthouse pane node: office-glazing, using glass_rival with per-vertex opacity.",
+      "parts": [
+        {
+          "pattern": "^top$",
+          "count": 1,
+          "pivot": "bottom",
+          "axes": [
+            "z"
+          ]
+        },
+        {
+          "pattern": "^chunk-(0[1-9]|1[0-7])$",
+          "count": 17,
+          "pivot": "center"
+        }
+      ]
+    },
+    {
+      "id": "rival-office",
+      "file": "rival-office.glb",
+      "size_m": [
+        14,
+        4,
+        10
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 12000,
+      "license": "original",
+      "materials": [
+        "marble",
+        "gold",
+        "leather",
+        "desk_glass",
+        "mug",
+        "binoculars",
+        "wall_rival",
+        "window_rival"
+      ],
+      "notes": "Original close-up furnishings designed around desk riding and sliding props. Place at rival-tower [0.7,392,0], child of top if the office should sway. +X is the picture window, \u2212Z is a full open camera side. Mug and binoculars are independent siblings; parent them to desk with world position preserved when the desk breaks loose. Marble vein facets share the marble material and carry integral stone color only.",
+      "parts": [
+        {
+          "pattern": "^chair$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^desk$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^mug$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^binoculars$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^chandelier$",
+          "count": 1,
+          "pivot": "top",
+          "axes": [
+            "x",
+            "z"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-plaza",
+      "file": "city-plaza.glb",
+      "size_m": [
+        3000,
+        300,
+        3000
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 30000,
+      "license": "CC0-1.0",
+      "materials": [
+        "paving",
+        "road",
+        "lane_paint",
+        "tree",
+        "planter",
+        "lamp",
+        "block_a",
+        "block_b",
+        "block_c",
+        "roof",
+        "mountain",
+        "stanchion",
+        "rope_red",
+        "ticket_desk"
+      ],
+      "notes": "Original plaza, city massing and mountain ring with adapted CC0 Quaternius bench geometry, stripped of textures and recolored. Footprint centers tower-101 [+40,0,0], rival-tower [\u221240,0,0]. Queue origin [0,0,\u221244] for preview; extract ticket-queue and place at atrium-local [12,5.4,0]. Keep it hidden on the street in the scene.",
+      "parts": [
+        {
+          "pattern": "^ticket-queue$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ],
+      "source": "https://quaternius.com/packs/fantasypropsmegakit.html",
+      "credit": "Bench geometry by Quaternius, Fantasy Props MegaKit (CC0 1.0). Other geometry modeled for Sky Ball."
+    },
+    {
+      "id": "tower-crane",
+      "file": "tower-crane.glb",
+      "size_m": [
+        40,
+        45,
+        4
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 5000,
+      "license": "original",
+      "materials": [
+        "crane_yellow",
+        "crane_steel",
+        "hook"
+      ],
+      "notes": "Original roof crane proportioned to lower the 5.5 m damper. Jib pivot [\u221210,41,0] turns on Y; hook is a child of jib and lowers on local Y. At tower installation set crane root [\u221211,410,0]; the rest hook [11,38.3,0] is then directly above the ball. Extend the separate hoist-line mesh along Y as the hook descends.",
+      "parts": [
+        {
+          "pattern": "^jib$",
+          "count": 1,
+          "pivot": "center",
+          "axes": [
+            "y"
+          ]
+        },
+        {
+          "pattern": "^hook$",
+          "count": 1,
+          "pivot": "top",
+          "translate_axis": "y"
+        },
+        {
+          "pattern": "^hoist-line$",
+          "count": 1,
+          "pivot": "top",
+          "scale_axis": "y"
+        }
+      ]
+    },
+    {
+      "id": "small-props",
+      "file": "small-props.glb",
+      "size_m": [
+        10,
+        3,
+        2.5
+      ],
+      "pivot": "bottom-center",
+      "max_tris": 6000,
+      "license": "original",
+      "materials": [
+        "porcelain",
+        "tea",
+        "bus_paint",
+        "bus_seat",
+        "bus_pole",
+        "bus_window"
+      ],
+      "notes": "Original miniature pack. Origins are one metre apart on X: tea-cup [\u22121,0,0], city-bus [0,0,0], hard-hat [1,0,0]. Extract nodes before staging as the bus overlaps the two smaller props in the GLB overview. The \u2212Z side of the bus is an open cutaway.",
+      "parts": [
+        {
+          "pattern": "^tea-cup$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^city-bus$",
+          "count": 1,
+          "pivot": "bottom"
+        },
+        {
+          "pattern": "^hard-hat$",
+          "count": 1,
+          "pivot": "bottom"
+        }
+      ]
+    }
+  ]
+}
