@@ -1,0 +1,123 @@
+[
+ {
+  "line": "L01",
+  "text": "Pirates might have worn eye patches over a perfectly good eye.",
+  "emph": [
+   9
+  ],
+  "start": 0.0,
+  "end": 2.662,
+  "take": "L01_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "Watch. This pirate's up on deck, in blazing sun.",
+  "emph": [],
+  "start": 2.782,
+  "end": 5.488,
+  "take": "L02_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "He jumps down into the dark hold... and can't see a thing.",
+  "emph": [
+   11
+  ],
+  "start": 5.608,
+  "end": 8.161,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "Because your eyes can take up to half an hour to adjust to the dark.",
+  "emph": [
+   7
+  ],
+  "start": 8.681,
+  "end": 11.896,
+  "take": "L04_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "That's a long time to fumble around in a fight.",
+  "emph": [],
+  "start": 12.016,
+  "end": 14.08,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Now try it with a patch.",
+  "emph": [],
+  "start": 14.5,
+  "end": 15.929,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "On deck, one eye stays covered, so it's already used to the dark.",
+  "emph": [],
+  "start": 16.049,
+  "end": 19.399,
+  "take": "L07_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "Down the hatch, he flips the patch to the other eye... and he can see everything.",
+  "emph": [
+   9,
+   15
+  ],
+  "start": 19.519,
+  "end": 22.954,
+  "take": "L08_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "One eye for the sun. One eye for the dark.",
+  "emph": [],
+  "start": 23.424,
+  "end": 25.409,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "Nobody wrote it down back then, but MythBusters tested it and called it plausible.",
+  "emph": [
+   13
+  ],
+  "start": 25.529,
+  "end": 29.112,
+  "take": "L10_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "So that patch might not be hiding a missing eye.",
+  "emph": [],
+  "start": 29.482,
+  "end": 31.482,
+  "take": "L11_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L12",
+  "text": "It might be hiding a spare.",
+  "emph": [
+   5
+  ],
+  "start": 31.602,
+  "end": 32.917,
+  "take": "L12_t0.wav",
+  "heard_miss": 0
+ }
+]

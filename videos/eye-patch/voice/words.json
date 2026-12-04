@@ -1,794 +1,794 @@
 [
-{
-"word": "Pirates",
-"line": "L01",
-"start": 0.1,
-"end": 0.425
-},
-{
-"word": "might",
-"line": "L01",
-"start": 0.455,
-"end": 0.71
-},
-{
-"word": "have",
-"line": "L01",
-"start": 0.74,
-"end": 0.96
-},
-{
-"word": "worn",
-"line": "L01",
-"start": 0.99,
-"end": 1.21
-},
-{
-"word": "eye",
-"line": "L01",
-"start": 1.24,
-"end": 1.425
-},
-{
-"word": "patches",
-"line": "L01",
-"start": 1.455,
-"end": 1.78
-},
-{
-"word": "over",
-"line": "L01",
-"start": 1.81,
-"end": 2.03
-},
-{
-"word": "a",
-"line": "L01",
-"start": 2.06,
-"end": 2.175
-},
-{
-"word": "perfectly",
-"line": "L01",
-"start": 2.205,
-"end": 2.6
-},
-{
-"word": "good",
-"line": "L01",
-"start": 2.63,
-"end": 2.85
-},
-{
-"word": "eye.",
-"line": "L01",
-"start": 2.88,
-"end": 3.1
-},
-{
-"word": "Watch.",
-"line": "L02",
-"start": 3.5,
-"end": 3.79
-},
-{
-"word": "This",
-"line": "L02",
-"start": 3.94,
-"end": 4.16
-},
-{
-"word": "pirate's",
-"line": "L02",
-"start": 4.19,
-"end": 4.55
-},
-{
-"word": "up",
-"line": "L02",
-"start": 4.58,
-"end": 4.73
-},
-{
-"word": "on",
-"line": "L02",
-"start": 4.76,
-"end": 4.91
-},
-{
-"word": "deck,",
-"line": "L02",
-"start": 4.94,
-"end": 5.195
-},
-{
-"word": "in",
-"line": "L02",
-"start": 5.345,
-"end": 5.495
-},
-{
-"word": "blazing",
-"line": "L02",
-"start": 5.525,
-"end": 5.85
-},
-{
-"word": "sun.",
-"line": "L02",
-"start": 5.88,
-"end": 6.1
-},
-{
-"word": "He",
-"line": "L03",
-"start": 6.5,
-"end": 6.65
-},
-{
-"word": "jumps",
-"line": "L03",
-"start": 6.68,
-"end": 6.935
-},
-{
-"word": "down",
-"line": "L03",
-"start": 6.965,
-"end": 7.185
-},
-{
-"word": "into",
-"line": "L03",
-"start": 7.215,
-"end": 7.435
-},
-{
-"word": "the",
-"line": "L03",
-"start": 7.465,
-"end": 7.65
-},
-{
-"word": "dark",
-"line": "L03",
-"start": 7.68,
-"end": 7.9
-},
-{
-"word": "hold...",
-"line": "L03",
-"start": 7.93,
-"end": 8.255
-},
-{
-"word": "and",
-"line": "L03",
-"start": 8.585,
-"end": 8.77
-},
-{
-"word": "can't",
-"line": "L03",
-"start": 8.8,
-"end": 9.055
-},
-{
-"word": "see",
-"line": "L03",
-"start": 9.085,
-"end": 9.27
-},
-{
-"word": "a",
-"line": "L03",
-"start": 9.3,
-"end": 9.415
-},
-{
-"word": "thing.",
-"line": "L03",
-"start": 9.445,
-"end": 9.735
-},
-{
-"word": "Because",
-"line": "L04",
-"start": 10.135,
-"end": 10.46
-},
-{
-"word": "your",
-"line": "L04",
-"start": 10.49,
-"end": 10.71
-},
-{
-"word": "eyes",
-"line": "L04",
-"start": 10.74,
-"end": 10.96
-},
-{
-"word": "can",
-"line": "L04",
-"start": 10.99,
-"end": 11.175
-},
-{
-"word": "take",
-"line": "L04",
-"start": 11.205,
-"end": 11.425
-},
-{
-"word": "up",
-"line": "L04",
-"start": 11.455,
-"end": 11.605
-},
-{
-"word": "to",
-"line": "L04",
-"start": 11.635,
-"end": 11.785
-},
-{
-"word": "half",
-"line": "L04",
-"start": 11.815,
-"end": 12.035
-},
-{
-"word": "an",
-"line": "L04",
-"start": 12.065,
-"end": 12.215
-},
-{
-"word": "hour",
-"line": "L04",
-"start": 12.245,
-"end": 12.465
-},
-{
-"word": "to",
-"line": "L04",
-"start": 12.495,
-"end": 12.645
-},
-{
-"word": "adjust",
-"line": "L04",
-"start": 12.675,
-"end": 12.965
-},
-{
-"word": "to",
-"line": "L04",
-"start": 12.995,
-"end": 13.145
-},
-{
-"word": "the",
-"line": "L04",
-"start": 13.175,
-"end": 13.36
-},
-{
-"word": "dark.",
-"line": "L04",
-"start": 13.39,
-"end": 13.645
-},
-{
-"word": "That's",
-"line": "L05",
-"start": 14.045,
-"end": 14.335
-},
-{
-"word": "a",
-"line": "L05",
-"start": 14.365,
-"end": 14.48
-},
-{
-"word": "long",
-"line": "L05",
-"start": 14.51,
-"end": 14.73
-},
-{
-"word": "time",
-"line": "L05",
-"start": 14.76,
-"end": 14.98
-},
-{
-"word": "to",
-"line": "L05",
-"start": 15.01,
-"end": 15.16
-},
-{
-"word": "fumble",
-"line": "L05",
-"start": 15.19,
-"end": 15.48
-},
-{
-"word": "around",
-"line": "L05",
-"start": 15.51,
-"end": 15.8
-},
-{
-"word": "in",
-"line": "L05",
-"start": 15.83,
-"end": 15.98
-},
-{
-"word": "a",
-"line": "L05",
-"start": 16.01,
-"end": 16.125
-},
-{
-"word": "fight.",
-"line": "L05",
-"start": 16.155,
-"end": 16.445
-},
-{
-"word": "Now",
-"line": "L06",
-"start": 16.845,
-"end": 17.03
-},
-{
-"word": "try",
-"line": "L06",
-"start": 17.06,
-"end": 17.245
-},
-{
-"word": "it",
-"line": "L06",
-"start": 17.275,
-"end": 17.425
-},
-{
-"word": "with",
-"line": "L06",
-"start": 17.455,
-"end": 17.675
-},
-{
-"word": "a",
-"line": "L06",
-"start": 17.705,
-"end": 17.82
-},
-{
-"word": "patch.",
-"line": "L06",
-"start": 17.85,
-"end": 18.14
-},
-{
-"word": "On",
-"line": "L07",
-"start": 18.54,
-"end": 18.69
-},
-{
-"word": "deck,",
-"line": "L07",
-"start": 18.72,
-"end": 18.975
-},
-{
-"word": "one",
-"line": "L07",
-"start": 19.125,
-"end": 19.31
-},
-{
-"word": "eye",
-"line": "L07",
-"start": 19.34,
-"end": 19.525
-},
-{
-"word": "stays",
-"line": "L07",
-"start": 19.555,
-"end": 19.81
-},
-{
-"word": "covered,",
-"line": "L07",
-"start": 19.84,
-"end": 20.2
-},
-{
-"word": "so",
-"line": "L07",
-"start": 20.35,
-"end": 20.5
-},
-{
-"word": "it's",
-"line": "L07",
-"start": 20.53,
-"end": 20.75
-},
-{
-"word": "already",
-"line": "L07",
-"start": 20.78,
-"end": 21.105
-},
-{
-"word": "used",
-"line": "L07",
-"start": 21.135,
-"end": 21.355
-},
-{
-"word": "to",
-"line": "L07",
-"start": 21.385,
-"end": 21.535
-},
-{
-"word": "the",
-"line": "L07",
-"start": 21.565,
-"end": 21.75
-},
-{
-"word": "dark.",
-"line": "L07",
-"start": 21.78,
-"end": 22.035
-},
-{
-"word": "Down",
-"line": "L08",
-"start": 22.435,
-"end": 22.655
-},
-{
-"word": "the",
-"line": "L08",
-"start": 22.685,
-"end": 22.87
-},
-{
-"word": "hatch,",
-"line": "L08",
-"start": 22.9,
-"end": 23.19
-},
-{
-"word": "he",
-"line": "L08",
-"start": 23.34,
-"end": 23.49
-},
-{
-"word": "flips",
-"line": "L08",
-"start": 23.52,
-"end": 23.775
-},
-{
-"word": "the",
-"line": "L08",
-"start": 23.805,
-"end": 23.99
-},
-{
-"word": "patch",
-"line": "L08",
-"start": 24.02,
-"end": 24.275
-},
-{
-"word": "to",
-"line": "L08",
-"start": 24.305,
-"end": 24.455
-},
-{
-"word": "the",
-"line": "L08",
-"start": 24.485,
-"end": 24.67
-},
-{
-"word": "other",
-"line": "L08",
-"start": 24.7,
-"end": 24.955
-},
-{
-"word": "eye...",
-"line": "L08",
-"start": 24.985,
-"end": 25.275
-},
-{
-"word": "and",
-"line": "L08",
-"start": 25.605,
-"end": 25.79
-},
-{
-"word": "he",
-"line": "L08",
-"start": 25.82,
-"end": 25.97
-},
-{
-"word": "can",
-"line": "L08",
-"start": 26.0,
-"end": 26.185
-},
-{
-"word": "see",
-"line": "L08",
-"start": 26.215,
-"end": 26.4
-},
-{
-"word": "everything.",
-"line": "L08",
-"start": 26.43,
-"end": 26.895
-},
-{
-"word": "One",
-"line": "L09",
-"start": 27.295,
-"end": 27.48
-},
-{
-"word": "eye",
-"line": "L09",
-"start": 27.51,
-"end": 27.695
-},
-{
-"word": "for",
-"line": "L09",
-"start": 27.725,
-"end": 27.91
-},
-{
-"word": "the",
-"line": "L09",
-"start": 27.94,
-"end": 28.125
-},
-{
-"word": "sun.",
-"line": "L09",
-"start": 28.155,
-"end": 28.375
-},
-{
-"word": "One",
-"line": "L09",
-"start": 28.525,
-"end": 28.71
-},
-{
-"word": "eye",
-"line": "L09",
-"start": 28.74,
-"end": 28.925
-},
-{
-"word": "for",
-"line": "L09",
-"start": 28.955,
-"end": 29.14
-},
-{
-"word": "the",
-"line": "L09",
-"start": 29.17,
-"end": 29.355
-},
-{
-"word": "dark.",
-"line": "L09",
-"start": 29.385,
-"end": 29.64
-},
-{
-"word": "Nobody",
-"line": "L10",
-"start": 30.04,
-"end": 30.33
-},
-{
-"word": "wrote",
-"line": "L10",
-"start": 30.36,
-"end": 30.615
-},
-{
-"word": "it",
-"line": "L10",
-"start": 30.645,
-"end": 30.795
-},
-{
-"word": "down",
-"line": "L10",
-"start": 30.825,
-"end": 31.045
-},
-{
-"word": "back",
-"line": "L10",
-"start": 31.075,
-"end": 31.295
-},
-{
-"word": "then,",
-"line": "L10",
-"start": 31.325,
-"end": 31.58
-},
-{
-"word": "but",
-"line": "L10",
-"start": 31.73,
-"end": 31.915
-},
-{
-"word": "MythBusters",
-"line": "L10",
-"start": 31.945,
-"end": 32.41
-},
-{
-"word": "tested",
-"line": "L10",
-"start": 32.44,
-"end": 32.73
-},
-{
-"word": "it",
-"line": "L10",
-"start": 32.76,
-"end": 32.91
-},
-{
-"word": "and",
-"line": "L10",
-"start": 32.94,
-"end": 33.125
-},
-{
-"word": "called",
-"line": "L10",
-"start": 33.155,
-"end": 33.445
-},
-{
-"word": "it",
-"line": "L10",
-"start": 33.475,
-"end": 33.625
-},
-{
-"word": "plausible.",
-"line": "L10",
-"start": 33.655,
-"end": 34.085
-},
-{
-"word": "So",
-"line": "L11",
-"start": 34.485,
-"end": 34.635
-},
-{
-"word": "that",
-"line": "L11",
-"start": 34.665,
-"end": 34.885
-},
-{
-"word": "patch",
-"line": "L11",
-"start": 34.915,
-"end": 35.17
-},
-{
-"word": "might",
-"line": "L11",
-"start": 35.2,
-"end": 35.455
-},
-{
-"word": "not",
-"line": "L11",
-"start": 35.485,
-"end": 35.67
-},
-{
-"word": "be",
-"line": "L11",
-"start": 35.7,
-"end": 35.85
-},
-{
-"word": "hiding",
-"line": "L11",
-"start": 35.88,
-"end": 36.17
-},
-{
-"word": "a",
-"line": "L11",
-"start": 36.2,
-"end": 36.315
-},
-{
-"word": "missing",
-"line": "L11",
-"start": 36.345,
-"end": 36.67
-},
-{
-"word": "eye.",
-"line": "L11",
-"start": 36.7,
-"end": 36.92
-},
-{
-"word": "It",
-"line": "L12",
-"start": 37.32,
-"end": 37.47
-},
-{
-"word": "might",
-"line": "L12",
-"start": 37.5,
-"end": 37.755
-},
-{
-"word": "be",
-"line": "L12",
-"start": 37.785,
-"end": 37.935
-},
-{
-"word": "hiding",
-"line": "L12",
-"start": 37.965,
-"end": 38.255
-},
-{
-"word": "a",
-"line": "L12",
-"start": 38.285,
-"end": 38.4
-},
-{
-"word": "spare.",
-"line": "L12",
-"start": 38.43,
-"end": 38.72
-}
+ {
+  "word": "Pirates",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.34
+ },
+ {
+  "word": "might",
+  "line": "L01",
+  "start": 0.34,
+  "end": 0.5
+ },
+ {
+  "word": "have",
+  "line": "L01",
+  "start": 0.5,
+  "end": 0.66
+ },
+ {
+  "word": "worn",
+  "line": "L01",
+  "start": 0.66,
+  "end": 0.78
+ },
+ {
+  "word": "eye",
+  "line": "L01",
+  "start": 0.78,
+  "end": 1.12
+ },
+ {
+  "word": "patches",
+  "line": "L01",
+  "start": 1.12,
+  "end": 1.4
+ },
+ {
+  "word": "over",
+  "line": "L01",
+  "start": 1.4,
+  "end": 1.64
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 1.64,
+  "end": 1.82
+ },
+ {
+  "word": "perfectly",
+  "line": "L01",
+  "start": 1.82,
+  "end": 2.1
+ },
+ {
+  "word": "good",
+  "line": "L01",
+  "start": 2.1,
+  "end": 2.32
+ },
+ {
+  "word": "eye.",
+  "line": "L01",
+  "start": 2.32,
+  "end": 2.6
+ },
+ {
+  "word": "Watch.",
+  "line": "L02",
+  "start": 2.86,
+  "end": 2.98
+ },
+ {
+  "word": "This",
+  "line": "L02",
+  "start": 2.98,
+  "end": 3.34
+ },
+ {
+  "word": "pirate's",
+  "line": "L02",
+  "start": 3.64,
+  "end": 3.76
+ },
+ {
+  "word": "up",
+  "line": "L02",
+  "start": 3.76,
+  "end": 3.96
+ },
+ {
+  "word": "on",
+  "line": "L02",
+  "start": 3.96,
+  "end": 4.2
+ },
+ {
+  "word": "deck,",
+  "line": "L02",
+  "start": 4.2,
+  "end": 4.36
+ },
+ {
+  "word": "in",
+  "line": "L02",
+  "start": 4.58,
+  "end": 4.7
+ },
+ {
+  "word": "blazing",
+  "line": "L02",
+  "start": 4.7,
+  "end": 5.04
+ },
+ {
+  "word": "sun.",
+  "line": "L02",
+  "start": 5.04,
+  "end": 5.42
+ },
+ {
+  "word": "He",
+  "line": "L03",
+  "start": 5.7,
+  "end": 5.74
+ },
+ {
+  "word": "jumps",
+  "line": "L03",
+  "start": 5.74,
+  "end": 6.08
+ },
+ {
+  "word": "down",
+  "line": "L03",
+  "start": 6.08,
+  "end": 6.32
+ },
+ {
+  "word": "into",
+  "line": "L03",
+  "start": 6.32,
+  "end": 6.48
+ },
+ {
+  "word": "the",
+  "line": "L03",
+  "start": 6.48,
+  "end": 6.66
+ },
+ {
+  "word": "dark",
+  "line": "L03",
+  "start": 6.66,
+  "end": 6.86
+ },
+ {
+  "word": "hold...",
+  "line": "L03",
+  "start": 6.86,
+  "end": 7.04
+ },
+ {
+  "word": "and",
+  "line": "L03",
+  "start": 7.04,
+  "end": 7.26
+ },
+ {
+  "word": "can't",
+  "line": "L03",
+  "start": 7.26,
+  "end": 7.56
+ },
+ {
+  "word": "see",
+  "line": "L03",
+  "start": 7.56,
+  "end": 7.72
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 7.72,
+  "end": 7.86
+ },
+ {
+  "word": "thing.",
+  "line": "L03",
+  "start": 7.86,
+  "end": 8.12
+ },
+ {
+  "word": "Because",
+  "line": "L04",
+  "start": 8.92,
+  "end": 9.1
+ },
+ {
+  "word": "your",
+  "line": "L04",
+  "start": 9.1,
+  "end": 9.28
+ },
+ {
+  "word": "eyes",
+  "line": "L04",
+  "start": 9.28,
+  "end": 9.52
+ },
+ {
+  "word": "can",
+  "line": "L04",
+  "start": 9.52,
+  "end": 9.76
+ },
+ {
+  "word": "take",
+  "line": "L04",
+  "start": 9.76,
+  "end": 9.9
+ },
+ {
+  "word": "up",
+  "line": "L04",
+  "start": 9.9,
+  "end": 10.02
+ },
+ {
+  "word": "to",
+  "line": "L04",
+  "start": 10.02,
+  "end": 10.22
+ },
+ {
+  "word": "half",
+  "line": "L04",
+  "start": 10.22,
+  "end": 10.38
+ },
+ {
+  "word": "an",
+  "line": "L04",
+  "start": 10.38,
+  "end": 10.56
+ },
+ {
+  "word": "hour",
+  "line": "L04",
+  "start": 10.56,
+  "end": 10.7
+ },
+ {
+  "word": "to",
+  "line": "L04",
+  "start": 10.7,
+  "end": 10.92
+ },
+ {
+  "word": "adjust",
+  "line": "L04",
+  "start": 10.92,
+  "end": 11.24
+ },
+ {
+  "word": "to",
+  "line": "L04",
+  "start": 11.24,
+  "end": 11.42
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 11.42,
+  "end": 11.54
+ },
+ {
+  "word": "dark.",
+  "line": "L04",
+  "start": 11.54,
+  "end": 11.8
+ },
+ {
+  "word": "That's",
+  "line": "L05",
+  "start": 12.08,
+  "end": 12.26
+ },
+ {
+  "word": "a",
+  "line": "L05",
+  "start": 12.26,
+  "end": 12.46
+ },
+ {
+  "word": "long",
+  "line": "L05",
+  "start": 12.46,
+  "end": 12.58
+ },
+ {
+  "word": "time",
+  "line": "L05",
+  "start": 12.58,
+  "end": 12.84
+ },
+ {
+  "word": "to",
+  "line": "L05",
+  "start": 12.84,
+  "end": 13.0
+ },
+ {
+  "word": "fumble",
+  "line": "L05",
+  "start": 13.0,
+  "end": 13.22
+ },
+ {
+  "word": "around",
+  "line": "L05",
+  "start": 13.22,
+  "end": 13.5
+ },
+ {
+  "word": "in",
+  "line": "L05",
+  "start": 13.5,
+  "end": 13.64
+ },
+ {
+  "word": "a",
+  "line": "L05",
+  "start": 13.64,
+  "end": 13.76
+ },
+ {
+  "word": "fight.",
+  "line": "L05",
+  "start": 13.76,
+  "end": 13.96
+ },
+ {
+  "word": "Now",
+  "line": "L06",
+  "start": 14.7,
+  "end": 14.84
+ },
+ {
+  "word": "try",
+  "line": "L06",
+  "start": 14.84,
+  "end": 15.1
+ },
+ {
+  "word": "it",
+  "line": "L06",
+  "start": 15.1,
+  "end": 15.22
+ },
+ {
+  "word": "with",
+  "line": "L06",
+  "start": 15.22,
+  "end": 15.32
+ },
+ {
+  "word": "a",
+  "line": "L06",
+  "start": 15.32,
+  "end": 15.52
+ },
+ {
+  "word": "patch.",
+  "line": "L06",
+  "start": 15.52,
+  "end": 15.76
+ },
+ {
+  "word": "On",
+  "line": "L07",
+  "start": 16.08,
+  "end": 16.24
+ },
+ {
+  "word": "deck,",
+  "line": "L07",
+  "start": 16.24,
+  "end": 16.5
+ },
+ {
+  "word": "one",
+  "line": "L07",
+  "start": 16.78,
+  "end": 16.88
+ },
+ {
+  "word": "eye",
+  "line": "L07",
+  "start": 16.88,
+  "end": 17.14
+ },
+ {
+  "word": "stays",
+  "line": "L07",
+  "start": 17.14,
+  "end": 17.44
+ },
+ {
+  "word": "covered,",
+  "line": "L07",
+  "start": 17.44,
+  "end": 17.8
+ },
+ {
+  "word": "so",
+  "line": "L07",
+  "start": 17.9,
+  "end": 18.08
+ },
+ {
+  "word": "it's",
+  "line": "L07",
+  "start": 18.08,
+  "end": 18.24
+ },
+ {
+  "word": "already",
+  "line": "L07",
+  "start": 18.24,
+  "end": 18.48
+ },
+ {
+  "word": "used",
+  "line": "L07",
+  "start": 18.48,
+  "end": 18.78
+ },
+ {
+  "word": "to",
+  "line": "L07",
+  "start": 18.78,
+  "end": 18.9
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 18.9,
+  "end": 19.04
+ },
+ {
+  "word": "dark.",
+  "line": "L07",
+  "start": 19.04,
+  "end": 19.3
+ },
+ {
+  "word": "Down",
+  "line": "L08",
+  "start": 19.56,
+  "end": 19.7
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 19.7,
+  "end": 19.86
+ },
+ {
+  "word": "hatch,",
+  "line": "L08",
+  "start": 19.86,
+  "end": 20.06
+ },
+ {
+  "word": "he",
+  "line": "L08",
+  "start": 20.24,
+  "end": 20.34
+ },
+ {
+  "word": "flips",
+  "line": "L08",
+  "start": 20.34,
+  "end": 20.58
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 20.58,
+  "end": 20.8
+ },
+ {
+  "word": "patch",
+  "line": "L08",
+  "start": 20.8,
+  "end": 21.0
+ },
+ {
+  "word": "to",
+  "line": "L08",
+  "start": 21.0,
+  "end": 21.16
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 21.16,
+  "end": 21.28
+ },
+ {
+  "word": "other",
+  "line": "L08",
+  "start": 21.28,
+  "end": 21.44
+ },
+ {
+  "word": "eye...",
+  "line": "L08",
+  "start": 21.44,
+  "end": 21.74
+ },
+ {
+  "word": "and",
+  "line": "L08",
+  "start": 21.84,
+  "end": 22.02
+ },
+ {
+  "word": "he",
+  "line": "L08",
+  "start": 22.02,
+  "end": 22.12
+ },
+ {
+  "word": "can",
+  "line": "L08",
+  "start": 22.12,
+  "end": 22.28
+ },
+ {
+  "word": "see",
+  "line": "L08",
+  "start": 22.28,
+  "end": 22.5
+ },
+ {
+  "word": "everything.",
+  "line": "L08",
+  "start": 22.5,
+  "end": 22.88
+ },
+ {
+  "word": "One",
+  "line": "L09",
+  "start": 23.48,
+  "end": 23.62
+ },
+ {
+  "word": "eye",
+  "line": "L09",
+  "start": 23.62,
+  "end": 23.78
+ },
+ {
+  "word": "for",
+  "line": "L09",
+  "start": 23.78,
+  "end": 23.92
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 23.92,
+  "end": 24.06
+ },
+ {
+  "word": "sun.",
+  "line": "L09",
+  "start": 24.06,
+  "end": 24.26
+ },
+ {
+  "word": "One",
+  "line": "L09",
+  "start": 24.52,
+  "end": 24.64
+ },
+ {
+  "word": "eye",
+  "line": "L09",
+  "start": 24.64,
+  "end": 24.82
+ },
+ {
+  "word": "for",
+  "line": "L09",
+  "start": 24.82,
+  "end": 24.98
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 24.98,
+  "end": 25.12
+ },
+ {
+  "word": "dark.",
+  "line": "L09",
+  "start": 25.12,
+  "end": 25.32
+ },
+ {
+  "word": "Nobody",
+  "line": "L10",
+  "start": 25.56,
+  "end": 25.82
+ },
+ {
+  "word": "wrote",
+  "line": "L10",
+  "start": 25.82,
+  "end": 26.04
+ },
+ {
+  "word": "it",
+  "line": "L10",
+  "start": 26.04,
+  "end": 26.18
+ },
+ {
+  "word": "down",
+  "line": "L10",
+  "start": 26.18,
+  "end": 26.34
+ },
+ {
+  "word": "back",
+  "line": "L10",
+  "start": 26.34,
+  "end": 26.5
+ },
+ {
+  "word": "then,",
+  "line": "L10",
+  "start": 26.5,
+  "end": 26.76
+ },
+ {
+  "word": "but",
+  "line": "L10",
+  "start": 26.78,
+  "end": 26.94
+ },
+ {
+  "word": "MythBusters",
+  "line": "L10",
+  "start": 26.94,
+  "end": 27.38
+ },
+ {
+  "word": "tested",
+  "line": "L10",
+  "start": 27.38,
+  "end": 27.82
+ },
+ {
+  "word": "it",
+  "line": "L10",
+  "start": 27.82,
+  "end": 28.06
+ },
+ {
+  "word": "and",
+  "line": "L10",
+  "start": 28.06,
+  "end": 28.2
+ },
+ {
+  "word": "called",
+  "line": "L10",
+  "start": 28.2,
+  "end": 28.46
+ },
+ {
+  "word": "it",
+  "line": "L10",
+  "start": 28.46,
+  "end": 28.62
+ },
+ {
+  "word": "plausible.",
+  "line": "L10",
+  "start": 28.62,
+  "end": 28.96
+ },
+ {
+  "word": "So",
+  "line": "L11",
+  "start": 29.502,
+  "end": 29.64
+ },
+ {
+  "word": "that",
+  "line": "L11",
+  "start": 29.64,
+  "end": 29.82
+ },
+ {
+  "word": "patch",
+  "line": "L11",
+  "start": 29.82,
+  "end": 30.08
+ },
+ {
+  "word": "might",
+  "line": "L11",
+  "start": 30.08,
+  "end": 30.22
+ },
+ {
+  "word": "not",
+  "line": "L11",
+  "start": 30.22,
+  "end": 30.38
+ },
+ {
+  "word": "be",
+  "line": "L11",
+  "start": 30.38,
+  "end": 30.52
+ },
+ {
+  "word": "hiding",
+  "line": "L11",
+  "start": 30.52,
+  "end": 30.72
+ },
+ {
+  "word": "a",
+  "line": "L11",
+  "start": 30.72,
+  "end": 30.86
+ },
+ {
+  "word": "missing",
+  "line": "L11",
+  "start": 30.86,
+  "end": 31.06
+ },
+ {
+  "word": "eye.",
+  "line": "L11",
+  "start": 31.06,
+  "end": 31.4
+ },
+ {
+  "word": "It",
+  "line": "L12",
+  "start": 31.64,
+  "end": 31.74
+ },
+ {
+  "word": "might",
+  "line": "L12",
+  "start": 31.74,
+  "end": 31.86
+ },
+ {
+  "word": "be",
+  "line": "L12",
+  "start": 31.86,
+  "end": 32.02
+ },
+ {
+  "word": "hiding",
+  "line": "L12",
+  "start": 32.02,
+  "end": 32.3
+ },
+ {
+  "word": "a",
+  "line": "L12",
+  "start": 32.3,
+  "end": 32.44
+ },
+ {
+  "word": "spare.",
+  "line": "L12",
+  "start": 32.44,
+  "end": 32.76
+ }
 ]

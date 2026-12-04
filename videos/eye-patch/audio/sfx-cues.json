@@ -1,0 +1,105 @@
+[
+ {
+  "t": 1.82,
+  "name": "metal-click-quick",
+  "db": -18,
+  "rate": 1.2
+ },
+ {
+  "t": 5.74,
+  "name": "woosh-quick",
+  "db": -17
+ },
+ {
+  "t": 6.49,
+  "name": "wood-crack-burst",
+  "db": -16,
+  "dur": 0.35,
+  "fade": 0.15,
+  "rate": 0.8
+ },
+ {
+  "t": 7.26,
+  "name": "downlifter",
+  "db": -20,
+  "dur": 1.2,
+  "fade": 0.4
+ },
+ {
+  "t": 13.1,
+  "name": "body-fall-cartoon",
+  "db": -12
+ },
+ {
+  "t": 14.549999999999999,
+  "name": "woosh",
+  "db": -15
+ },
+ {
+  "t": 15.52,
+  "name": "metal-click-quick",
+  "db": -18
+ },
+ {
+  "t": 19.56,
+  "name": "woosh-quick",
+  "db": -17
+ },
+ {
+  "t": 20.31,
+  "name": "wood-crack-burst",
+  "db": -17,
+  "dur": 0.35,
+  "fade": 0.15,
+  "rate": 0.8
+ },
+ {
+  "t": 20.34,
+  "name": "shoe-squeak",
+  "db": -22,
+  "rate": 1.4
+ },
+ {
+  "t": 22.28,
+  "name": "sparkle-burst",
+  "db": -16
+ },
+ {
+  "t": 22.630000000000003,
+  "name": "metallic-clink",
+  "db": -17
+ },
+ {
+  "t": 23.86,
+  "name": "sparkle-wink",
+  "db": -20,
+  "pan": -0.2
+ },
+ {
+  "t": 24.92,
+  "name": "sparkle-wink",
+  "db": -20,
+  "pan": 0.2,
+  "rate": 0.85
+ },
+ {
+  "t": 25.36,
+  "name": "woosh",
+  "db": -15
+ },
+ {
+  "t": 28.62,
+  "name": "impact-stone-heavy",
+  "db": -11
+ },
+ {
+  "t": 29.352,
+  "name": "woosh-quick",
+  "db": -17
+ },
+ {
+  "t": 32.44,
+  "name": "sparkle-wink",
+  "db": -17
+ }
+]

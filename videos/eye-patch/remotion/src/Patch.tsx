@@ -72,7 +72,7 @@ const KEYS: Key[] = [
   K(T.blind, [-1.9, -1.2, 1.7], [.4, -1.55, -.1], 40),
   // L04-L05: groping in the dark, toward the barrel and the rival
   K(T.fumble - .3, [-.9, -1.3, 1.6], [1.0, -1.65, -.6], 40, {thru: true}),
-  K(ev('L05', -1, true), [-.3, -1.35, 1.55], [1.3, -1.95, -.8], 40),
+  K(ev('L05', -1, true), [-.5, -1.25, 2.05], [.25, -2.0, -.7], 50),
   // L06: whip back up to the deck (same spot, patch on)
   K(T.back + .32, pv(.5, 1.45, 2.0), pv(0, 1.3, 0), 36),
   // L07: in on the patch
@@ -89,8 +89,8 @@ const KEYS: Key[] = [
   // L09: the rival bolts; he grins
   K(ev('L09', -1, true), [-1.0, -1.15, 2.0], [1.4, -1.6, -.5], 44),
   // L10: whip up to the log book on deck; the stamp
-  K(T.book + .32, [BOOK.x + .1, 1.9, BOOK.z + .55], [BOOK.x, .9, BOOK.z], 36),
-  K(ev('L10', -1, true), [BOOK.x + .05, 1.7, BOOK.z + .42], [BOOK.x, .9, BOOK.z], 36),
+  K(T.book + .32, [BOOK.x + .02, 2.1, BOOK.z + .7], [BOOK.x - .07, .9, BOOK.z], 40),
+  K(ev('L10', -1, true), [BOOK.x - .03, 1.95, BOOK.z + .6], [BOOK.x - .08, .9, BOOK.z], 40),
   // L11-L12: back on the pirate; the patch comes up
   K(T.deck3 + .3, pv(.4, 1.5, 1.9), pv(0, 1.35, 0), 34),
   K(T.hiding, pv(.15, 1.52, 1.05), pv(0, 1.48, 0), 30),
@@ -98,7 +98,7 @@ const KEYS: Key[] = [
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
-const WHIPS = [T.back + .16, T.book + .16];
+const WHIPS = [T.back + .16, T.book + .16, T.deck3 + .16];
 const whipBlur = (t: number) => WHIPS.reduce((m, c) => Math.max(m, Math.max(0, 1 - Math.abs(t - c) / .16)), 0);
 const FLASHES: [number, number][] = [];
 const flashAt = (t: number) => FLASHES.reduce((m, [f, k]) => Math.max(m, t >= f && t < f + .25 ? k * (1 - (t - f) / .25) : 0), 0);

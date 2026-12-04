@@ -26,6 +26,9 @@ for tag,i1,i2,j1,j2 in sm.get_opcodes():
         n=i2-i1
         for k in range(n): out[i1+k]=(t0+(t1-t0)*k/n, t0+(t1-t0)*(k+1)/n)
 W=[{"word":w,"line":l,"start":round(s,3),"end":round(e,3)} for (l,w),(s,e) in zip(script,out)]
+LS={L["line"]:L["start"] for L in lines}   # whisper can pull a line's first word back into the pause before it: clamp to the line start
+for x in W:
+    if x["start"]<LS[x["line"]]-.02: x["start"]=round(LS[x["line"]]+.02,3)
 json.dump(W,open(V+"words.json","w"),indent=1)
 print(len(W),"words; first",W[0],"last",W[-1])
 print("MISMATCHES (script | heard):")
