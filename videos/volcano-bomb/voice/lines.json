@@ -1,0 +1,156 @@
+[
+ {
+  "line": "L01",
+  "text": "If you ever see lava about to swallow a city, dropping bombs on it might save everyone.",
+  "emph": [
+   11
+  ],
+  "start": 0.0,
+  "end": 4.039,
+  "take": "L01_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "Because in 1935, the lava was a mile away from swallowing a town in Hawaii.",
+  "emph": [
+   7
+  ],
+  "start": 4.159,
+  "end": 8.52,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "Nothing could stop it, so a volcano scientist named Thomas Jaggar called the Army with a crazy plan.",
+  "emph": [
+   16
+  ],
+  "start": 8.64,
+  "end": 13.906,
+  "take": "L03_t2.wav",
+  "heard_miss": 1
+ },
+ {
+  "line": "L04",
+  "text": "Drop bombs on the lava. People laughed: \"You can't blow up a volcano.\"",
+  "emph": [
+   9
+  ],
+  "start": 14.026,
+  "end": 17.63,
+  "take": "L04_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "But Jaggar didn't want to blow it up. He wanted to hit one secret spot near the top.",
+  "emph": [
+   13
+  ],
+  "start": 17.75,
+  "end": 21.687,
+  "take": "L05_t1.wav",
+  "heard_miss": 1
+ },
+ {
+  "line": "L06",
+  "text": "So ten Army biplane bombers took off, in a raid planned by a young George Patton.",
+  "emph": [
+   15
+  ],
+  "start": 21.807,
+  "end": 25.958,
+  "take": "L06_t2.wav",
+  "heard_miss": 1
+ },
+ {
+  "line": "L07",
+  "text": "They dove straight at the glowing mountain and dropped their bombs. Direct hit.",
+  "emph": [
+   11
+  ],
+  "start": 26.078,
+  "end": 29.748,
+  "take": "L07_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "And the lava... kept coming.",
+  "emph": [
+   4
+  ],
+  "start": 30.218,
+  "end": 31.418,
+  "take": "L08_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "For days, the town waited. Then the river of fire finally stopped.",
+  "emph": [
+   11
+  ],
+  "start": 32.038,
+  "end": 35.078,
+  "take": "L09_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "That secret spot? The lava ran through a tunnel under a hard crust.",
+  "emph": [
+   8
+  ],
+  "start": 35.198,
+  "end": 38.676,
+  "take": "L10_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "Crack the roof near the top, and the lava spills out there instead of reaching town.",
+  "emph": [
+   11
+  ],
+  "start": 38.796,
+  "end": 42.425,
+  "take": "L11_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L12",
+  "text": "It's like poking a hole in a garden hose: the water sprays out, and the far end goes dry.",
+  "emph": [
+   18
+  ],
+  "start": 42.545,
+  "end": 46.582,
+  "take": "L12_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L13",
+  "text": "The town was saved! But geologists argued the volcano stopped on its own, not because of the bombing.",
+  "emph": [
+   12
+  ],
+  "start": 47.002,
+  "end": 51.882,
+  "take": "L13_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L14",
+  "text": "So did the crazy plan work? Scientists are still arguing over it today!",
+  "emph": [
+   9
+  ],
+  "start": 52.002,
+  "end": 55.677,
+  "take": "L14_t2.wav",
+  "heard_miss": 0
+ }
+]

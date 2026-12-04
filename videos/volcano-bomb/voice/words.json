@@ -1,0 +1,1238 @@
+[
+ {
+  "word": "If",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "you",
+  "line": "L01",
+  "start": 0.16,
+  "end": 0.28
+ },
+ {
+  "word": "ever",
+  "line": "L01",
+  "start": 0.28,
+  "end": 0.4
+ },
+ {
+  "word": "see",
+  "line": "L01",
+  "start": 0.4,
+  "end": 0.64
+ },
+ {
+  "word": "lava",
+  "line": "L01",
+  "start": 0.64,
+  "end": 0.98
+ },
+ {
+  "word": "about",
+  "line": "L01",
+  "start": 0.98,
+  "end": 1.26
+ },
+ {
+  "word": "to",
+  "line": "L01",
+  "start": 1.26,
+  "end": 1.44
+ },
+ {
+  "word": "swallow",
+  "line": "L01",
+  "start": 1.44,
+  "end": 1.7
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 1.7,
+  "end": 1.88
+ },
+ {
+  "word": "city,",
+  "line": "L01",
+  "start": 1.88,
+  "end": 2.1
+ },
+ {
+  "word": "dropping",
+  "line": "L01",
+  "start": 2.28,
+  "end": 2.52
+ },
+ {
+  "word": "bombs",
+  "line": "L01",
+  "start": 2.52,
+  "end": 2.88
+ },
+ {
+  "word": "on",
+  "line": "L01",
+  "start": 2.88,
+  "end": 3.08
+ },
+ {
+  "word": "it",
+  "line": "L01",
+  "start": 3.08,
+  "end": 3.2
+ },
+ {
+  "word": "might",
+  "line": "L01",
+  "start": 3.2,
+  "end": 3.36
+ },
+ {
+  "word": "save",
+  "line": "L01",
+  "start": 3.36,
+  "end": 3.58
+ },
+ {
+  "word": "everyone.",
+  "line": "L01",
+  "start": 3.58,
+  "end": 3.98
+ },
+ {
+  "word": "Because",
+  "line": "L02",
+  "start": 4.08,
+  "end": 4.4
+ },
+ {
+  "word": "in",
+  "line": "L02",
+  "start": 4.4,
+  "end": 4.6
+ },
+ {
+  "word": "1935,",
+  "line": "L02",
+  "start": 4.6,
+  "end": 5.14
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 5.62,
+  "end": 5.72
+ },
+ {
+  "word": "lava",
+  "line": "L02",
+  "start": 5.72,
+  "end": 5.96
+ },
+ {
+  "word": "was",
+  "line": "L02",
+  "start": 5.96,
+  "end": 6.18
+ },
+ {
+  "word": "a",
+  "line": "L02",
+  "start": 6.18,
+  "end": 6.42
+ },
+ {
+  "word": "mile",
+  "line": "L02",
+  "start": 6.42,
+  "end": 6.56
+ },
+ {
+  "word": "away",
+  "line": "L02",
+  "start": 6.56,
+  "end": 6.82
+ },
+ {
+  "word": "from",
+  "line": "L02",
+  "start": 6.82,
+  "end": 7.04
+ },
+ {
+  "word": "swallowing",
+  "line": "L02",
+  "start": 7.04,
+  "end": 7.44
+ },
+ {
+  "word": "a",
+  "line": "L02",
+  "start": 7.44,
+  "end": 7.68
+ },
+ {
+  "word": "town",
+  "line": "L02",
+  "start": 7.68,
+  "end": 7.84
+ },
+ {
+  "word": "in",
+  "line": "L02",
+  "start": 7.84,
+  "end": 8.04
+ },
+ {
+  "word": "Hawaii.",
+  "line": "L02",
+  "start": 8.04,
+  "end": 8.4
+ },
+ {
+  "word": "Nothing",
+  "line": "L03",
+  "start": 8.68,
+  "end": 8.98
+ },
+ {
+  "word": "could",
+  "line": "L03",
+  "start": 8.98,
+  "end": 9.18
+ },
+ {
+  "word": "stop",
+  "line": "L03",
+  "start": 9.18,
+  "end": 9.44
+ },
+ {
+  "word": "it,",
+  "line": "L03",
+  "start": 9.44,
+  "end": 9.62
+ },
+ {
+  "word": "so",
+  "line": "L03",
+  "start": 9.72,
+  "end": 9.86
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 9.86,
+  "end": 10.0
+ },
+ {
+  "word": "volcano",
+  "line": "L03",
+  "start": 10.0,
+  "end": 10.38
+ },
+ {
+  "word": "scientist",
+  "line": "L03",
+  "start": 10.38,
+  "end": 10.9
+ },
+ {
+  "word": "named",
+  "line": "L03",
+  "start": 10.9,
+  "end": 11.22
+ },
+ {
+  "word": "Thomas",
+  "line": "L03",
+  "start": 11.22,
+  "end": 11.6
+ },
+ {
+  "word": "Jaggar",
+  "line": "L03",
+  "start": 11.6,
+  "end": 12.0
+ },
+ {
+  "word": "called",
+  "line": "L03",
+  "start": 12.0,
+  "end": 12.26
+ },
+ {
+  "word": "the",
+  "line": "L03",
+  "start": 12.26,
+  "end": 12.46
+ },
+ {
+  "word": "Army",
+  "line": "L03",
+  "start": 12.46,
+  "end": 12.76
+ },
+ {
+  "word": "with",
+  "line": "L03",
+  "start": 12.76,
+  "end": 12.98
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 12.98,
+  "end": 13.2
+ },
+ {
+  "word": "crazy",
+  "line": "L03",
+  "start": 13.2,
+  "end": 13.48
+ },
+ {
+  "word": "plan.",
+  "line": "L03",
+  "start": 13.48,
+  "end": 13.86
+ },
+ {
+  "word": "Drop",
+  "line": "L04",
+  "start": 14.08,
+  "end": 14.34
+ },
+ {
+  "word": "bombs",
+  "line": "L04",
+  "start": 14.34,
+  "end": 14.72
+ },
+ {
+  "word": "on",
+  "line": "L04",
+  "start": 14.72,
+  "end": 14.92
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 14.92,
+  "end": 15.04
+ },
+ {
+  "word": "lava.",
+  "line": "L04",
+  "start": 15.04,
+  "end": 15.28
+ },
+ {
+  "word": "People",
+  "line": "L04",
+  "start": 15.56,
+  "end": 15.78
+ },
+ {
+  "word": "laughed:",
+  "line": "L04",
+  "start": 15.78,
+  "end": 16.16
+ },
+ {
+  "word": "\"You",
+  "line": "L04",
+  "start": 16.26,
+  "end": 16.4
+ },
+ {
+  "word": "can't",
+  "line": "L04",
+  "start": 16.4,
+  "end": 16.66
+ },
+ {
+  "word": "blow",
+  "line": "L04",
+  "start": 16.66,
+  "end": 16.8
+ },
+ {
+  "word": "up",
+  "line": "L04",
+  "start": 16.8,
+  "end": 16.94
+ },
+ {
+  "word": "a",
+  "line": "L04",
+  "start": 16.94,
+  "end": 17.06
+ },
+ {
+  "word": "volcano.\"",
+  "line": "L04",
+  "start": 17.06,
+  "end": 17.5
+ },
+ {
+  "word": "But",
+  "line": "L05",
+  "start": 17.7,
+  "end": 17.92
+ },
+ {
+  "word": "Jaggar",
+  "line": "L05",
+  "start": 17.92,
+  "end": 18.22
+ },
+ {
+  "word": "didn't",
+  "line": "L05",
+  "start": 18.22,
+  "end": 18.52
+ },
+ {
+  "word": "want",
+  "line": "L05",
+  "start": 18.52,
+  "end": 18.64
+ },
+ {
+  "word": "to",
+  "line": "L05",
+  "start": 18.64,
+  "end": 18.72
+ },
+ {
+  "word": "blow",
+  "line": "L05",
+  "start": 18.72,
+  "end": 18.9
+ },
+ {
+  "word": "it",
+  "line": "L05",
+  "start": 18.9,
+  "end": 19.04
+ },
+ {
+  "word": "up.",
+  "line": "L05",
+  "start": 19.04,
+  "end": 19.24
+ },
+ {
+  "word": "He",
+  "line": "L05",
+  "start": 19.38,
+  "end": 19.54
+ },
+ {
+  "word": "wanted",
+  "line": "L05",
+  "start": 19.54,
+  "end": 19.68
+ },
+ {
+  "word": "to",
+  "line": "L05",
+  "start": 19.68,
+  "end": 19.84
+ },
+ {
+  "word": "hit",
+  "line": "L05",
+  "start": 19.84,
+  "end": 20.0
+ },
+ {
+  "word": "one",
+  "line": "L05",
+  "start": 20.0,
+  "end": 20.34
+ },
+ {
+  "word": "secret",
+  "line": "L05",
+  "start": 20.34,
+  "end": 20.68
+ },
+ {
+  "word": "spot",
+  "line": "L05",
+  "start": 20.68,
+  "end": 21.04
+ },
+ {
+  "word": "near",
+  "line": "L05",
+  "start": 21.04,
+  "end": 21.24
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 21.24,
+  "end": 21.44
+ },
+ {
+  "word": "top.",
+  "line": "L05",
+  "start": 21.44,
+  "end": 21.64
+ },
+ {
+  "word": "So",
+  "line": "L06",
+  "start": 21.84,
+  "end": 22.04
+ },
+ {
+  "word": "ten",
+  "line": "L06",
+  "start": 22.04,
+  "end": 22.26
+ },
+ {
+  "word": "Army",
+  "line": "L06",
+  "start": 22.26,
+  "end": 22.56
+ },
+ {
+  "word": "biplane",
+  "line": "L06",
+  "start": 22.56,
+  "end": 23.0
+ },
+ {
+  "word": "bombers",
+  "line": "L06",
+  "start": 23.0,
+  "end": 23.28
+ },
+ {
+  "word": "took",
+  "line": "L06",
+  "start": 23.28,
+  "end": 23.52
+ },
+ {
+  "word": "off,",
+  "line": "L06",
+  "start": 23.52,
+  "end": 23.82
+ },
+ {
+  "word": "in",
+  "line": "L06",
+  "start": 23.82,
+  "end": 24.06
+ },
+ {
+  "word": "a",
+  "line": "L06",
+  "start": 24.06,
+  "end": 24.26
+ },
+ {
+  "word": "raid",
+  "line": "L06",
+  "start": 24.26,
+  "end": 24.4
+ },
+ {
+  "word": "planned",
+  "line": "L06",
+  "start": 24.4,
+  "end": 24.7
+ },
+ {
+  "word": "by",
+  "line": "L06",
+  "start": 24.7,
+  "end": 24.92
+ },
+ {
+  "word": "a",
+  "line": "L06",
+  "start": 24.92,
+  "end": 25.1
+ },
+ {
+  "word": "young",
+  "line": "L06",
+  "start": 25.1,
+  "end": 25.26
+ },
+ {
+  "word": "George",
+  "line": "L06",
+  "start": 25.26,
+  "end": 25.58
+ },
+ {
+  "word": "Patton.",
+  "line": "L06",
+  "start": 25.58,
+  "end": 25.86
+ },
+ {
+  "word": "They",
+  "line": "L07",
+  "start": 26.1,
+  "end": 26.32
+ },
+ {
+  "word": "dove",
+  "line": "L07",
+  "start": 26.32,
+  "end": 26.66
+ },
+ {
+  "word": "straight",
+  "line": "L07",
+  "start": 26.66,
+  "end": 27.08
+ },
+ {
+  "word": "at",
+  "line": "L07",
+  "start": 27.08,
+  "end": 27.24
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 27.24,
+  "end": 27.32
+ },
+ {
+  "word": "glowing",
+  "line": "L07",
+  "start": 27.32,
+  "end": 27.56
+ },
+ {
+  "word": "mountain",
+  "line": "L07",
+  "start": 27.56,
+  "end": 27.84
+ },
+ {
+  "word": "and",
+  "line": "L07",
+  "start": 27.84,
+  "end": 28.1
+ },
+ {
+  "word": "dropped",
+  "line": "L07",
+  "start": 28.1,
+  "end": 28.34
+ },
+ {
+  "word": "their",
+  "line": "L07",
+  "start": 28.34,
+  "end": 28.52
+ },
+ {
+  "word": "bombs.",
+  "line": "L07",
+  "start": 28.52,
+  "end": 28.9
+ },
+ {
+  "word": "Direct",
+  "line": "L07",
+  "start": 28.9,
+  "end": 29.28
+ },
+ {
+  "word": "hit.",
+  "line": "L07",
+  "start": 29.28,
+  "end": 29.62
+ },
+ {
+  "word": "And",
+  "line": "L08",
+  "start": 29.62,
+  "end": 30.32
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 30.32,
+  "end": 30.48
+ },
+ {
+  "word": "lava...",
+  "line": "L08",
+  "start": 30.48,
+  "end": 30.78
+ },
+ {
+  "word": "kept",
+  "line": "L08",
+  "start": 30.78,
+  "end": 31.04
+ },
+ {
+  "word": "coming.",
+  "line": "L08",
+  "start": 31.04,
+  "end": 31.4
+ },
+ {
+  "word": "For",
+  "line": "L09",
+  "start": 32.08,
+  "end": 32.2
+ },
+ {
+  "word": "days,",
+  "line": "L09",
+  "start": 32.2,
+  "end": 32.5
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 32.5,
+  "end": 32.7
+ },
+ {
+  "word": "town",
+  "line": "L09",
+  "start": 32.7,
+  "end": 32.92
+ },
+ {
+  "word": "waited.",
+  "line": "L09",
+  "start": 32.92,
+  "end": 33.24
+ },
+ {
+  "word": "Then",
+  "line": "L09",
+  "start": 33.54,
+  "end": 33.68
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 33.68,
+  "end": 33.84
+ },
+ {
+  "word": "river",
+  "line": "L09",
+  "start": 33.84,
+  "end": 34.0
+ },
+ {
+  "word": "of",
+  "line": "L09",
+  "start": 34.0,
+  "end": 34.18
+ },
+ {
+  "word": "fire",
+  "line": "L09",
+  "start": 34.18,
+  "end": 34.36
+ },
+ {
+  "word": "finally",
+  "line": "L09",
+  "start": 34.36,
+  "end": 34.78
+ },
+ {
+  "word": "stopped.",
+  "line": "L09",
+  "start": 34.78,
+  "end": 35.08
+ },
+ {
+  "word": "That",
+  "line": "L10",
+  "start": 35.28,
+  "end": 35.42
+ },
+ {
+  "word": "secret",
+  "line": "L10",
+  "start": 35.42,
+  "end": 35.68
+ },
+ {
+  "word": "spot?",
+  "line": "L10",
+  "start": 35.68,
+  "end": 36.06
+ },
+ {
+  "word": "The",
+  "line": "L10",
+  "start": 36.26,
+  "end": 36.34
+ },
+ {
+  "word": "lava",
+  "line": "L10",
+  "start": 36.34,
+  "end": 36.7
+ },
+ {
+  "word": "ran",
+  "line": "L10",
+  "start": 36.7,
+  "end": 36.98
+ },
+ {
+  "word": "through",
+  "line": "L10",
+  "start": 36.98,
+  "end": 37.14
+ },
+ {
+  "word": "a",
+  "line": "L10",
+  "start": 37.14,
+  "end": 37.32
+ },
+ {
+  "word": "tunnel",
+  "line": "L10",
+  "start": 37.32,
+  "end": 37.52
+ },
+ {
+  "word": "under",
+  "line": "L10",
+  "start": 37.52,
+  "end": 37.8
+ },
+ {
+  "word": "a",
+  "line": "L10",
+  "start": 37.8,
+  "end": 37.98
+ },
+ {
+  "word": "hard",
+  "line": "L10",
+  "start": 37.98,
+  "end": 38.2
+ },
+ {
+  "word": "crust.",
+  "line": "L10",
+  "start": 38.2,
+  "end": 38.58
+ },
+ {
+  "word": "Crack",
+  "line": "L11",
+  "start": 38.84,
+  "end": 39.04
+ },
+ {
+  "word": "the",
+  "line": "L11",
+  "start": 39.04,
+  "end": 39.2
+ },
+ {
+  "word": "roof",
+  "line": "L11",
+  "start": 39.2,
+  "end": 39.34
+ },
+ {
+  "word": "near",
+  "line": "L11",
+  "start": 39.34,
+  "end": 39.5
+ },
+ {
+  "word": "the",
+  "line": "L11",
+  "start": 39.5,
+  "end": 39.68
+ },
+ {
+  "word": "top,",
+  "line": "L11",
+  "start": 39.68,
+  "end": 39.88
+ },
+ {
+  "word": "and",
+  "line": "L11",
+  "start": 39.88,
+  "end": 40.2
+ },
+ {
+  "word": "the",
+  "line": "L11",
+  "start": 40.2,
+  "end": 40.36
+ },
+ {
+  "word": "lava",
+  "line": "L11",
+  "start": 40.36,
+  "end": 40.56
+ },
+ {
+  "word": "spills",
+  "line": "L11",
+  "start": 40.56,
+  "end": 40.86
+ },
+ {
+  "word": "out",
+  "line": "L11",
+  "start": 40.86,
+  "end": 41.06
+ },
+ {
+  "word": "there",
+  "line": "L11",
+  "start": 41.06,
+  "end": 41.28
+ },
+ {
+  "word": "instead",
+  "line": "L11",
+  "start": 41.28,
+  "end": 41.58
+ },
+ {
+  "word": "of",
+  "line": "L11",
+  "start": 41.58,
+  "end": 41.78
+ },
+ {
+  "word": "reaching",
+  "line": "L11",
+  "start": 41.78,
+  "end": 41.96
+ },
+ {
+  "word": "town.",
+  "line": "L11",
+  "start": 41.96,
+  "end": 42.32
+ },
+ {
+  "word": "It's",
+  "line": "L12",
+  "start": 42.56,
+  "end": 42.74
+ },
+ {
+  "word": "like",
+  "line": "L12",
+  "start": 42.74,
+  "end": 42.86
+ },
+ {
+  "word": "poking",
+  "line": "L12",
+  "start": 42.86,
+  "end": 43.14
+ },
+ {
+  "word": "a",
+  "line": "L12",
+  "start": 43.14,
+  "end": 43.28
+ },
+ {
+  "word": "hole",
+  "line": "L12",
+  "start": 43.28,
+  "end": 43.44
+ },
+ {
+  "word": "in",
+  "line": "L12",
+  "start": 43.44,
+  "end": 43.58
+ },
+ {
+  "word": "a",
+  "line": "L12",
+  "start": 43.58,
+  "end": 43.7
+ },
+ {
+  "word": "garden",
+  "line": "L12",
+  "start": 43.7,
+  "end": 43.92
+ },
+ {
+  "word": "hose:",
+  "line": "L12",
+  "start": 43.92,
+  "end": 44.2
+ },
+ {
+  "word": "the",
+  "line": "L12",
+  "start": 44.34,
+  "end": 44.42
+ },
+ {
+  "word": "water",
+  "line": "L12",
+  "start": 44.42,
+  "end": 44.62
+ },
+ {
+  "word": "sprays",
+  "line": "L12",
+  "start": 44.62,
+  "end": 44.94
+ },
+ {
+  "word": "out,",
+  "line": "L12",
+  "start": 44.94,
+  "end": 45.18
+ },
+ {
+  "word": "and",
+  "line": "L12",
+  "start": 45.18,
+  "end": 45.34
+ },
+ {
+  "word": "the",
+  "line": "L12",
+  "start": 45.34,
+  "end": 45.46
+ },
+ {
+  "word": "far",
+  "line": "L12",
+  "start": 45.46,
+  "end": 45.68
+ },
+ {
+  "word": "end",
+  "line": "L12",
+  "start": 45.68,
+  "end": 45.88
+ },
+ {
+  "word": "goes",
+  "line": "L12",
+  "start": 45.88,
+  "end": 46.12
+ },
+ {
+  "word": "dry.",
+  "line": "L12",
+  "start": 46.12,
+  "end": 46.5
+ },
+ {
+  "word": "The",
+  "line": "L13",
+  "start": 47.08,
+  "end": 47.2
+ },
+ {
+  "word": "town",
+  "line": "L13",
+  "start": 47.2,
+  "end": 47.42
+ },
+ {
+  "word": "was",
+  "line": "L13",
+  "start": 47.42,
+  "end": 47.58
+ },
+ {
+  "word": "saved!",
+  "line": "L13",
+  "start": 47.58,
+  "end": 47.96
+ },
+ {
+  "word": "But",
+  "line": "L13",
+  "start": 48.26,
+  "end": 48.34
+ },
+ {
+  "word": "geologists",
+  "line": "L13",
+  "start": 48.34,
+  "end": 48.88
+ },
+ {
+  "word": "argued",
+  "line": "L13",
+  "start": 48.88,
+  "end": 49.24
+ },
+ {
+  "word": "the",
+  "line": "L13",
+  "start": 49.24,
+  "end": 49.42
+ },
+ {
+  "word": "volcano",
+  "line": "L13",
+  "start": 49.42,
+  "end": 49.76
+ },
+ {
+  "word": "stopped",
+  "line": "L13",
+  "start": 49.76,
+  "end": 50.16
+ },
+ {
+  "word": "on",
+  "line": "L13",
+  "start": 50.16,
+  "end": 50.32
+ },
+ {
+  "word": "its",
+  "line": "L13",
+  "start": 50.32,
+  "end": 50.46
+ },
+ {
+  "word": "own,",
+  "line": "L13",
+  "start": 50.46,
+  "end": 50.68
+ },
+ {
+  "word": "not",
+  "line": "L13",
+  "start": 50.88,
+  "end": 51.1
+ },
+ {
+  "word": "because",
+  "line": "L13",
+  "start": 51.1,
+  "end": 51.34
+ },
+ {
+  "word": "of",
+  "line": "L13",
+  "start": 51.34,
+  "end": 51.5
+ },
+ {
+  "word": "the",
+  "line": "L13",
+  "start": 51.5,
+  "end": 51.6
+ },
+ {
+  "word": "bombing.",
+  "line": "L13",
+  "start": 51.6,
+  "end": 51.84
+ },
+ {
+  "word": "So",
+  "line": "L14",
+  "start": 52.16,
+  "end": 52.28
+ },
+ {
+  "word": "did",
+  "line": "L14",
+  "start": 52.28,
+  "end": 52.42
+ },
+ {
+  "word": "the",
+  "line": "L14",
+  "start": 52.42,
+  "end": 52.62
+ },
+ {
+  "word": "crazy",
+  "line": "L14",
+  "start": 52.62,
+  "end": 52.86
+ },
+ {
+  "word": "plan",
+  "line": "L14",
+  "start": 52.86,
+  "end": 53.14
+ },
+ {
+  "word": "work?",
+  "line": "L14",
+  "start": 53.14,
+  "end": 53.48
+ },
+ {
+  "word": "Scientists",
+  "line": "L14",
+  "start": 53.78,
+  "end": 54.08
+ },
+ {
+  "word": "are",
+  "line": "L14",
+  "start": 54.08,
+  "end": 54.32
+ },
+ {
+  "word": "still",
+  "line": "L14",
+  "start": 54.32,
+  "end": 54.52
+ },
+ {
+  "word": "arguing",
+  "line": "L14",
+  "start": 54.52,
+  "end": 54.9
+ },
+ {
+  "word": "over",
+  "line": "L14",
+  "start": 54.9,
+  "end": 55.12
+ },
+ {
+  "word": "it",
+  "line": "L14",
+  "start": 55.12,
+  "end": 55.28
+ },
+ {
+  "word": "today!",
+  "line": "L14",
+  "start": 55.28,
+  "end": 55.56
+ }
+]
