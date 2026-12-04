@@ -17,6 +17,8 @@ import {Card, faceCards} from './kit/cards';
 import {dress} from './kit/costume';
 import {lightRig, loadCaptionFont, makePost, shadowAll, type Rig} from './kit/world';
 import {BIL, BILLIONAIRE, BILLIONAIRE_DUSTY, BIL_DUSTY, ENG, ENGINEER, TOURIST_COSTUME, binocs, hardHat, seasick, teacup, ticket, tourist} from './cast';
+import {buildCity} from './city';
+import {burst, makeDust, type Dust, type Puff} from './dust';
 import words from '../../voice/words.json';
 
 export const FPS = 30;
@@ -35,8 +37,8 @@ const bump = (t: number, a: number, b: number, c: number, d: number) => ss(a, b,
 const IDS = ['tower-101', 'damper-atrium', 'rival-tower', 'rival-office', 'city-plaza', 'tower-crane', 'small-props'] as const;
 const T101 = V(40, 0, 0), RIV = V(-40, 0, 0), ATR_Y = 380, BALL_PIVOT = 28.9;
 const OFF_R = V(.7, 392, 0);            // office in rival-local
-const BUS0 = V(12, 0, -60);
-const ROAD_LAND = V(2, 0, -100);      // where the desk lands
+const BUS0 = V(184, 0, -140);           // on the x = 180..196 avenue, turning left onto the z = -180..-164 street
+const ROAD_LAND = V(0, 0, -172);        // middle of the z = -180..-164 street      // where the desk lands
 
 // ---------------- timeline (s) ----------------
 const STORM = (t: number) => ss(27.75, 28.75, t) * (1 - ss(69.4, 70.6, t));
@@ -105,11 +107,12 @@ const KEYS: Key[] = [
   K(39.8, 'R', [2.0, 393.65, -2.3], [2.85, 393.05, .8], 40),
   // L08 he grabs the binoculars; through them across the gap: the ball swings, the engineer sips tea
   K(41.6, 'R', [2.2, 393.75, -1.9], [2.85, 393.45, 1.0], 40),
-  K(43.0, 'R', [1.3, 393.95, 2.4], [80, 391, -2], 40, {lf: 'W'}),
-  K(43.75, 'R', [3.4, 393.7, 1.2], [80, 391, -2], 24, {lf: 'W'}),
-  K(45.0, 'T', [-23, 391.8, -3.5], [0, 387.5, 0], 26, {thru: true}),
-  K(46.4, 'T', [-14.6, 392.3, -2.7], [-8.4, 392.15, -2], 22),
-  K(47.8, 'T', [-14.3, 392.3, -2.7], [-8.4, 392.15, -2], 21),
+  K(43.0, 'R', [2.3, 393.75, -1.9], [2.85, 393.55, 1.0], 38),
+  K(43.55, 'R', [2.3, 393.75, -1.9], [2.85, 393.55, 1.0], 38),
+  K(43.7, 'R', [6.0, 393.62, 2.6], [0, 387.4, 0], 11, {lf: 'T'}),
+  K(45.5, 'R', [6.0, 393.62, 2.6], [0, 387.6, 0], 10, {lf: 'T'}),
+  K(46.4, 'R', [6.0, 393.62, 2.6], [-8.4, 392.15, -2], 3.8, {lf: 'T'}),
+  K(47.85, 'R', [6.0, 393.62, 2.6], [-8.4, 392.15, -2], 3.6, {lf: 'T'}),
   // L09 back across the gap: the rival tower groans, tips, falls; chase the desk down to the street
   K(48.9, 'W', [40, 300, -520], [-45, 290, 0], 48),
   K(52.1, 'W', [-120, 230, -800], [-200, 175, 0], 50),
@@ -138,10 +141,15 @@ const KEYS: Key[] = [
   K(69.7, 'T', [-3.0, 392.4, -10], [0, 396.8, 9], 50),
   // L13 sunny again; sink to the visitor queue on the lower deck; the dusty billionaire is first in line
   K(71.1, 'T', [1.2, 388.6, -9.6], [8.2, 385.9, -1.5], 46),
-  K(72.7, 'T', [2.6, 387.4, -8.3], [8.5, 386.1, -1.2], 44),
-  K(74.3, 'T', [5.6, 386.7, -5.4], [8.55, 386.35, -2.4], 38),
-  K(77.45, 'T', [5.8, 386.7, -5.1], [8.55, 386.35, -2.4], 35),
+  K(72.7, 'T', [3.4, 387.8, -5.6], [8.5, 386.1, .2], 46),
+  K(74.3, 'T', [5.2, 387.15, -.9], [8.55, 386.4, -1.05], 40),
+  K(77.45, 'T', [5.4, 387.1, -.75], [8.55, 386.4, -1.05], 36),
 ];
+// camera flight path samples in world (sway ignored), so the far city keeps buildings out of the way
+const PATH: number[][] = (() => { const off: Record<string, number[] | null> = {W: [0, 0, 0], T: [40, 0, 0], R: [-40, 0, 0], B: null, D: null, L: null}, out: number[][] = [];
+  const pts = KEYS.map(k => off[k.f] ? k.p.map((v, i) => v + off[k.f]![i]) : null);
+  for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1]; if (!a || !b) continue; for (let s = 0; s <= 20; s++) out.push(a.map((v, j) => v + (b[j] - v) * s / 20)); }
+  out.push([0, 1.5, -172], [5, 1.5, -165], [-120, 230, -800]); return out; })();
 // runs: stop key -> (thru keys) -> stop key, eased over the whole run
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
@@ -153,9 +161,9 @@ type World = {
   rival: THREE.Object3D; top: THREE.Object3D; chunks: {o: THREE.Object3D; p0: THREE.Vector3; i: number}[]; office: THREE.Object3D; glazing: THREE.Object3D | null;
   desk: THREE.Object3D; chair: THREE.Object3D; mug: THREE.Object3D; binoc: THREE.Object3D; chairP: THREE.Vector3; mugP: THREE.Vector3;
   ride: THREE.Group; crane: THREE.Object3D; hook: THREE.Object3D; hoist: THREE.Mesh; tag: THREE.Mesh;
-  bus: THREE.Object3D; rubble: THREE.Group; dust: THREE.InstancedMesh; rain: THREE.InstancedMesh; wind: THREE.InstancedMesh;
+  bus: THREE.Object3D; rubble: THREE.Group; dust: Dust; night: {value: number}; rain: THREE.InstancedMesh; wind: THREE.InstancedMesh;
   spots: THREE.SpotLight[]; atrLamp: THREE.PointLight; offLamp: THREE.PointLight; busLamp: THREE.PointLight; board: {tex: THREE.CanvasTexture; c: HTMLCanvasElement; last: string};
-  cast: Record<string, Actor>; queue: Actor[]; riders: Actor[];
+  cast: Record<string, Actor>; queue: Actor[]; riders: Actor[]; frames: THREE.Material[]; atrMats: THREE.Material[]; povClip: THREE.Plane[];
 };
 type Actor = {k: Card; o: Outfit; c: Costume; seed: number; cur?: Expr; from?: Expr; at: number};
 
@@ -185,6 +193,12 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
   sky.renderOrder = -1; sky.frustumCulled = false; sky.layers.set(NOINK); scene.add(sky);
 
   const city = lib['city-plaza']; scene.add(city);
+  const HIDE = /^(paving|mountain|block_a|block_b|block_c|roof|road|lane_paint)$/;   // Codex base layer: the tan slab, cone hills, sparse blocks (street-level-v3 stays)
+  const baseNode = city.getObjectByName('city-plaza') ?? city;
+  baseNode.children.forEach(o => { const m = o as THREE.Mesh; if (m.isMesh && HIDE.test((m.material as THREE.Material).name)) m.visible = false; });
+  if ((baseNode as THREE.Mesh).isMesh && HIDE.test(((baseNode as THREE.Mesh).material as THREE.Material).name)) baseNode.visible = false;
+  city.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && /^(window_facade|shop_glass|shop_trim|awning_canvas)$/.test((m.material as THREE.Material).name)) m.visible = false; });
+  const far = buildCity((x, z, r, h) => PATH.some(q => q[1] < h + 30 && Math.hypot(q[0] - x, q[2] - z) < r + 55)); scene.add(far.group);
   const tower = lib['tower-101']; tower.position.copy(T101); scene.add(tower);
   const atr = lib['damper-atrium']; atr.position.set(0, ATR_Y, 0); tower.add(atr);
   const rival = lib['rival-tower']; rival.position.copy(RIV); scene.add(rival);
@@ -219,16 +233,19 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
     const along = rnd(i, 4) ** .7; b.position.set(-30 - along * 380 + 16 * (rnd(i, 5) - .5), s * .2 * (1 - along) + 1.5 * rnd(i, 6), 34 * (rnd(i, 7) - .5) * (1 - .5 * along));
     b.rotation.set(rnd(i, 8) * 3, rnd(i, 9) * 3, rnd(i, 10) * 3); rubble.add(b); }
   shadowAll(rubble);
-  const dust = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshLambertMaterial({color: '#e6dac6', emissive: '#4a4236'}), 340); dust.layers.set(NOINK); dust.frustumCulled = false; scene.add(dust);
+  const dust = makeDust(900); scene.add(dust.mesh);
   const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(.018, 1.1, .018), new THREE.MeshBasicMaterial({color: '#cfe0f5', transparent: true, opacity: .32, depthWrite: false}), 1600); rain.layers.set(NOINK); rain.frustumCulled = false; scene.add(rain);
   const wind = new THREE.InstancedMesh(new THREE.BoxGeometry(5, .05, .05), new THREE.MeshBasicMaterial({color: '#eef4ff', transparent: true, opacity: .45, depthWrite: false}), 260); wind.layers.set(NOINK); wind.frustumCulled = false; scene.add(wind);
   // lights: spots on the ball from the atrium fixtures, a warm lamp up top, the office chandelier, the bus ceiling
   atr.updateMatrixWorld(true);
+  atr.getObjectByName('damper-ball')!.traverse(o => { const m = o as THREE.Mesh; if (!m.isMesh) return; for (const mt of ([] as THREE.Material[]).concat(m.material)) { const x = mt as THREE.MeshStandardMaterial;
+    if (/ball/.test(x.name)) { x.roughnessMap = null; x.roughness = .55; x.envMapIntensity = 1.0; x.emissive?.set('#000000'); } } });
   const spots: THREE.SpotLight[] = [];
-  for (let i = 1; i <= 8; i++) { const n = atr.getObjectByName(`spot-0${i}`); if (!n) continue; const s = new THREE.SpotLight('#ffe2b0', 160, 40, .34, .6, 1.4);
+  for (const i of [] as number[]) { const n = atr.getObjectByName(`spot-0${i}`); if (!n) continue; const s = new THREE.SpotLight('#ffe2b0', 60, 40, .6, 1, 1.4);
     s.position.copy(n.position); s.target.position.set(0, 6.55, 0); atr.add(s, s.target); spots.push(s); }
-  const atrLamp = new THREE.PointLight('#ffd49a', 260, 34, 1.5); atrLamp.position.set(0, 22, 0); atr.add(atrLamp);
-  const ch = office.getObjectByName('chandelier'); const offLamp = new THREE.PointLight('#ffc98a', 70, 14, 1.5); offLamp.position.copy(ch ? ch.position : V(1.25, 4, 0)).add(V(0, -.6, 0)); offLamp.castShadow = true; offLamp.shadow.mapSize.set(1024, 1024); offLamp.shadow.bias = -.002; office.add(offLamp);
+  const atrLamp = new THREE.PointLight('#ffe6c4', 150, 40, 1.4); atrLamp.position.set(-9, 26, -9); atr.add(atrLamp);   // room light from a corner, not at the ball (owner: ball must not glow)
+  const atrLamp2 = new THREE.PointLight('#ffe6c4', 120, 40, 1.4); atrLamp2.position.set(9, 26, 9); atr.add(atrLamp2);
+  const ch = office.getObjectByName('chandelier'); const offLamp = new THREE.PointLight('#ffc98a', 55, 14, 1.5); offLamp.position.copy(ch ? ch.position : V(1.25, 4, 0)).add(V(0, -1.4, 0)); offLamp.castShadow = true; offLamp.shadow.mapSize.set(1024, 1024); offLamp.shadow.bias = -.002; office.add(offLamp);
   const busLamp = new THREE.PointLight('#fff1d6', 9, 12, 1.5); busLamp.position.set(0, 2.7, 0); sp.getObjectByName('city-bus')!.add(busLamp);
 
   // ---- cast (one card per place) ----
@@ -238,20 +255,23 @@ const buildWorld = (lib: Record<string, THREE.Object3D>, renderer: THREE.WebGLRe
     engRoof: mk(tower, [-5, 410, -14], ENGINEER, dress(ENG, hardHat()), 3),
     eng: mk(atr, [-2.4, 5.0, -8.6], ENGINEER, ENG, 3),
     engBus: mk(busRoot, [0, .42, -.6], ENGINEER, ENG, 3),
-    engDesk: mk(atr, [8.55, 5.0, -5.6], ENGINEER, ENG, 3),
+    engDesk: mk(atr, [8.55, 5.0, -3.3], ENGINEER, ENG, 3),
     bil: mk(office, [4.9, .18, -1.4], BILLIONAIRE, BIL, 7),
     bilRide: mk(ride, [0, .7, .2], BILLIONAIRE, BIL, 7),
-    bilQ: mk(atr, [8.55, 5.0, -3.2], BILLIONAIRE_DUSTY, BIL_DUSTY, 7),
+    bilQ: mk(atr, [8.55, 5.0, -1.05], BILLIONAIRE_DUSTY, BIL_DUSTY, 7),
   };
-  const queue = [0, 1, 2, 3, 4].map(i => mk(atr, [8.55 + .25 * Math.sin(i * 2.1), 5.0, -2.0 + i * 1.05], tourist(i), TOURIST_COSTUME(i), 11 + i, .8));
-  const riders = [[.55, .42, 1.3], [-.5, .42, 2.3], [.45, .42, -2.6]].map((p, i) => mk(busRoot, p, tourist(i + 2), TOURIST_COSTUME(i + 2), 21 + i, .8));
+  const queue = [0, 1, 2, 3, 4].map(i => mk(atr, [8.55 + .12 * Math.sin(i * 2.1), 5.0, .05 + i * .95], tourist(i), TOURIST_COSTUME(i), 11 + i, .8));
+  const riders = [[.38, .42, 1.0], [-.32, .42, -1.8], [.15, .42, -2.6]].map((p, i) => mk(busRoot, p, tourist(i + 2), TOURIST_COSTUME(i + 2), 21 + i, .8));
 
   const chunks: World['chunks'] = []; for (let i = 1; i <= 17; i++) { const o = top.getObjectByName(`chunk-${String(i).padStart(2, '0')}`); if (o) chunks.push({o, p0: o.position.clone(), i}); }
   const chair = office.getObjectByName('chair')!, mug = office.getObjectByName('mug')!;
   scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !m.layers.isEnabled(NOINK) && !(m.material instanceof THREE.ShaderMaterial)) { if (!o.userData.card) { const nm = ([] as THREE.Material[]).concat(m.material).map(x => x.name).join(' '); m.castShadow = !/glass|window/.test(nm); m.receiveShadow = true; } } });
   return {scene, rig, sky, skyU, tower, upper: tower.getObjectByName('upper-tower') ?? null, atr, ball: atr.getObjectByName('damper-ball')!, instCeil: atr.getObjectByName('installation-ceiling') ?? null,
     rival, top, chunks, office, glazing: rival.getObjectByName('office-glazing') ?? null, desk, chair, mug, binoc: office.getObjectByName('binoculars')!, chairP: chair.position.clone(), mugP: mug.position.clone(),
-    ride, crane, hook, hoist, tag, bus: sp, rubble, dust, rain, wind, spots, atrLamp, offLamp, busLamp, board: {tex: bt, c: bc, last: ''}, cast, queue, riders};
+    ride, crane, hook, hoist, tag, bus: sp, rubble, dust, night: far.night, rain, wind, spots, atrLamp, offLamp, busLamp, board: {tex: bt, c: bc, last: ''}, cast, queue, riders,
+    frames: (() => { const f = new Set<THREE.Material>(); scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) for (const x of ([] as THREE.Material[]).concat(m.material)) if (/^(frame_green|frame_rival|gold_fin|glass|glass_top|glass_rival|window_rival)$/.test(x.name)) f.add(x); }); return [...f]; })(),
+    atrMats: (() => { const f = new Set<THREE.Material>(); atr.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) for (const x of ([] as THREE.Material[]).concat(m.material)) if (!/ball/.test(x.name)) f.add(x); }); return [...f]; })(),
+    povClip: [new THREE.Plane(new THREE.Vector3(1, 0, 0), -(T101.x - 7))]};
 };
 
 // ---------------- per-frame state ----------------
@@ -271,6 +291,10 @@ const setWorld = (w: World, t: number) => {
   const fog = w.scene.fog as THREE.Fog; fog.color.copy(untone('#c9dbea')).lerp(untone('#56606d'), storm); fog.near = lerp(700, 140, storm); fog.far = lerp(5200, 1500, storm);
   // installation (L01-L02): upper tower open, crane on, ball lifted on the hook
   const inst = t < 8.2, lift = inst ? (t < 4.4 ? lerp(58, 22, smooth(t / 4.4)) : lerp(22, 0, smooth((t - 4.4) / 3.6))) : 0;
+  // binocular POV (43.7-47.85): window frames between the two towers would cross the lens view, so they drop out while it is up
+  const pov = t > 43.69 && t < 47.9; for (const m of w.frames) m.visible = !pov;
+  for (const m of w.atrMats) m.clippingPlanes = pov ? w.povClip : null;   // and the near half of the atrium (posts, rails) is cut away
+  for (const n of ['spot-04', 'spot-05', 'spot-06']) { const o = w.atr.getObjectByName(n); if (o) o.visible = !pov; }   // the near-side spot rigs stand in the sightline
   if (w.upper) w.upper.visible = !inst; if (w.instCeil) w.instCeil.visible = !inst; w.crane.visible = inst;
   w.tower.rotation.z = lean101(t);
   w.ball.position.y = BALL_PIVOT + lift; w.ball.rotation.set(0, 0, inst ? 0 : swing(t)); w.ball.rotation.x = inst ? 0 : .3 * swing(t - 1.3) * STORM(t);
@@ -292,19 +316,21 @@ const setWorld = (w: World, t: number) => {
   // bus
   const b = busAt(t); w.bus.position.set(b.x, 0, b.z); w.bus.rotation.set(0, b.yaw, 0); const bodyRoll = b.roll; const cb = w.bus.getObjectByName('city-bus')!; cb.rotation.z = bodyRoll;
   w.bus.visible = t > 61 && t < 68;
-  // dust: collapse cloud (from 51.4) + landing puff (54.76)
-  const im = w.dust, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = V(1, 1, 1), P = V(0, 0, 0);
-  for (let i = 0; i < im.count; i++) { let s = 0;
-    if (i < 280) { const t0 = 51.35 + .9 * rnd(i, 1), k = t - t0; if (k > 0) { const along = rnd(i, 2); s = (6 + 26 * rnd(i, 3)) * (1 - Math.exp(-k * 1.6)) * (1 - ss(60, 64, t));
-      P.set(Math.min(-62, -40 - along * 330 + 40 * (rnd(i, 4) - .5) * (1 + k * .3)), s * .5 + 18 * k * rnd(i, 5) * (1 - along * .5), Math.max(-42, 50 * (rnd(i, 6) - .5) * (1 + k * .4))); } }
-    else { const k = t - RIDE1; if (k > 0) { const a = rnd(i, 7) * 6.28; s = (.25 + .45 * rnd(i, 8)) * (1 - Math.exp(-k * 5)) * (1 - ss(55.3, 56.0, t)); P.copy(ROAD_LAND).add(V(Math.cos(a) * (1.2 + 1.5 * k), .3 + 1.0 * k * rnd(i, 9), Math.sin(a) * (1.2 + 1.5 * k))); } }
-    S.setScalar(Math.max(1e-4, s)); M.compose(P, Q, S); im.setMatrixAt(i, M); }
-  im.instanceMatrix.needsUpdate = true;
+  // dust: the collapse rolls along where the tower lands; a poof where the desk lands
+  const puffs: Puff[] = [], fogF = w.scene.fog as THREE.Fog;
+  burst(puffs, t, FALL0 + .2, 100, 90, V(-60, 0, 0), {size: 34, spread: 30, rise: 55, life: 10, along: V(-1, 0, 0), alongLen: 120, stagger: .7});
+  burst(puffs, t, FALL0 + .9, 300, 160, V(-150, 0, 0), {size: 46, spread: 46, rise: 80, life: 11, along: V(-1, 0, 0), alongLen: 260, stagger: .9});
+  burst(puffs, t, TIP0 + .1, 600, 26, V(-40, 0, 0), {size: 18, spread: 26, rise: 10, life: 4});
+  burst(puffs, t, RIDE1, 800, 46, ROAD_LAND.clone().add(V(0, -.3, 0)), {size: 1.7, spread: 3.2, rise: 1.6, life: 2.6, stagger: .15});
+  burst(puffs, t, RIDE1, 900, 14, ROAD_LAND.clone(), {size: 1.2, spread: 1.6, rise: 2.4, life: 1.8});
+  w.dust.set(puffs, CAMPOS, fogF, 1 - .55 * storm);
   // lights inside
-  for (const s of w.spots) s.intensity = 95 * (1 + .15 * storm);
-  w.offLamp.intensity = 70 * (1 - ss(51.2, 51.5, t));
+  for (const s of w.spots) s.intensity = 60 * (1 + .15 * storm);
+  w.night.value = storm;
+  w.offLamp.intensity = 55 * (1 - ss(51.2, 51.5, t));
 };
 let DESK0: THREE.Vector3 | null = null;
+const CAMPOS = V(0, 0, 0);
 const deskStart = (w: World) => { if (DESK0) return DESK0; const keep = w.rival.rotation.z; w.rival.rotation.z = leanRival(RIDE0); w.rival.updateMatrixWorld(true);
   DESK0 = w.desk.getWorldPosition(V(0, 0, 0)); w.rival.rotation.z = keep; w.rival.updateMatrixWorld(true); return DESK0; };
 
@@ -335,14 +361,14 @@ const shakeAt = (t: number) => SHAKES.reduce((m, [t0, d, a]) => m + (t >= t0 && 
 // ---------------- particles near the camera ----------------
 const setRain = (w: World, t: number, cam: THREE.Vector3) => {
   const storm = STORM(t), M = new THREE.Matrix4(), Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -.35)), S = V(1, 1, 1), P = V(0, 0, 0);
-  w.rain.visible = storm > .05; (w.rain.material as THREE.MeshBasicMaterial).opacity = .32 * storm;
+  const clear = 1 - BINO(t); w.rain.visible = storm * clear > .05; (w.rain.material as THREE.MeshBasicMaterial).opacity = .32 * storm * clear;
   const inv = new THREE.Matrix4().copy(w.atr.matrixWorld).invert(), loc = V(0, 0, 0);
   for (let i = 0; i < w.rain.count; i++) { const R = 26, H = 22, y = ((rnd(i, 2) * H - t * 34) % H + H) % H - H / 2;
     P.set(cam.x + (rnd(i, 1) - .5) * 2 * R + y * .35, cam.y + y, cam.z + (rnd(i, 3) - .5) * 2 * R);
     loc.copy(P).applyMatrix4(inv); const inside = Math.abs(loc.x) < 11.2 && Math.abs(loc.z) < 11.2 && loc.y > -1 && loc.y < 31;
     S.setScalar(inside ? 1e-4 : 1); M.compose(P, Q, S); w.rain.setMatrixAt(i, M); }
   w.rain.instanceMatrix.needsUpdate = true;
-  const gust = bump(t, 56.3, 57.3, 61.6, 62.3) + .4 * storm; w.wind.visible = gust > .02; (w.wind.material as THREE.MeshBasicMaterial).opacity = .5 * Math.min(1, gust);
+  const gust = (bump(t, 56.3, 57.3, 61.6, 62.3) + .4 * storm) * clear; w.wind.visible = gust > .02; (w.wind.material as THREE.MeshBasicMaterial).opacity = .5 * Math.min(1, gust);
   for (let i = 0; i < w.wind.count; i++) { const L = 80, x = ((rnd(i, 4) * L + t * 60) % L) - L / 2;
     P.set(cam.x + x, cam.y + (rnd(i, 5) - .5) * 26, cam.z + (rnd(i, 6) - .5) * 50); loc.copy(P).applyMatrix4(inv);
     const inside = Math.abs(loc.x) < 11.5 && Math.abs(loc.z) < 11.5 && loc.y > -1 && loc.y < 31;
@@ -379,8 +405,8 @@ const setCast = (w: World, t: number, cam: THREE.Vector3) => {
   const eb = C.engBus; if (show(eb, t > 62.3 && t < 67.2)) { const turn = bump(t, 64.1, 64.6, 65.4, 66.1);
     eb.k.mesh.userData.roll = .2 * turn; act(eb, t, t > 65.6 ? 'smug' : turn > .2 ? 'determined' : 'content', {armPose: t > 65.6 ? hipsOn : undefined, look: -.1}); }
   w.riders.forEach((r, i) => { if (!show(r, t > 62.3 && t < 67.2)) return; const k = ss(64.3 + .12 * i, 64.9 + .12 * i, t);
-    r.k.mesh.userData.roll = -1.35 * k; r.k.mesh.position.y = .42 - .25 * k; r.k.mesh.position.x = [.55, -.5, .45][i] + .35 * k;
-    act(r, t, k > .1 ? (k > .9 ? 'dazed' : 'shock') : 'neutral', {look: .2 * (i - 1)}); });
+    const x0 = [.38, -.32, .15][i], sit = false; r.k.mesh.userData.roll = sit ? 0 : -.42 * k * (1 - .4 * ss(65.6, 66.4, t)); r.k.mesh.position.x = x0 + .12 * k;
+    act(r, t, k > .1 ? (k > .9 ? 'dazed' : 'shock') : 'neutral', {mode: sit ? 'sit' : 'stand', look: .2 * (i - 1), armPose: k > .1 && !sit ? (side, S, g) => [S, [S[0] + side * 30 * g.u, S[1] - .25 * g.HH], [S[0] + side * 44 * g.u, S[1] - .55 * g.HH]] : undefined}); });
   // billionaire in his office
   const b = C.bil; if (show(b, t > 16 && t < RIDE0 && near(b, 60))) {
     const green = ss(38.1, 39.2, t) * (1 - ss(40.4, 41.2, t)), o = seasick(BILLIONAIRE, green);
@@ -419,8 +445,9 @@ const WHIPS = [62.4, 67.1];
 const whipBlur = (t: number) => WHIPS.reduce((m, c) => Math.max(m, Math.max(0, 1 - Math.abs(t - c) / .17)), 0);
 
 let LIB: Record<string, THREE.Object3D> = {};
-export const SkyShort: React.FC = () => {
-  const canvas = useRef<HTMLCanvasElement>(null), frame = useCurrentFrame(), {width, height} = useVideoConfig();
+export type DebugCam = {t: number; p: number[]; l: number[]; fov: number; f?: F; lf?: F};
+export const SkyShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) => {
+  const canvas = useRef<HTMLCanvasElement>(null), frame0 = useCurrentFrame(), frame = cam ? Math.round(cam.t * FPS) : frame0, {width, height} = useVideoConfig();
   const [st, setSt] = useState<{env: THREE.DataTexture} | null>(null), [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 240000}));
   useLayoutEffect(() => { const ld = new GLTFLoader();
     Promise.all([Promise.all(IDS.map(id => ld.loadAsync(staticFile(`sb/${id}.glb`)).then(g => [id, g.scene] as const))), new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr')), document.fonts.load('120px LilitaOneLocal').catch(() => null)])
@@ -429,15 +456,16 @@ export const SkyShort: React.FC = () => {
   useLayoutEffect(() => () => { S.current.composer?.dispose(); S.current.renderer?.dispose(); }, []);
   useLayoutEffect(() => {
     if (!st) return; const R = S.current, t = frame / FPS;
-    if (!R.renderer) { R.renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: false, preserveDrawingBuffer: true}); R.renderer.setSize(width, height, false);
+    if (!R.renderer) { R.renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: false, preserveDrawingBuffer: true}); R.renderer.setSize(width, height, false); R.renderer.localClippingEnabled = true;
       R.w = buildWorld(LIB, R.renderer, st.env); R.camera = new THREE.PerspectiveCamera(40, width / height, .05, 12000); R.camera.layers.enable(NOINK);
       const {composer, lens} = makePost(R.renderer, R.w.scene, R.camera, width, height); R.composer = composer; R.lens = lens; }
     const w = R.w!, camera = R.camera!;
     setWorld(w, t); w.scene.updateMatrixWorld(true);
-    const c = camAt(w, t), sh = shakeAt(t), dist = c.p.distanceTo(c.l);
+    const c = cam ? keyWorld(w, K(t, cam.f ?? 'W', cam.p, cam.l, cam.fov, {lf: cam.lf}), t) : camAt(w, t), sh = cam ? 0 : shakeAt(t), dist = c.p.distanceTo(c.l);
     c.l.add(V(Math.sin(t * 71) * sh * dist, Math.sin(t * 53 + 1) * sh * dist, 0));
+    const hb = cam ? 0 : BINO(t) * .0011 * dist; c.l.add(V(hb * (Math.sin(t * 2.1) + .5 * Math.sin(t * 5.3)), hb * (Math.sin(t * 1.7 + 1) + .4 * Math.sin(t * 4.1)), 0));
     camera.fov = c.fov; camera.position.copy(c.p); camera.up.set(0, 1, 0); camera.lookAt(c.l); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    w.sky.position.copy(c.p);
+    w.sky.position.copy(c.p); CAMPOS.copy(c.p); setWorld(w, t);
     const sun = w.rig.sun, ext = THREE.MathUtils.clamp(dist * .8, 14, 520);
     sun.target.position.copy(c.l); sun.position.copy(c.l).add(V(-.55, .62, -.56).normalize().multiplyScalar(900));
     Object.assign(sun.shadow.camera, {left: -ext, right: ext, top: ext, bottom: -ext, near: 10, far: 2000}); sun.shadow.camera.updateProjectionMatrix();
@@ -445,16 +473,16 @@ export const SkyShort: React.FC = () => {
     w.scene.updateMatrixWorld(true); faceCards(w.scene, camera);
     R.lens!.focus = dist; R.lens!.cInf = 3.2 * (1 - ss(14, 40, dist)) + 2 * BINO(t);
     R.composer!.render();
-  }, [frame, width, height, st]);
+  }, [frame, width, height, st, cam]);
   const t = frame / FPS, cap = captionAt(t), sc = width / 1080, b = BINO(t), wb = whipBlur(t), fl = flashAt(t) * (STORM(t) > .3 ? 1 : 0);
   return <AbsoluteFill style={{background: '#000'}}>
     <svg width="0" height="0" style={{position: 'absolute'}}><filter id="whip"><feGaussianBlur stdDeviation={`${(60 * wb * sc).toFixed(1)} ${(4 * wb * sc).toFixed(1)}`} /></filter></svg>
     <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block', filter: wb > .02 ? 'url(#whip)' : undefined}} />
     {fl > .01 && <AbsoluteFill style={{background: '#eef3ff', opacity: .28 * fl}} />}
-    {b > .01 && <AbsoluteFill style={{opacity: b}}><svg viewBox="0 0 1080 1920" width="100%" height="100%"><defs><mask id="bm"><rect width="1080" height="1920" fill="white" />
-      <circle cx="355" cy="900" r="330" fill="black" /><circle cx="725" cy="900" r="330" fill="black" /></mask>
-      <radialGradient id="bv"><stop offset=".78" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".7" /></radialGradient></defs>
-      <rect width="1080" height="1920" fill="#050505" mask="url(#bm)" /><circle cx="355" cy="900" r="330" fill="url(#bv)" /><circle cx="725" cy="900" r="330" fill="url(#bv)" /></svg></AbsoluteFill>}
+    {b > .01 && <AbsoluteFill style={{opacity: b}}><svg viewBox="0 0 1080 1920" width="100%" height="100%"><defs>
+      <mask id="bm"><rect width="1080" height="1920" fill="white" /><circle cx="350" cy="880" r="345" fill="black" /><circle cx="730" cy="880" r="345" fill="black" /></mask>
+      <filter id="bsoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12" /></filter></defs>
+      <g filter="url(#bsoft)"><rect x="-200" y="-200" width="1480" height="2320" fill="#040404" mask="url(#bm)" /></g></svg></AbsoluteFill>}
     {cap && <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: '29%'}}>
       <div style={{fontFamily: 'LilitaOneLocal, Arial Black, sans-serif', fontSize: 104 * sc, color: '#fff', WebkitTextStroke: `${14 * sc}px #111`, paintOrder: 'stroke fill',
         letterSpacing: 1 * sc, textAlign: 'center', lineHeight: 1, whiteSpace: 'nowrap', textShadow: `0 ${6 * sc}px 0 rgba(0,0,0,.35)`}}>{cap}</div></AbsoluteFill>}
