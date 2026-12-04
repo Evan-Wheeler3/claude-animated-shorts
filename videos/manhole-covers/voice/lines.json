@@ -1,0 +1,128 @@
+[
+ {
+  "line": "L01",
+  "text": "If you ever make a square manhole cover, it's going straight down the hole.",
+  "emph": [
+   5
+  ],
+  "start": 0.0,
+  "end": 3.383,
+  "take": "L01_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "Watch. This worker lifts the square lid off and tips it up on its edge.",
+  "emph": [],
+  "start": 3.503,
+  "end": 6.954,
+  "take": "L02_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "It slips... and drops right through, onto his buddy down below.",
+  "emph": [
+   4
+  ],
+  "start": 7.074,
+  "end": 10.012,
+  "take": "L03_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "Because a square hole is wider corner to corner than side to side.",
+  "emph": [
+   6
+  ],
+  "start": 10.132,
+  "end": 13.384,
+  "take": "L04_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Stand the lid up along that long diagonal, and it slips right through.",
+  "emph": [],
+  "start": 13.504,
+  "end": 16.544,
+  "take": "L05_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "And these lids weigh over a hundred pounds. So... ouch.",
+  "emph": [
+   6
+  ],
+  "start": 16.664,
+  "end": 19.615,
+  "take": "L06_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "Now try a round one.",
+  "emph": [
+   3
+  ],
+  "start": 19.735,
+  "end": 20.78,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "He tips it, twists it, shoves it at every angle... and it won't go in.",
+  "emph": [
+   12
+  ],
+  "start": 20.9,
+  "end": 24.475,
+  "take": "L08_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "A circle is the same width all the way around, so it can never fit through its own hole.",
+  "emph": [
+   13
+  ],
+  "start": 24.595,
+  "end": 28.299,
+  "take": "L09_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "Plus, any way you drop it, it fits. No lining it up.",
+  "emph": [],
+  "start": 28.419,
+  "end": 31.059,
+  "take": "L10_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "And when it's too heavy to carry? Just roll it.",
+  "emph": [
+   8
+  ],
+  "start": 31.179,
+  "end": 33.161,
+  "take": "L11_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L12",
+  "text": "That's why manhole covers are round.",
+  "emph": [
+   5
+  ],
+  "start": 33.281,
+  "end": 34.926,
+  "take": "L12_t1.wav",
+  "heard_miss": 1
+ }
+]
