@@ -1,0 +1,716 @@
+[
+ {
+  "word": "Wearing",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.297
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 0.311,
+  "end": 0.42
+ },
+ {
+  "word": "suit",
+  "line": "L01",
+  "start": 0.434,
+  "end": 0.637
+ },
+ {
+  "word": "of",
+  "line": "L01",
+  "start": 0.651,
+  "end": 0.791
+ },
+ {
+  "word": "armor",
+  "line": "L01",
+  "start": 0.805,
+  "end": 1.04
+ },
+ {
+  "word": "in",
+  "line": "L01",
+  "start": 1.053,
+  "end": 1.194
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 1.208,
+  "end": 1.316
+ },
+ {
+  "word": "lightning",
+  "line": "L01",
+  "start": 1.33,
+  "end": 1.69
+ },
+ {
+  "word": "storm",
+  "line": "L01",
+  "start": 1.704,
+  "end": 1.939
+ },
+ {
+  "word": "makes",
+  "line": "L01",
+  "start": 1.953,
+  "end": 2.188
+ },
+ {
+  "word": "you",
+  "line": "L01",
+  "start": 2.201,
+  "end": 2.373
+ },
+ {
+  "word": "invincible.",
+  "line": "L01",
+  "start": 2.387,
+  "end": 2.779
+ },
+ {
+  "word": "This",
+  "line": "L02",
+  "start": 3.038,
+  "end": 3.241
+ },
+ {
+  "word": "knight",
+  "line": "L02",
+  "start": 3.255,
+  "end": 3.521
+ },
+ {
+  "word": "gets",
+  "line": "L02",
+  "start": 3.535,
+  "end": 3.738
+ },
+ {
+  "word": "ready",
+  "line": "L02",
+  "start": 3.752,
+  "end": 3.986
+ },
+ {
+  "word": "to",
+  "line": "L02",
+  "start": 4.0,
+  "end": 4.14
+ },
+ {
+  "word": "charge",
+  "line": "L02",
+  "start": 4.154,
+  "end": 4.42
+ },
+ {
+  "word": "into",
+  "line": "L02",
+  "start": 4.434,
+  "end": 4.637
+ },
+ {
+  "word": "battle...",
+  "line": "L02",
+  "start": 4.651,
+  "end": 4.917
+ },
+ {
+  "word": "and",
+  "line": "L02",
+  "start": 5.093,
+  "end": 5.264
+ },
+ {
+  "word": "gets",
+  "line": "L02",
+  "start": 5.278,
+  "end": 5.481
+ },
+ {
+  "word": "struck",
+  "line": "L02",
+  "start": 5.495,
+  "end": 5.761
+ },
+ {
+  "word": "by",
+  "line": "L02",
+  "start": 5.775,
+  "end": 5.915
+ },
+ {
+  "word": "lightning.",
+  "line": "L02",
+  "start": 5.929,
+  "end": 6.289
+ },
+ {
+  "word": "The",
+  "line": "L03",
+  "start": 6.688,
+  "end": 6.86
+ },
+ {
+  "word": "soldiers",
+  "line": "L03",
+  "start": 6.874,
+  "end": 7.203
+ },
+ {
+  "word": "around",
+  "line": "L03",
+  "start": 7.217,
+  "end": 7.483
+ },
+ {
+  "word": "him,",
+  "line": "L03",
+  "start": 7.497,
+  "end": 7.668
+ },
+ {
+  "word": "with",
+  "line": "L03",
+  "start": 7.843,
+  "end": 8.046
+ },
+ {
+  "word": "no",
+  "line": "L03",
+  "start": 8.06,
+  "end": 8.2
+ },
+ {
+  "word": "armor,",
+  "line": "L03",
+  "start": 8.214,
+  "end": 8.449
+ },
+ {
+  "word": "dropped",
+  "line": "L03",
+  "start": 8.624,
+  "end": 8.921
+ },
+ {
+  "word": "instantly.",
+  "line": "L03",
+  "start": 8.935,
+  "end": 9.296
+ },
+ {
+  "word": "But",
+  "line": "L04",
+  "start": 9.555,
+  "end": 9.726
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 9.74,
+  "end": 9.912
+ },
+ {
+  "word": "knight?",
+  "line": "L04",
+  "start": 9.926,
+  "end": 10.192
+ },
+ {
+  "word": "He",
+  "line": "L04",
+  "start": 10.367,
+  "end": 10.507
+ },
+ {
+  "word": "just",
+  "line": "L04",
+  "start": 10.521,
+  "end": 10.724
+ },
+ {
+  "word": "took",
+  "line": "L04",
+  "start": 10.738,
+  "end": 10.941
+ },
+ {
+  "word": "thirty",
+  "line": "L04",
+  "start": 10.955,
+  "end": 11.221
+ },
+ {
+  "word": "thousand",
+  "line": "L04",
+  "start": 11.235,
+  "end": 11.564
+ },
+ {
+  "word": "amps,",
+  "line": "L04",
+  "start": 11.578,
+  "end": 11.781
+ },
+ {
+  "word": "and",
+  "line": "L04",
+  "start": 11.956,
+  "end": 12.127
+ },
+ {
+  "word": "he's",
+  "line": "L04",
+  "start": 12.141,
+  "end": 12.313
+ },
+ {
+  "word": "still",
+  "line": "L04",
+  "start": 12.327,
+  "end": 12.561
+ },
+ {
+  "word": "standing",
+  "line": "L04",
+  "start": 12.575,
+  "end": 12.904
+ },
+ {
+  "word": "like",
+  "line": "L04",
+  "start": 12.918,
+  "end": 13.121
+ },
+ {
+  "word": "nothing",
+  "line": "L04",
+  "start": 13.136,
+  "end": 13.433
+ },
+ {
+  "word": "happened.",
+  "line": "L04",
+  "start": 13.447,
+  "end": 13.776
+ },
+ {
+  "word": "Metal",
+  "line": "L05",
+  "start": 14.245,
+  "end": 14.479
+ },
+ {
+  "word": "conducts",
+  "line": "L05",
+  "start": 14.493,
+  "end": 14.822
+ },
+ {
+  "word": "electricity,",
+  "line": "L05",
+  "start": 14.836,
+  "end": 15.26
+ },
+ {
+  "word": "so",
+  "line": "L05",
+  "start": 15.435,
+  "end": 15.575
+ },
+ {
+  "word": "you'd",
+  "line": "L05",
+  "start": 15.589,
+  "end": 15.792
+ },
+ {
+  "word": "think",
+  "line": "L05",
+  "start": 15.806,
+  "end": 16.04
+ },
+ {
+  "word": "armor",
+  "line": "L05",
+  "start": 16.054,
+  "end": 16.289
+ },
+ {
+  "word": "would",
+  "line": "L05",
+  "start": 16.303,
+  "end": 16.537
+ },
+ {
+  "word": "only",
+  "line": "L05",
+  "start": 16.551,
+  "end": 16.754
+ },
+ {
+  "word": "attract",
+  "line": "L05",
+  "start": 16.768,
+  "end": 17.066
+ },
+ {
+  "word": "lightning",
+  "line": "L05",
+  "start": 17.08,
+  "end": 17.44
+ },
+ {
+  "word": "and",
+  "line": "L05",
+  "start": 17.454,
+  "end": 17.626
+ },
+ {
+  "word": "make",
+  "line": "L05",
+  "start": 17.64,
+  "end": 17.843
+ },
+ {
+  "word": "it",
+  "line": "L05",
+  "start": 17.857,
+  "end": 17.997
+ },
+ {
+  "word": "more",
+  "line": "L05",
+  "start": 18.011,
+  "end": 18.214
+ },
+ {
+  "word": "dangerous...",
+  "line": "L05",
+  "start": 18.228,
+  "end": 18.588
+ },
+ {
+  "word": "But",
+  "line": "L06",
+  "start": 18.848,
+  "end": 19.019
+ },
+ {
+  "word": "here's",
+  "line": "L06",
+  "start": 19.033,
+  "end": 19.267
+ },
+ {
+  "word": "the",
+  "line": "L06",
+  "start": 19.282,
+  "end": 19.453
+ },
+ {
+  "word": "secret:",
+  "line": "L06",
+  "start": 19.467,
+  "end": 19.733
+ },
+ {
+  "word": "metal",
+  "line": "L06",
+  "start": 19.908,
+  "end": 20.142
+ },
+ {
+  "word": "is",
+  "line": "L06",
+  "start": 20.157,
+  "end": 20.296
+ },
+ {
+  "word": "so",
+  "line": "L06",
+  "start": 20.31,
+  "end": 20.45
+ },
+ {
+  "word": "conductive,",
+  "line": "L06",
+  "start": 20.464,
+  "end": 20.857
+ },
+ {
+  "word": "the",
+  "line": "L06",
+  "start": 21.032,
+  "end": 21.203
+ },
+ {
+  "word": "lightning",
+  "line": "L06",
+  "start": 21.217,
+  "end": 21.577
+ },
+ {
+  "word": "would",
+  "line": "L06",
+  "start": 21.591,
+  "end": 21.826
+ },
+ {
+  "word": "rather",
+  "line": "L06",
+  "start": 21.84,
+  "end": 22.106
+ },
+ {
+  "word": "race",
+  "line": "L06",
+  "start": 22.12,
+  "end": 22.323
+ },
+ {
+  "word": "through",
+  "line": "L06",
+  "start": 22.337,
+  "end": 22.634
+ },
+ {
+  "word": "the",
+  "line": "L06",
+  "start": 22.648,
+  "end": 22.82
+ },
+ {
+  "word": "armor",
+  "line": "L06",
+  "start": 22.834,
+  "end": 23.068
+ },
+ {
+  "word": "than",
+  "line": "L06",
+  "start": 23.082,
+  "end": 23.285
+ },
+ {
+  "word": "go",
+  "line": "L06",
+  "start": 23.299,
+  "end": 23.439
+ },
+ {
+  "word": "through",
+  "line": "L06",
+  "start": 23.454,
+  "end": 23.751
+ },
+ {
+  "word": "you.",
+  "line": "L06",
+  "start": 23.765,
+  "end": 23.936
+ },
+ {
+  "word": "It",
+  "line": "L07",
+  "start": 24.195,
+  "end": 24.335
+ },
+ {
+  "word": "runs",
+  "line": "L07",
+  "start": 24.349,
+  "end": 24.553
+ },
+ {
+  "word": "around",
+  "line": "L07",
+  "start": 24.566,
+  "end": 24.832
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 24.846,
+  "end": 25.018
+ },
+ {
+  "word": "outside",
+  "line": "L07",
+  "start": 25.032,
+  "end": 25.329
+ },
+ {
+  "word": "of",
+  "line": "L07",
+  "start": 25.343,
+  "end": 25.483
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 25.497,
+  "end": 25.669
+ },
+ {
+  "word": "steel,",
+  "line": "L07",
+  "start": 25.683,
+  "end": 25.917
+ },
+ {
+  "word": "and",
+  "line": "L07",
+  "start": 26.092,
+  "end": 26.264
+ },
+ {
+  "word": "straight",
+  "line": "L07",
+  "start": 26.278,
+  "end": 26.607
+ },
+ {
+  "word": "down",
+  "line": "L07",
+  "start": 26.621,
+  "end": 26.824
+ },
+ {
+  "word": "into",
+  "line": "L07",
+  "start": 26.838,
+  "end": 27.041
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 27.055,
+  "end": 27.227
+ },
+ {
+  "word": "ground.",
+  "line": "L07",
+  "start": 27.24,
+  "end": 27.506
+ },
+ {
+  "word": "So",
+  "line": "L08",
+  "start": 27.94,
+  "end": 28.081
+ },
+ {
+  "word": "next",
+  "line": "L08",
+  "start": 28.094,
+  "end": 28.297
+ },
+ {
+  "word": "time",
+  "line": "L08",
+  "start": 28.311,
+  "end": 28.514
+ },
+ {
+  "word": "you're",
+  "line": "L08",
+  "start": 28.529,
+  "end": 28.763
+ },
+ {
+  "word": "in",
+  "line": "L08",
+  "start": 28.777,
+  "end": 28.917
+ },
+ {
+  "word": "a",
+  "line": "L08",
+  "start": 28.931,
+  "end": 29.039
+ },
+ {
+  "word": "thunderstorm,",
+  "line": "L08",
+  "start": 29.053,
+  "end": 29.508
+ },
+ {
+  "word": "you",
+  "line": "L08",
+  "start": 29.683,
+  "end": 29.855
+ },
+ {
+  "word": "may",
+  "line": "L08",
+  "start": 29.869,
+  "end": 30.04
+ },
+ {
+  "word": "be",
+  "line": "L08",
+  "start": 30.055,
+  "end": 30.194
+ },
+ {
+  "word": "safer",
+  "line": "L08",
+  "start": 30.208,
+  "end": 30.443
+ },
+ {
+  "word": "in",
+  "line": "L08",
+  "start": 30.457,
+  "end": 30.597
+ },
+ {
+  "word": "a",
+  "line": "L08",
+  "start": 30.611,
+  "end": 30.719
+ },
+ {
+  "word": "knight's",
+  "line": "L08",
+  "start": 30.733,
+  "end": 31.031
+ },
+ {
+  "word": "armor.",
+  "line": "L08",
+  "start": 31.045,
+  "end": 31.279
+ },
+ {
+  "word": "For",
+  "line": "L09",
+  "start": 32.379,
+  "end": 32.55
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 32.564,
+  "end": 32.736
+ },
+ {
+  "word": "most",
+  "line": "L09",
+  "start": 32.749,
+  "end": 32.953
+ },
+ {
+  "word": "part.",
+  "line": "L09",
+  "start": 32.966,
+  "end": 33.169
+ }
+]

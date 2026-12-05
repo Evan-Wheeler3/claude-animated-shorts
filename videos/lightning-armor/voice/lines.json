@@ -1,0 +1,108 @@
+[
+ {
+  "line": "L01",
+  "text": "Wearing a suit of armor in a lightning storm makes you invincible.",
+  "emph": [
+   11
+  ],
+  "start": 0.0,
+  "end": 2.774,
+  "take": "L01_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "This knight gets ready to charge into battle... and gets struck by lightning.",
+  "emph": [
+   12
+  ],
+  "start": 2.894,
+  "end": 6.094,
+  "take": "L02_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "The soldiers around him, with no armor, dropped instantly.",
+  "emph": [
+   5,
+   8
+  ],
+  "start": 6.214,
+  "end": 9.11,
+  "take": "L03_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "But the knight? He just took thirty thousand amps, and he's still standing like nothing happened.",
+  "emph": [
+   6,
+   14
+  ],
+  "start": 9.23,
+  "end": 13.603,
+  "take": "L04_t3.wav",
+  "heard_miss": 3
+ },
+ {
+  "line": "L05",
+  "text": "Metal conducts electricity, so you'd think armor would only attract lightning and make it more dangerous...",
+  "emph": [
+   1,
+   9,
+   14
+  ],
+  "start": 13.723,
+  "end": 18.203,
+  "take": "L05_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "But here's the secret: metal is so conductive, the lightning would rather race through the armor than go through you.",
+  "emph": [
+   6,
+   15,
+   19
+  ],
+  "start": 18.323,
+  "end": 23.355,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "It runs around the outside of the steel, and straight down into the ground.",
+  "emph": [
+   4,
+   13
+  ],
+  "start": 23.475,
+  "end": 26.233,
+  "take": "L07_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "So next time you're in a thunderstorm, you may be safer in a knight's armor.",
+  "emph": [
+   10
+  ],
+  "start": 26.353,
+  "end": 29.393,
+  "take": "L08_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "For the most part.",
+  "emph": [
+   2
+  ],
+  "start": 29.513,
+  "end": 30.193,
+  "take": "L09_t0.wav",
+  "heard_miss": 0
+ }
+]
