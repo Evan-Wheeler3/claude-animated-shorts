@@ -1,4 +1,4 @@
-# lightning-armor script (draft v4, waiting on owner approval)
+# lightning-armor script (v4, owner-approved 2026-12-05)
 # v4 (owner 2026-12-05): L01-L07 kept, L08-L09 owner-written, cut the rest. v3: L01-L06 are the owner's lines (2026-12-05), lightly tightened for the voice; L07-L12 written to pay them off.
 
 L01 Wearing a suit of armor in a lightning storm makes you invincible.

@@ -1,56 +1,62 @@
-# lightning-armor: shot list v2 (2026-12-04; bigger hook, harder payoff)
+# lightning-armor: shot list v3 (2026-12-05; script v4, battlefield, cannonball button)
 
-One continuous camera on one set (K28/K29, STYLE-LOCK section 4). The camera moves about two thirds of the time in
-eased 0.5-2 s swoops, lands on each framing as its key word is spoken, and holds 0.5-1.5 s (creeping, never frozen)
-while something moves in frame. Places change by a carry-through move or a whip; **no visible wall clipping.**
-Faces big (head 25-40 % of frame width). Words live in the world, never as overlays (captions excepted).
-Times are estimates at ~3.2 words/s; every beat re-anchors to `voice/words.json` once the voice is recorded.
+**Goal for this upload: Stayed to watch >= 75 %** (owner 2026-12-05; best so far hex 70.2 %, sky-ball 69.9 %).
+The swipe is decided in the first ~1.5 s, so the opening gets most of the effort. One continuous camera on one set
+(K28/K29); eased 0.5-2 s swoops landing on each key word, 0.5-1.5 s creeping holds; no wall clipping; faces big.
+Times are estimates; every beat re-anchors to `voice/words.json` once the voice is recorded.
 
-## The set (one world: a stormy hilltop at night)
-- **The hilltop:** wet grass, a few boulders, a stunted bare tree clearly SHORTER than the knight, puddles that catch
-  the flashes. Rain streaks, wind in the grass.
-- **The sky:** black-blue storm clouds lit from inside by flicker; far-off bolts in the background between strikes.
-  A castle silhouette on the horizon (medieval-village megakit pieces, dark).
-- **The road below:** a winding country road at the foot of the hill (stylized-nature terrain + a 2-lane road piece),
-  one car with headlights on driving through the rain (cars library). Same place, reached by one camera swoop.
-- **Light:** cold moonless blue; every strike is a white-violet flash that lights the whole set for 2-3 frames
-  (exposure pop, hard shadows), then a fading glow on the armour. Lightning: a jagged branching 3D bolt (code-built,
-  additive, with a bright core and a violet halo), not a texture.
+## The opening: what changes vs every earlier upload (the experiment)
+Earlier openings that did NOT move Stayed (LEARNING-LOG 13, 15): big on-screen question text, hero object moving on
+frame 0, voice from frame 0, a calm statement. The one never run (Experiments row "Step 2"): **the claim proven on
+screen in frame 0.** That is the change here; everything after ~3 s keeps the sky-ball / eye-patch format.
+1. **Frame 0 is the payoff, mid-strike.** No build-up, no establishing wide, no fade from black. Frame 0 is already
+   the brightest frame of the video: the bolt connected to the raised sword tip, the white-violet flash lighting the
+   knight's face (head ~40 % of frame width, visor up), current crawling over the armour. Frames 0-20: the flash
+   decays, sparks run down the plates, smoke curls off; on "invincible" he grins and the camera pulls back to reveal
+   the soldiers around him lying flat in the mud. Proof of the claim before the claim finishes.
+2. **Sound from sample 0:** the thunder crack starts on frame 0 (sharp transient, no fade-in), voice at ~0.15 s.
+3. **Readable at phone size in dark scenery:** the flash makes frame 0 bright and high-contrast (the feed shows a
+   still before it plays). Silver armour and a white face against blue-black storm; no muddy mid-greys.
+4. **The words land fast:** L01 delivered brisk (pick the fastest clean take, no lead-in breath); "invincible" is
+   the one big caption word.
+5. **A second hook by ~6 s** (LEARNING-LOG hypothesis): L02 is a **rewind** (tape-rewind whoosh, the picture plays
+   backwards fast for 0.4 s) to "ready to charge", so the viewer knows they're about to see the strike happen properly.
+6. **Never a still frame in the first 3 s;** a new framing at ~1.2 s and ~2.6 s.
+
+## The set (one world: a medieval battlefield in a thunderstorm)
+- Muddy field with trampled grass, puddles that catch the flashes, scattered spears and shields, a torn banner on a
+  pole (shorter than the knight's raised sword), tents and a palisade behind (medieval-village megakit, stylized-
+  nature rocks/grass). A cannon (pirate-kit cannon on a field carriage) on a low rise to one side, crew of two.
+- Sky: black-blue storm clouds lit from inside by flicker; far-off bolts between strikes. Rain streaks, wind.
+- Strike effect (built once): leader crawl (0.15 s) -> full branching 3D bolt to the sword tip (bright core, violet
+  halo), white flash frame, camera kick (7 f decay) -> glowing ribbons race over the OUTSIDE of the armour and out of
+  the boots into the ground as a radial ripple (steam puffs) -> afterglow at the joints, smoke from the plates.
 
 ## Cast (2D cards, STYLE-LOCK)
-- **The knight:** full plate as a costume (silver-grey plates with rivets and joint lines, a plume on the helmet,
-  visor up so we see his face: eyes, moustache), a long sword. Expressions: grumpy-in-the-rain, proud (sword up),
-  frazzled-but-fine (smoking, plume singed), x-ray (skeleton flash, X eyes, no armour), "ow" (elbow), sheepish.
-  A cartoon heart icon in his chest (shown only in the x-ray/cut-away beats L06, L07, L10).
-- **The car driver:** tiny, seen through the windscreen, gives a thumbs-up after the strike.
-
-## Strike effect (built once, used for the knight and the car)
-1. Leader: a faint branching bolt crawls down (0.15 s).
-2. Return stroke: full bright bolt to the sword tip, white flash frame, camera shake kick (7 f decay).
-3. **Current over the shell:** glowing blue-white ribbons race over the OUTSIDE of the armour (sword -> gauntlet ->
-   arm -> breastplate -> legs -> sabatons) and spread into the grass as a ground ripple (radial glow + steam puffs).
-4. Afterglow: armour faintly hot-orange at the joints, wisps of smoke from the plates, plume singed.
-For L07 the same frames play in **cut-away**: the near half of the armour becomes see-through (clean section, edges
-inked), showing the knight's body inside, untouched and dark while the current glows around the shell.
+- **The knight:** full plate costume (silver plates, rivets, joint lines, red plume, visor up: face, moustache), long
+  sword. Expressions: battle-ready, frazzled-but-fine (smoking, plume singed), smug, cannonball shock.
+- **Soldiers (8-10):** no armour: tunics, leather caps, spears. They knock down flat (cartoon: hair on end, smoke
+  wisps, X eyes for a few frames, then groaning).
+- **Cannon crew (2):** one lights the fuse, one covers his ears.
 
 ## Beats
 | t (s) | line | camera | action / acting | sound |
 |---|---|---|---|---|
-| 0.0-3.2 | L01 "Want to survive a lightning strike? Wear a suit of armor." | **Frame 0, already moving:** low and close on the knight's face under the raised visor, rain on the steel, a bolt forking in the sky behind him. Slow push in; on "suit of armor" a quick tilt down the shining breastplate and back up. | He squints up at the sky, water dripping off his moustache; a far bolt lights his face on "lightning strike"; on "armor" he knocks on his breastplate (clang), smug. | Rain + wind from frame 0; distant thunder on "lightning"; a metal *clang* on "armor". |
-| 4.1-7.1 | L02 "Watch. This knight's stuck on a hilltop in a thunderstorm." | On "Watch." pull up and back in one 1.5 s swoop to a high wide: the lone knight on the bare hill, the short tree beside him, the storm overhead, the castle far off. | He trudges a step, slips a little in the mud, plants his feet. Background bolt on "thunderstorm". | Thunder crack on "thunderstorm"; piano enters soft. |
-| 7.2-11.2 | L03 "He's the tallest thing up here... and he just raised his sword." | Creep in on the wide; on "tallest" a quick down-and-up tilt compares him with the tree (he's clearly taller). On "raised" swing low behind him, looking up past his shoulder at the sword tip against the clouds. | On "sword" he defiantly raises it at the sky (proud, chin up), shouting at the storm. Static crackle on the tip (tiny sparks). | Rising static buzz under "raised his sword". |
-| 11.3-14.1 | L04 "Thirty thousand amps... and he's still standing." | **The strike, full size (the payoff of the hook, shown, not told).** Hard white flash on "Thirty"; camera kick. During the pause, a slow push in on him from the front (medium close). | Bolt hits the sword tip; current races down the armour into the ground; grass ripples, steam. On "still standing": smoke curls off him, plume singed, face blank... then he blinks and grins. | THUNDER CRACK (big, dry, close) on "Thirty"; sizzle tail; silence in the pause except rain. |
-| 14.2-18.2 | L05 "Because lightning takes the easiest path, and steel is way easier than you." | Hold close, then on "easiest path" swing round to his side (1 s) as a slow-motion replay begins. | Replay: the bolt arrives again, frozen mid-air as a glowing path; on "steel" the path brightens along the plates; on "you" the knight points at himself, eyebrows up. | Slowed, pitched-down thunder; electric hum. |
-| 18.3-22.3 | L06 "Without armor, that path goes right through your body, and can stop your heart." | **The contrast (what you'd get without it).** Same angle, the armour pops off him (cartoon *poof*, he's in his underclothes, shivering). Replay the bolt: on "through your body" the classic **x-ray flash** (his skeleton shows, bright current line straight through the chest); push in to the chest on "heart". | On "heart" a cartoon heart icon in his chest jolts and stops (beat of stillness), his eyes go to Xs for 6 frames... then *rewind* (tape-rewind whoosh): the armour flies back on. | Bigger crack; x-ray buzz; a single heartbeat thump, then silence; tape-rewind on the reset. |
-| 22.4-26.4 | L07 "With it, the bolt runs around the outside of the armor, and down into the ground." | **Cut-away:** the near half of the armour turns see-through (clean section); camera tracks down his body with the glow (1.5 s) and lands low at his feet as "ground" is spoken. | Inside, the knight is dark and untouched (heart icon beating calmly; he looks down at himself, relieved); the current ribbons race over the shell, out of his boots and into the soil as a spreading ground glow. | Rushing electric whoosh downward; a ground "thump"; steady heartbeat under it. |
-| 26.5-30.9 | L08 "Same reason you're safe in a car. It's the metal shell, not the rubber tires." | Carry-through: from the ground glow, swoop down the hillside (1.5 s) to the road below, landing beside a car in the rain as "car" is spoken. | A bolt hits the car roof; the same glow runs over its metal body into the road; on "not the rubber tires" a quick push to a tyre (which does nothing), then up to the driver: tiny thumbs-up. | Thunder crack on "car"; rain on metal; a little horn "beep". |
-| 31.0-35.2 | L09 "And no, the armor didn't attract it. Lightning goes for tall, not metal." | Swoop back up the hill (1.5 s) to a wide side-on: knight, tree, a dropped metal helmet lying in a puddle by a boulder. | On "didn't attract it" a background bolt ignores the metal helmet on the ground; on "tall" the camera tilts up the knight-plus-sword to its tip (the highest point on the hill); he looks up at his own sword. | Background thunder; a soft piano "uh-oh". |
-| 35.3-39.8 | L10 "Where the plates meet, it can spark and burn... but a burnt elbow beats a stopped heart." | Push into his elbow joint (close insert, DOF on), then up to his face for the answer. | Sparks crackle in the elbow gap on "spark"; on "burn" a puff of smoke and he yelps, flapping his arm, then blows on it; on "beats a stopped heart" he shrugs and pats his chest (heart icon beating): fair trade. | Sparks-short on "spark"; sizzle + yelp-like piano sting on "burn"; heartbeat on "heart". |
-| 39.9-42.2 | L11 "Just... maybe put the sword down." | Slow creep in to his face; on "down" a tiny tilt up to the sword still raised over his head. | Beat on "Just...": the sky flickers above him; he looks up at his raised sword, realises, and slowly lowers it on "down" with a sheepish grin. Button: the next bolt hits the tree instead (now the tallest thing); he flinches. | Final thunder crack on the tree; piano button chord. |
+| 0.0-2.8 | L01 "Wearing a suit of armor in a lightning storm makes you invincible." | **Frame 0 mid-strike, close on his face** (see The opening). ~1.2 s: swoop back and up; land ~2.4 s on a medium-wide as "invincible" is spoken: him standing, smoking, soldiers flat around him. | Bolt on the sword from frame 0; sparks race down; on "invincible" he grins, the flash fades, smoke curls off his plume. | Thunder crack at sample 0; sizzle tail; rain + wind; piano enters on "invincible". |
+| 2.9-6.0 | L02 "This knight gets ready to charge into battle... and gets struck by lightning." | **Rewind** (0.4 s, picture runs backwards, soldiers stand back up), then a low dolly along the line of soldiers to the knight in front; on "struck" swing low behind him, looking up past his shoulder at the raised sword. | Knight draws his sword and raises it high, shouting a battle cry; soldiers ready spears behind him; on "lightning" the bolt hits the tip (second, full-length strike). | Tape-rewind whoosh; battle cry; THUNDER CRACK on "lightning". |
+| 6.1-8.5 | L03 "The soldiers around him, with no armor, dropped instantly." | Ride the ground ripple outward (fast 0.8 s move at knee height) across the soldiers. | The ripple passes under them; they stiffen (hair on end, brief x-ray flash) and topple like dominoes on "instantly". | Electric zap per soldier; body-fall thuds in a row. |
+| 8.6-12.6 | L04 "But the knight? He just took thirty thousand amps, and he's still standing like nothing happened." | On "the knight?" swoop back to him (1 s), land on a medium close; slow creep in to "nothing happened". | Smoke pours off him; plume charred; he blinks, pats himself down, then shrugs: fine. | Sizzle, rain, a little cough; piano resumes. |
+| 12.7-17.2 | L05 "Metal conducts electricity, so you'd think armor would only attract lightning and make it more dangerous..." | Push into his gauntlet and breastplate (macro, DOF on), drift up to his face. | Tiny sparks still dance between the plates; on "more dangerous" he looks nervously at the sky. | Electric crackle; soft piano "uh-oh". |
+| 17.3-22.3 | L06 "But here's the secret: metal is so conductive, the lightning would rather race through the armor than go through you." | **Cut-away:** the near half of the armour turns see-through (clean section); slow-motion replay of the strike, camera tracking the bolt down. | The current hugs the steel shell; inside, the knight is dark and untouched (a cartoon heart icon beating calmly); on "you" he points at himself. | Slowed, pitched-down thunder; electric hum; heartbeat. |
+| 22.4-25.6 | L07 "It runs around the outside of the steel, and straight down into the ground." | Track down his body with the glow (1.5 s), land low at his boots as "ground" is spoken. | Ribbons race over the shell, out of the boots into the mud as a spreading ground glow (the same ripple that dropped the soldiers). | Rushing whoosh downward; ground thump. |
+| 25.7-29.3 | L08 "So next time you're in a thunderstorm, you may be safer in a knight's armor." | Crane up to a heroic low angle on the knight against the storm. | He strikes a proud pose, chin up, sword planted; the storm rumbles behind him. Off to one side, unnoticed, the cannon crew lights the fuse. | Heroic piano chord; fuse fizz (quiet). |
+| 29.4-31.5 | (gag) | Hold the heroic framing... | **BOOM:** a cannonball hits him square in the breastplate; he flies out of frame (cartoon), leaving a smoking dent-shaped outline of smoke. | Cannon boom + metal clang + woosh. |
+| 31.6-33.4 | L09 "For the most part." | Quick tilt/pan to where he landed: legs sticking up out of the mud, helmet rolling. | Helmet wobbles to a stop; one gauntlet gives a feeble thumbs-up. | Helmet rolling clatter; piano button. |
 
-End frame holds ~1.8 s (the tree smoking, knight sheepish), matching `END = last word + 1.8`.
+End frame holds ~1.8 s on the legs and the thumbs-up, matching `END = last word + 1.8`.
 
-## Checks before the look stills
-- The tree must read as shorter than the knight + sword in every wide (the L08/L11 logic depends on it).
-- The cut-away (L07) must never show the body being hit: the glow stays on the outside of the shell.
+## Checks before render
+- Frame 0 at phone size: bright, face readable, bolt obvious (render frames 0, 6, 12, 36 at 0.25 scale and look).
+- The banner pole and soldiers' spears stay lower than the knight's raised sword.
+- The cut-away never shows current through his body; the soldiers' x-ray flash is the only "through the body" image.
 - Captions never cover the strike point or the knight's face.

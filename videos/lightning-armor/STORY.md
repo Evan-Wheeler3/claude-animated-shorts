@@ -5,13 +5,15 @@ story_id: lightning-armor
 title_working: Can Armor Save You From Lightning?
 target_duration_seconds: 30-40
 format: 9:16
-script_status: draft   # waiting on owner approval
+script_status: approved   # owner 2026-12-05: "It's fine. Approved." (v4)
 look_status: not_started
 assets_status: not_started  # built in code from the libraries (medieval-village + stylized-nature megakits, cars); no Codex round
 animatic_status: not_started
 final_status: not_started
 claude_branch: claude/keen-brown-kfp2nk
 ```
+
+experiment: frame 0 = the claim proven on screen (mid-strike, brightest frame), thunder at sample 0, rewind as a second hook at ~3 s. Target Stayed to watch >= 75 % (owner 2026-12-05).
 
 Owner idea 2026-12-04. Owner rule: the video is NOT about MythBusters and never mentions them (they happen to have
 tested it too; the owner is only referencing that).
