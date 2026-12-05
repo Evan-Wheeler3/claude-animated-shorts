@@ -1,0 +1,299 @@
+[
+ {
+  "t": 0.0,
+  "name": "whip-crack",
+  "db": -9
+ },
+ {
+  "t": 0.0,
+  "name": "thunder",
+  "db": -8
+ },
+ {
+  "t": 0.02,
+  "name": "sparks-short",
+  "db": -12,
+  "pan": 0.15
+ },
+ {
+  "t": 0.25,
+  "name": "body-fall-cartoon",
+  "db": -18,
+  "pan": -0.4,
+  "rate": 1.1
+ },
+ {
+  "t": 2.1,
+  "name": "metal-clink-ping",
+  "db": -16,
+  "rate": 0.9
+ },
+ {
+  "t": 2.2,
+  "name": "thunder",
+  "db": -20,
+  "rate": 0.75,
+  "pan": 0.6
+ },
+ {
+  "t": 2.91,
+  "name": "tape-rewind-short",
+  "db": -10,
+  "dur": 0.6,
+  "fade": 0.15
+ },
+ {
+  "t": 4.0,
+  "name": "metallic-clink",
+  "db": -14,
+  "pan": 0.2
+ },
+ {
+  "t": 5.3999999999999995,
+  "name": "thunder",
+  "db": -22,
+  "rate": 0.75,
+  "pan": -0.6
+ },
+ {
+  "t": 5.66,
+  "name": "sparks-short",
+  "db": -16,
+  "rate": 1.3
+ },
+ {
+  "t": 5.74,
+  "name": "whip-crack",
+  "db": -5
+ },
+ {
+  "t": 5.74,
+  "name": "thunder",
+  "db": -3
+ },
+ {
+  "t": 5.76,
+  "name": "sparks-short",
+  "db": -20,
+  "pan": -0.5,
+  "rate": 1.5
+ },
+ {
+  "t": 5.79,
+  "name": "sparks-long",
+  "db": -12,
+  "pan": 0.1,
+  "dur": 2.0,
+  "fade": 0.6
+ },
+ {
+  "t": 5.79,
+  "name": "sparks-short",
+  "db": -20,
+  "pan": -0.17,
+  "rate": 1.5
+ },
+ {
+  "t": 5.82,
+  "name": "sparks-short",
+  "db": -20,
+  "pan": 0.16,
+  "rate": 1.5
+ },
+ {
+  "t": 5.85,
+  "name": "sparks-short",
+  "db": -20,
+  "pan": 0.49,
+  "rate": 1.5
+ },
+ {
+  "t": 8.36,
+  "name": "body-fall-cartoon",
+  "db": -15,
+  "pan": -0.6,
+  "rate": 1.0
+ },
+ {
+  "t": 8.43,
+  "name": "body-fall-cartoon",
+  "db": -16,
+  "pan": -0.45,
+  "rate": 1.04
+ },
+ {
+  "t": 8.5,
+  "name": "body-fall-cartoon",
+  "db": -17,
+  "pan": -0.3,
+  "rate": 1.08
+ },
+ {
+  "t": 8.57,
+  "name": "body-fall-cartoon",
+  "db": -15,
+  "pan": -0.15,
+  "rate": 1.12
+ },
+ {
+  "t": 8.64,
+  "name": "body-fall-cartoon",
+  "db": -16,
+  "pan": 0.0,
+  "rate": 1.0
+ },
+ {
+  "t": 8.71,
+  "name": "body-fall-cartoon",
+  "db": -17,
+  "pan": 0.15,
+  "rate": 1.04
+ },
+ {
+  "t": 8.78,
+  "name": "body-fall-cartoon",
+  "db": -15,
+  "pan": 0.3,
+  "rate": 1.08
+ },
+ {
+  "t": 8.85,
+  "name": "body-fall-cartoon",
+  "db": -16,
+  "pan": 0.45,
+  "rate": 1.12
+ },
+ {
+  "t": 8.92,
+  "name": "body-fall-cartoon",
+  "db": -17,
+  "pan": 0.6,
+  "rate": 1.0
+ },
+ {
+  "t": 9.76,
+  "name": "steam-hiss",
+  "db": -20,
+  "dur": 1.2,
+  "fade": 0.5
+ },
+ {
+  "t": 10.2,
+  "name": "thunder",
+  "db": -20,
+  "rate": 0.75,
+  "pan": 0.6
+ },
+ {
+  "t": 13.799999999999999,
+  "name": "thunder",
+  "db": -22,
+  "rate": 0.75,
+  "pan": -0.6
+ },
+ {
+  "t": 18.1,
+  "name": "sparks-short",
+  "db": -18,
+  "rate": 0.8
+ },
+ {
+  "t": 20.400000000000002,
+  "name": "thunder",
+  "db": -20,
+  "rate": 0.75,
+  "pan": 0.6
+ },
+ {
+  "t": 21.240000000000002,
+  "name": "woosh",
+  "db": -14,
+  "rate": 0.6
+ },
+ {
+  "t": 21.44,
+  "name": "thunder",
+  "db": -10,
+  "rate": 0.6
+ },
+ {
+  "t": 23.62,
+  "name": "heartbeat-thump",
+  "db": -10
+ },
+ {
+  "t": 24.12,
+  "name": "heartbeat-thump",
+  "db": -12
+ },
+ {
+  "t": 25.1,
+  "name": "thunder",
+  "db": -22,
+  "rate": 0.75,
+  "pan": -0.6
+ },
+ {
+  "t": 25.520000000000003,
+  "name": "freezing-whoosh",
+  "db": -15,
+  "rate": 0.8,
+  "dur": 1.0,
+  "fade": 0.3
+ },
+ {
+  "t": 26.42,
+  "name": "impact-stone-heavy",
+  "db": -13,
+  "rate": 0.8
+ },
+ {
+  "t": 27.84,
+  "name": "steam-hiss",
+  "db": -24,
+  "rate": 1.6,
+  "dur": 1.3,
+  "fade": 0.2,
+  "pan": -0.5
+ },
+ {
+  "t": 29.700000000000003,
+  "name": "thunder",
+  "db": -20,
+  "rate": 0.75,
+  "pan": 0.6
+ },
+ {
+  "t": 30.21,
+  "name": "impact-heavy-slam",
+  "db": -5,
+  "pan": -0.4
+ },
+ {
+  "t": 30.43,
+  "name": "metal-clang-heavy",
+  "db": -4
+ },
+ {
+  "t": 30.48,
+  "name": "woosh",
+  "db": -10
+ },
+ {
+  "t": 31.28,
+  "name": "body-fall-cartoon",
+  "db": -8
+ },
+ {
+  "t": 31.380000000000003,
+  "name": "metal-clink-ping",
+  "db": -14,
+  "rate": 0.7
+ },
+ {
+  "t": 31.73,
+  "name": "metal-clink-ping",
+  "db": -18,
+  "rate": 0.75
+ }
+]

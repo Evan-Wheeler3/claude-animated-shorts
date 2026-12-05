@@ -9,8 +9,8 @@ fuse, boom = ev('L08', 5), ev('L08', -1, True) + .35
 FLIGHT = .85
 C = [
   # frame 0: the strike is already happening -> a hard transient at sample 0, then the thunder
-  dict(t=0.0, name='whip-crack', db=-6),
-  dict(t=0.0, name='thunder', db=-4),
+  dict(t=0.0, name='whip-crack', db=-9),
+  dict(t=0.0, name='thunder', db=-8),
   dict(t=0.02, name='sparks-short', db=-12, pan=.15),
   dict(t=0.25, name='body-fall-cartoon', db=-18, pan=-.4, rate=1.1),        # soldiers already dropping
   dict(t=ev('L01', -1), name='metal-clink-ping', db=-16, rate=.9),          # "invincible": he taps the plate

@@ -28,8 +28,8 @@
    5,
    8
   ],
-  "start": 6.214,
-  "end": 9.11,
+  "start": 6.414,
+  "end": 9.31,
   "take": "L03_t3.wav",
   "heard_miss": 0
  },
@@ -40,8 +40,8 @@
    6,
    14
   ],
-  "start": 9.23,
-  "end": 13.603,
+  "start": 9.43,
+  "end": 13.803,
   "take": "L04_t3.wav",
   "heard_miss": 3
  },
@@ -53,8 +53,8 @@
    9,
    14
   ],
-  "start": 13.723,
-  "end": 18.203,
+  "start": 14.223,
+  "end": 18.703,
   "take": "L05_t2.wav",
   "heard_miss": 0
  },
@@ -66,8 +66,8 @@
    15,
    19
   ],
-  "start": 18.323,
-  "end": 23.355,
+  "start": 18.823,
+  "end": 23.855,
   "take": "L06_t0.wav",
   "heard_miss": 0
  },
@@ -78,8 +78,8 @@
    4,
    13
   ],
-  "start": 23.475,
-  "end": 26.233,
+  "start": 23.975,
+  "end": 26.733,
   "take": "L07_t0.wav",
   "heard_miss": 0
  },
@@ -89,8 +89,8 @@
   "emph": [
    10
   ],
-  "start": 26.353,
-  "end": 29.393,
+  "start": 27.103,
+  "end": 30.143,
   "take": "L08_t2.wav",
   "heard_miss": 0
  },
@@ -100,9 +100,9 @@
   "emph": [
    2
   ],
-  "start": 29.513,
-  "end": 30.193,
-  "take": "L09_t0.wav",
+  "start": 31.463,
+  "end": 32.319,
+  "take": "L09_t6.wav",
   "heard_miss": 0
  }
 ]

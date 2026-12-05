@@ -88,13 +88,13 @@ const KEYS: Key[] = [
   K(T.s2 - .3, [-1.0, 1.5, 3.0], [0, 1.75, 0], 48),
   K(ev('L06', -1, true), [-.7, 1.35, 2.5], [0, 1.25, 0], 46),
   // L07: track down with the current to his boots, the ground glow
-  K(T.ground, [-.25, .45, 1.7], [0, .25, 0], 46),
+  K(T.ground, [-.45, .85, 2.9], [0, .55, 0], 50),
   // L08: crane up to a heroic low angle (the cannon in the background, frame left)
   K(T.fuse, [-.3, .5, 2.6], [-.65, 1.35, -1.4], 52),
   K(T.boom, [-.25, .52, 2.45], [-.62, 1.4, -1.4], 52),
   // L09: to where he landed: legs out of the mud
-  K(T.l9 - .05, [4.6, 1.25, .6], [LAND.x, .45, LAND.z], 40),
-  K(END, [4.3, 1.05, -.1], [LAND.x, .4, LAND.z], 36),
+  K(T.l9 - .05, [4.3, 1.05, -.9], [LAND.x, .55, LAND.z], 42),
+  K(END, [4.1, .95, -1.35], [LAND.x, .5, LAND.z], 38),
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
@@ -151,7 +151,7 @@ const makeBolt = (seed: number, to: THREE.Vector3, height = 26, spread = 4) => {
   const halo = new THREE.MeshBasicMaterial({color: '#b9a4ff', transparent: true, opacity: .35, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending, fog: false});
   const branch = (a: THREE.Vector3, b: THREE.Vector3, n: number, r: number, s: number, depth: number) => {
     const pts: THREE.Vector3[] = [a.clone()]; const L = a.distanceTo(b);
-    for (let i = 1; i < n; i++) { const k = i / n; pts.push(a.clone().lerp(b, k).add(V((rnd(i, s) - .5) * L * .06 * Math.min(1, (1 - k) * 4), (rnd(i, s + 1) - .5) * L * .015, (rnd(i, s + 2) - .5) * L * .06 * Math.min(1, (1 - k) * 4)))); }
+    for (let i = 1; i < n; i++) { const k = i / n; pts.push(a.clone().lerp(b, k).add(V((rnd(i, s) - .5) * L * .06 * Math.min(1, (1 - k) * 14), (rnd(i, s + 1) - .5) * L * .015, (rnd(i, s + 2) - .5) * L * .06 * Math.min(1, (1 - k) * 14)))); }
     pts.push(b.clone());
     for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i], p1 = pts[i + 1], len = p0.distanceTo(p1), mid = p0.clone().add(p1).multiplyScalar(.5), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), p1.clone().sub(p0).normalize());
       const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len + r, 5, 1, true), core); c.position.copy(mid); c.quaternion.copy(q); g.add(c);
@@ -284,6 +284,7 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
   const knight = mk(KNIGHT0, KNIGHT, {}, 7, 1.8);
   const sold = SOLD.map(([x, z], i) => mk(V(x, 0, z), soldier(i), SOLDIER_C(i), 20 + i, 1.65 + .1 * rnd(i, 91)));
   act(knight, 0, 'stern', {}, armor({t: 0})); sold.forEach((s, i) => act(s, 0, 'stern', {}, belt('#3a2618', '#9aa0a6')));
+  for (const a of [knight, ...sold]) { a.cur = undefined; a.from = undefined; }   // frame 0 starts on its own expression, no blend from the sizing pass
   const dust = makeDust(500, '#b9a58a', '#4a3e30'); scene.add(dust.mesh);
   const smoke = makeDust(500, '#6f737c', '#24262c'); scene.add(smoke.mesh);
   scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !m.layers.isEnabled(NOINK) && !(m.material instanceof THREE.ShaderMaterial) && !o.userData.card) { m.castShadow = m !== ground; m.receiveShadow = true; } });
@@ -308,7 +309,7 @@ const setWorld = (w: World, t: number, cam: THREE.Vector3) => {
   w.rig.sun.color.set(fl > .05 ? '#e9ecff' : '#9fb3e6'); w.rig.sun.intensity = 1.3 + 5 * fl + 2.0 * farF;
   w.rig.hemi.intensity = .55 + .8 * fl; w.rig.hemi.color.set('#8ea4d8'); w.rig.fill.intensity = .55;
   w.scene.environmentIntensity = .12 + .3 * fl;
-  for (const [i, s] of [a, b, c].entries()) { const bo = w.bolts[i]; bo.b.core.opacity = s.bolt; bo.b.halo.opacity = .22 * s.bolt; bo.b.g.visible = s.bolt > .01; }
+  for (const [i, s] of [a, b, c].entries()) { const bo = w.bolts[i]; bo.b.core.opacity = s.bolt; bo.b.halo.opacity = .08 * s.bolt; bo.b.g.visible = s.bolt > .01; }
   w.tipLamp.intensity = 60 * Math.max(a.bolt, b.bolt, c.bolt) + 25 * fl;
   // the ground ripple: after each strike, and again when the L07 current reaches the ground
   const rip = Math.max(...[a, b].map(s => s.k > 0 && s.k < .7 ? 1 - s.k / .7 : 0)), rk = Math.max(...[a, b].map(s => s.k > 0 && s.k < .7 ? s.k / .7 : 0));
@@ -382,7 +383,7 @@ const setCast = (w: World, t: number) => {
   sold.forEach((s, i) => {
     let roll = 0, xr = 0, sx: Expr = 'stern', so: Partial<FrontOpts> = {armPose: spearUp};
     const side = SOLD[i][0] < 0 ? -1 : 1;
-    if (tau !== null) { const k = ss(.12 + .05 * i, .45 + .05 * i, tau); roll = side * 1.5 * k; xr = tau > 0 && tau < .18 ? 1 : 0; sx = tau < 0 ? 'stern' : k > .5 ? 'dazed' : 'shock'; }
+    if (tau !== null) { const k = ss(.12 + .05 * i, .45 + .05 * i, tau); roll = side * 1.5 * k; xr = tau >= -.01 && tau < .3 ? 1 : 0; sx = tau < -.01 ? 'stern' : k > .5 ? 'dazed' : 'shock'; }
     else if (t > T.s1) { const k = ss(T.drop + .07 * i, T.drop + .07 * i + .35, t); roll = side * 1.5 * k; xr = t - T.s1 < .22 ? 1 : 0; sx = k > .5 ? 'dazed' : 'shock'; so = {armPose: k > .1 ? undefined : spearUp}; }
     s.k.mesh.userData.roll = roll; s.k.mesh.position.y = Math.abs(roll) > .1 ? .05 : 0;
     act(s, t, sx, {...so, look: side * -.5}, dress(SOLDIER_C(i, xr)));
