@@ -20,7 +20,9 @@ Scope rule K31: one object, one place, the object shows the reason. One suit of 
 road winds past the foot of the hill (the car beat happens there, same place).
 
 ## Premise / hook
-Spoken: "Want to survive a lightning strike? Wear a suit of armor." (owner pick, option 5 of 10: stated flat as advice; scoped to surviving a strike, never to attracting one.)
+Spoken (owner, v3): "Wearing a suit of armor in a lightning storm makes you invincible." UNVERIFIED: owner decision: deliberate
+overstatement for the hook; paid off by the strike and the contrast, then honestly trimmed in L10 ("not totally invincible").
+Previous hook: "Want to survive a lightning strike? Wear a suit of armor." (owner pick, option 5 of 10: stated flat as advice; scoped to surviving a strike, never to attracting one.)
 Frame 0: a knight in full plate on a hilltop in a black storm, a bolt already forking down at him.
 
 ## Arc
@@ -42,6 +44,7 @@ road below is struck, the glow runs over its shell) -> the myth fix (armour does
 | A conductive outer shell carries the current round what's inside (Faraday-cage effect) | https://en.wikipedia.org/wiki/Faraday_cage ; https://www.britannica.com/video/185595/physics-lightning-strikes-channel-Faraday-cages-objects | confirmed (for closed shells) | armour has gaps: say "might", never "will" |
 | Lightning kills mainly by stopping the heart (cardiac arrest at the strike) | https://www.weather.gov/media/safety/Dr_Lightning_Guide-Victims.pdf ; https://www.msdmanuals.com/professional/injuries-poisoning/electrical-and-lightning-injuries/lightning-injuries | confirmed | "can stop your heart" (never "will") |
 | Armour is not a closed shell: at gaps and joints current can arc, so burns are the real risk | https://scientific-speculation.codidact.com/q/209860 (expert discussion, not a test) | plausible, weakly sourced | "it can spark... and burn"; no numbers |
+| Unarmoured people near a strike can be knocked down by the current spreading through the ground | https://www.weather.gov/safety/lightning-struck | confirmed | L03 shows them dropping, never says they were each struck |
 | The knight's strike is a demonstration, not a real event | - | dramatised | framed as "Watch" |
 | No medieval record of a knight protected by armour from lightning is cited | https://strangehistory.net/2014/07/11/knight-lance-lightning-bolt | - | make no historical claim |
 
