@@ -5,7 +5,7 @@ story_id: pen-cap
 title_working: Why Pen Caps Have a Hole
 target_duration_seconds: 32-38
 format: 9:16
-script_status: draft   # owner picked the topic 2026-12-06 ("Pen cap"); script awaiting approval
+script_status: approved   # owner 2026-12-06: "keep original just omit l09" (v4)
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
