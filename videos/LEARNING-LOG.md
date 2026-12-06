@@ -50,6 +50,7 @@ One row per upload. Add a row after every release and re-pull at 48 h and 7 d. R
 | 4 Dec | Why The Military Bombed Lav… (volcano-bomb) | "If you ever see lava about to swallow a city, dropping bombs on it might save everyone." | 57 s | read-along | owner's cloned voice (first upload with it) | **1,065 at 39 h** (flat after ~2 h; "about the same as usual") | (pending) | 66.5 % | (pending) | 64.8 % (AVD 0:37 on 57 s) | (pending) | ~25 % (curve) | 1 sub | **First 3D continuous-camera, Ricks Clips look upload** (frame 0 = pilot in a diving bomber, lava below; BOOM at ~2.5 s). Owner: "probably our highest quality video yet". Uploaded the farm render v4 (town ground shows as dirt from ~30 s; v5 fixes it). Owner's suspects to test only after the numbers: pacing, camera movement, asset clipping. Change nothing until this one's data is in. |
 | 4 Dec (~23:00) | Why Manhole Covers Are Round (manhole-covers) | "If you ever make a square manhole cover, it's going straight down the hole." | 38 s | read-along | owner's cloned voice | **3.3K at 39 h** (still rising to ~30 h; "2.0K more than usual") | (pending) | **70.6 %** (best so far) | (pending) | **81.9 %** (AVD 0:31) | (pending) | ~45 % (curve) | 1 sub | First upload past one test batch since *Barrels*: a second push at ~10-20 h. Curve starts ~140 % (rewatches) and falls smoothly, no cliff. Screenshot 6 Dec, 8:02 AM |
 | 5 Dec (~03:00) | The Real Purpose of Eyepatch… (eye-patch) | "Pirates might have worn eye patches over a perfectly good eye." | 35 s | read-along | owner's cloned voice | **2.0K at 35 h** ("721 more than usual") | (pending) | 64.9 % | (pending) | 69.6 % (AVD 0:24) | (pending) | ~25 % (curve) | 0 subs | **Cliff at ~4-5.5 s** (~110 % → ~85 %) during "Watch. This pirate's up on deck, in blazing sun." (scene-setting, no action). Long slide from ~0:24 to the end. Screenshot 6 Dec, 8:03 AM |
+| 6 Dec | "December 6, 2026" (lightning-armor v2) | "Wearing a suit of armor in a lightning storm makes you invincible." | 34 s | 2-word captions | owner's cloned voice | 222 at ~2 h ("268 less than usual"), flat after ~20 min | (pending) | **52.7 %** (target was 75 %) | (pending) | ~62 % (AVD 0:21) | (pending) | (pending) | 0 subs | Experiment failed. Frame 0 = the payoff mid-strike, thunder at sample 0, outrageous claim, rewind at ~3 s. **Date as title** (a confound: the two earlier date titles were among the worst). Screenshot 6 Dec, 12:04 PM |
 
 Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. Views: median **1,248**. Totals:
 3 shares and 26 subscribers gained on about 23k views.
@@ -144,6 +145,26 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     Nothing could stop it, so a volcano scientist named Thomas Jaggar called the Army..." (date, place, name, no action
     on screen yet). Three uploads now agree (manhole, eye-patch, volcano): **the 3-10 s stretch must be the hook's
     action happening, not context.** Context costs the most viewers wherever it sits early.
+
+19. **lightning-armor (~2 h): 52.7 % stayed, the worst since penny-drop, against a 75 % target.** The "frame 0 = payoff,
+    outrageous claim, rewind" opening did not lift the swipe; it fell. Sorting every upload with a Stayed number by
+    **what kind of question it is** (owner prompt 2026-12-06: "what is working about manhole that analytics can't see"):
+
+    | Kind of topic | Uploads (Stayed) |
+    |---|---|
+    | *Why is this everyday object shaped like that?*, answered by showing the wrong shape fail | manhole 70.6, hex 70.2, sky-ball 69.9 |
+    | Everyday object, but told as history ("was invented for...", "the oldest way...") | safety-matches 60.5, jeans 55 |
+    | History event / trivia | volcano 66.5, eye-patch 64.9, lottery 43.8 |
+    | Odd practice most people have never seen | orange 62.9, cow 62.6 |
+    | Myth / "would X happen?" | penny 55.6, lightning 52.7 |
+
+    The top three are the same kind of video: an object the viewer has seen hundreds of times (no context needed at frame 0),
+    a question many people have already wondered (manhole is a famous interview riddle), and an answer the viewer can
+    check with their own eyes in a few seconds (the square lid visibly falls through; the round pencil visibly rolls off).
+    The bottom group asks the viewer to accept a claim about something they've never experienced and can't check, and
+    lightning-armor's claim is also hedged in its own last line. Hypothesis: **topic type, not the opening technique, is
+    what has moved Stayed above 70 %.** Test: the next 2-3 uploads all "why is this everyday object shaped like that",
+    with the wrong shape failing on screen, plain question titles.
 
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
