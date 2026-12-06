@@ -93,8 +93,8 @@ const KEYS: Key[] = [
   K(T.fuse, [-.3, .5, 2.6], [-.65, 1.35, -1.4], 52),
   K(T.boom, [-.25, .52, 2.45], [-.62, 1.4, -1.4], 52),
   // L09: to where he landed: legs out of the mud
-  K(T.l9 - .05, [4.3, 1.05, -.9], [LAND.x, .55, LAND.z], 42),
-  K(END, [4.1, .95, -1.35], [LAND.x, .5, LAND.z], 38),
+  K(T.l9 - .05, [4.75, 1.15, -.05], [LAND.x + .15, .4, LAND.z], 42),
+  K(END, [4.55, 1.05, -.45], [LAND.x + .1, .45, LAND.z], 40),
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
@@ -338,14 +338,14 @@ const setWorld = (w: World, t: number, cam: THREE.Vector3) => {
   burst(P, t, T.boom, 540, 10, V(0, 1.2, 0), {size: .4, spread: .4, rise: .5, life: 1.5});            // the hit
   burst(P, t, shot, 560, 14, CANNON.clone().add(V(.9, .8, .9)), {size: .6, spread: .6, rise: .8, life: 2.0});   // muzzle smoke
   w.smoke.set(P.map(q => ({...q, alpha: q.alpha * .55})), cam, w.scene.fog as THREE.Fog, .3 + fl);
-  const M: Puff[] = []; burst(M, t, T.boom + FLIGHT, 600, 16, LAND.clone(), {size: .3, spread: .9, rise: .5, life: 1.0});
+  const M: Puff[] = []; burst(M, t, T.boom + FLIGHT, 600, 16, LAND.clone(), {size: .16, spread: .7, rise: .35, life: .8});
   w.dust.set(M, cam, w.scene.fog as THREE.Fog, .6 + fl);
 };
 
-/** the knight's position: launched by the cannonball on a parabola, then stuck head-down in the mud at LAND */
+/** the knight's position: launched by the cannonball on a parabola, then planted feet-first, waist-deep in the mud at LAND */
 const knightAt = (t: number) => { const k = (t - T.boom) / FLIGHT; if (k <= 0) return {p: KNIGHT0.clone(), roll: 0, flying: false, landed: false};
-  if (k >= 1) return {p: LAND.clone().add(V(0, .95, 0)), roll: Math.PI, flying: false, landed: true};
-  return {p: KNIGHT0.clone().lerp(LAND, k).add(V(0, 4.2 * k * (1 - k) * 4 + .95 * k, 0)), roll: Math.PI * 2.5 * k, flying: true, landed: false}; };
+  if (k >= 1) { const h = t - T.boom - FLIGHT, sink = -.72 * ss(0, .12, h); return {p: LAND.clone().add(V(0, sink + .08 * Math.sin(h * 14) * Math.exp(-h * 5), 0)), roll: .25 * Math.sin(h * 10) * Math.exp(-h * 4), flying: false, landed: true}; }
+  return {p: KNIGHT0.clone().lerp(LAND, k).add(V(0, 4.2 * k * (1 - k) * 4 + .95 * k, 0)), roll: Math.PI * 2 * k, flying: true, landed: false}; };
 
 const setCast = (w: World, t: number) => {
   const {knight: kn, sold} = w; const {a, b, c} = strikes(t), tau = coldTau(t);
@@ -369,16 +369,15 @@ const setCast = (w: World, t: number) => {
     ex = t < T.s2 ? 'stern' : t < T.you - .2 ? 'relief' : 'proud';
     o = {armPose: t > T.you - .3 && t < T.l7 ? swordArm(raise, pointSelf) : swordArm(raise, hipsOn)};
   } else {                                                           // L08: heroic pose; the cannonball; L09 stuck in the mud
-    scorch = .4; ex = t < T.boom ? 'proud' : 'shock';
-    o = ka.flying ? {armPose: flail(t), mode: 'fall'} : ka.landed ? {mode: 'march', phase: t * 7, armPose: flail(t * .5)} : {armPose: swordArm(0, hipsOn)};
+    scorch = .4; ex = t < T.boom ? 'proud' : ka.landed && t > T.boom + FLIGHT + .35 ? 'dazed' : 'shock';
+    o = ka.flying ? {armPose: flail(t), mode: 'fall'} : ka.landed ? {armPose: t < T.boom + FLIGHT + .5 ? flail(t * .6) : undefined} : {armPose: swordArm(0, hipsOn)};
     swordOn = t < T.boom; helm = !ka.landed;
   }
-  if (ka.landed) kn.k.mesh.position.y = .95;
   HANDC.on = swordOn; w.swZap = swZap;
   const kc = dress(armor({zap, front, ghost, heart, scorch, t, helmet: helm}), ...(swordOn ? [sword(1, raise > .5 ? .08 : 2.6 - 2.52 * raise)] : []));
   act(kn, t, ex, o, kc);
   // the helmet rolls off after the landing
-  const hk = t - (T.boom + FLIGHT); w.helmet.visible = hk > 0; if (hk > 0) { const r = 1 - Math.exp(-hk * 2.2); w.helmet.position.set(LAND.x - .2 - 1.3 * r, .1, LAND.z + .4 + .9 * r); w.helmet.rotation.set(0, 0, -r * 7 + .2 * Math.sin(hk * 9) * Math.exp(-hk * 2)); }
+  const hk = t - (T.boom + FLIGHT); w.helmet.visible = hk > 0; if (hk > 0) { const r = 1 - Math.exp(-hk * 2.2); w.helmet.position.set(LAND.x + .25 + .75 * r, .1, LAND.z + .3 + 1.0 * r); w.helmet.rotation.set(0, 0, -r * 7 + .2 * Math.sin(hk * 9) * Math.exp(-hk * 2)); }
   // ---- soldiers ----
   sold.forEach((s, i) => {
     let roll = 0, xr = 0, sx: Expr = 'stern', so: Partial<FrontOpts> = {armPose: spearUp};
