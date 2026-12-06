@@ -1,0 +1,71 @@
+[
+ {
+  "line": "L01",
+  "text": "That hole in your pen cap? It will save your life.",
+  "emph": [
+   8
+  ],
+  "start": 0.0,
+  "end": 2.221,
+  "take": "L01_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "Watch. This kid steals your pen and starts chewing on it, but suddenly the cap slips off and he swallows it.",
+  "emph": [
+   3,
+   19
+  ],
+  "start": 2.341,
+  "end": 7.04,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "If that cap were solid, it would plug his airway like a cork. No air in, no air out.",
+  "emph": [
+   4,
+   12
+  ],
+  "start": 7.16,
+  "end": 11.535,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "But that tiny hole lets air squeeze right through the cap.",
+  "emph": [
+   2,
+   8
+  ],
+  "start": 11.655,
+  "end": 14.375,
+  "take": "L04_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Just enough to keep him breathing until help gets it out.",
+  "emph": [
+   5
+  ],
+  "start": 14.495,
+  "end": 16.631,
+  "take": "L05_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "So that little hole just saved his life.",
+  "emph": [
+   5
+  ],
+  "start": 16.751,
+  "end": 18.737,
+  "take": "L06_t2.wav",
+  "heard_miss": 0
+ }
+]
