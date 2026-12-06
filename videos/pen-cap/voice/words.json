@@ -2,487 +2,487 @@
  {
   "word": "That",
   "line": "L01",
-  "start": 0,
-  "end": 0.3
+  "start": 0.0,
+  "end": 0.2
  },
  {
   "word": "hole",
   "line": "L01",
-  "start": 0.34,
-  "end": 0.64
+  "start": 0.2,
+  "end": 0.4
  },
  {
   "word": "in",
   "line": "L01",
-  "start": 0.68,
-  "end": 0.87
+  "start": 0.4,
+  "end": 0.56
  },
  {
   "word": "your",
   "line": "L01",
-  "start": 0.91,
-  "end": 1.21
+  "start": 0.56,
+  "end": 0.7
  },
  {
   "word": "pen",
   "line": "L01",
-  "start": 1.25,
-  "end": 1.495
+  "start": 0.7,
+  "end": 0.88
  },
  {
   "word": "cap?",
   "line": "L01",
-  "start": 1.535,
-  "end": 1.835
+  "start": 0.88,
+  "end": 1.14
  },
  {
   "word": "It",
   "line": "L01",
-  "start": 1.875,
-  "end": 2.065
+  "start": 1.14,
+  "end": 1.32
  },
  {
   "word": "will",
   "line": "L01",
-  "start": 2.105,
-  "end": 2.405
+  "start": 1.32,
+  "end": 1.44
  },
  {
   "word": "save",
   "line": "L01",
-  "start": 2.445,
-  "end": 2.745
+  "start": 1.44,
+  "end": 1.66
  },
  {
   "word": "your",
   "line": "L01",
-  "start": 2.785,
-  "end": 3.085
+  "start": 1.66,
+  "end": 1.84
  },
  {
   "word": "life.",
   "line": "L01",
-  "start": 3.125,
-  "end": 3.48
+  "start": 1.84,
+  "end": 2.14
  },
  {
   "word": "Watch.",
   "line": "L02",
-  "start": 3.97,
-  "end": 4.38
+  "start": 2.76,
+  "end": 2.9
  },
  {
   "word": "This",
   "line": "L02",
-  "start": 4.42,
-  "end": 4.72
+  "start": 3.16,
+  "end": 3.28
  },
  {
   "word": "kid",
   "line": "L02",
-  "start": 4.76,
-  "end": 5.005
+  "start": 3.28,
+  "end": 3.44
  },
  {
   "word": "steals",
   "line": "L02",
-  "start": 5.045,
-  "end": 5.455
+  "start": 3.44,
+  "end": 3.76
  },
  {
   "word": "your",
   "line": "L02",
-  "start": 5.495,
-  "end": 5.795
+  "start": 3.76,
+  "end": 3.94
  },
  {
   "word": "pen",
   "line": "L02",
-  "start": 5.835,
-  "end": 6.08
+  "start": 3.94,
+  "end": 4.18
  },
  {
   "word": "and",
   "line": "L02",
-  "start": 6.12,
-  "end": 6.365
+  "start": 4.18,
+  "end": 4.36
  },
  {
   "word": "starts",
   "line": "L02",
-  "start": 6.405,
-  "end": 6.815
+  "start": 4.36,
+  "end": 4.6
  },
  {
   "word": "chewing",
   "line": "L02",
-  "start": 6.855,
-  "end": 7.32
+  "start": 4.6,
+  "end": 4.92
  },
  {
   "word": "on",
   "line": "L02",
-  "start": 7.36,
-  "end": 7.55
+  "start": 4.92,
+  "end": 5.14
  },
  {
   "word": "it,",
   "line": "L02",
-  "start": 7.59,
-  "end": 7.835
+  "start": 5.14,
+  "end": 5.28
  },
  {
   "word": "but",
   "line": "L02",
-  "start": 7.875,
-  "end": 8.12
+  "start": 5.28,
+  "end": 5.42
  },
  {
   "word": "suddenly",
   "line": "L02",
-  "start": 8.16,
-  "end": 8.68
+  "start": 5.42,
+  "end": 5.78
  },
  {
   "word": "the",
   "line": "L02",
-  "start": 8.72,
-  "end": 8.965
+  "start": 5.78,
+  "end": 5.98
  },
  {
   "word": "cap",
   "line": "L02",
-  "start": 9.005,
-  "end": 9.25
+  "start": 5.98,
+  "end": 6.16
  },
  {
   "word": "slips",
   "line": "L02",
-  "start": 9.29,
-  "end": 9.645
+  "start": 6.16,
+  "end": 6.4
  },
  {
   "word": "off",
   "line": "L02",
-  "start": 9.685,
-  "end": 9.93
+  "start": 6.4,
+  "end": 6.66
  },
  {
   "word": "and",
   "line": "L02",
-  "start": 9.97,
-  "end": 10.215
+  "start": 6.66,
+  "end": 6.82
  },
  {
   "word": "he",
   "line": "L02",
-  "start": 10.255,
-  "end": 10.445
+  "start": 6.82,
+  "end": 6.92
  },
  {
   "word": "swallows",
   "line": "L02",
-  "start": 10.485,
-  "end": 11.005
+  "start": 6.92,
+  "end": 7.32
  },
  {
   "word": "it.",
   "line": "L02",
-  "start": 11.045,
-  "end": 11.29
+  "start": 7.32,
+  "end": 7.54
  },
  {
   "word": "If",
   "line": "L03",
-  "start": 11.78,
-  "end": 11.97
+  "start": 8.18,
+  "end": 8.3
  },
  {
   "word": "that",
   "line": "L03",
-  "start": 12.01,
-  "end": 12.31
+  "start": 8.3,
+  "end": 8.46
  },
  {
   "word": "cap",
   "line": "L03",
-  "start": 12.35,
-  "end": 12.595
+  "start": 8.46,
+  "end": 8.64
  },
  {
   "word": "were",
   "line": "L03",
-  "start": 12.635,
-  "end": 12.935
+  "start": 8.64,
+  "end": 8.76
  },
  {
   "word": "solid,",
   "line": "L03",
-  "start": 12.975,
-  "end": 13.385
+  "start": 8.76,
+  "end": 9.04
  },
  {
   "word": "it",
   "line": "L03",
-  "start": 13.425,
-  "end": 13.615
+  "start": 9.04,
+  "end": 9.26
  },
  {
   "word": "would",
   "line": "L03",
-  "start": 13.655,
-  "end": 14.01
+  "start": 9.26,
+  "end": 9.38
  },
  {
   "word": "plug",
   "line": "L03",
-  "start": 14.05,
-  "end": 14.35
+  "start": 9.38,
+  "end": 9.58
  },
  {
   "word": "his",
   "line": "L03",
-  "start": 14.39,
-  "end": 14.635
+  "start": 9.58,
+  "end": 9.72
  },
  {
   "word": "airway",
   "line": "L03",
-  "start": 14.675,
-  "end": 15.085
+  "start": 9.72,
+  "end": 10.1
  },
  {
   "word": "like",
   "line": "L03",
-  "start": 15.125,
-  "end": 15.425
+  "start": 10.1,
+  "end": 10.26
  },
  {
   "word": "a",
   "line": "L03",
-  "start": 15.465,
-  "end": 15.6
+  "start": 10.26,
+  "end": 10.46
  },
  {
   "word": "cork.",
   "line": "L03",
-  "start": 15.64,
-  "end": 15.995
+  "start": 10.46,
+  "end": 10.68
  },
  {
   "word": "No",
   "line": "L03",
-  "start": 16.035,
-  "end": 16.225
+  "start": 10.92,
+  "end": 11.06
  },
  {
   "word": "air",
   "line": "L03",
-  "start": 16.265,
-  "end": 16.51
+  "start": 11.06,
+  "end": 11.28
  },
  {
   "word": "in,",
   "line": "L03",
-  "start": 16.55,
-  "end": 16.795
+  "start": 11.28,
+  "end": 11.56
  },
  {
   "word": "no",
   "line": "L03",
-  "start": 16.835,
-  "end": 17.025
+  "start": 11.94,
+  "end": 12.08
  },
  {
   "word": "air",
   "line": "L03",
-  "start": 17.065,
-  "end": 17.31
+  "start": 12.08,
+  "end": 12.34
  },
  {
   "word": "out.",
   "line": "L03",
-  "start": 17.35,
-  "end": 17.65
+  "start": 12.34,
+  "end": 12.64
  },
  {
   "word": "But",
   "line": "L04",
-  "start": 18.14,
-  "end": 18.385
+  "start": 13.32,
+  "end": 13.48
  },
  {
   "word": "that",
   "line": "L04",
-  "start": 18.425,
-  "end": 18.725
+  "start": 13.48,
+  "end": 13.7
  },
  {
   "word": "tiny",
   "line": "L04",
-  "start": 18.765,
-  "end": 19.065
+  "start": 13.7,
+  "end": 14.0
  },
  {
   "word": "hole",
   "line": "L04",
-  "start": 19.105,
-  "end": 19.405
+  "start": 14.0,
+  "end": 14.26
  },
  {
   "word": "lets",
   "line": "L04",
-  "start": 19.445,
-  "end": 19.745
+  "start": 14.26,
+  "end": 14.5
  },
  {
   "word": "air",
   "line": "L04",
-  "start": 19.785,
-  "end": 20.03
+  "start": 14.5,
+  "end": 14.76
  },
  {
   "word": "squeeze",
   "line": "L04",
-  "start": 20.07,
-  "end": 20.535
+  "start": 14.76,
+  "end": 15.08
  },
  {
   "word": "right",
   "line": "L04",
-  "start": 20.575,
-  "end": 20.93
+  "start": 15.08,
+  "end": 15.38
  },
  {
   "word": "through",
   "line": "L04",
-  "start": 20.97,
-  "end": 21.435
+  "start": 15.38,
+  "end": 15.58
  },
  {
   "word": "the",
   "line": "L04",
-  "start": 21.475,
-  "end": 21.72
+  "start": 15.58,
+  "end": 15.74
  },
  {
   "word": "cap.",
   "line": "L04",
-  "start": 21.76,
-  "end": 22.06
+  "start": 15.74,
+  "end": 15.98
  },
  {
   "word": "Just",
   "line": "L05",
-  "start": 22.55,
-  "end": 22.85
+  "start": 16.353,
+  "end": 16.58
  },
  {
   "word": "enough",
   "line": "L05",
-  "start": 22.89,
-  "end": 23.3
+  "start": 16.58,
+  "end": 16.76
  },
  {
   "word": "to",
   "line": "L05",
-  "start": 23.34,
-  "end": 23.53
+  "start": 16.76,
+  "end": 16.92
  },
  {
   "word": "keep",
   "line": "L05",
-  "start": 23.57,
-  "end": 23.87
+  "start": 16.92,
+  "end": 17.06
  },
  {
   "word": "him",
   "line": "L05",
-  "start": 23.91,
-  "end": 24.155
+  "start": 17.06,
+  "end": 17.2
  },
  {
   "word": "breathing",
   "line": "L05",
-  "start": 24.195,
-  "end": 24.77
+  "start": 17.2,
+  "end": 17.48
  },
  {
   "word": "until",
   "line": "L05",
-  "start": 24.81,
-  "end": 25.165
+  "start": 17.48,
+  "end": 17.76
  },
  {
   "word": "help",
   "line": "L05",
-  "start": 25.205,
-  "end": 25.505
+  "start": 17.76,
+  "end": 17.98
  },
  {
   "word": "gets",
   "line": "L05",
-  "start": 25.545,
-  "end": 25.845
+  "start": 17.98,
+  "end": 18.16
  },
  {
   "word": "it",
   "line": "L05",
-  "start": 25.885,
-  "end": 26.075
+  "start": 18.16,
+  "end": 18.28
  },
  {
   "word": "out.",
   "line": "L05",
-  "start": 26.115,
-  "end": 26.415
+  "start": 18.28,
+  "end": 18.46
  },
  {
   "word": "So",
   "line": "L06",
-  "start": 26.905,
-  "end": 27.095
+  "start": 19.5,
+  "end": 19.7
  },
  {
   "word": "that",
   "line": "L06",
-  "start": 27.135,
-  "end": 27.435
+  "start": 19.7,
+  "end": 19.94
  },
  {
   "word": "little",
   "line": "L06",
-  "start": 27.475,
-  "end": 27.885
+  "start": 19.94,
+  "end": 20.16
  },
  {
   "word": "hole",
   "line": "L06",
-  "start": 27.925,
-  "end": 28.225
+  "start": 20.16,
+  "end": 20.56
  },
  {
   "word": "just",
   "line": "L06",
-  "start": 28.265,
-  "end": 28.565
+  "start": 20.56,
+  "end": 20.94
  },
  {
   "word": "saved",
   "line": "L06",
-  "start": 28.605,
-  "end": 28.96
+  "start": 20.94,
+  "end": 21.24
  },
  {
   "word": "his",
   "line": "L06",
-  "start": 29.0,
-  "end": 29.245
+  "start": 21.24,
+  "end": 21.38
  },
  {
   "word": "life.",
   "line": "L06",
-  "start": 29.285,
-  "end": 29.64
+  "start": 21.38,
+  "end": 21.68
  }
 ]

@@ -1,0 +1,125 @@
+[
+ {
+  "t": 0.0,
+  "name": "chewing-crunchy",
+  "db": -12,
+  "dur": 1.6,
+  "fade": 0.3
+ },
+ {
+  "t": 2.71,
+  "name": "tape-rewind-short",
+  "db": -10,
+  "dur": 0.6,
+  "fade": 0.15
+ },
+ {
+  "t": 3.44,
+  "name": "woosh-quick",
+  "db": -12,
+  "pan": 0.3
+ },
+ {
+  "t": 4.6,
+  "name": "chewing-crunchy",
+  "db": -13,
+  "dur": 1.4,
+  "fade": 0.3
+ },
+ {
+  "t": 6.16,
+  "name": "metal-click-quick",
+  "db": -12,
+  "rate": 1.4
+ },
+ {
+  "t": 6.92,
+  "name": "gulp-hard",
+  "db": -6
+ },
+ {
+  "t": 9.38,
+  "name": "wood-crack-burst",
+  "db": -22,
+  "rate": 1.8,
+  "dur": 0.25,
+  "fade": 0.1
+ },
+ {
+  "t": 9.680000000000001,
+  "name": "heartbeat-thump",
+  "db": -10
+ },
+ {
+  "t": 10.58,
+  "name": "heartbeat-thump",
+  "db": -11,
+  "rate": 0.92
+ },
+ {
+  "t": 11.580000000000002,
+  "name": "heartbeat-thump",
+  "db": -12,
+  "rate": 0.85
+ },
+ {
+  "t": 13.27,
+  "name": "tape-rewind-short",
+  "db": -10,
+  "dur": 0.5,
+  "fade": 0.15
+ },
+ {
+  "t": 14.5,
+  "name": "wind-gust",
+  "db": -18,
+  "rate": 1.6,
+  "dur": 1.6,
+  "fade": 0.4
+ },
+ {
+  "t": 16.353,
+  "name": "shoe-squeak",
+  "db": -16,
+  "pan": 0.5
+ },
+ {
+  "t": 16.703000000000003,
+  "name": "shoe-squeak",
+  "db": -17,
+  "pan": 0.4,
+  "rate": 1.1
+ },
+ {
+  "t": 18.23,
+  "name": "crowd-gasp-quick",
+  "db": -16,
+  "rate": 1.2,
+  "dur": 0.4,
+  "fade": 0.1
+ },
+ {
+  "t": 18.28,
+  "name": "metal-click-quick",
+  "db": -8,
+  "rate": 0.8
+ },
+ {
+  "t": 18.3,
+  "name": "woosh-quick",
+  "db": -12,
+  "pan": -0.2
+ },
+ {
+  "t": 18.880000000000003,
+  "name": "liquid-plop",
+  "db": -6
+ },
+ {
+  "t": 21.58,
+  "name": "chewing-crunchy",
+  "db": -13,
+  "dur": 1.6,
+  "fade": 0.4
+ }
+]

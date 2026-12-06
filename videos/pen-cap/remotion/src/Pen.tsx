@@ -79,7 +79,7 @@ const KEYS: Key[] = [
   K(T.help, [.3, 1.32, 1.35], [.1, 1.0, -.8], 50),
   K(T.out + FLY + .1, [.3, 1.22, 1.05], [.1, .9, -.3], 46),
   // L06: creep in on the kid
-  K(END, [.05, 1.12, .3], [0, HY - .1, -.72], 40),
+  K(END, [.05, 1.16, .6], [0, HY - .04, -.72], 42),
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
