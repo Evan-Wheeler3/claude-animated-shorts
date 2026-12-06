@@ -45,17 +45,22 @@ export const xray = (fx: XrayFx): Costume => fx.a <= 0 ? {} : ({
       k.p.stroke([[k.tcx, fork], [k.tcx + s * .3 * k.Ta, fork + .2 * k.Tb], [k.tcx + s * .45 * k.Ta, fork + .45 * k.Tb]], 9 * u, `rgba(255,170,190,${a.toFixed(3)})`); }
     // windpipe (drawn up to the mouth across the neck)
     const pipe: P2[] = [[k.tcx, mouthY], [k.tcx, neckY], [k.tcx, fork]];
-    k.p.stroke(pipe, 18 * u, `rgba(255,170,190,${a.toFixed(3)})`); k.p.stroke(pipe, 9 * u, `rgba(60,20,40,${(.85 * a).toFixed(3)})`);
+    k.p.stroke(pipe, 26 * u, `rgba(255,170,190,${a.toFixed(3)})`); k.p.stroke(pipe, 16 * u, `rgba(60,20,40,${(.85 * a).toFixed(3)})`);
     // air: dots running down the pipe (in) and back up (out); stopped above a solid cap
-    const capCy = mouthY + 20 * u + fx.capY * (neckY - mouthY - 6 * u), capH = 26 * u;
+    const capH = 17 * u, capCy = top + capH / 2 + fx.capY * (.55 * k.Tb);
     if (fx.flow > 0) for (let i = 0; i < 9; i++) { const s = ((fx.t * .9 + i / 9) % 1), y = mouthY + 8 * u + s * (fork - mouthY);
       const blocked = fx.cap && fx.hole < .5 && y > capCy - capH / 2;
-      if (!blocked) k.p.dot(k.tcx + 3 * u * Math.sin(i * 2.1), y, 4.5 * u, `rgba(170,230,255,${(fx.flow * a).toFixed(3)})`); }
-    // the cap, lodged: blue body, clip, and the hole as a light channel through the middle
-    if (fx.cap) { const w = 15 * u, x0 = k.tcx - w / 2;
-      const C: P2[] = [[x0, capCy - capH / 2 + 5 * u], [x0 + w / 2, capCy - capH / 2 - 3 * u], [x0 + w, capCy - capH / 2 + 5 * u], [x0 + w, capCy + capH / 2], [x0, capCy + capH / 2]];
-      k.p.shadedFill(C, '#2f6fe0', shade('#2f6fe0', .6), k.light, w, .4); k.p.inkRing(C, 2.6 * u, k.thick);
-      if (fx.hole > 0) k.p.stroke([[k.tcx, capCy - capH / 2 - 2 * u], [k.tcx, capCy + capH / 2 - 2 * u]], 5 * u, `rgba(190,240,255,${(fx.hole * a).toFixed(3)})`); }
+      if (!blocked) k.p.dot(k.tcx + 3 * u * Math.sin(i * 2.1), y, 2.6 * u, `rgba(170,230,255,${(fx.flow * a).toFixed(3)})`); }
+    // the cap, lodged nose-down: a tapered blue cone (open end up, rounded nose with the hole at the bottom) and its clip
+    if (fx.cap) { const cx = k.tcx, top = capCy - capH / 2, bot = capCy + capH / 2, wT = 5.5 * u, wN = 2.2 * u, q = .55 * u;
+      const C: P2[] = [[cx - wT, top], [cx + wT, top], [cx + wN + 1.5 * q, bot - 5 * q], ...ellipse(cx, bot - 5 * q, wN + 1.5 * q, 5 * q, 0, 180, 12), [cx - wN - 1.5 * q, bot - 5 * q]];
+      k.p.shadedFill(C, '#3d7bff', shade('#3d7bff', .7), k.light, wT, .4); k.p.inkRing(C, 1.6 * u, k.thick);
+      k.p.stroke([[cx - wT + 3 * q, top + 2 * q], [cx - wN, bot - 10 * q]], 1.4 * u, 'rgba(255,255,255,.45)');            // shine
+      const clip: P2[] = [[cx + wT - 1 * q, top - 3 * q], [cx + wT + 4 * q, top - 3 * q], [cx + wN + 7 * q, bot - 14 * q], [cx + wN + 2 * q, bot - 14 * q]];
+      k.p.shadedFill(clip, '#3d7bff', shade('#3d7bff', .7), k.light, 4 * q, .4); k.p.inkRing(clip, 1.2 * u, k.thick);
+      k.p.dot(cx + wN + 5 * q, bot - 14 * q, 3 * q, '#3d7bff');
+      if (fx.hole > 0) { k.p.stroke([[cx, top + 1 * q], [cx, bot + 1 * q]], 2 * u, `rgba(190,240,255,${(fx.hole * a).toFixed(3)})`);    // the channel through to the hole
+        k.p.dot(cx, bot - 1 * q, 1.6 * u, `rgba(20,24,40,${a.toFixed(3)})`); } }
   } finally { k.p.layer = lay; } },
 });
 

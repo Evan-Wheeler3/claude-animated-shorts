@@ -65,7 +65,7 @@ const K = (t: number, p: number[], l: number[], fov: number, o: Partial<Key> = {
 const HY = 1.12;                                             // the kid's face height (seated)
 const KEYS: Key[] = [
   // L01: frame 0 macro on the cap's hole, his face behind; pull back to your seat on "save your life"
-  K(0, [-.02, HY - .04, .1], [-.05, HY - .1, -.6], 38),
+  K(0, [.03, HY - .06, -.08], [0, HY - .1, -.5], 40),
   K(T.save - .3, [-.06, HY, .3], [0, HY - .08, -.7], 42, {thru: true}),
   K(ev('L01', -1, true) + .05, [.05, 1.18, .72], [0, HY - .12, -.7], 44),
   // L02: (rewind) the table from your seat; push in over the table as he chews; close on the gulp
@@ -128,15 +128,15 @@ const makePen = () => {
   const cone = new THREE.Mesh(new THREE.ConeGeometry(PR * .95, PL * .14, 12), whiteM); cone.rotation.x = Math.PI; cone.position.y = PL * .07; barrel.add(cone);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(PR * .22, 8, 6), brass); ball.position.y = 0; barrel.add(ball);
   const plug = new THREE.Mesh(new THREE.CylinderGeometry(PR * .9, PR * .8, PL * .05, 12), blueM); plug.position.y = PL + PL * .02; barrel.add(plug);
-  // cap: closed end (with the hole) at y=0, open end at y=CAPL; the hole is a dark disc + a channel
-  const cap = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(PR * 1.15, PR * 1.2, CAPL, 16, 1, true), blueM); body.position.y = CAPL / 2 + PR * .5; cap.add(body);
-  const dome = new THREE.Mesh(new THREE.CylinderGeometry(PR * .7, PR * 1.15, PR * 1.0, 16, 1, false), blueM); dome.position.y = PR * .5 * 0; cap.add(dome);
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(PR * .38, 16), new THREE.MeshBasicMaterial({color: '#0b0d18'})); hole.rotation.x = Math.PI / 2; hole.position.y = -PR * .51; cap.add(hole);
-  const clip = new THREE.Mesh(new THREE.BoxGeometry(PR * .7, CAPL * .78, PR * .35), blueM); clip.position.set(0, CAPL * .5, PR * 1.55); cap.add(clip);
-  const clipTop = new THREE.Mesh(new THREE.BoxGeometry(PR * .7, PR * .6, PR * 1.1), blueM); clipTop.position.set(0, CAPL * .1, PR * 1.1); cap.add(clipTop);
-  // the solid cap (L03): the same without the hole
-  const solidHole = hole; return {barrel, cap, hole: solidHole};
+  // cap (a real ballpoint cap): a tapered cone, open end at y=CAPL, a rounded nose at y=0 with the hole in its tip, a long clip
+  const cap = new THREE.Group(), capM = new THREE.MeshStandardMaterial({color: '#1f4fd0', roughness: .32, side: THREE.DoubleSide});
+  const prof = [[PR * .42, 0], [PR * .62, CAPL * .03], [PR * .78, CAPL * .09], [PR * .86, CAPL * .16], [PR * 1.02, CAPL * .5], [PR * 1.22, CAPL * .97], [PR * 1.26, CAPL]].map(([r, y]) => new THREE.Vector2(r, y));
+  cap.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 24), capM));
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(PR * .42, 20), new THREE.MeshBasicMaterial({color: '#05060c'})); hole.rotation.x = Math.PI / 2; hole.position.y = CAPL * .012; cap.add(hole);
+  const clipS = new THREE.Mesh(new THREE.BoxGeometry(PR * .8, CAPL * .74, PR * .28), capM); clipS.position.set(0, CAPL * .55, PR * 1.62); clipS.rotation.x = -.03; cap.add(clipS);
+  const clipR = new THREE.Mesh(new THREE.BoxGeometry(PR * .8, PR * .5, PR * .75), capM); clipR.position.set(0, CAPL * .92, PR * 1.4); cap.add(clipR);
+  const clipB = new THREE.Mesh(new THREE.SphereGeometry(PR * .38, 10, 8), capM); clipB.position.set(0, CAPL * .2, PR * 1.6); cap.add(clipB);
+  return {barrel, cap, hole};
 };
 const yAxis = V(0, 1, 0);
 const orient = (o: THREE.Object3D, pos: THREE.Vector3, axis: THREE.Vector3, roll = 0) => { o.position.copy(pos); o.quaternion.setFromUnitVectors(yAxis, axis.clone().normalize()); if (roll) o.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(yAxis, roll)); };
@@ -283,38 +283,43 @@ const setCast = (w: World, t: number) => {
 const setPen = (w: World, t: number, cam: THREE.Vector3) => {
   const km = w.kid.k.mesh, s = kidState(t);
   const hand = cardPt(km, KIDC.hand[0], KIDC.hand[1], .04), mouth = cardPt(km, KIDC.mouth[0], KIDC.mouth[1], .03);
-  // in the mouth crosswise: the cap end sticks out toward the camera-left, the hole facing out
-  const chewAxis = hand.R.clone().multiplyScalar(.85).addScaledVector(hand.F, -.5).addScaledVector(hand.U, -.12).normalize();   // tip -> back end (into his mouth)
-  const jit = .006 * Math.sin(t * 22);
-  const mouthTip = mouth.p.clone().addScaledVector(chewAxis, -(CAPL * .55)).addScaledVector(mouth.U, jit);
-  const handTip = hand.p.clone().addScaledVector(hand.U, .02), handAxis = hand.U.clone().multiplyScalar(.3).addScaledVector(hand.R, -.9).normalize();
+  // axis = writing tip -> back end. The cap sits on the tip end; its nose (the hole) is .012*PS beyond the tip.
+  const NOSE = .012 * PS, jit = .005 * Math.sin(t * 22);
+  // SHOW: held up in front of his face, the cap pointing at you (the hole faces the camera)
+  const showAxis = hand.F.clone().multiplyScalar(-.95).addScaledVector(hand.U, -.2).addScaledVector(hand.R, .24).normalize();
+  const SHOW = {tip: mouth.p.clone().addScaledVector(mouth.F, .26).addScaledVector(mouth.U, -.015).addScaledVector(showAxis, NOSE), axis: showAxis};
+  // CHEW: the cap's nose between his teeth, the pen sticking out toward you, down and to his side, like a cigar
+  const chewAxis = hand.F.clone().multiplyScalar(.75).addScaledVector(hand.U, -.38).addScaledVector(hand.R, .5).normalize();
+  const capIn = mouth.p.clone().addScaledVector(mouth.F, -.012).addScaledVector(mouth.U, jit);       // where the nose sits
+  const M = {tip: capIn.clone().addScaledVector(chewAxis, NOSE), axis: chewAxis};
+  const H = {tip: hand.p.clone().addScaledVector(hand.U, .03).addScaledVector(chewAxis, -PL * .55), axis: chewAxis};
   let tip = PEN_TABLE.tip.clone(), axis = PEN_TABLE.axis.clone();
   const mix = (a: {tip: THREE.Vector3; axis: THREE.Vector3}, b: {tip: THREE.Vector3; axis: THREE.Vector3}, k: number) => { tip = a.tip.clone().lerp(b.tip, k); axis = a.axis.clone().lerp(b.axis, k).normalize(); };
-  const M = {tip: mouthTip, axis: chewAxis}, H = {tip: handTip, axis: handAxis};
-  // cold open: the back end in his teeth, the pen pointing at you, so the cap's hole faces the camera
-  const coldAxis = hand.R.clone().multiplyScalar(.22).addScaledVector(hand.F, -.95).addScaledVector(hand.U, .12).normalize();
-  const M0 = {tip: mouth.p.clone().addScaledVector(coldAxis, -PL * .93).addScaledVector(mouth.U, jit), axis: coldAxis};
+  // the cap comes off: he pulls the pen away and the cap stays in his teeth (T.slip), then it's gulped down (T.swallow)
+  const pull = ss(T.slip, T.slip + .25, t);
   switch (s.ph) {
-    case 'chew': if (COLD(t)) mix(M0, M0, 1); else mix(H, M, s.k); break;
-    case 'rewind': mix(PEN_TABLE, M0, s.k); break;
+    case 'chew': if (COLD(t)) mix(SHOW, M, ss(T.save - .25, T.save + .2, t)); else mix(H, M, s.k);
+      if (!COLD(t) && pull > 0) tip.addScaledVector(axis, .12 * pull).addScaledVector(V(0, -1, 0), .03 * pull); break;
+    case 'rewind': mix(PEN_TABLE, M, s.k); break;
     case 'sit': break;
     case 'grab': { const a = PEN_TABLE.tip.clone().add(V(0, .12 * Math.sin(Math.PI * s.k), 0)); mix({tip: a, axis: PEN_TABLE.axis}, H, smooth(s.k)); break; }
-    default: { // after the swallow: the barrel drops to his side of the table; picked up again at the end
-      const dk = ss(T.swallow + .15, T.swallow + .45, t); mix(M, PEN_KID, dk); if (dk > 0 && dk < 1) tip.y += .08 * Math.sin(Math.PI * dk);
+    default: { // after the swallow he stares at the capless pen, then drops it on his side of the table; picks it up again at the end
+      const held = {tip: M.tip.clone().addScaledVector(chewAxis, .12).add(V(0, -.03, 0)), axis: chewAxis};
+      const dk = ss(T.swallow + .35, T.swallow + .65, t); mix(held, PEN_KID, dk); if (dk > 0 && dk < 1) tip.y += .06 * Math.sin(Math.PI * dk);
       if (s.ph === 'again') { const g = s.k; if (g < .5) mix(PEN_KID, H, smooth(g * 2)); else mix(H, M, smooth((g - .5) * 2)); } }
   }
   orient(w.barrel, tip, axis);
-  // the cap: on the pen until it slips, a little hop, then into his mouth (hidden); shot out into your coffee
-  const capOn = (p: THREE.Vector3, a: THREE.Vector3) => orient(w.cap, p.clone().addScaledVector(a, -.012 * PS), a);
+  // the cap: on the pen; after T.slip it stays in his teeth; gulped at T.swallow (slides in, gone); shot out into your coffee
+  const capAt = (nose: THREE.Vector3, a: THREE.Vector3) => orient(w.cap, nose, a);
   w.cap.visible = true; w.cap.scale.setScalar(1);
-  if (s.ph === 'again' || s.ph === 'fine' || s.ph === 'choke' || s.ph === 'help' || t >= T.slip) {
-    if (t < T.swallow) { const k = clamp01((t - T.slip) / (T.swallow - T.slip)), p = tip.clone().addScaledVector(axis, -.02 - .03 * k).add(V(0, .05 * Math.sin(Math.PI * Math.min(1, k * 1.4)), 0)); capOn(p, axis.clone().applyAxisAngle(V(0, 0, 1), 1.5 * k)); }
-    else if (t < T.swallow + .3) { const k = (t - T.swallow) / .3; capOn(tip.clone().addScaledVector(axis, -.05).lerp(mouth.p.clone().addScaledVector(mouth.F, -.05), k), axis); w.cap.scale.setScalar(1 - k * .8); }
-    else if (t < T.out) w.cap.visible = false;
-    else if (t < T.out + FLY) { const k = (t - T.out) / FLY, a = mouth.p.clone(), b = MUG.clone().add(V(0, .09, 0)), p = a.lerp(b, k).add(V(0, .35 * Math.sin(Math.PI * k), 0));
-      orient(w.cap, p, V(Math.sin(t * 25), Math.cos(t * 25), .3).normalize()); }
-    else w.cap.visible = false;
-  } else capOn(tip, axis);
+  const capOnPen = () => capAt(tip.clone().addScaledVector(axis, -NOSE), axis);
+  if (COLD(t) || s.ph === 'rewind' || s.ph === 'sit' || s.ph === 'grab' || t < T.slip) capOnPen();
+  else if (t < T.swallow) capAt(capIn, chewAxis);
+  else if (t < T.swallow + .22) { const k = (t - T.swallow) / .22; capAt(capIn.clone().addScaledVector(chewAxis, -CAPL * 1.1 * k), chewAxis); }
+  else if (t < T.out) w.cap.visible = false;
+  else if (t < T.out + FLY) { const k = (t - T.out) / FLY, a = mouth.p.clone(), b = MUG.clone().add(V(0, .09, 0)), p = a.lerp(b, k).add(V(0, .35 * Math.sin(Math.PI * k), 0));
+    orient(w.cap, p, V(Math.sin(t * 25), Math.cos(t * 25), .3).normalize()); }
+  else w.cap.visible = false;
   // the hole is gone while L03 shows the solid cap (it's in his windpipe then, but keep it consistent)
   w.hole.visible = !(t > T.l3 && t < T.l4 + RW2 / 2);
   // coffee splash
