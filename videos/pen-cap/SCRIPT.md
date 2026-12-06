@@ -1,15 +1,13 @@
-# pen-cap: script v2 (draft, 2026-12-06; owner's L01-L02)
-~118 words, ~38 s at ~3.1 words/s. Narrator: owner clone. 3-10 s is action on the object (observations 17-18).
+# pen-cap: script v3 (draft, 2026-12-06; owner's L01-L02, owner cut v2's L03 and L06)
+~85 words, ~28 s at ~3.1 words/s. Narrator: owner clone. 3-10 s is action on the object (observations 17-18).
 
 L01 That hole in your pen cap? It will save your life.
 L02 Watch. This kid steals your pen and starts chewing on it, but suddenly the cap slips off and he swallows it.
-L03 Except it goes down the wrong pipe, and gets stuck in his windpipe.
-L04 If that cap were solid, it would plug his airway like a cork. No air in, no air out.
-L05 But that tiny hole lets air squeeze right through the cap.
-L06 Pen makers have to let at least eight liters of air a minute through it. About what he breathes sitting still.
-L07 Enough to keep him breathing until help gets it out.
-L08 So that little hole just saved his life...
-L09 ...and he's already chewing on your other pen.
+L03 If that cap were solid, it would plug his airway like a cork. No air in, no air out.
+L04 But that tiny hole lets air squeeze right through the cap.
+L05 Just enough to keep him breathing until help gets it out.
+L06 So that little hole just saved his life...
+L07 (owner: to be chosen; v2 was "...and he's already chewing on your other pen.")
 
 ## Pictures (one continuous camera, our look)
 - L01 frame 0: extreme close-up of the pen cap, the hole facing camera, a kid's teeth clamped on it.
