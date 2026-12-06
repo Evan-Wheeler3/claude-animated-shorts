@@ -48,6 +48,8 @@ One row per upload. Add a row after every release and re-pull at 48 h and 7 d. R
 | 2 Dec | Feed Your Cows Magnets! (cow-magnet) | (repo: `videos/cow-magnet/SCRIPT.md`) | 52 s | read-along | voice B (Qwen3 clone) | 998 at 19 h (two steps: ~550 in the first hours, ~400 more around 12-14 h) | (pending) | **62.6%** | (pending) | **~86%** (AVD 0:45 on 52 s; Studio: "0:03 more than usual") | (pending) | (pending) | (pending) | Owner: animation weak (K22). 97.9% Shorts feed. Screenshot 3 Dec, 7:49 AM |
 | 2 Dec | Why Pencils Have 6 Sides?! (hex-pencil v3) | "An architect sanded six flat sides onto her pencil." | 45 s | read-along | voice B (Qwen3 clone), even ~3.1 words/s | 1.2K at 16 h (no views for ~9 h, then one batch) | (pending) | **70.2%** (best so far) | (pending) | ~78% (AVD 0:35 on 45 s; Studio: "about the same as usual") | (pending) | (pending) | (pending) | K22 simple build + K23 fixes (even pacing, 18 shots of 1.4-3.7 s). 97.4% Shorts feed. Screenshot 3 Dec, 7:48 AM |
 | 4 Dec | (owner: title as uploaded) (volcano-bomb) | "If you ever see lava about to swallow a city, dropping bombs on it might save everyone." | 57 s | read-along | owner's cloned voice (first upload with it) | (pending) | (pending) | (pending) | (pending) | (pending) | (pending) | (pending) | — | **First 3D continuous-camera, Ricks Clips look upload** (frame 0 = pilot in a diving bomber, lava below; BOOM at ~2.5 s). Owner: "probably our highest quality video yet". Uploaded the farm render v4 (town ground shows as dirt from ~30 s; v5 fixes it). Owner's suspects to test only after the numbers: pacing, camera movement, asset clipping. Change nothing until this one's data is in. |
+| 4 Dec (~23:00) | Why Manhole Covers Are Round (manhole-covers) | "If you ever make a square manhole cover, it's going straight down the hole." | 38 s | read-along | owner's cloned voice | **3.3K at 39 h** (still rising to ~30 h; "2.0K more than usual") | (pending) | **70.6 %** (best so far) | (pending) | **81.9 %** (AVD 0:31) | (pending) | ~45 % (curve) | 1 sub | First upload past one test batch since *Barrels*: a second push at ~10-20 h. Curve starts ~140 % (rewatches) and falls smoothly, no cliff. Screenshot 6 Dec, 8:02 AM |
+| 5 Dec (~03:00) | The Real Purpose of Eyepatch… (eye-patch) | "Pirates might have worn eye patches over a perfectly good eye." | 35 s | read-along | owner's cloned voice | **2.0K at 35 h** ("721 more than usual") | (pending) | 64.9 % | (pending) | 69.6 % (AVD 0:24) | (pending) | ~25 % (curve) | 0 subs | **Cliff at ~4-5.5 s** (~110 % → ~85 %) during "Watch. This pirate's up on deck, in blazing sun." (scene-setting, no action). Long slide from ~0:24 to the end. Screenshot 6 Dec, 8:03 AM |
 
 Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. Views: median **1,248**. Totals:
 3 shares and 26 subscribers gained on about 23k views.
@@ -124,6 +126,17 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     So the cut-free camera held the swipe rate at hex's level but did not lift it; the test batch is the same size.
     Retention curve not processed yet. Owner: "Perfect, that video looks great"; one note for next time: the camera must
     not clip through walls (now in STYLE-LOCK section 4).
+
+17. **manhole-covers vs eye-patch (35-39 h, screenshots 6 Dec). Same format, same length band, same "Watch." second line.**
+    Manhole: 70.6 % stayed (best so far), AVD 81.9 %, 3.3K views and a second push, curve smooth from start to end.
+    Eye-patch: 64.9 % stayed, AVD 69.6 %, 2.0K views, and the one sharp drop sits at ~4-5.5 s. What differs there:
+    manhole's line 2 is an action on the hero prop ("lifts the square lid off and tips it up") that starts the failure
+    at once (it drops through at ~7 s); eye-patch's line 2 sets a scene ("up on deck, in blazing sun") and the
+    failure (blind in the hold) only arrives at ~7-8 s. Manhole's hook also names a concrete, visual consequence
+    ("going straight down the hole"); eye-patch's is a soft "might have". Eye-patch also lost far more in the last
+    third (the MythBusters/plausible line and two-line outro), manhole held to the final second.
+    Hypothesis for the next scripts: **seconds 3-6 must be an action on the hero object, never scene-setting**, and
+    the payoff of the claim should be on screen by ~7 s.
 
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
