@@ -94,6 +94,8 @@ const swingPose = (s: number, base = BAT_C) => { s = Math.max(-.1, Math.min(2, s
   const hand = base.clone().add(V(f(q => q.h[0]), f(q => q.h[1]), f(q => q.h[2]))), dir = dirOf(f(q => q.psi), f(q => q.phi));
   return {hand, dir}; };
 const CP = (() => { const p = swingPose(1); return p.hand.clone().addScaledVector(p.dir, SWEET); })();   // the contact point
+/** the ball's centre at contact: on the barrel's pitcher-facing side (barrel radius + ball radius), never inside the bat */
+const CPB = (() => { const d = swingPose(1).dir, n = V(0, 0, -1).addScaledVector(d, d.z).normalize(); return CP.clone().addScaledVector(n, .0325 + BALL_R); })();
 /** swing parameter by time from contact; frz = the hit-stop length */
 const swingS = (tau: number, frz: number) => {
   if (tau < -.95) return .04 * Math.sin(tau * 6) * ss(-3, -2.4, tau);
@@ -107,7 +109,7 @@ const batterAt = (t: number): {who: 'hero' | 'champ'; tau: number; frz: number} 
   return null; };
 
 // ---------------- the balls ----------------
-const pitchAt = (t: number, imp: number) => { const k = (t - (imp - PT)) / PT; if (k < 0 || k > 1) return null; const p = REL.clone().lerp(CP, k); p.y += .35 * Math.sin(Math.PI * k) * .3; return p; };
+const pitchAt = (t: number, imp: number) => { const k = (t - (imp - PT)) / PT; if (k < 0 || k > 1) return null; const p = REL.clone().lerp(imp === IH ? CPB : CP, k); p.y += .35 * Math.sin(Math.PI * k) * .3; return p; };
 const CW = wallPt(-.2, wallR(-.2) - .05).add(V(0, WALL_H + BALL_R, 0));   // where the champion's ball hits the wall top
 const champBall = (t: number): {p: V3; vis: boolean; spin: number} => {
   if (t < IC - PT || t > TW + 1.6 || t < T.l4 - .06 || t >= T.l5 - .06) return {p: CP.clone(), vis: false, spin: 0};
@@ -126,7 +128,7 @@ const flightP = (z: number) => { const u = clamp01((CP.z - z) / (CP.z - SPL.z));
 const heroBall = (t: number): {p: V3; vis: boolean; sq: number; spin: number} => {
   if (t < IH - PT || t < T.l5 - .06 || t > TS + .05) return {p: CP.clone(), vis: false, sq: 0, spin: 0};
   if (t < IH) return {p: pitchAt(t, IH)!, vis: true, sq: 0, spin: t * 40};
-  if (t < T0) { const k = (t - IH) / FRZ; return {p: CP.clone().add(V(.01 * k, .004 * k, -.05 * k * k)), vis: true, sq: .42 * Math.sin(Math.PI * Math.min(1, k * 1.25 + .08)), spin: k * 2}; }
+  if (t < T0) { const k = (t - IH) / FRZ; return {p: CPB.clone().add(V(.01 * k, .004 * k, -.05 * k * k)), vis: true, sq: .42 * Math.sin(Math.PI * Math.min(1, k * 1.25 + .08)), spin: k * 2}; }
   return {p: flightP(zOf(t)), vis: true, sq: 0, spin: t * 60}; };
 const raceBall = (i: number, t: number) => { const r = RACE[i], k = clamp01((t - T.and10 - .3) / r.dur); const d = r.d * (1 - Math.pow(1 - k, 1.4));
   return V(Math.sin(r.th) * d, .9 + r.apex * Math.sin(Math.PI * Math.pow(k, .85)) - .9 * Math.pow(k, 4), -Math.cos(r.th) * d); };
@@ -398,6 +400,7 @@ const SHOTS: Shot[] = [
   {at: IC + .25, keys: [[0, [.3, .1, .4], [0, 0, -2], 54, {a: 'cball'}], [1, [.35, .14, .5], [0, -.1, -2], 56, {a: 'cball'}]]},
   // "bangs off the top of the wall": on the warning track, looking up as it slams the yellow pad
   {at: Math.min(TW - .55, T.bangs - .2), keys: [[0, a3(CW, 4.5, -2.1, 9), a3(CW, 0, -.4, 0), 44], [1, a3(CW, 4, -2.0, 8), a3(CW, 0, -.6, 0), 42]]},
+  {at: TW - .03, keys: [[0, a3(CW, 1.8, -.9, 3.4), a3(CW, 0, -.1, 0), 40, {f: CW.toArray()}], [1, a3(CW, 1.7, -.85, 3.2), a3(CW, 0, -.1, 0), 40]]},
   // L05: "Then it's his turn": he steps in, from the front
   {at: T.l5 - .05, keys: [[0, [2.6, 1.4, -3.0], [-.8, 1.15, .1], 42], [1, [2.3, 1.35, -2.7], [-.8, 1.15, .1], 40]]},
   // "One pitch": over his shoulder to the pitcher
@@ -405,7 +408,9 @@ const SHOTS: Shot[] = [
   // L06: "He swings": face-on, the bat whips round
   {at: T.l6 - .06, keys: [[0, [2.2, 1.15, -2.6], [-.5, 1.0, -.1], 46], [1, [2.0, 1.1, -2.4], [-.5, 1.0, -.1], 44]]},
   // the crack: macro on the cupped end crushing the ball; orbit in the slow-motion hit-stop
-  {at: IH - .02, keys: [[0, [.5, .12, -.42], [0, 0, -.02], 34, {a: 'cp'}], [IH + .5, [.36, .1, -.55], [0, 0, -.03], 33, {a: 'cp', thru: true}], [1, [.12, .07, -.62], [0, 0, -.05], 34, {a: 'cp'}]]},
+  // the impact frames: from the pitcher's side, square to the bat: him, the bat across the frame, the ball facing the lens
+  {at: IH - .02, keys: [[0, [-.6, 1.05, -4.3], [-.62, .95, 0], 42, {f: CPB.toArray()}], [1, [-.6, 1.05, -4.2], [-.62, .95, 0], 42]]},
+  {at: IH + .46, keys: [[0, [.5, .12, -.42], [0, 0, -.02], 34, {a: 'cp'}], [IH + .75, [.36, .1, -.55], [0, 0, -.03], 33, {a: 'cp', thru: true}], [1, [.12, .07, -.62], [0, 0, -.05], 34, {a: 'cp'}]]},
   // L07: chase cam right behind the ball
   {at: T0, keys: [[0, [0, .12, .7], [0, -.05, -3], 64, {a: 'ball'}], [1, [.1, .25, .9], [0, -.2, -3], 66, {a: 'ball'}]]},
   // "over the wall": from the top of the bleachers looking back, it rips overhead
@@ -416,6 +421,8 @@ const SHOTS: Shot[] = [
   {at: Math.max(T0 + 1.6, T.parking - .2), keys: [[0, [-1.2, .8, 1.6], [0, -.6, -4], 62, {a: 'ball'}], [1, [-1.4, 1.0, 1.9], [0, -.8, -4], 64, {a: 'ball'}]]},
   // "and splashes into the lake": from the quay, the splash under the moon
   {at: Math.max(TS - .7, T.splashes - .35), keys: [[0, [-6, 1.2, SHORE + 6], a3(SPL, 0, 2.5, 0), 40, {f: SPL.toArray()}], [1, [-5.5, 1.1, SHORE + 4], a3(SPL, 0, 3, 0), 38]]},
+  {at: TS - .02, keys: [[0, a3(SPL, -2.5, 1.3, 11), a3(SPL, 0, 2.2, 0), 44, {f: SPL.toArray()}], [1, a3(SPL, -2.4, 1.3, 10.6), a3(SPL, 0, 2.4, 0), 44]]},
+  {at: TS + .3, keys: [[0, [-5.8, 1.15, SHORE + 5], a3(SPL, 0, 2.8, 0), 39, {f: SPL.toArray()}], [1, [-5.5, 1.1, SHORE + 4], a3(SPL, 0, 3, 0), 38]]},
   // L08: "Fifty thousand dollars": him with the cheque at the plate, the champion stunned, fireworks
   {at: T.l8 - .06, keys: [[0, [1.8, 1.25, 5.2], [-.4, 1.5, .4], 52, {f: HOME_W.clone().add(V(0, 1.3, 0)).toArray()}], [1, [1.6, 1.2, 4.7], [-.4, 1.55, .4], 50]]},
   // L09: "Here's why. A bat swings around the hands": one bat spinning in the air
@@ -474,7 +481,7 @@ const GROUPS: Tok[][] = (() => { const gs: Tok[][] = []; let g: Tok[] = [];
 const captionAt = (t: number) => { const g = GROUPS.find((gr, i) => t >= gr[0].start - .05 && t < Math.min(gr[gr.length - 1].end + .2, GROUPS[i + 1]?.[0].start ?? 1e9)); return g ? g.map(x => x.text).join(' ') : ''; };
 
 // ---------------- the anime overlay ----------------
-const IMPACTS: Impact[] = [{t: IC, p: CP.clone(), big: .5}, {t: TW, p: CW.clone(), big: .7}, {t: IH, p: CP.clone(), big: 1}, {t: TS, p: SPL.clone(), big: .85}];
+const IMPACTS: Impact[] = [{t: IC, p: CP.clone(), big: .5}, {t: TW, p: CW.clone(), big: .7}, {t: IH, p: CPB.clone(), big: 1}, {t: TS, p: SPL.clone(), big: .85}];
 type Label = {a: number; b: number; text: string; x: number; y: number; size: number; col: string; rot: number};
 const LABELS: Label[] = [
   {a: T.money - .02, b: T.l3 - .05, text: '$50,000', x: .5, y: .2, size: 190, col: '#ffd23a', rot: -.06},
@@ -527,7 +534,8 @@ const drawOverlay = (g: CanvasRenderingContext2D, Wd: number, Hd: number, t: num
   if (t > IH + .4 && t < T0 + .2) { const [x, y] = scr(CP), k = (t - IH - .4) / (FRZ - .2), sc = Wd / 1080;
     g.save(); g.strokeStyle = '#ffffff'; for (let r = 0; r < 3; r++) { const kk = clamp01(k - r * .22); if (kk <= 0) continue; g.globalAlpha = .9 * (1 - kk); g.lineWidth = (20 - 16 * kk) * sc; g.beginPath(); g.ellipse(x, y, (80 + 900 * kk) * sc, (50 + 520 * kk) * sc, -.35, 0, 6.3); g.stroke(); } g.restore(); }
   // sakuga smears of the barrel through the swings (held through the hit-stop)
-  { const bt = batterAt(t); if (bt && bt.tau > -.28 && bt.tau < bt.frz + .14) { const pts: [number, number][] = [], tau = Math.min(bt.tau, .0001);
+  // (no smear over the big-hit drawings: the bat itself reads)
+  { const bt = batterAt(t), hitImp = !!impactPhase(t, IMPACTS.filter(m => m.big >= .95)); if (bt && !hitImp && bt.tau > -.28 && bt.tau < bt.frz + .14) { const pts: [number, number][] = [], tau = Math.min(bt.tau, .0001);
       for (let j = 14; j >= 0; j--) { const tt = Math.max(-.28, tau - j * .016), sp = swingPose(swingS(tt, bt.frz)), [x, y, z] = scr(sp.hand.clone().addScaledVector(sp.dir, BAT_END - .05)); if (z < 1) pts.push([x, y]); }
       const fade = bt.tau < 0 ? 1 : bt.tau < bt.frz ? 1 - .4 * bt.tau / bt.frz : .6 * (1 - (bt.tau - bt.frz) / .14);
       drawSmear(g, pts, (bt.who === 'hero' ? 140 : 90) * Wd / 1080, fade); } }
