@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: render-${{ github.ref }}
@@ -34,6 +35,8 @@ jobs:
       width: ${{ steps.p.outputs.width }}
       height: ${{ steps.p.outputs.height }}
       timeout: ${{ steps.p.outputs.timeout }}
+      reuse_run: ${{ steps.p.outputs.reuse_run }}
+      order: ${{ steps.p.outputs.order }}
       matrix: ${{ steps.p.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
@@ -60,8 +63,17 @@ jobs:
           shots = json.load(open(f'videos/{story}/shots.json'))['shots']
           total = max(s['b'] for s in shots); n = max(1, min(20, int(req.get('slices', 20)))); step = math.ceil(total / n)
           ranges = [{'a': a, 'b': min(total, a + step) - 1, 'i': f'{k:02d}'} for k, a in enumerate(range(0, total, step))]
+          order = [f"slice-{r['i']}.mp4" for r in ranges]
+          # retry mode: "reuse_run" = an earlier run whose slices are still good, "parts" = the whole video in frame order,
+          # each part either {"reuse": "slice-07"} (taken from that run) or {"a": first, "b": last} (rendered now)
+          if req.get('parts'):
+              assert str(req['reuse_run']).isdigit()
+              ranges, order = [], []
+              for p in req['parts']:
+                  if 'reuse' in p: order.append(p['reuse'] + '.mp4')
+                  else: i = f"p{int(p['a']):05d}"; ranges.append({'a': int(p['a']), 'b': int(p['b']), 'i': i}); order.append(f'slice-{i}.mp4')
           out = {'story': story, 'comp': req['composition'], 'width': str(req.get('width', 1440)), 'height': str(req.get('height', 2560)),
-                 'timeout': str(int(req.get('timeout_ms', 900000))),
+                 'timeout': str(int(req.get('timeout_ms', 900000))), 'reuse_run': str(req.get('reuse_run', '')), 'order': ' '.join(order),
                  'matrix': json.dumps({'include': ranges})}
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               for k, v in out.items(): f.write(f'{k}={v}\n')
@@ -100,11 +112,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {pattern: "slice-*", merge-multiple: true, path: slices}
+      - if: needs.plan.outputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "slice-*", merge-multiple: true, path: slices, run-id: "${{ needs.plan.outputs.reuse_run }}", github-token: "${{ github.token }}"}
       - name: Join, add audio, make 720p
-        env: {STORY: "${{ needs.plan.outputs.story }}"}
+        env: {STORY: "${{ needs.plan.outputs.story }}", ORDER: "${{ needs.plan.outputs.order }}"}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          ls slices/slice-*.mp4 | sort | sed 's/^/file /' > list.txt
+          for f in $ORDER; do test -f "slices/$f" || { echo "missing slices/$f"; exit 1; }; echo "file slices/$f"; done > list.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i "videos/$STORY/audio/mix.m4a" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart "$STORY-1440x2560.mp4"
           ffmpeg -y -loglevel error -i "$STORY-1440x2560.mp4" -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 22 -c:a copy -movflags +faststart "$STORY-720p.mp4"
           ffprobe -v error -show_entries stream=codec_type,nb_frames:format=duration -of compact "$STORY-1440x2560.mp4"
