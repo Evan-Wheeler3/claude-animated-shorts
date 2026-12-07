@@ -1,0 +1,83 @@
+[
+ {
+  "line": "L01",
+  "text": "This fire won't go out with water.",
+  "emph": [
+   2,
+   6
+  ],
+  "start": 0.0,
+  "end": 1.44,
+  "take": "L01_t5.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "Watch. One cup of water, and it explodes.",
+  "emph": [
+   7
+  ],
+  "start": 1.86,
+  "end": 4.399,
+  "take": "L02_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "Here's why. Water is heavier than oil, so it sinks right to the bottom of the pan.",
+  "emph": [
+   4,
+   13
+  ],
+  "start": 5.819,
+  "end": 9.719,
+  "take": "L03_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "That oil is over six hundred degrees. The water instantly boils into steam, about seventeen hundred times bigger.",
+  "emph": [
+   4,
+   14
+  ],
+  "start": 10.039,
+  "end": 16.394,
+  "take": "L04_t1.wav",
+  "heard_miss": 14
+ },
+ {
+  "line": "L05",
+  "text": "The steam blasts up and rips the burning oil into a mist of tiny droplets, and they all catch fire at once.",
+  "emph": [
+   2,
+   17
+  ],
+  "start": 16.864,
+  "end": 21.969,
+  "take": "L05_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Instead, turn off the heat and slide a lid on. No air, no fire.",
+  "emph": [
+   8
+  ],
+  "start": 23.189,
+  "end": 26.491,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "And leave it on until it cools.",
+  "emph": [
+   6
+  ],
+  "start": 27.111,
+  "end": 28.631,
+  "take": "L07_t5.wav",
+  "heard_miss": 0
+ }
+]

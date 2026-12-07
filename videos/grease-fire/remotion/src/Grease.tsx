@@ -41,7 +41,7 @@ export const T = {
   water1: ev('L01', 6),
   watch: ev('L02', 0), cup: ev('L02', 2), hit: ev('L02', 7) - .22, explodes: ev('L02', 7),
   rw1: ev('L03', 0) - .1,
-  bpIn: ev('L03', 2) - .3, heavier: ev('L03', 4), oil3: ev('L03', 6), sinks: ev('L03', 9), bottom: ev('L03', 13),
+  bpIn: ev('L03', 2) - .15, heavier: ev('L03', 4), oil3: ev('L03', 6), sinks: ev('L03', 9), bottom: ev('L03', 13),
   l4: ev('L04', 0), six: ev('L04', 4), degrees: ev('L04', 6), boils: ev('L04', 10), steam4: ev('L04', 12), seventeen: ev('L04', 14), bigger: ev('L04', 17),
   l5: ev('L05', 0), blasts: ev('L05', 2), rips: ev('L05', 5), mist: ev('L05', 11), droplets: ev('L05', 14), all: ev('L05', 17), ctch: ev('L05', 18), once: ev('L05', 21),
   rw2: ev('L06', 0) - .1, turn: ev('L06', 1), off: ev('L06', 2), heat: ev('L06', 4), and6: ev('L06', 5), slide: ev('L06', 6), lid: ev('L06', 8), on6: ev('L06', 9),
@@ -97,19 +97,18 @@ const KEYS: Key[] = [
   K(T.hit + .15, WIDE_P, WIDE_L, 56),
   K(T.rw1, [.34, 1.32, -.55], [-.22, 1.64, -2.95], 58),
   // L03: (rewind) the water hangs above the pan; dive down to a side view of the pan -> blueprint
-  K(T.rw1 + RW + .05, [-.02, 1.45, -.85], [-.38, 1.12, -2.9], 48),
   K(T.bpIn + .2, P(0, .035, .62), P(0, .03, 0), 32),
   K(T.ctch - .05, P(0, .036, .58), P(0, .03, 0), 32),
   // L05 end: out of the blueprint, pull back to see the fireball hit the ceiling
   K(T.ctch + 1.0, WIDE_P, WIDE_L, 57),
   K(T.rw2, [.36, 1.3, -.5], [-.22, 1.66, -2.95], 59),
   // L06: (rewind) the burning pan; down to the knob; the lid slides on
-  K(T.rw2 + RW + .05, [-.02, 1.45, -.85], [-.38, 1.12, -2.9], 48),
-  K(T.heat + .1, [.02, 1.12, -2.08], [-.2, .86, -2.82], 42),
+  K(T.rw2 + RW + .15, [-.02, 1.3, -1.75], [-.3, .98, -2.85], 46),
+  K(T.heat + .1, [.02, 1.14, -2.1], [-.2, .88, -2.82], 42),
   K(T.on6 + .2, [.06, 1.3, -2.0], [-.16, .98, -2.92], 42),
   K(T.nofire + .3, [.08, 1.27, -1.92], [-.15, .98, -2.93], 40),
   // L07: ease out to the cook leaning on the counter
-  K(END, [-.1, 1.45, -1.2], [-.38, 1.08, -2.9], 50),
+  K(END, [-.22, 1.48, -1.15], [-.46, 1.1, -2.85], 52),
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
@@ -321,7 +320,7 @@ const setCast = (w: World, t: number) => {
     else if (L.throwK > 0) { ex = 'strain'; o = {armPose: throwArm(L.throwK), look: .6}; }
     else { ex = L.raise > .5 ? 'smile' : 'nervous'; o = {armPose: holdGlass(L.raise), look: .7}; }
   } else {
-    const putK = ss(T.rw2 + RW + .1, T.turn - .1, t), reach = ss(T.turn - .15, T.off + .1, t) * (1 - ss(T.heat, T.and6, t));
+    const putK = 1, reach = ss(T.turn - .15, T.off + .1, t) * (1 - ss(T.heat, T.and6, t));
     const lidK = ss(T.and6 - .1, T.on6, t), done = t > T.on6 + .2;
     if (t > T.l7 - .2) { ex = t > T.leave ? 'relief_open' : 'relief'; o = {armPose: lean, look: .5}; }
     else if (lidK > 0 && !done) { ex = 'strain'; o = {armPose: carry(lidK, Math.sin(Math.PI * lidK) * .6 + lidK * .5), look: .7}; }
@@ -338,7 +337,7 @@ const setProps = (w: World, t: number, cam: THREE.Vector3) => {
   const hand = cardPt(km, GUYC.hand[0], GUYC.hand[1], .06);
   const add: Spr[] = [], norm: Spr[] = [];
   // ---- glass ----
-  const fix = FIX(t), putK = fix ? ss(T.rw2 + RW + .1, T.turn - .1, t) : 0;
+  const fix = FIX(t), putK = fix ? 1 : 0;
   const tilt = !fix && L.throwK > .4 ? smooth((L.throwK - .4) / .6) * 1.9 : 0;
   w.glass.position.copy(hand.p).add(V(0, -.05, 0)).lerp(GLASS_DOWN, putK); w.glass.rotation.set(0, 0, -tilt);
   w.gWater.visible = fix || L.flight < 0;

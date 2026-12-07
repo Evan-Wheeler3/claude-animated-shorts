@@ -5,7 +5,7 @@ L = lambda line: [x for x in W if x['line'] == line]
 ev = lambda line, i, end=False: L(line)[i]['end' if end else 'start']
 END = W[-1]['end'] + 1.8
 hit = ev('L02', 7) - .22; cup = ev('L02', 2); rw1 = ev('L03', 0) - .1; RW = .5
-bpIn = ev('L03', 2) - .3; boils = ev('L04', 10); seventeen = ev('L04', 14); blasts = ev('L05', 2); rips = ev('L05', 5)
+bpIn = ev('L03', 2) - .15; boils = ev('L04', 10); seventeen = ev('L04', 14); blasts = ev('L05', 2); rips = ev('L05', 5)
 ctch = ev('L05', 18); rw2 = ev('L06', 0) - .1; off = ev('L06', 2); heat = ev('L06', 4); on6 = ev('L06', 9)
 C = []
 def bed(t0, t1, name='fire-crackle-loop', db=-13, seg=4.6, xf=.4):

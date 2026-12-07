@@ -113,7 +113,7 @@ def stacc(t0, t1, notes, vel=.13, step=Q / 2, pan=.3):
     t, j = t0, 0
     while t < t1 - .05:
         note(notes[j % len(notes)], t, vel * r.uniform(.85, 1.0), .35, pan=pan); t += step; j += 1
-hit = wi('L02', 7) - .22; rw1 = wi('L03', 0) - .1; bpIn = wi('L03', 2) - .3
+hit = wi('L02', 7) - .22; rw1 = wi('L03', 0) - .1; bpIn = wi('L03', 2) - .15
 boils, seventeen, bigger = wi('L04', 10), wi('L04', 14), wi('L04', 17)
 blasts, ctch = wi('L05', 2), wi('L05', 18)
 rw2, noair, l7, cools = wi('L06', 0) - .1, wi('L06', 10), wi('L07', 0), wi('L07', 6)
