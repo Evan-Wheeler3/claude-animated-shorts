@@ -1,4 +1,4 @@
-# boot-slits: script v2.1 (owner-approved 2026-12-07: "Go for it"; owner: "Use word cut instead of slit")
+# boot-cuts: script v2.1 (owner-approved 2026-12-07: "Go for it"; owner: "Use word cut instead of cut")
 Owner 2026-12-07: no name, no "the story goes", no history beats; just tell the story. ~160 words, ~58-62 s at ~3.0 words/s (K23). Narrator: owner clone. Dramatised scenes are marked in STORY.md.
 
 L01 He took a knife to his brand-new boots. On purpose.
@@ -14,14 +14,14 @@ L10 Years later, he put the same cuts on tires.
 L11 Look at your car tires. Those tiny cuts in the tread started with his boots.
 
 ## Pictures (one continuous camera, our look)
-- L01 frame 0: close on the glossy boot sole, knife mid-slit, rain; push out to Sipe on a crate on the deck at night.
-- L02 slit, slit, slit (sole fills with lines); swing to the crew laughing under the lantern.
+- L01 frame 0: close on the glossy boot sole, knife mid-cut, rain; push out to Sipe on a crate on the deck at night.
+- L02 cut, cut, cut (sole fills with lines); swing to the crew laughing under the lantern.
 - L03 the soaked deck; a sailor's smooth boot skids; Sipe's old boots slide.
 - L04 low, along the wet deck to the rail and the black sea below.
 - L05 lightning, the deck tilts, crew grab the ropes, crates slide.
 - L06 Sipe walks across the tilted deck, steady, boots planted.
 - L07 the first mate's feet go out, he slides to the rail; Sipe's hand grabs his collar.
-- L08 X-RAY / cutaway under the boot: the sole hits the wet deck, the slits flex open.
-- L09 blueprint macro: smooth sole hydroplaning on a water film (puck on ice inset); slit sole: each slit squeegees water out, rubber touches the deck.
-- L10 the boot sole dissolves into a tire with the same slits being cut.
-- L11 match-cut / push from the boot sole to a modern car tire's tread, the same slits; end on the tread.
+- L08 X-RAY / cutaway under the boot: the sole hits the wet deck, the cuts flex open.
+- L09 blueprint macro: smooth sole hydroplaning on a water film (puck on ice inset); cut sole: each cut squeegees water out, rubber touches the deck.
+- L10 the boot sole dissolves into a tire with the same cuts being cut.
+- L11 match-cut / push from the boot sole to a modern car tire's tread, the same cuts; end on the tread.
