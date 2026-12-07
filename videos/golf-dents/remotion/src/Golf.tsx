@@ -754,14 +754,15 @@ export const GolfShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) =
       for (const f of off) { const m = /^z([<>])(-?[\d.]+)(?::(\w+))?$/.exec(f); if (!m) continue; const lim = +m[2];
         w.scene.traverse(o => { const me = o as THREE.Mesh; if (!me.isMesh || o === w.lake || o === w.sky) return; if (m[3] && me.geometry.type !== m[3]) return; const b = new THREE.Box3().setFromObject(o); const zc = (b.min.z + b.max.z) / 2; if (m[1] === '<' ? zc < lim : zc > lim) o.visible = false; }); } }
     R.lens!.focus = dist; R.lens!.cInf = cam?.nolens ? 0 : dist < .8 ? 4 : 3.0 * (1 - ss(2, 6, dist));
-    if (cam?.off?.includes('post')) { R.renderer!.setRenderTarget(null); R.renderer!.render(w.scene, camera); } else R.composer!.render();
+    // under the manga panels the main view is fully covered: don't render it (the farm has a 300 s per-frame limit)
+    if (panelsOn(t) && !cam?.p) { /* skipped */ } else if (cam?.off?.includes('post')) { R.renderer!.setRenderTarget(null); R.renderer!.render(w.scene, camera); } else R.composer!.render();
     if (cam?.probe) { const gl = R.renderer!.getContext(); const px = new Uint8Array(4); gl.readPixels(width / 2, height / 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const el = document.getElementById('probe'); if (el) el.innerText = 'px=' + px.join(',') + ' HAND=' + JSON.stringify(HAND) + ' gp=' + JSON.stringify(w.golfer.k.mesh.position); }
     const pg = pan.current?.getContext('2d');
     if (pg) { pg.clearRect(0, 0, width, height);
       if (panelsOn(t) && !cam?.p) { pg.fillStyle = '#ffffff'; pg.fillRect(0, 0, width, height);
         for (const P of PANELS(t)) { const k = (t - P.at) / .12; if (k < 0) continue;
           camera.position.copy(P.p); camera.fov = P.fov; camera.up.set(0, 1, 0); camera.lookAt(P.l); camera.near = .01; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-          R.lens!.focus = P.p.distanceTo(P.l); R.lens!.cInf = 2; R.composer!.render();
+          R.lens!.focus = P.p.distanceTo(P.l); R.lens!.cInf = 2; if (R.ao) R.ao.enabled = false; R.composer!.render(); if (R.ao) R.ao.enabled = true;
           const ys = P.poly.map(q => q[1] * height), y0 = Math.min(...ys), y1 = Math.max(...ys), bh = y1 - y0, dx = (1 - smooth(Math.min(1, k))) * P.from * width;
           pg.save(); pg.translate(dx, 0); pg.beginPath(); P.poly.forEach(([x, y], i) => i ? pg.lineTo(x * width, y * height) : pg.moveTo(x * width, y * height)); pg.closePath(); pg.clip();
           pg.drawImage(canvas.current!, 0, (height - bh) / 2, width, bh, 0, y0, width, bh);
