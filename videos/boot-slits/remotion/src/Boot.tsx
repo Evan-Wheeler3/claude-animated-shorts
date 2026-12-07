@@ -76,7 +76,7 @@ const MAST = V(0, 0, -3.9), MAST_H = 7.5;
 const CRATE = V(.95, 0, .55);
 const SAIL_SIT = V(.95, 0, .72);
 const SAIL_A = V(1.45, 0, -1.6), SAIL_B = V(-1.3, 0, -2.3);     // L06 walk
-const MATE0 = V(-.25, 0, -3.15), MATE_S = V(.6, 0, -3.9), MATE_R = V(-2.1, 0, -2.85);
+const MATE0 = V(-.25, 0, -3.15), MATE_S = V(-.5, 0, -4.4), MATE_R = V(-1.95, 0, -1.95);
 const CREW0 = [V(-.95, 0, -2.55), V(-1.55, 0, -1.75)];
 const CREW_S = [V(1.85, 0, -3.25), V(1.95, 0, -4.6)];          // storm: holding the shrouds
 const SLIP0 = V(-1.6, 0, -1.4);                                     // L03: the deckhand who slips
@@ -103,8 +103,9 @@ const SHOTS: Shot[] = [
   // L03: "But he worked on a ship": high and wide, the boat alone at sea in the rain
   {at: T.l3 - .05, keys: [[0, [3.6, 5.8, 8.0], [0, .3, -2.5], 50], [1, [2.6, 4.6, 6.2], [-.1, .2, -3.2], 54]]},
   // "The deck was always soaked": low over the glossy planks; a deckhand slips. L04: up and over the rail to the sea
-  {at: T.deck3 - .1, keys: [[0, [-.7, .7, 1.9], [-1.55, .75, -1.4], 44], [T.day, [-.85, .75, 1.6], [-1.55, .6, -1.1], 44, {thru: true}],
-    [T.slip4, [-1.7, 1.05, -.3], [-2.6, .6, -1.4], 46, {thru: true}], [T.rail4, [-3.0, 1.9, -.4], [-4.6, -1.5, -3.6], 54], [1, [-3.05, 1.95, -.45], [-4.6, -1.5, -3.8], 54]]},
+  {at: T.deck3 - .1, keys: [[0, [-.7, .7, 1.9], [-1.55, .75, -1.4], 44], [1, [-.5, .85, 1.9], [-1.45, .55, -1.2], 48]]},
+  // L04: "On a wet deck, one slip...": low by the port rail, the sea heaving beyond; rise up over the rail and look down the hull
+  {at: T.l4 - .05, keys: [[0, [-6.5, 3.4, 2.6], [-2.2, .3, -1.4], 46], [1, [-5.6, 2.3, 2.0], [-2.5, -.6, -1.2], 50]]},
   // L05: the storm hits (lightning): high wide over the deck as it rolls
   {at: T.storm - .05, keys: [[0, [.7, 3.3, 4.2], [-.2, .9, -3.4], 54], [1, [.9, 2.9, 3.4], [-.1, .9, -3.3], 52]]},
   // "the whole crew grabbed for the ropes": the deckhands clinging to the starboard shrouds
@@ -112,15 +113,15 @@ const SHOTS: Shot[] = [
   // L06: track the sailor walking straight across the rolling deck
   {at: T.l6 - .05, keys: [[0, [SAIL_A.x + .9, 1.5, SAIL_A.z + 2.6], [SAIL_A.x - .2, .95, SAIL_A.z - .4], 46], [T.it6 + .2, [SAIL_B.x + 1.6, 1.55, SAIL_B.z + 2.7], [SAIL_B.x - .1, .9, SAIL_B.z - .2], 46], [1, [SAIL_B.x + 1.5, 1.55, SAIL_B.z + 2.6], [SAIL_B.x - .2, .9, SAIL_B.z - .25], 45]]},
   // L07: "The first mate did not": he loses his feet and slides for the port rail
-  {at: T.not - .05, keys: [[0, [.9, 1.5, .2], [-1.2, .8, -3.0], 50], [1, [.6, 1.5, -.1], [-1.5, .8, -2.9], 48]]},
+  {at: T.not - .05, keys: [[0, [.2, 1.5, .2], [-.5, .8, -4.4], 50], [T.rail7, [.3, 1.5, .1], [-1.5, .8, -2.4], 50, {thru: true}], [1, [.3, 1.5, 0], [-1.65, .8, -2.2], 48]]},
   // the catch: push in on the sailor holding him by the collar
-  {at: T.caught - .15, keys: [[0, [.3, 1.6, .6], SB(-.4, .95, -.3), 44], [1, [0, 1.5, .1], SB(-.4, .95, -.35), 40]]},
+  {at: T.caught - .15, keys: [[0, [.3, 1.6, .6], [-1.85, .82, -2.1], 50], [1, [.2, 1.55, .4], [-1.85, .82, -2.1], 48]]},
   // L08: "Watch his boots": down low on his boots -> the blueprint takes over
   {at: T.watch - .05, keys: [[0, SB(.35, .32, 1.05), SB(0, .16, 0), 38], [1, SB(.25, .26, .8), SB(0, .14, 0), 36]]},
   // L11 (the street): a parked car in the rain, front wheel turned out; the tread; his old boot on the sidewalk
   {at: T.l11 - .12, road: true, keys: [[0, [3.5, .95, 4.2], [1.6, .45, 1.6], 44], [1, [2.95, .72, 3.3], [1.65, .38, 1.65], 40]]},
-  {at: T.those - .05, road: true, keys: [[0, [2.38, .34, 2.22], [1.76, .27, 1.72], 30], [1, [2.27, .31, 2.07], [1.76, .27, 1.72], 27]]},
-  {at: T.started - .05, road: true, keys: [[0, [3.15, .52, 2.95], [2.4, .2, 2.05], 36], [1, [2.85, .42, 2.6], [2.35, .2, 2.05], 33]]},
+  {at: T.those - .05, road: true, keys: [[0, [2.45, .3, 2.75], [1.78, .25, 1.8], 30], [1, [2.35, .29, 2.6], [1.78, .25, 1.8], 27]]},
+  {at: T.started - .05, road: true, keys: [[0, [3.6, .85, 3.6], [2.05, .25, 1.85], 36], [1, [3.3, .72, 3.3], [2.05, .25, 1.85], 34]]},
 ];
 /** shots -> keys: a key time of 1 means "the next cut"; each shot starts and ends on a non-thru key */
 const KEYS: Key[] = SHOTS.flatMap((sh, i) => { const nx = i + 1 < SHOTS.length ? SHOTS[i + 1].at - .002 : END + 1;
@@ -382,7 +383,7 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
   const tarp = new THREE.Mesh(new THREE.BoxGeometry(1.26, .03, 1.26), new THREE.MeshPhysicalMaterial({color: '#3d5a6e', roughness: .4, clearcoat: .7})); tarp.position.set(.5, .33, -.4); ship.add(tarp);
   const winch = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .55, 18), new THREE.MeshStandardMaterial({color: '#8a2c24', metalness: .4, roughness: .45})); winch.rotation.z = Math.PI / 2; winch.position.set(.0, .35, -5.4); ship.add(winch);
   for (const [x, z] of [[-2.15, .6], [2.15, -5.2], [-2.15, -5.6], [2.15, 2.6]]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.1, .12, .32, 14), new THREE.MeshStandardMaterial({color: '#2b2b2e', metalness: .5, roughness: .4})); b.position.set(x, .16, z); ship.add(b); }
-  { const ring = new THREE.Mesh(new THREE.TorusGeometry(.3, .06, 10, 28), new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: .5})); ring.position.set(-BEAM + .02, .62, -.4); ring.rotation.y = Math.PI / 2; ship.add(ring);
+  { const ring = new THREE.Mesh(new THREE.TorusGeometry(.3, .06, 10, 28), new THREE.MeshStandardMaterial({color: '#e8e2d6', roughness: .5})); ring.position.set(BEAM - .02, .62, 1.4); ring.rotation.y = Math.PI / 2; ship.add(ring);
     for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.TorusGeometry(.3, .062, 10, 6, Math.PI / 4), new THREE.MeshStandardMaterial({color: '#c83a2c', roughness: .5})); st.position.copy(ring.position); st.rotation.set(0, Math.PI / 2, i * Math.PI / 2 + Math.PI / 8); ship.add(st); } }
   const crates: THREE.Object3D[] = [];
   // his seat: a low fish box right behind the card
@@ -431,7 +432,8 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
     if (wheel) { const b = new THREE.Box3().setFromObject(wheel), c = b.getCenter(V(0, 0, 0)), sz = b.getSize(V(0, 0, 0)); wheel.visible = false; const sc = sz.y / .66;
       tire.scale.setScalar(sc); street.worldToLocal(c); tire.position.copy(c); } }
   else tire.position.set(1.0, .33, 1.2);
-  tire.rotation.y = -.45; street.add(tire);
+  tire.rotation.y = .45; street.add(tire);
+  { const kick = new THREE.PointLight('#ffd6a0', 2.5, 3.2, 1.6); kick.position.set(2.7, .7, 2.7); street.add(kick); }
   const oldBoot = makeBoot(); street.add(oldBoot.g); oldBoot.g.position.set(1.62, .14, 1.35); oldBoot.g.rotation.set(0, -.5, 0);
   oldBoot.slits.forEach((s, i) => { s.scale.x = 2 * halfW(SLIT_Z[i]) - .006; });
   // the boot on the curb lies on its side so the slit sole faces the camera
@@ -475,7 +477,7 @@ const setCast = (w: World, t: number) => {
   const slideK = ss(T.slid7 - .15, T.rail7 + .1, t);
   const mateP = t < T.l5 - .3 ? MATE0 : t < T.slid7 - .15 ? MATE_S : MATE_S.clone().lerp(MATE_R, slideK);
   m.k.mesh.position.copy(mateP);
-  m.k.mesh.userData.roll = t > T.not + .05 && t < T.l8 + 1 ? 1.05 * ss(T.not + .05, T.slid7, t) * (1 - .35 * ss(T.caught, T.collar, t)) : 0;
+  m.k.mesh.userData.roll = t > T.not + .05 && t < T.l8 + 1 ? .6 * ss(T.not + .05, T.slid7, t) * (1 - .45 * ss(T.caught - .2, T.collar, t)) : 0;
   crew.forEach((c, i) => { let p = t < T.l5 - .3 ? CREW0[i] : CREW_S[i];
     if (i === 0 && t > T.deck3 - .4 && t < T.l5 - .3) p = SLIP0.clone().add(V(.5 * ss(T.deck3 - .4, T.slid, t), 0, -.2 * ss(T.deck3 - .4, T.slid, t)));
     c.k.mesh.position.copy(p);
