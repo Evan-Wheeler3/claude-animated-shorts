@@ -20,8 +20,9 @@ import {Card, faceCards} from './kit/cards';
 import {grassField, lightRig, loadCaptionFont, makePost, place, type Rig} from './kit/world';
 import {CHAMP, CHAMP_C, CROWD, CROWD_C, GOLFER, GOLFER_C} from './cast';
 import {CELL, loadAtlas, makeSprites, type Spr, type Sprites} from './fire';
-import {BALL_R, CLUB_L, DENTS, HAMMER_L, canvasTex, makeBall, makeCash, makeClub, makeDentBall, makeFlag, makeHammer, makeSign, makeTrophy, woodTex} from './props';
-import {drawFocusLines, drawImpact, drawSpeedLines, impactFilter, impactPhase, makeFlow, type Impact} from './anime';
+import {BALL_R, CLUB_L, DENTS, FACE_C, HAMMER_L, canvasTex, makeBall, makeCash, makeClub, makeDentBall, makeFlag, makeHammer, makeSign, makeTrophy, woodTex} from './props';
+import {blades, forest, horizon, reeds, scatter, turf, turfTex} from './set';
+import {drawFocusLines, drawImpact, drawSfx, drawSmear, drawSpeedLines, impactLook, impactPhase, makeFlow, type Impact} from './anime';
 import words from '../../voice/words.json';
 
 export const FPS = 30;
@@ -74,7 +75,8 @@ const IMPACTS: Impact[] = [];                                  // filled once th
 const TEE_H = .025;
 const B0 = V(0, TEE_H + BALL_R, 0);                            // the ball on the tee; the target is -z
 const STANCE = V(-.62, 0, 0);
-const SW_C = V(-.58, 1.28, 0), SW_A = V(-.36, .8, 0), SW_HIT = V(-.022, -.008, .04);   // swing centre, hands at address, head offset from the ball
+const STANCE_SW = V(-.88, 0, 0);                                // the card stands back while swinging: the hands pass x = -.78 at the top
+const SW_C = V(-.58, 1.28, 0), SW_A = V(-.38, .84, .02);   // swing centre, hands at address, head offset from the ball
 const G_SIT = V(2.0, 0, 1.0), STUMP = V(2.0, 0, 1.42), STUMP_H = .46;
 const BS = V(STUMP.x, STUMP_H + BALL_R, STUMP.z);              // the ball on the stump
 const C_EVE = V(1.15, 0, 1.55), C_TBL = V(-2.35, 0, 3.75), C_WAIT = V(-2.5, 0, 1.9), G_WAIT = V(-1.7, 0, 2.6);
@@ -82,7 +84,8 @@ const TABLE = V(-3.2, 0, 3.4), TABLE_H = .78, SIGN = V(-4.3, 0, 3.0);
 const CROWD_P = [V(-3.3, 0, -1.6), V(-3.55, 0, -.4), V(-3.25, 0, .8)];
 const WALK0 = V(-1.0, 0, .8), WALK1 = V(1.5, 0, 3.6);
 const WATER_Y = -.32, SHORE_N = -7, SHORE_F = -232;
-const HOLE = V(0, 0, -245), CUP_R = .054, IN_X = .03;          // the ball drops in beside the pin
+const HOLE = V(0, 0, -248), CUP_R = .054, IN_X = .03;          // the ball drops in beside the pin
+IMPACTS.push({t: HAM0, p: BS.clone(), big: .5}, {t: IC, p: B0.clone(), big: .45}, {t: IH, p: B0.clone(), big: 1}, {t: TIN + .04, p: V(IN_X, 0, HOLE.z), big: .9}, {t: HAM_END, p: BS.clone(), big: .8});   // the impact frames (module level: the JSX reads them on the first render)
 const CS = V(1.6, WATER_Y, -148);                              // where the champion's ball goes in
 const OTHERS = [{t: T.by5 + .15, x: -4, d: 128, apex: 26}, {t: T.other5 + .1, x: 3, d: 176, apex: 30}, {t: T.short5 + .25, x: -1.5, d: 207, apex: 33}];
 const FLOW0 = V(0, 18, -70);
@@ -126,12 +129,20 @@ const swingAt = (tau: number) => {
   if (tau < 0) { const k = (tau + .2) / .2, e = k * k; return {th: 2.25 * (1 - e), h: 1.2 * (1 - smooth((k - .5) / .5))}; }
   const k = 1 - Math.pow(1 - clamp01(tau / .5), 2); return {th: -2.45 * k, h: -1.05 * k}; };
 const ROT = new THREE.Quaternion();
+/** the club's frame for a shaft direction (local -y up the shaft... +z = the face) */
+const clubBasis = (dir: V3) => { const yl = dir.clone().negate(), zl = dir.clone().cross(SW_N).normalize(), xl = yl.clone().cross(zl).normalize(); return {xl, yl, zl}; };
+/** solve the address: the shaft direction + scale that put the face centre on the back of the ball */
+const ADDR = (() => { const target = B0.clone().add(V(0, 0, BALL_R + .001)); let dir = target.clone().sub(SW_A).normalize(), s = 1;
+  for (let k = 0; k < 12; k++) { const {xl, yl, zl} = clubBasis(dir); const face = SW_A.clone().addScaledVector(xl, FACE_C.x * s).addScaledVector(yl, FACE_C.y * s).addScaledVector(zl, FACE_C.z * s);
+    const err = target.clone().sub(face); s *= target.clone().sub(SW_A).dot(dir) / Math.max(1e-6, face.clone().sub(SW_A).dot(dir));
+    dir = SW_A.clone().addScaledVector(dir, CLUB_L * s).add(err.clone().sub(dir.clone().multiplyScalar(err.dot(dir)))).sub(SW_A).normalize(); }
+  return {dir, s}; })();
 /** hands + club for a swing angle (world, the stance at the tee) */
 const swingPose = (th: number, h: number) => {
   const hand = SW_A.clone().sub(SW_C).applyQuaternion(ROT.setFromAxisAngle(SW_N, th)).add(SW_C);
-  const hit = B0.clone().add(SW_HIT), dA = hit.clone().sub(SW_A), L = dA.length(); dA.normalize();
-  const dir = dA.clone().applyQuaternion(ROT.setFromAxisAngle(SW_N, th + h));
-  return {hand, dir, L}; };
+  const dir = ADDR.dir.clone().applyQuaternion(ROT.setFromAxisAngle(SW_N, th + h));
+  return {hand, dir, L: CLUB_L * ADDR.s}; };
+const headAt = (sp: ReturnType<typeof swingPose>) => { const {xl, yl, zl} = clubBasis(sp.dir), s = ADDR.s; return sp.hand.clone().addScaledVector(xl, FACE_C.x * s).addScaledVector(yl, FACE_C.y * s).addScaledVector(zl, FACE_C.z * s); };
 
 // ---------------- textures ----------------
 const grassTex = (kind: 'col' | 'bump', stripes = true, base = '#5f9a3a') => canvasTex(512, 512, g => {
@@ -207,58 +218,94 @@ const CARRY: P2 = [398, 585];
 // ---------------- world ----------------
 type World = {scene: THREE.Scene; rig: Rig; sky: THREE.Mesh; skyU: Record<string, THREE.IUniform>; lake: THREE.Mesh; lakeU: Record<string, THREE.IUniform>;
   golfer: Actor; champ: Actor; crowd: Actor[]; hero: ReturnType<typeof makeDentBall>; cball: THREE.Mesh; others: THREE.Mesh[]; rs: THREE.Mesh; rd: ReturnType<typeof makeDentBall>;
-  hammer: THREE.Group; club: THREE.Group; cash: ReturnType<typeof makeCash>; carry: THREE.Group; flags: ReturnType<typeof makeFlag>[]; pin: ReturnType<typeof makeFlag>;
+  hammer: THREE.Group; club: THREE.Group; cash: ReturnType<typeof makeCash>; carry: THREE.Group; pin: ReturnType<typeof makeFlag>;
   flow: ReturnType<typeof makeFlow>; trees: THREE.Object3D[]; norm: Sprites; add: Sprites; yardLine: THREE.Group; tracers: {m: THREE.Mesh; n: number}[]; tee: THREE.Group};
 
 const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: Record<string, THREE.Object3D>, atlas: THREE.Texture): World => {
   const scene = new THREE.Scene();
   const rig = lightRig(renderer, scene, env);
   scene.traverse(o => { const g = (o as THREE.Mesh).geometry as THREE.SphereGeometry | undefined; if (g?.parameters && (g.parameters as {radius?: number}).radius === 2400) o.visible = false; });
-  scene.fog = new THREE.Fog('#cfe0ec', 140, 820);
+  scene.fog = new THREE.Fog('#cfe0ec', 260, 1700);
   const lib = (id: string, x: number, y: number, z: number, ry = 0, s = 1) => { if (!LIB[id]) return null; const o = place(LIB, id, x, y, z, ry, s); scene.add(o); return o; };
   // ---- sky + lake ----
   const skyU: Record<string, THREE.IUniform> = {hor: {value: new THREE.Color()}, zen: {value: new THREE.Color()}, sunDir: {value: V(0, 1, 0)}, sunC: {value: new THREE.Color()}, cloudC: {value: new THREE.Color()}, time: {value: 0}, wind: {value: 0}};
   const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), new THREE.ShaderMaterial({uniforms: skyU, vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide, depthWrite: false, fog: false}));
   sky.renderOrder = -2; sky.frustumCulled = false; sky.layers.set(NOINK); scene.add(sky);
-  const lakeU: Record<string, THREE.IUniform> = {time: {value: 0}, wind: {value: 0}, fogN: {value: 140}, fogF: {value: 820}, camP: {value: V(0, 0, 0)}, sunDir: {value: V(0, 1, 0)}, sunC: {value: new THREE.Color()},
+  const lakeU: Record<string, THREE.IUniform> = {time: {value: 0}, wind: {value: 0}, fogN: {value: 260}, fogF: {value: 1700}, camP: {value: V(0, 0, 0)}, sunDir: {value: V(0, 1, 0)}, sunC: {value: new THREE.Color()},
     skyH: {value: new THREE.Color()}, skyZ: {value: new THREE.Color()}, deep: {value: new THREE.Color()}, fogC: {value: new THREE.Color()}};
   const lake = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({uniforms: lakeU, vertexShader: LAKE_VS, fragmentShader: LAKE_FS}));
   lake.rotation.x = -Math.PI / 2; lake.position.y = WATER_Y; lake.frustumCulled = false; lake.layers.set(NOINK); scene.add(lake);
-  // ---- ground: near shore (tee), far shore (green, with a hole for it), the side banks ----
-  const gc = grassTex('col'), gb = grassTex('bump'); gc.repeat.set(200, 100); gb.repeat.set(200, 100);
-  const grassM = new THREE.MeshStandardMaterial({map: gc, bumpMap: gb, bumpScale: .6, roughness: .9});
-  const near = new THREE.Mesh(new THREE.PlaneGeometry(800, 400), grassM); near.rotation.x = -Math.PI / 2; near.position.set(0, 0, SHORE_N + 200); near.receiveShadow = true; scene.add(near);
-  const fc = grassTex('col'), fb = grassTex('bump'); fc.repeat.set(.25, .25); fb.repeat.set(.25, .25);
+  // ---- turf: rough everywhere, a mown fairway cut round the tee, the tee box; across the lake the green, its fringe, rough ----
+  const roughT = turfTex('#3f7426', 'rgba(150,200,90,.9)', 'rgba(25,60,18,.9)', 3), fairT = turfTex('#5c9a34', 'rgba(170,220,110,.9)', 'rgba(40,90,25,.9)', 5),
+    greenT = turfTex('#5fa83a', 'rgba(160,215,110,.7)', 'rgba(50,110,35,.7)', 7, 40000);
+  const roughM = turf(roughT, {tile: 1.4, blotch: 14, amt: 0}), fairM = turf(fairT, {tile: .9, stripe: 2.2, ang: 0, amt: .09, blotch: 10}),
+    teeM = turf(fairT, {tile: .7, stripe: .9, ang: .785, amt: .1, checker: true, blotch: 8}), greenM = turf(greenT, {tile: .45, stripe: 1.5, ang: .35, amt: .085, checker: true, blotch: 6, rough: .55}),
+    fringeM = turf(fairT, {tile: .6, blotch: 6, amt: 0, tint: '#d8e8c8'});
+  const flat = (geo: THREE.BufferGeometry, m: THREE.Material, y: number) => { const me = new THREE.Mesh(geo, m); me.position.y = y; me.receiveShadow = true; scene.add(me); return me; };
+  const plane = (w: number, h: number, x: number, z: number) => { const g = new THREE.PlaneGeometry(w, h); g.rotateX(-Math.PI / 2); g.translate(x, 0, z); return g; };
+  flat(plane(900, 420, 0, SHORE_N + 210), roughM, 0).name = 'rough';
+  for (const sx of [-1, 1]) flat(plane(400, -SHORE_F + SHORE_N + 2, sx * 260, (SHORE_N + SHORE_F) / 2), roughM, 0);
+  // the mown cut round the tee (a rounded rectangle), the tee box on it
+  const rrect = (x0: number, z0: number, x1: number, z1: number, r: number) => { const sh = new THREE.Shape(); sh.moveTo(x0 + r, -z0); sh.lineTo(x1 - r, -z0); sh.quadraticCurveTo(x1, -z0, x1, -z0 - r);
+    sh.lineTo(x1, -z1 + r); sh.quadraticCurveTo(x1, -z1, x1 - r, -z1); sh.lineTo(x0 + r, -z1); sh.quadraticCurveTo(x0, -z1, x0, -z1 + r); sh.lineTo(x0, -z0 - r); sh.quadraticCurveTo(x0, -z0, x0 + r, -z0);
+    const g = new THREE.ShapeGeometry(sh, 8); g.rotateX(-Math.PI / 2); return g; };
+  flat(rrect(-2.75, -6.9, 9, 8.5, 1.5), fairM, .002);
+  flat(rrect(-1.9, -2.9, 1.4, 1.9, .3), teeM, .004);
+  // across the lake: rough with the fringe + green cut out of it (an irregular, kidney-ish green)
+  const GC = V(HOLE.x + .6, 0, HOLE.z + .8), gR = (a: number, k = 0) => 12 * (1 + .12 * Math.sin(2 * a + 1) + .07 * Math.sin(3 * a + .4) + .04 * Math.sin(5 * a)) + k;
+  const outline = (k: number, cw: boolean) => { const pts: THREE.Vector2[] = []; for (let i = 0; i < 96; i++) { const a = (cw ? -1 : 1) * i / 96 * Math.PI * 2; pts.push(new THREE.Vector2(GC.x + Math.cos(a) * gR(a, k), -GC.z + Math.sin(a) * gR(a, k))); } return pts; };
   const farShape = new THREE.Shape(); farShape.moveTo(-400, -SHORE_F); farShape.lineTo(400, -SHORE_F); farShape.lineTo(400, 700); farShape.lineTo(-400, 700); farShape.closePath();
-  const gh = new THREE.Path(); gh.absarc(HOLE.x, -HOLE.z, 13, 0, Math.PI * 2, true); farShape.holes.push(gh);
-  const farG = new THREE.ShapeGeometry(farShape, 48); farG.rotateX(-Math.PI / 2);
-  const far = new THREE.Mesh(farG, new THREE.MeshStandardMaterial({map: fc, roughness: .9})); far.receiveShadow = true; scene.add(far);
-  for (const s of [-1, 1]) { const side = new THREE.Mesh(new THREE.PlaneGeometry(340, -SHORE_F + SHORE_N + 2), grassM); side.rotation.x = -Math.PI / 2; side.position.set(s * 230, 0, (SHORE_N + SHORE_F) / 2); side.receiveShadow = true; scene.add(side); }
-  // muddy banks sloping into the water
-  const bankM = new THREE.MeshStandardMaterial({map: sandTex(), color: '#8a7a5a', roughness: 1});
-  const bank = (w: number, x: number, z: number, ry: number) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.1), bankM); b.position.set(x, WATER_Y / 2 - .05, z); b.rotation.set(-Math.PI / 2 + .5, ry, 0, 'YXZ'); b.receiveShadow = true; scene.add(b); };
-  bank(120, 0, SHORE_N - .45, 0); bank(120, 0, SHORE_F + .45, Math.PI); bank(226, 60.45, (SHORE_N + SHORE_F) / 2, -Math.PI / 2); bank(226, -60.45, (SHORE_N + SHORE_F) / 2, Math.PI / 2);
-  // the green: short shiny grass with the cup cut in it; a fringe ring; a bunker
-  const grc = grassTex('col', false, '#79b24a'), grb = grassTex('bump', false); grc.repeat.set(.6, .6); grb.repeat.set(.6, .6);
-  const gs = new THREE.Shape(); gs.absarc(0, 0, 13.3, 0, Math.PI * 2, false); const cp = new THREE.Path(); cp.absarc(IN_X * 0, 0, CUP_R, 0, Math.PI * 2, true); gs.holes.push(cp);
-  const greenG = new THREE.ShapeGeometry(gs, 96); greenG.rotateX(-Math.PI / 2);
-  const green = new THREE.Mesh(greenG, new THREE.MeshStandardMaterial({map: grc, roughness: .55})   /* no bump map: the cup's sliver triangles make its derivatives NaN -> black frames */); green.position.set(HOLE.x, .003, HOLE.z); green.receiveShadow = true; scene.add(green);
-  const cupM = new THREE.MeshStandardMaterial({color: '#1a1510', roughness: 1, side: THREE.BackSide});
-  const cup = new THREE.Mesh(new THREE.CylinderGeometry(CUP_R, CUP_R, .12, 32, 1, true), cupM); cup.position.set(HOLE.x, -.057, HOLE.z); scene.add(cup);
-  const cupB = new THREE.Mesh(new THREE.CircleGeometry(CUP_R, 32), new THREE.MeshStandardMaterial({color: '#0e0b08'})); cupB.rotation.x = -Math.PI / 2; cupB.position.set(HOLE.x, -.115, HOLE.z); scene.add(cupB);
-  const rim = new THREE.Mesh(new THREE.CylinderGeometry(CUP_R + .001, CUP_R + .001, .025, 32, 1, true), new THREE.MeshStandardMaterial({color: '#f2f2ee', roughness: .4, side: THREE.BackSide})); rim.position.set(HOLE.x, -.011, HOLE.z); scene.add(rim);
-  { const bk = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), new THREE.MeshStandardMaterial({map: sandTex(), roughness: 1})); bk.rotation.x = -Math.PI / 2; bk.scale.set(1.5, 1, 1); bk.position.set(7.5, .006, HOLE.z + 3); bk.receiveShadow = true; scene.add(bk); }
-  const pin = makeFlag('#e0342a', 2.1, .44, .3); pin.g.children[0].scale.set(.5, 1, .5); pin.g.position.copy(HOLE); scene.add(pin.g);
-  // ---- the tee box: lighter mown rectangle, markers, the tee peg ----
-  const tc = grassTex('col', true, '#6aa83e'); tc.repeat.set(1.5, 1.2);
-  const teeBox = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshStandardMaterial({map: tc, bumpMap: gb, bumpScale: .3, roughness: .85})); teeBox.rotation.x = -Math.PI / 2; teeBox.position.set(-.4, .003, -.6); teeBox.receiveShadow = true; scene.add(teeBox);
-  for (const z of [-2.6, 1.8]) { const mk = new THREE.Mesh(new THREE.SphereGeometry(.07, 20, 12), new THREE.MeshStandardMaterial({color: '#c8352c', roughness: .4})); mk.scale.y = .8; mk.position.set(.6, .05, z); mk.castShadow = true; scene.add(mk); }
+  farShape.holes.push(new THREE.Path(outline(1.5, true)));
+  const farG = new THREE.ShapeGeometry(farShape, 8); farG.rotateX(-Math.PI / 2); flat(farG, roughM, 0);
+  const frS = new THREE.Shape(outline(1.55, false)); frS.holes.push(new THREE.Path(outline(-.02, true)));
+  const frG = new THREE.ShapeGeometry(frS, 8); frG.rotateX(-Math.PI / 2); flat(frG, fringeM, .002);
+  const gs = new THREE.Shape(outline(0, false)); const cp = new THREE.Path(); cp.absarc(HOLE.x, -HOLE.z, CUP_R, 0, Math.PI * 2, true); gs.holes.push(cp);
+  const greenG = new THREE.ShapeGeometry(gs, 8); greenG.rotateX(-Math.PI / 2); flat(greenG, greenM, .004);   // no bump maps on shape geometry: sliver triangles -> NaN
+  // the cup: white liner, dark soil, a dark bottom
+  const cup = new THREE.Mesh(new THREE.CylinderGeometry(CUP_R, CUP_R, .12, 40, 1, true), new THREE.MeshStandardMaterial({color: '#2a2016', roughness: 1, side: THREE.BackSide})); cup.position.set(HOLE.x, -.056, HOLE.z); scene.add(cup);
+  const cupB = new THREE.Mesh(new THREE.CircleGeometry(CUP_R, 40), new THREE.MeshStandardMaterial({color: '#140f0a'})); cupB.rotation.x = -Math.PI / 2; cupB.position.set(HOLE.x, -.115, HOLE.z); scene.add(cupB);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(CUP_R + .0005, CUP_R + .0005, .028, 40, 1, true), new THREE.MeshStandardMaterial({color: '#f4f4f0', roughness: .35, side: THREE.BackSide})); rim.position.set(HOLE.x, -.017, HOLE.z); scene.add(rim);
+  const soil = new THREE.Mesh(new THREE.RingGeometry(CUP_R, CUP_R + .004, 40), new THREE.MeshStandardMaterial({color: '#4a3a26', roughness: 1})); soil.rotation.x = -Math.PI / 2; soil.position.set(HOLE.x, .0045, HOLE.z); scene.add(soil);
+  // bunkers: raked sand in a dark lip
+  const sandM = new THREE.MeshStandardMaterial({map: sandTex(), roughness: 1});
+  for (const [bx, bz, sx, sz, r] of [[11.5, HOLE.z + 3, 1.6, 1, 3.2], [-12, HOLE.z - 4, 1.3, .9, 2.8], [3, HOLE.z - 15.5, 2.2, .8, 2.5]]) {
+    const lip = new THREE.Mesh(new THREE.CircleGeometry(r + .35, 48), new THREE.MeshStandardMaterial({color: '#3a5a22', roughness: 1})); lip.rotation.x = -Math.PI / 2; lip.scale.set(sx, sz, 1); lip.position.set(bx, .005, bz); scene.add(lip);
+    const bk = new THREE.Mesh(new THREE.CircleGeometry(r, 48), sandM); bk.rotation.x = -Math.PI / 2; bk.scale.set(sx, sz, 1); bk.position.set(bx, .008, bz); bk.receiveShadow = true; scene.add(bk); }
+  // the pin: a gold flag on a white pole, in the cup
+  const pin = makeFlag('#e7b51e', 2.1, .5, .36); pin.g.children[0].scale.set(.5, 1, .5); pin.g.position.copy(HOLE); scene.add(pin.g);
+  // muddy banks sloping into the water + reeds
+  const bankM = new THREE.MeshStandardMaterial({map: sandTex(), color: '#7a6a4a', roughness: 1});
+  const bank = (w: number, x: number, z: number, ry: number) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.1), bankM); b.position.set(x, WATER_Y / 2 - .05, z); b.rotation.set(-Math.PI / 2 + .5, ry, 0, 'YXZ'); b.receiveShadow = true; b.name = 'bank'; scene.add(b); };
+  bank(126, 0, SHORE_N - .45, 0); bank(126, 0, SHORE_F + .45, Math.PI); bank(226, 60.45, (SHORE_N + SHORE_F) / 2, -Math.PI / 2); bank(226, -60.45, (SHORE_N + SHORE_F) / 2, Math.PI / 2);
+  scene.add(reeds(2600, i => { const k = rnd(i, 1); const x = -60 + 120 * rnd(i, 2); if (k < .35) return Math.abs(x) < 3.5 ? null : [x, SHORE_N - .5 + .8 * rnd(i, 3)]; if (k < .6) return [x, SHORE_F + .6 - .8 * rnd(i, 3)];
+    const z = SHORE_N - 2 + (SHORE_F - SHORE_N + 4) * rnd(i, 4); return [(k < .8 ? 1 : -1) * (59.6 + .8 * rnd(i, 3)), z]; }, WATER_Y - .1));
+  // ---- the tee: markers, the peg ----
+  for (const z of [-2.6, 1.6]) { const mk = new THREE.Mesh(new THREE.SphereGeometry(.07, 20, 12), new THREE.MeshPhysicalMaterial({color: '#e7b51e', roughness: .3, clearcoat: 1})); mk.scale.y = .8; mk.position.set(.7, .05, z); mk.castShadow = true; scene.add(mk); }
   const tee = new THREE.Group(); { const wm = new THREE.MeshStandardMaterial({color: '#f4efe4', roughness: .5});
     const peg = new THREE.Mesh(new THREE.CylinderGeometry(.0035, .0018, .045, 12), wm); peg.position.y = .0025; tee.add(peg);
     const cupT = new THREE.Mesh(new THREE.CylinderGeometry(.0085, .0035, .008, 16), wm); cupT.position.y = TEE_H - .002; tee.add(cupT); tee.traverse(o => { o.castShadow = true; }); }
   scene.add(tee);
-  // grass blades round the tee box (not on it) and the water's edge
-  scene.add(grassField(9000, -7, 6, -6.8, 7, (x, z) => x > -3.4 && x < 2.6 && z > -3.1 && z < 1.9));
+  // ---- grass: rough blades everywhere off the mown cut (tee side) and round the green's fringe ----
+  const inCut = (x: number, z: number) => x > -2.75 && x < 9 && z > -6.9 && z < 8.5;
+  scene.add(Object.assign(blades(70000, i => { const x = -26 + 52 * rnd(i, 21), z = -6.9 + 30 * rnd(i, 22); return inCut(x, z) ? null : [x, z]; }, {h: .2, root: '#1a4012', tip: '#7fbf3e'}), {name: 'b0'}));
+  scene.add(Object.assign(blades(9000, i => { const x = -2.75 + 11.75 * rnd(i, 23), z = -6.9 + 15.4 * rnd(i, 24); return inCut(x, z) && !(x > -1.9 && x < 1.4 && z > -2.9 && z < 1.9) ? [x, z] : null; }, {h: .05, w: .012, root: '#2c5e1c', tip: '#8fcf4a', lean: .02}), {name: 'b1'}));
+  scene.add(Object.assign(blades(45000, i => { const a = rnd(i, 25) * 6.283, r = gR(a, 1.7) + 16 * Math.pow(rnd(i, 26), 1.6); const x = GC.x + Math.cos(a) * r, z = GC.z + Math.sin(a) * r; return z > SHORE_F - .2 ? null : [x, z]; }, {h: .2, root: '#1a4012', tip: '#7fbf3e'}), {name: 'b2'}));
+  // ---- forests: hundreds of instanced trees closing every side; the horizon: hills + mountains ----
+  const TREE_IDS = ['commontree-1', 'commontree-2', 'commontree-3', 'commontree-4', 'commontree-5', 'pine-1', 'pine-2', 'pine-3'];
+  const regions: [number, number, number, number, number, (x: number, z: number) => boolean][] = [
+    [260, -90, -11, -6, 70, (x, z) => x > -14 && z < 2],                       // left of the tee
+    [260, 12, 90, -6, 70, () => false],                                          // right of the tee
+    [90, -11, 12, 17, 70, () => false],                                          // behind the tee
+    [420, 64, 170, -236, -6, () => false], [420, -170, -64, -236, -6, () => false],   // down both sides of the lake
+    [420, -170, 170, -380, -266, () => false],                                   // behind the green
+    [140, -60, -18, -266, -236, () => false], [140, 22, 60, -266, -236, () => false]];
+  regions.forEach(([n, x0, x1, z0, z1, keep], ri) => { const pts = scatter(n, x0, x1, z0, z1, 40 + ri * 7, keep, 1.25, 2.3);
+    TREE_IDS.forEach((id, k) => { const src = LIB[`nature/${id}`]; if (!src) return; const mine = pts.filter((_, i) => i % TREE_IDS.length === k); if (mine.length) scene.add(forest(src, mine, ri < 3)); }); });
+  for (const id of ['bush-common', 'bush-common-flowers']) { const src = LIB[`nature/${id}`]; if (!src) continue;
+    scene.add(forest(src, [...scatter(70, -40, -10, -5, 30, 90, (x, z) => x > -12 && z < 4, .9, 1.5), ...scatter(70, 10, 40, -5, 30, 91, () => false, .9, 1.5), ...scatter(60, -40, 40, -262, -252, 92, (x) => Math.abs(x) < 16, 1, 1.6)], true)); }
+  scene.add(horizon());
+  [[-5.2, -6.9, .5], [4.8, -7.1, .45], [-11, -7.0, .6], [12, -6.95, .5], [-20, -7.1, .7], [-4, SHORE_F - .3, .7], [9, SHORE_F - .2, .6]].forEach(([x, z, s], i) => lib(`nature/rock-medium-${1 + i % 3}`, x, WATER_Y + .05, z, i, s));
+  const trees: THREE.Object3D[] = [];
   // a rope line on posts for the gallery
   { const postM = new THREE.MeshStandardMaterial({map: woodTex('#e8e2d2'), roughness: .5}), ropeM = new THREE.MeshStandardMaterial({color: '#c9b48a', roughness: .8}); let prev: V3 | null = null;
     for (let z = -2.4; z <= 3.2; z += 1.12) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.025, .03, .8, 10), postM); p.position.set(-2.9, .4, z); p.castShadow = true; scene.add(p);
@@ -283,20 +330,6 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
     const seat = new THREE.Mesh(new THREE.BoxGeometry(.4, .42, .3), new THREE.MeshStandardMaterial({map: woodTex('#7a5a3a'), roughness: .6})); seat.position.set(G_SIT.x, .21, G_SIT.z - .42); seat.castShadow = true; scene.add(seat);
     // a burlap sack of new balls beside him
     const sack = new THREE.Mesh(new THREE.SphereGeometry(.16, 18, 12), new THREE.MeshStandardMaterial({color: '#b49a6a', roughness: 1})); sack.scale.set(1, 1.2, .9); sack.position.set(STUMP.x - .75, .17, STUMP.z - .75); sack.castShadow = true; scene.add(sack); }
-  // ---- flags snapping in the wind: two club pennants ----
-  const flags = [makeFlag('#2a6a3a', 3.4, .8, .45), makeFlag('#c8a23a', 3.4, .8, .45)];
-  flags[0].g.position.set(-4.4, 0, -3.4); flags[1].g.position.set(3.4, 0, -4.8); for (const f of flags) scene.add(f.g);
-  // ---- trees, bushes, rocks (few, big, readable) ----
-  const trees: THREE.Object3D[] = [];
-  const TREES: [string, number, number, number, number][] = [
-    ['nature/commontree-1', -9, 0, 9, 1.2], ['nature/commontree-3', -6.5, 0, 15, 1.3], ['nature/pine-2', -13, 0, 4, 1.4], ['nature/commontree-2', 7, 0, 10, 1.25], ['nature/pine-1', 11, 0, 5, 1.3], ['nature/commontree-4', 3, 0, 19, 1.4],
-    ['nature/commontree-5', -16, 0, -3.5, 1.2], ['nature/pine-3', 15, 0, -2, 1.35],
-    ['nature/pine-1', 66, 0, -40, 1.6], ['nature/commontree-2', 70, 0, -90, 1.8], ['nature/pine-2', 64, 0, -150, 1.6], ['nature/commontree-1', 68, 0, -205, 1.7],
-    ['nature/pine-3', -66, 0, -60, 1.6], ['nature/commontree-3', -70, 0, -120, 1.8], ['nature/pine-1', -64, 0, -180, 1.6], ['nature/commontree-5', -68, 0, -225, 1.7],
-    ['nature/pine-2', -14, 0, -268, 1.8], ['nature/pine-1', -4, 0, -275, 1.9], ['nature/commontree-1', 9, 0, -270, 1.8], ['nature/pine-3', 20, 0, -262, 1.7], ['nature/commontree-4', -24, 0, -258, 1.7]];
-  TREES.forEach(([id, x, y, z, s], i) => { const o = lib(id, x, y, z, rnd(i, 4) * 6, s); if (o) trees.push(o); });
-  [[-5.2, -6.9, .5], [4.8, -7.1, .45], [-11, -7.0, .6], [12, -6.95, .5], [-20, -7.1, .7], [-4, SHORE_F - .3, .7], [9, SHORE_F - .2, .6]].forEach(([x, z, s], i) => lib(`nature/rock-medium-${1 + i % 3}`, x, WATER_Y + .05, z, i, s));
-  [[-5.8, 6, 1], [5.6, 5.5, .9], [-1.5, 8, 1.1], [-8, -5.6, .8], [7, -5.8, .8]].forEach(([x, z, s], i) => lib(i % 2 ? 'nature/bush-common' : 'nature/bush-common-flowers', x, 0, z, i, s));
   lib('fantasy/bench', -4.0, 0, 5.0, Math.PI / 2 + .3, 1);
   // ---- props: balls, hammer, club; the flow ribbons; the "250 yards" line; the race tracers ----
   const hero = makeDentBall(); scene.add(hero.mesh);
@@ -322,15 +355,13 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
   const golfer = mk(G_SIT, GOLFER, GOLFER_C, 7, 1.78), champ = mk(C_TBL, CHAMP, CHAMP_C, 13, 1.86), crowd = CROWD_P.map((p, i) => mk(p, CROWD[i], CROWD_C[i], 21 + i * 5, [1.74, 1.66, 1.8][i]));
   for (const a of [golfer, champ, ...crowd]) { act(a, 0, 'neutral'); a.cur = undefined; a.from = undefined; }
   // impacts (world points)
-  IMPACTS.length = 0;
-  IMPACTS.push({t: HAM0, p: BS.clone(), big: .5}, {t: IC, p: B0.clone(), big: .45}, {t: IH, p: B0.clone(), big: 1}, {t: TIN + .04, p: V(IN_X, 0, HOLE.z), big: .9}, {t: HAM_END, p: BS.clone(), big: .8});
   // degenerate triangles give NaN / zero normals -> NaN pixels -> the blur passes black out the frame
   const fixed = new Set<THREE.BufferGeometry>();
   scene.traverse(o => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; const n = g?.attributes?.normal; if (!g || !n || fixed.has(g)) return; fixed.add(g);
     for (let k = 0; k < n.count; k++) { const x = n.getX(k), y = n.getY(k), z = n.getZ(k); if (!Number.isFinite(x + y + z) || x * x + y * y + z * z < 1e-8) n.setXYZ(k, 0, 1, 0); }
     n.needsUpdate = true; });
   scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !m.layers.isEnabled(NOINK) && !(m.material instanceof THREE.ShaderMaterial) && !o.userData.card) { if (m.castShadow === false && m.geometry.type !== 'PlaneGeometry' && m.geometry.type !== 'ShapeGeometry') m.castShadow = true; m.receiveShadow = true; } });
-  return {scene, rig, sky, skyU, lake, lakeU, golfer, champ, crowd, hero, cball, others, rs, rd, hammer, club, cash, carry, flags, pin, flow, trees, norm, add, yardLine, tracers, tee};
+  return {scene, rig, sky, skyU, lake, lakeU, golfer, champ, crowd, hero, cball, others, rs, rd, hammer, club, cash, carry, pin, flow, trees, norm, add, yardLine, tracers, tee};
 };
 
 // ---------------- per frame ----------------
@@ -360,10 +391,10 @@ const setCast = (w: World, t: number) => {
   const {golfer: g, champ: c, crowd} = w, day = DAY(t);
   // golfer
   let gp = G_SIT;
-  if (day) { if (t < T.l6 - .06) gp = G_WAIT; else if (t < T.l10 - .06) gp = STANCE; else { const k = ss(T.l10 + .1, T.today - .15, t); gp = WALK0.clone().lerp(WALK1, k); } }
+  if (day) { if (t < T.l6 - .06) gp = G_WAIT; else if (t < T.l10 - .06) gp = swinger(t) ? STANCE_SW : STANCE; else { const k = ss(T.l10 + .1, T.today - .15, t); gp = WALK0.clone().lerp(WALK1, k); } }
   g.k.mesh.position.copy(gp); g.k.mesh.visible = !(t >= T.here - .06 && t < T.l10 - .06) || t < T.l8;
   // champion
-  let cp = t < T.l3 - .06 ? C_TBL : C_EVE; if (day) cp = t < T.l5 - .1 ? STANCE : C_WAIT;
+  let cp = t < T.l3 - .06 ? C_TBL : C_EVE; if (day) cp = t < T.l5 - .1 ? STANCE_SW : C_WAIT;
   c.k.mesh.position.copy(cp);
   crowd.forEach((a, i) => { a.k.mesh.position.copy(CROWD_P[i]); a.k.mesh.visible = day; });
 };
@@ -447,13 +478,10 @@ const setProps = (w: World, t: number, camera: THREE.PerspectiveCamera) => {
       add.push({x: BS.x + Math.cos(a) * r, y: BS.y + BALL_R + .01 + .12 * k * rnd(i, 3), z: BS.z + Math.sin(a) * r, s: .0035, r: 0, c: [1.6, 1.5, 1.2], a: 1 - k / .18, f: CELL.dot}); } }
   // ---- the club: in the swinger's hands ----
   const sw = swinger(t); w.club.visible = !!sw;
-  if (sw) { const {th, h} = swingAt(sw.tau), {hand, dir, L} = swingPose(th, h), s = L / (CLUB_L + .015);
-    const yl = dir.clone().negate(), zl = dir.clone().cross(SW_N).normalize(), xl = yl.clone().cross(zl).normalize();
-    w.club.position.copy(hand); w.club.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xl, yl, zl)); w.club.scale.setScalar(s);
+  if (sw) { const {th, h} = swingAt(sw.tau), sp = swingPose(th, h), {hand} = sp, {xl, yl, zl} = clubBasis(sp.dir);
+    w.club.position.copy(hand); w.club.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xl, yl, zl)); w.club.scale.setScalar(ADDR.s);
     const who = sw.who === 'champ' ? w.champ : w.golfer; HAND[sw.who] = [viewDesign(who.k.mesh, hand, cam), null];
-    // swoosh: a ghost arc of the club head during the downswing
-    if (sw.tau > -.22 && sw.tau < .25) for (let j = 1; j < 10; j++) { const tt = sw.tau - j * .012; const q = swingAt(tt), sp = swingPose(q.th, q.h), head = sp.hand.clone().addScaledVector(sp.dir, sp.L);
-      add.push({x: head.x, y: head.y, z: head.z, s: .09, r: 0, c: [1.2, 1.2, 1.3], a: .35 * (1 - j / 10), f: CELL.dot}); } }
+  }
   // ---- tracers + splashes in the air / on the lake ----
   if (day && t > IC && t < TCS + .1 && cb.vis) tracer(add, tt => champBall(tt).p, t, IC, cam, [1.4, 1.4, 1.5]);
   splash(norm, add, CS, TCS, t, 1.3, .42, 1);
@@ -480,7 +508,7 @@ const setProps = (w: World, t: number, camera: THREE.PerspectiveCamera) => {
   w.yardLine.visible = t >= T.l2 - .06 && t < T.champ2 - .06;
   w.tee.visible = day;
   // ---- flags + trees in the wind ----
-  const wind = windAt(t); w.flags.forEach((f, i) => f.wave(t + i, wind)); w.pin.wave(t + 3, t > TIN && t < TIN + 1.2 ? 1 : wind * .8);
+  const wind = windAt(t); w.pin.wave(t + 3, t > TIN && t < TIN + 1.2 ? 1 : wind * .8);
   if (t > TIN && t < TIN + 1.2) w.pin.g.rotation.z = .05 * Math.sin((t - TIN) * 40) * (1 - (t - TIN) / 1.2); else w.pin.g.rotation.z = 0;
   w.trees.forEach((tr, i) => { tr.rotation.z = wind * .025 * Math.sin(t * 2.3 + i) + wind * .015; tr.rotation.x = wind * .012 * Math.sin(t * 1.7 + i * 2); });
   w.norm.set(norm, cam); w.add.set(add, cam);
@@ -541,7 +569,7 @@ const SHOTS: Shot[] = [
   // L06: macro: he sets the dented ball on the tee
   {at: T.l6 - .05, keys: [[0, add3(B0, .3, .08, .22), add3(B0, 0, .01, 0), 30], [1, add3(B0, .24, .06, .16), add3(B0, 0, .005, 0), 28]]},
   // "He swings": face-on, the backswing
-  {at: IH - 1.45, keys: [[0, [3.2, 1.0, -.4], [-.45, .8, -.3], 38], [1, [2.7, .95, -.35], [-.45, .8, -.3], 35]]},
+  {at: IH - 1.45, keys: [[0, [4.6, .9, -.9], [-.5, 1.0, -.3], 46], [1, [4.0, .85, -.8], [-.5, 1.0, -.3], 44]]},
   // the hit: hit-stop, the clubface crushing the ball, the camera swings round it
   {at: IH - .02, keys: [[0, add3(B0, .38, .05, .32), add3(B0, -.02, .01, 0), 30], [1, add3(B0, .34, .09, -.36), add3(B0, 0, .01, 0), 32]]},
   // L07: chase cam right behind the ball, wind ripping past
@@ -623,6 +651,28 @@ const LABELS: Label[] = [
   {a: T.three10 - .05, b: T.every10 - .06, text: '300–500 DIMPLES', x: .5, y: .2, size: 104, col: '#ffffff', rot: -.04},
 ];
 const FLASHES = [T.here - .05, T.a9 - .05];
+type SfxW = {t: number; d: number; text: string; x: number; y: number; size: number; rot: number; col: string; p?: V3};
+const SFXW: SfxW[] = [
+  ...[0, 1, 2, 3, 5].map((n, i) => ({t: HAM0 + n / HAM_HZ, d: .22, text: 'TINK!', x: [.7, .3, .72, .28, .66][i], y: [.36, .4, .46, .5, .38][i], size: 120, rot: [.22, -.2, .15, -.25, .2][i], col: '#ffffff'})),
+  {t: IC + .02, d: .5, text: 'PAK!', x: .2, y: -.12, size: 130, rot: -.2, col: '#ffffff', p: B0},
+  {t: IH + .27, d: FRZ + .3, text: 'THWACK!!', x: 0, y: -.17, size: 200, rot: -.14, col: '#ffd23a', p: B0},
+  {t: TCS, d: .75, text: 'SPLOOSH', x: 0, y: -.15, size: 150, rot: .1, col: '#9fe0ff', p: CS},
+  {t: TIN + .06, d: .8, text: 'PLUNK!', x: .12, y: -.16, size: 160, rot: -.12, col: '#ffd23a', p: V(IN_X, 0, HOLE.z)},
+  {t: T.money, d: .55, text: 'KA-CHING!', x: .5, y: .7, size: 130, rot: .1, col: '#9cf07a'},
+  {t: HAM_END + .04, d: .6, text: 'CLANK!', x: .1, y: -.18, size: 150, rot: .16, col: '#ffffff', p: BS},
+];
+/** Dutch angles (radians of camera roll) for the dramatic shots: [from, to, roll] */
+const ROLLS: [number, number, number][] = [[T.l3 - .05, T.you - .05, .16], [T.you - .05, T.every3 - .05, -.12], [T.his4 - .05, T.drops4 - .1, .18], [T.drops4 - .1, T.l5 - .05, -.12],
+  [IH - .02, IH + FRZ, -.2], [TL - .4, TL + .55, .14], [TD - .45, Math.max(TIN + .35, T.aHole - .05), -.12], [T.l8 - .05, T.dents8 - .05, .14], [T.dents8 - .05, T.here - .05, -.1]];
+/** the backswing as a manga page: three slanted panels slide in (the eyes, the hands at the top, the ball on the tee) */
+const PAN0 = IH - 1.0, PAN1 = IH - .2;
+const panelsOn = (t: number) => t >= PAN0 && t < PAN1;
+const PANELS = (t: number) => { const sw = swingAt(heroTau(t)), hand = swingPose(sw.th, sw.h).hand;
+  return [
+    {poly: [[0, 0], [1, 0], [1, .29], [0, .36]], p: V(STANCE_SW.x + .95, 1.53, .06), l: V(STANCE_SW.x, 1.53, 0), fov: 33, at: PAN0, from: -1},
+    {poly: [[0, .38], [1, .31], [1, .64], [0, .71]], p: hand.clone().add(V(1.15, -.1, -.2)), l: hand.clone().add(V(0, .1, 0)), fov: 42, at: PAN0 + .16, from: 1},
+    {poly: [[0, .73], [1, .66], [1, 1], [0, 1]], p: B0.clone().add(V(.42, .03, .3)), l: B0.clone().add(V(0, .015, 0)), fov: 30, at: PAN0 + .32, from: -1}]; };
+const rollAt = (t: number) => { for (const [a, b, r] of ROLLS) if (t >= a && t < b) return r; return 0; };
 const drawLabel = (g: CanvasRenderingContext2D, W: number, H: number, text: string, x: number, y: number, size: number, col: string, rot: number, pop: number) => {
   const sc = W / 1080; g.save(); g.translate(x * W, y * H); g.rotate(rot); g.scale(pop, pop);
   g.font = `${size * sc}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
@@ -642,6 +692,14 @@ const drawOverlay = (g: CanvasRenderingContext2D, Wd: number, Hd: number, t: num
   if (t > IH && t < IH + FRZ + .2) { const [x, y] = scr(B0), k = (t - IH) / (FRZ + .2), sc = Wd / 1080;
     g.save(); g.strokeStyle = '#ffffff'; g.globalAlpha = .9 * (1 - k); g.lineWidth = (18 - 14 * k) * sc; g.beginPath(); g.ellipse(x, y, (60 + 520 * k) * sc, (40 + 300 * k) * sc, -.3, 0, 6.3); g.stroke();
     g.lineWidth = (8 - 6 * k) * sc; g.beginPath(); g.ellipse(x, y, (30 + 900 * k) * sc, (20 + 520 * k) * sc, -.3, 0, 6.3); g.stroke(); g.restore(); }
+  // the sakuga smear of the club head through the downswing (held through the hit-stop)
+  { const sw = swinger(t); if (sw && sw.tau > -.2 && sw.tau < .14) { const pts: [number, number][] = [];
+      for (let j = 14; j >= 0; j--) { const tt = Math.max(-.2, sw.tau - j * .011), q = swingAt(tt), [x, y, z] = scr(headAt(swingPose(q.th, q.h))); if (z < 1) pts.push([x, y]); }
+      drawSmear(g, pts, (sw.who === 'golfer' ? 120 : 80) * Wd / 1080, sw.tau < 0 ? 1 : 1 - sw.tau / .14); } }
+  // manga sound words
+  for (const S of SFXW) { const k = (t - S.t) / S.d; if (k < 0 || k > 1) continue; let x = S.x * Wd, y = S.y * Hd;
+    if (S.p) { const q = scr(S.p); x = Math.min(Wd * .78, Math.max(Wd * .22, q[0] + S.x * Wd)); y = Math.min(Hd * .8, Math.max(Hd * .18, q[1] + S.y * Hd)); }
+    drawSfx(g, Wd, S.text, x, y, S.size, S.rot, k, FONT, S.col, Math.floor(S.t * 7)); }
   // impact frames
   const ip = impactPhase(t, IMPACTS); if (ip) { const [x, y] = scr(ip.im.p); drawImpact(g, Wd, Hd, x, y, ip.f, ip.im.big, Math.floor(ip.im.t * 10)); }
   // white flashes into the slow-motion world
@@ -664,23 +722,24 @@ const IDS: [string, string][] = [
 let LIB: Record<string, THREE.Object3D> = {};
 export type DebugCam = {t: number; p?: number[]; l?: number[]; fov?: number; nolens?: boolean; probe?: boolean; off?: string[]};
 export const GolfShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) => {
-  const canvas = useRef<HTMLCanvasElement>(null), over = useRef<HTMLCanvasElement>(null), frame0 = useCurrentFrame(), frame = cam ? Math.round(cam.t * FPS) : frame0, {width, height} = useVideoConfig();
+  const canvas = useRef<HTMLCanvasElement>(null), over = useRef<HTMLCanvasElement>(null), pan = useRef<HTMLCanvasElement>(null), frame0 = useCurrentFrame(), frame = cam ? Math.round(cam.t * FPS) : frame0, {width, height} = useVideoConfig();
   const [st, setSt] = useState<{env: THREE.DataTexture; atlas: THREE.Texture} | null>(null), [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 240000}));
   useLayoutEffect(() => { const ld = new GLTFLoader();
     Promise.all([Promise.all(IDS.map(([id, p]) => ld.loadAsync(staticFile(`lib/${p}.glb`)).then(g => [id, g.scene] as const).catch(() => [id, null] as const))),
       new RGBELoader().loadAsync(staticFile('lib/meadow_2.hdr')), loadAtlas(p => staticFile(`lib/${p}`)), document.fonts.load(`120px ${FONT}`).catch(() => null)])
       .then(([lib, env, atlas]) => { LIB = Object.fromEntries(lib.filter(([, g]) => g)) as Record<string, THREE.Object3D>; setSt({env, atlas}); continueRender(handle); }).catch(e => { console.error(e); continueRender(handle); }); }, [handle]);
-  const S = useRef<{renderer?: THREE.WebGLRenderer; w?: World; camera?: THREE.PerspectiveCamera; composer?: EffectComposer; lens?: LensBlur}>({});
+  const S = useRef<{renderer?: THREE.WebGLRenderer; w?: World; camera?: THREE.PerspectiveCamera; composer?: EffectComposer; lens?: LensBlur; ao?: {enabled: boolean}}>({});
   useLayoutEffect(() => () => { S.current.composer?.dispose(); S.current.renderer?.dispose(); }, []);
   useLayoutEffect(() => {
     if (!st) return; const R = S.current, t = frame / FPS;
     if (!R.renderer) { R.renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: false, preserveDrawingBuffer: true}); R.renderer.setSize(width, height, false);
       R.w = buildWorld(R.renderer, st.env, LIB, st.atlas); R.camera = new THREE.PerspectiveCamera(40, width / height, .005, 2500); R.camera.layers.enable(NOINK);
-      const {composer, lens} = makePost(R.renderer, R.w.scene, R.camera, width, height); R.composer = composer; R.lens = lens; }
+      const {composer, lens, ao} = makePost(R.renderer, R.w.scene, R.camera, width, height); R.composer = composer; R.lens = lens; R.ao = ao; }
+    if (R.ao) R.ao.enabled = !cam?.off?.includes('ao');
     const w = R.w!, camera = R.camera!;
     const c = cam?.p ? {p: V(cam.p[0], cam.p[1], cam.p[2]), l: V(cam.l![0], cam.l![1], cam.l![2]), fov: cam.fov ?? 40} : camAt(t), shake = cam?.p ? 0 : shakeAt(t);
     const dist = c.p.distanceTo(c.l); c.l.add(V(Math.sin(t * 71) * shake * dist, Math.sin(t * 53 + 1) * shake * dist, 0));
-    camera.fov = c.fov; camera.position.copy(c.p); camera.up.set(0, 1, 0); camera.lookAt(c.l); camera.near = dist < 1 ? .004 : .05; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    camera.fov = c.fov; camera.position.copy(c.p); camera.up.set(0, 1, 0); camera.lookAt(c.l); if (!cam?.p) camera.rotateZ(rollAt(t)); camera.near = dist < 1 ? .004 : .05; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     if (cam?.probe) { const el = document.getElementById('probe'); if (el) el.innerText = JSON.stringify({c, hero: heroBall(t).p, champ: champBall(t).p}); }
     setLook(w, t, c.p, c.l);
     setCast(w, t); w.scene.updateMatrixWorld(true); faceCards(w.scene, camera); w.scene.updateMatrixWorld(true);
@@ -689,16 +748,41 @@ export const GolfShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) =
     drawCast(w, t); w.scene.updateMatrixWorld(true);
     if (cam?.off) { const off = cam.off; w.norm.mesh.visible = !off.includes('norm'); w.add.mesh.visible = !off.includes('add'); w.sky.visible = !off.includes('sky'); w.lake.visible = !off.includes('lake'); w.hero.mesh.visible &&= !off.includes('hero'); w.trees.forEach(x => { x.visible = !off.includes('trees'); });
       w.scene.traverse(o => { if (o.userData.card) o.visible = !off.includes('cards'); });
+      w.scene.traverse(o => { if (o.name && off.includes(o.name)) o.visible = false; if ((o as THREE.InstancedMesh).isInstancedMesh && off.includes('inst')) o.visible = false; });
+      for (const f of off) if (f.startsWith('id:')) { const id = +f.slice(3); let i = 0; w.scene.traverse(o => { if ((o as THREE.Mesh).isMesh && o.position && i++ === id) o.visible = false; }); }
+      if (cam?.probe) { const ls: string[] = []; let i = 0; w.scene.traverse(o => { const me = o as THREE.Mesh; if (me.isMesh) { const b = new THREE.Box3().setFromObject(o); ls.push(`${i++}:${me.geometry.type}:${(me as any).isInstancedMesh ? 'I' : ''}:${Math.round((b.min.z + b.max.z) / 2)}`); } }); console.log('MESHES ' + ls.join(' ')); }
       for (const f of off) { const m = /^z([<>])(-?[\d.]+)(?::(\w+))?$/.exec(f); if (!m) continue; const lim = +m[2];
         w.scene.traverse(o => { const me = o as THREE.Mesh; if (!me.isMesh || o === w.lake || o === w.sky) return; if (m[3] && me.geometry.type !== m[3]) return; const b = new THREE.Box3().setFromObject(o); const zc = (b.min.z + b.max.z) / 2; if (m[1] === '<' ? zc < lim : zc > lim) o.visible = false; }); } }
     R.lens!.focus = dist; R.lens!.cInf = cam?.nolens ? 0 : dist < .8 ? 4 : 3.0 * (1 - ss(2, 6, dist));
-    R.composer!.render();
+    if (cam?.off?.includes('post')) { R.renderer!.setRenderTarget(null); R.renderer!.render(w.scene, camera); } else R.composer!.render();
+    if (cam?.probe) { const gl = R.renderer!.getContext(); const px = new Uint8Array(4); gl.readPixels(width / 2, height / 2, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const el = document.getElementById('probe'); if (el) el.innerText = 'px=' + px.join(',') + ' HAND=' + JSON.stringify(HAND) + ' gp=' + JSON.stringify(w.golfer.k.mesh.position); }
+    const pg = pan.current?.getContext('2d');
+    if (pg) { pg.clearRect(0, 0, width, height);
+      if (panelsOn(t) && !cam?.p) { pg.fillStyle = '#ffffff'; pg.fillRect(0, 0, width, height);
+        for (const P of PANELS(t)) { const k = (t - P.at) / .12; if (k < 0) continue;
+          camera.position.copy(P.p); camera.fov = P.fov; camera.up.set(0, 1, 0); camera.lookAt(P.l); camera.near = .01; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+          R.lens!.focus = P.p.distanceTo(P.l); R.lens!.cInf = 2; R.composer!.render();
+          const ys = P.poly.map(q => q[1] * height), y0 = Math.min(...ys), y1 = Math.max(...ys), bh = y1 - y0, dx = (1 - smooth(Math.min(1, k))) * P.from * width;
+          pg.save(); pg.translate(dx, 0); pg.beginPath(); P.poly.forEach(([x, y], i) => i ? pg.lineTo(x * width, y * height) : pg.moveTo(x * width, y * height)); pg.closePath(); pg.clip();
+          pg.drawImage(canvas.current!, 0, (height - bh) / 2, width, bh, 0, y0, width, bh);
+          if (k < 1) { pg.fillStyle = `rgba(255,255,255,${1 - k})`; pg.fillRect(0, y0, width, bh); }
+          pg.restore(); pg.save(); pg.translate(dx, 0); pg.lineWidth = 14 * width / 1080; pg.strokeStyle = '#111'; pg.lineJoin = 'miter'; pg.beginPath();
+          P.poly.forEach(([x, y], i) => i ? pg.lineTo(x * width, y * height) : pg.moveTo(x * width, y * height)); pg.closePath(); pg.stroke(); pg.restore(); }
+        // ink focus lines on the eyes panel
+        { const P = PANELS(t)[0]; pg.save(); pg.beginPath(); P.poly.forEach(([x, y], i) => i ? pg.lineTo(x * width, y * height) : pg.moveTo(x * width, y * height)); pg.closePath(); pg.clip();
+          drawFocusLines(pg, width, height * .36, width / 2, height * .17, .8, t); pg.restore(); }
+        camera.position.copy(c.p); camera.fov = c.fov; camera.up.set(0, 1, 0); camera.lookAt(c.l); camera.rotateZ(rollAt(t)); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); } }
     const og = over.current?.getContext('2d'); if (og) drawOverlay(og, width, height, t, camera, w);
   }, [frame, width, height, st, cam]);
-  const t = frame / FPS, cap = captionAt(t), sc = width / 1080, ip = impactPhase(t, IMPACTS);
-  return <AbsoluteFill style={{background: '#000'}}>
-    <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block', filter: ip ? impactFilter(ip.f) : 'none'}} />
+  const t = frame / FPS, cap = captionAt(t), sc = width / 1080, ip = impactPhase(t, IMPACTS), L = ip ? impactLook(ip.f, ip.im.big) : null;
+  const jx = L ? (rnd(ip!.f, 3) - .5) * 40 * sc * ip!.im.big : 0, jy = L ? (rnd(ip!.f, 4) - .5) * 40 * sc * ip!.im.big : 0;
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+   <AbsoluteFill style={{transform: L ? `translate(${jx}px, ${jy}px) scale(${L.zoom})` : 'none'}}>
+    <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block', filter: L ? L.filter : 'none'}} />
+    {L?.tint && <AbsoluteFill style={{background: L.tint, mixBlendMode: 'multiply'}} />}
+    <canvas ref={pan} width={width} height={height} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
     <canvas ref={over} width={width} height={height} style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} />
+   </AbsoluteFill>
     {cam?.probe && <div id="probe" style={{position: 'absolute', top: 60, left: 20, right: 20, color: '#0f0', fontSize: 40, fontFamily: 'monospace', wordBreak: 'break-all'}} />}
     {cap && !ip && <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: '29%'}}>
       <div style={{fontFamily: `${FONT}, Arial Black, sans-serif`, fontSize: 104 * sc, color: '#fff', WebkitTextStroke: `${14 * sc}px #111`, paintOrder: 'stroke fill',

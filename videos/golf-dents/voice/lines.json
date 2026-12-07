@@ -1,0 +1,118 @@
+[
+ {
+  "line": "L01",
+  "text": "He hammered three hundred thirty-six dents into a brand-new golf ball, because tomorrow he has to hit it over this lake.",
+  "emph": [
+   2,
+   20
+  ],
+  "start": 0.0,
+  "end": 5.672,
+  "take": "L01_t5.wav",
+  "heard_miss": 21
+ },
+ {
+  "line": "L02",
+  "text": "The lake is two hundred fifty yards of water. No one has ever made it across. Not even the champion. And tomorrow, whoever hits the farthest wins one hundred thousand dollars.",
+  "emph": [
+   12,
+   19,
+   27
+  ],
+  "start": 5.992,
+  "end": 13.75,
+  "take": "L02_t0.wav",
+  "heard_miss": 28
+ },
+ {
+  "line": "L03",
+  "text": "The champion laughs at him. \"You've ruined your ball. Everyone knows smoother is better.\"",
+  "emph": [
+   6,
+   11
+  ],
+  "start": 14.17,
+  "end": 17.845,
+  "take": "L03_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "The next morning, the wind howls off the water. The champion swings first. His smooth ball climbs, wobbles, and drops into the lake.",
+  "emph": [
+   22
+  ],
+  "start": 18.215,
+  "end": 24.917,
+  "take": "L04_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "One by one, every other ball splashes short.",
+  "emph": [
+   7
+  ],
+  "start": 25.387,
+  "end": 27.784,
+  "take": "L05_t4.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Then he sets down his dented ball. He swings.",
+  "emph": [
+   8
+  ],
+  "start": 28.204,
+  "end": 30.511,
+  "take": "L06_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "It rips through the wind, straight over the lake. It lands on the green, rolls, and drops into the hole. A hole in one.",
+  "emph": [
+   6,
+   23
+  ],
+  "start": 31.181,
+  "end": 37.34,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "The champion stares at the dents. Here is what he cannot see. His smooth ball dragged a big pocket of swirling air behind it, like a parachute.",
+  "emph": [
+   26
+  ],
+  "start": 37.96,
+  "end": 44.431,
+  "take": "L08_t4.wav",
+  "heard_miss": 21
+ },
+ {
+  "line": "L09",
+  "text": "Each dent stirs the air right at the surface. The air hugs the ball longer, and the pocket shrinks. A dented ball can fly nearly twice as far.",
+  "emph": [
+   11,
+   25
+  ],
+  "start": 44.751,
+  "end": 51.958,
+  "take": "L09_t4.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "He walks off with the one hundred thousand dollars. Today every golf ball has between three hundred and five hundred dimples. Every one of them started with a hammer.",
+  "emph": [
+   28
+  ],
+  "start": 52.378,
+  "end": 59.872,
+  "take": "L10_t1.wav",
+  "heard_miss": 24
+ }
+]

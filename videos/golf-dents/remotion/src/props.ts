@@ -56,13 +56,38 @@ export const makeHammer = () => { const g = new THREE.Group();
   const peen = new THREE.Mesh(new THREE.SphereGeometry(.016, 16, 10), steel); peen.position.set(-HAMMER_L, .025, 0); g.add(peen);
   g.traverse(o => { (o as THREE.Mesh).castShadow = true; }); return g; };
 
-/** hickory driver: the grip (hands) at the origin, the shaft along -y to the head; face toward +z */
-export const CLUB_L = 1.05;
+/** a modern driver: ribbed rubber grip (hands) at the origin, a graphite shaft down -y, a big titanium head with a gloss
+ *  carbon crown and a grooved steel face. Face toward +z (the target), toe toward -x. FACE_C = the face centre (local). */
+export const CLUB_L = 1.1;
+export const FACE_C = new THREE.Vector3(-.058, -CLUB_L + .017, .039);
 export const makeClub = () => { const g = new THREE.Group();
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.008, .006, CLUB_L, 10), new THREE.MeshStandardMaterial({map: woodTex('#b98a52'), roughness: .45})); shaft.position.y = -CLUB_L / 2; g.add(shaft);
-  const grip = new THREE.Mesh(new THREE.CylinderGeometry(.013, .012, .22, 12), new THREE.MeshStandardMaterial({color: '#3a2618', roughness: .8})); grip.position.y = -.08; g.add(grip);
-  const hd = new THREE.Mesh(new THREE.SphereGeometry(.045, 20, 14), new THREE.MeshPhysicalMaterial({map: woodTex('#6a3a1c'), roughness: .3, clearcoat: .8})); hd.scale.set(1.35, .7, .9); hd.position.set(.035, -CLUB_L - .015, 0); g.add(hd);
-  const sole = new THREE.Mesh(new THREE.BoxGeometry(.1, .008, .05), new THREE.MeshStandardMaterial({color: '#b08a4a', metalness: .7, roughness: .35})); sole.position.set(.035, -CLUB_L - .045, 0); g.add(sole);
+  const gripT = canvasTex(64, 256, c => { c.fillStyle = '#1a1a1c'; c.fillRect(0, 0, 64, 256); for (let y = 0; y < 256; y += 6) { c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(0, y, 64, 2); }
+    for (let i = 0; i < 400; i++) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(64 * rnd(i, 1), 256 * rnd(i, 2), 2, 2); } c.fillStyle = '#c8202a'; c.fillRect(0, 0, 64, 10); });
+  const grip = new THREE.Mesh(new THREE.CylinderGeometry(.0135, .0105, .27, 20), new THREE.MeshStandardMaterial({map: gripT, roughness: .85})); grip.position.y = -.12; g.add(grip);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(.0135, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: '#1a1a1c', roughness: .7})); cap.position.y = .015; g.add(cap);
+  const shaftT = canvasTex(64, 512, c => { c.fillStyle = '#2b2f36'; c.fillRect(0, 0, 64, 512); c.fillStyle = '#d8b02a'; c.fillRect(0, 60, 64, 40); c.fillStyle = '#e8e8ea'; c.fillRect(0, 104, 64, 8); });
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.0075, .0042, CLUB_L - .28, 14), new THREE.MeshPhysicalMaterial({map: shaftT, roughness: .3, metalness: .3, clearcoat: 1, clearcoatRoughness: .1}));
+  shaft.position.y = -.25 - (CLUB_L - .28) / 2; g.add(shaft);
+  const ferr = new THREE.Mesh(new THREE.CylinderGeometry(.0055, .0065, .02, 14), new THREE.MeshStandardMaterial({color: '#0e0e10', roughness: .4})); ferr.position.y = -CLUB_L + .075; g.add(ferr);
+  // head: pear outline in plan, extruded up with a deep bevel (a domed crown)
+  const sh = new THREE.Shape(); const pts: [number, number][] = [];
+  for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2; const fx = Math.cos(a), fy = Math.sin(a);
+    // x: toe (-x) .. heel (0); y (= -z local): face at y = -.03, back at +.08
+    const x = -.058 + .056 * fx * (fy < 0 ? 1.02 : .95), y = fy < 0 ? .025 + .055 * fy * (1 - .12 * fx * fx) : .025 + .052 * fy;
+    pts.push([x, y]); }
+  sh.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts.slice(1)) sh.lineTo(x, y);
+  const hg = new THREE.ExtrudeGeometry(sh, {depth: .03, bevelEnabled: true, bevelThickness: .016, bevelSize: .007, bevelSegments: 6, curveSegments: 24}); hg.rotateX(-Math.PI / 2);
+  const carbon = canvasTex(256, 256, c => { c.fillStyle = '#121316'; c.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 8) for (let x = 0; x < 256; x += 8) { c.fillStyle = ((x + y) / 8) % 2 ? '#1c1e23' : '#0f1013'; c.fillRect(x, y, 8, 8); }
+    c.strokeStyle = '#d8b02a'; c.lineWidth = 3; c.beginPath(); c.moveTo(118, 20); c.lineTo(138, 20); c.stroke(); });
+  carbon.repeat.set(12, 12);
+  const crown = new THREE.MeshPhysicalMaterial({map: carbon, color: '#ffffff', roughness: .35, metalness: .2, clearcoat: 1, clearcoatRoughness: .04});
+  const skirt = new THREE.MeshStandardMaterial({color: '#6c7078', metalness: .9, roughness: .3});
+  const head = new THREE.Mesh(hg, crown); head.position.y = -CLUB_L + .002; g.add(head);
+  const soleG = new THREE.ShapeGeometry(sh, 24); soleG.rotateX(-Math.PI / 2); const sole = new THREE.Mesh(soleG, new THREE.MeshStandardMaterial({color: "#9a9ea6", metalness: .9, roughness: .3, side: THREE.DoubleSide})); sole.scale.set(.92, 1, .92); sole.position.set(-.004, -CLUB_L - .0145, .002); g.add(sole);
+  const faceT = canvasTex(256, 128, c => { c.fillStyle = '#b8bcc4'; c.fillRect(0, 0, 256, 128); c.strokeStyle = 'rgba(40,44,52,.6)'; c.lineWidth = 2; for (let y = 22; y < 118; y += 10) { c.beginPath(); c.moveTo(30, y); c.lineTo(226, y); c.stroke(); }
+    for (let i = 0; i < 2000; i++) { c.fillStyle = rnd(i, 3) > .5 ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.1)'; c.fillRect(256 * rnd(i, 4), 128 * rnd(i, 5), 1, 1); } });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(.096, .042), new THREE.MeshStandardMaterial({map: faceT, metalness: .95, roughness: .28})); face.position.set(FACE_C.x, FACE_C.y, FACE_C.z); face.rotation.y = 0; g.add(face);
+  const hosel = new THREE.Mesh(new THREE.CylinderGeometry(.0065, .009, .06, 14), skirt); hosel.position.set(-.004, -CLUB_L + .055, .012); g.add(hosel);
   g.traverse(o => { (o as THREE.Mesh).castShadow = true; }); return g; };
 
 /** silver trophy cup with two handles on a wooden plinth (~.45 m) */
