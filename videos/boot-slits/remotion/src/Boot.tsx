@@ -76,7 +76,7 @@ const MAST = V(0, 0, -3.9), MAST_H = 7.5;
 const CRATE = V(.95, 0, .55);
 const SAIL_SIT = V(.95, 0, .72);
 const SAIL_A = V(1.45, 0, -1.6), SAIL_B = V(-1.3, 0, -2.3);     // L06 walk
-const MATE0 = V(-.25, 0, -3.15), MATE_S = V(-.4, 0, -3.6), MATE_R = V(-2.1, 0, -2.85);
+const MATE0 = V(-.25, 0, -3.15), MATE_S = V(.6, 0, -3.9), MATE_R = V(-2.1, 0, -2.85);
 const CREW0 = [V(-.95, 0, -2.55), V(-1.55, 0, -1.75)];
 const CREW_S = [V(1.85, 0, -3.25), V(1.95, 0, -4.6)];          // storm: holding the shrouds
 const SLIP0 = V(-1.6, 0, -1.4);                                     // L03: the deckhand who slips
@@ -93,28 +93,28 @@ type Shot = {at: number; road?: boolean; keys: [number, number[], number[], numb
 const SB = (x: number, y: number, z: number) => [SAIL_B.x + x, y, SAIL_B.z + z];
 const SHOTS: Shot[] = [
   // L01: the sailor on his fish box, boot in one hand, knife in the other (lit by his deck lamp); slow push
-  {at: 0, keys: [[0, [.2, .3, 1.2], [0, .24, 0], 40, {boot: true}], [1, [.1, .2, .9], [0, .17, 0], 38, {boot: true}]]},
+  {at: 0, keys: [[0, [.25, .45, 1.6], [0, .32, 0], 40, {boot: true}], [1, [.15, .35, 1.25], [0, .27, 0], 38, {boot: true}]]},
   // "On purpose": cut to the macro: the blade going through the brand-new sole, cut after cut
   {at: T.purpose - .05, keys: [[0, [.07, .05, .56], [0, 0, 0], 34, {boot: true}], [1, [-.04, .02, .44], [0, -.01, 0], 31, {boot: true}]]},
   // "The crew laughed": the first mate and two deckhands under the mast lantern
-  {at: T.crew - .12, keys: [[0, [.35, 1.55, .95], [-.85, 1.1, -2.45], 44], [1, [.2, 1.45, .45], [-.85, 1.1, -2.5], 41]]},
+  {at: T.crew - .12, keys: [[0, [.35, 1.55, .95], [-.85, 1.1, -2.45], 48], [1, [.2, 1.45, .45], [-.85, 1.1, -2.5], 45]]},
   // "He had just ruined...": back to him, pleased with himself
-  {at: T.ruined - .05, keys: [[0, [1.42, 1.05, 2.1], [.93, .8, .72], 40], [1, [1.3, 1.0, 1.85], [.93, .8, .72], 38]]},
+  {at: T.ruined - .05, keys: [[0, [2.3, 1.45, 3.7], [.93, .65, .72], 34], [1, [2.0, 1.3, 3.1], [.93, .65, .72], 32]]},
   // L03: "But he worked on a ship": high and wide, the boat alone at sea in the rain
   {at: T.l3 - .05, keys: [[0, [3.6, 5.8, 8.0], [0, .3, -2.5], 50], [1, [2.6, 4.6, 6.2], [-.1, .2, -3.2], 54]]},
   // "The deck was always soaked": low over the glossy planks; a deckhand slips. L04: up and over the rail to the sea
-  {at: T.deck3 - .1, keys: [[0, [-.8, .45, 1.7], [-1.55, .25, -1.4], 42], [T.day, [-.95, .6, 1.45], [-1.5, .35, -1.0], 44, {thru: true}],
+  {at: T.deck3 - .1, keys: [[0, [-.7, .7, 1.9], [-1.55, .75, -1.4], 44], [T.day, [-.85, .75, 1.6], [-1.55, .6, -1.1], 44, {thru: true}],
     [T.slip4, [-1.7, 1.05, -.3], [-2.6, .6, -1.4], 46, {thru: true}], [T.rail4, [-3.0, 1.9, -.4], [-4.6, -1.5, -3.6], 54], [1, [-3.05, 1.95, -.45], [-4.6, -1.5, -3.8], 54]]},
   // L05: the storm hits (lightning): high wide over the deck as it rolls
   {at: T.storm - .05, keys: [[0, [.7, 3.3, 4.2], [-.2, .9, -3.4], 54], [1, [.9, 2.9, 3.4], [-.1, .9, -3.3], 52]]},
   // "the whole crew grabbed for the ropes": the deckhands clinging to the starboard shrouds
-  {at: T.grabbed - .1, keys: [[0, [-.6, 1.6, -2.2], [1.9, 1.3, -4.0], 46], [1, [-.4, 1.55, -2.45], [1.9, 1.25, -4.0], 43]]},
+  {at: T.grabbed - .1, keys: [[0, [-.6, 1.6, -2.2], [1.9, 1.3, -3.6], 50], [1, [-.4, 1.55, -2.45], [1.9, 1.25, -3.6], 47]]},
   // L06: track the sailor walking straight across the rolling deck
   {at: T.l6 - .05, keys: [[0, [SAIL_A.x + .9, 1.5, SAIL_A.z + 2.6], [SAIL_A.x - .2, .95, SAIL_A.z - .4], 46], [T.it6 + .2, [SAIL_B.x + 1.6, 1.55, SAIL_B.z + 2.7], [SAIL_B.x - .1, .9, SAIL_B.z - .2], 46], [1, [SAIL_B.x + 1.5, 1.55, SAIL_B.z + 2.6], [SAIL_B.x - .2, .9, SAIL_B.z - .25], 45]]},
   // L07: "The first mate did not": he loses his feet and slides for the port rail
-  {at: T.not - .05, keys: [[0, [.55, 1.45, -1.2], [-1.1, .85, -3.3], 46], [1, [.3, 1.45, -1.0], [-1.6, .8, -3.0], 46]]},
+  {at: T.not - .05, keys: [[0, [.9, 1.5, .2], [-1.2, .8, -3.0], 50], [1, [.6, 1.5, -.1], [-1.5, .8, -2.9], 48]]},
   // the catch: push in on the sailor holding him by the collar
-  {at: T.caught - .15, keys: [[0, [-.2, 1.45, -.1], SB(-.4, .95, -.3), 44], [1, [-.45, 1.4, -.55], SB(-.4, .95, -.35), 38]]},
+  {at: T.caught - .15, keys: [[0, [.3, 1.6, .6], SB(-.4, .95, -.3), 44], [1, [0, 1.5, .1], SB(-.4, .95, -.35), 40]]},
   // L08: "Watch his boots": down low on his boots -> the blueprint takes over
   {at: T.watch - .05, keys: [[0, SB(.35, .32, 1.05), SB(0, .16, 0), 38], [1, SB(.25, .26, .8), SB(0, .14, 0), 36]]},
   // L11 (the street): a parked car in the rain, front wheel turned out; the tread; his old boot on the sidewalk
@@ -387,7 +387,7 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
   const crates: THREE.Object3D[] = [];
   // his seat: a low fish box right behind the card
   { const seat = new THREE.Mesh(new THREE.BoxGeometry(.56, .2, .42), new THREE.MeshStandardMaterial({map: woodTex('#7a5a3a'), roughness: .6})); seat.position.set(SAIL_SIT.x, .1, SAIL_SIT.z - .2); seat.rotation.y = .1; ship.add(seat); crates.push(seat); }
-  for (const [id, x, z, ry, s] of [['fantasy/crate-wooden', 2.0, 3.1, .4, .7], ['fantasy/crate-wooden', 1.95, 3.75, -.2, .6], ['pirate/prop-barrel', -1.9, 1.55, 0, .9], ['pirate/prop-barrel', -1.65, 2.05, 1, .85],
+  for (const [id, x, z, ry, s] of [['fantasy/crate-wooden', -2.0, 3.75, .4, .7], ['fantasy/crate-wooden', -1.35, 3.85, -.2, .6], ['pirate/prop-barrel', -1.9, 1.55, 0, .9], ['pirate/prop-barrel', -1.65, 2.05, 1, .85],
     ['fantasy/barrel', 1.95, -5.8, 0, .7], ['fantasy/crate-metal', -1.9, -6.0, .3, .6], ['fantasy/rope-1', -2.0, -1.0, 0, .9], ['fantasy/rope-2', 2.0, -.6, 1, .9], ['fantasy/bucket-wooden-1', .2, 1.0, 0, .7],
     ['pirate/prop-bucket-fishes', -1.1, 2.6, .5, .8], ['fantasy/rope-3', .4, -5.0, 0, .9]] as [string, number, number, number, number][]) { const o = lib(ship, id, x, 0, z, ry, s); if (o && /crate|barrel/.test(id)) crates.push(o); }
   // a fishing net heap + fish boxes (simple shapes)
@@ -589,7 +589,7 @@ const IDS: [string, string][] = [['fantasy/crate-wooden', 'fantasy-props-megakit
   ['fantasy/rope-1', 'fantasy-props-megakit/rope-1'], ['fantasy/rope-2', 'fantasy-props-megakit/rope-2'], ['fantasy/rope-3', 'fantasy-props-megakit/rope-3'], ['fantasy/bucket-wooden-1', 'fantasy-props-megakit/bucket-wooden-1'],
   ['pirate/prop-barrel', 'pirate-kit/prop-barrel'], ['pirate/prop-bucket-fishes', 'pirate-kit/prop-bucket-fishes'], ['cars/normalcar1', 'cars/normalcar1']];
 let LIB: Record<string, THREE.Object3D> = {};
-export type DebugCam = {t: number; p: number[]; l: number[]; fov: number};
+export type DebugCam = {t: number; p: number[]; l: number[]; fov: number; road?: boolean; nolens?: boolean; probe?: boolean};
 export const BootShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) => {
   const canvas = useRef<HTMLCanvasElement>(null), frame0 = useCurrentFrame(), frame = cam ? Math.round(cam.t * FPS) : frame0, {width, height} = useVideoConfig();
   const [st, setSt] = useState<{env: THREE.DataTexture; atlas: THREE.Texture} | null>(null), [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 240000}));
@@ -607,8 +607,9 @@ export const BootShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) =
     const w = R.w!, camera = R.camera!;
     // the boat
     const sm = shipMatrix(t); w.ship.matrixAutoUpdate = false; w.ship.matrix.copy(sm); w.ship.matrixWorldNeedsUpdate = true;
-    const c = cam ? {...keyWorld(K(t, cam.p, cam.l, cam.fov), t), up: V(0, 1, 0)} : camAt(t), shake = cam ? 0 : shakeAt(t);
+    const c = cam && !cam.probe ? {...keyWorld(K(t, cam.p, cam.l, cam.fov, {road: cam.road}), t), up: V(0, 1, 0)} : camAt(t), shake = cam ? 0 : shakeAt(t);
     const dist = c.p.distanceTo(c.l); c.l.add(V(Math.sin(t * 71) * shake * dist, Math.sin(t * 53 + 1) * shake * dist, 0));
+    if (cam?.probe) { const el = document.getElementById('probe'); if (el) el.innerText = JSON.stringify({c, boot: BOOT_L}); }
     camera.fov = c.fov; camera.position.copy(c.p); camera.up.copy(c.up); camera.lookAt(c.l); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     // sky + sea follow the camera / time
     w.sky.position.copy(c.p); w.skyU.time.value = t; w.skyU.storm.value = stormAt(t); w.seaU.time.value = t; w.seaU.storm.value = stormAt(t); w.seaU.camP.value.copy(c.p);
@@ -618,12 +619,13 @@ export const BootShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) =
     w.seaU.lampP.value.copy(w.lantern.getWorldPosition(V(0, 0, 0)));
     lightning(w, t);
     setProps(w, t, c.p);
-    R.lens!.focus = dist; R.lens!.cInf = dist < .8 ? 7 : 3.0 * (1 - ss(2, 6, dist));
+    R.lens!.focus = dist; R.lens!.cInf = cam?.nolens ? 0 : dist < .8 ? 7 : 3.0 * (1 - ss(2, 6, dist));
     R.composer!.render();
   }, [frame, width, height, st, cam]);
   const t = frame / FPS, cap = captionAt(t), sc = width / 1080, bp = bpAt(t);
   return <AbsoluteFill style={{background: '#000'}}>
     <canvas ref={canvas} style={{width: '100%', height: '100%', display: 'block'}} />
+    {cam?.probe && <div id="probe" style={{position: 'absolute', top: 60, left: 20, right: 20, color: '#0f0', fontSize: 40, fontFamily: 'monospace', wordBreak: 'break-all'}} />}
     {bp > .001 && <SoleBlueprint t={t} a={bp} T={T} w={width} h={height} />}
     {cap && <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: '29%'}}>
       <div style={{fontFamily: 'LilitaOneLocal, Arial Black, sans-serif', fontSize: 104 * sc, color: '#fff', WebkitTextStroke: `${14 * sc}px #111`, paintOrder: 'stroke fill',
