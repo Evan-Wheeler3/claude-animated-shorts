@@ -46,9 +46,11 @@ export const makePost = (renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
   o = {v3: true, ...o};
   const composer = new EffectComposer(renderer, {frameBufferType: THREE.HalfFloatType});
   composer.addPass(new RenderPass(scene, camera));
-  const ao = new N8AOPostPass(scene, camera, w, h); ao.configuration.aoRadius = 1.0; ao.configuration.distanceFalloff = .6; ao.configuration.intensity = 2.2; composer.addPass(ao);
+  // bat-cup 2026-12-07: the lens passes run BEFORE N8AO. With AO first the lens read a corrupted depth and blurred the
+  // in-focus cards while the far crowd stayed sharp (the owner's "subject blurry" note on golf-dents).
   const lens = new LensBlur({maxCoC: 12, nearScale: 1.0});
   composer.addPass(new EffectPass(camera, lens.pre)); composer.addPass(new EffectPass(camera, lens.main));
+  const ao = new N8AOPostPass(scene, camera, w, h); ao.configuration.aoRadius = 1.0; ao.configuration.distanceFalloff = .6; ao.configuration.intensity = 2.2; composer.addPass(ao);
   if (o.v3) composer.addPass(new EffectPass(camera, new BloomEffect({intensity: 1.0, luminanceThreshold: .97, luminanceSmoothing: .12, mipmapBlur: true, radius: .75}),
     new ToneMappingEffect({mode: ToneMappingMode.ACES_FILMIC}), new HueSaturationEffect({saturation: .14}), new BrightnessContrastEffect({brightness: .02, contrast: .1}),
     new VignetteEffect({darkness: .38, offset: .28})));

@@ -7,7 +7,7 @@ import {INK, mix, shade, type Costume, type Kit} from '../../../../bridge/toon';
 type P2 = [number, number];
 const ellipse = (cx: number, cy: number, rx: number, ry: number, a0 = 0, a1 = 360, n = 48): P2[] =>
   Array.from({length: n + 1}, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] as P2; });
-const fill = (k: Kit, pts: P2[], col: string, dark = .72, R?: number) => { k.p.shadedFill(pts, col, shade(col, dark), k.light, R ?? k.Ha, .4); k.p.inkRing(pts, k.ow * .85, k.thick); };
+export const fill = (k: Kit, pts: P2[], col: string, dark = .72, R?: number) => { k.p.shadedFill(pts, col, shade(col, dark), k.light, R ?? k.Ha, .4); k.p.inkRing(pts, k.ow * .85, k.thick); };
 const gloss = (k: Kit, cx: number, cy: number, rx: number, ry: number, a0: number, a1: number) => k.p.arc(cx, cy, rx, ry, a0, a1, 2.2 * k.u, 'rgba(255,255,255,.55)');
 /** points of the head outline above a given height (the crown), in order left -> right */
 const crownArc = (k: Kit, yCut: number, grow = 1.04): P2[] => {
@@ -249,4 +249,57 @@ export const towel = (a = '#f2a33a', b = '#3fa7c9'): Costume => ({torso: k => {
     k.p.shadedFill(t, a, shade(a, .7), k.light, 20 * u, .3);
     k.p.clip(t, () => { for (let i = 0; i < 6; i++) k.p.stroke([[sx - 20 * u, sy + (i * 18 + 6) * u], [sx + 20 * u, sy + (i * 18 + 6) * u]], 6 * u, b); });
     k.p.poly(t, null, k.ow * .6); }
+}});
+
+// ---------------- boot-slits (2026-12-07) ----------------
+/** sou'wester rain hat: a round oilskin crown + a wide brim that droops down at the sides and back, stitched rings */
+export const souwester = (col = '#e8b425'): Costume => ({head: k => {
+  const lay = k.p.layer; k.p.layer = 0; try {
+    const u = k.u, y0 = k.crown + .36 * k.Hb, w = k.Ha * 1.5;
+    const brim: P2[] = [[300 - w, y0 + 22 * u], [300 - w * .8, y0 - 2 * u], [300 - w * .3, y0 - 8 * u], [300 + w * .3, y0 - 8 * u], [300 + w * .8, y0 - 2 * u], [300 + w, y0 + 22 * u],
+      [300 + w * .7, y0 + 14 * u], [300, y0 + 6 * u], [300 - w * .7, y0 + 14 * u]];
+    fill(k, brim, shade(col, .9), .62, w);
+    const dome = [...crownArc(k, y0, 1.08), [300 + k.Ha * 1.06, y0] as P2, [300 - k.Ha * 1.06, y0] as P2];
+    fill(k, dome, col, .62);
+    k.p.arc(300, y0 + 2 * u, .98 * w, 10 * u, 195, 345, 1.6 * u, shade(col, .55));
+    k.p.arc(300, y0 - 2 * u, 1.0 * k.Ha, 12 * u, 190, 350, 1.4 * u, shade(col, .55));
+    gloss(k, 300 - .22 * k.Ha, k.crown + .3 * k.Hb, .55 * k.Ha, .3 * k.Hb, 200, 262);
+  } finally { k.p.layer = lay; } }});
+/** knit watch cap: a ribbed dome hugging the head + a folded cuff */
+export const beanie = (col = '#8a2f2a'): Costume => ({head: k => {
+  const lay = k.p.layer; k.p.layer = 0; try {
+    const u = k.u, y0 = k.crown + .5 * k.Hb;
+    const dome = [...crownArc(k, y0, 1.06), [300 + k.Ha * 1.04, y0] as P2, [300 - k.Ha * 1.04, y0] as P2];
+    fill(k, dome, col, .62);
+    for (let i = -4; i <= 4; i++) k.p.stroke([[300 + i * .2 * k.Ha, y0 - 2 * u], [300 + i * .17 * k.Ha, k.crown + .14 * k.Hb]], 1.3 * u, shade(col, .6));
+    const cuff: P2[] = [[300 - 1.08 * k.Ha, y0 - 12 * u], [300 + 1.08 * k.Ha, y0 - 12 * u], [300 + 1.06 * k.Ha, y0 + 6 * u], [300 - 1.06 * k.Ha, y0 + 6 * u]];
+    fill(k, cuff, shade(col, .88), .66);
+    for (let i = -9; i <= 9; i++) k.p.stroke([[300 + i * .11 * k.Ha, y0 - 10 * u], [300 + i * .11 * k.Ha, y0 + 4 * u]], 1.2 * u, shade(col, .65));
+  } finally { k.p.layer = lay; } }});
+/** oilskin coat details: a storm flap down the front with toggles, a seam at the waist, shine streaks */
+export const oilskin = (col = '#e8b425', toggle = '#3a2a1c'): Costume => ({torso: k => {
+  const u = k.u, x = k.tcx + 3 * u;
+  k.p.stroke([[x, k.chin + 4 * u], [x + 1 * u, k.torsoBot]], 2.2 * u, shade(col, .55));
+  for (let i = 0; i < 4; i++) { const y = lerpN(k.chin + 22 * u, k.torsoBot - 16 * u, i / 3); k.p.stroke([[x - 7 * u, y], [x + 7 * u, y + 1 * u]], 3.4 * u, toggle); }
+  for (const s of [-1, 1]) k.p.stroke([[k.tcx + s * .55 * k.Ta, k.chin + 14 * u], [k.tcx + s * .62 * k.Ta, k.torsoBot - 10 * u]], 2 * u, 'rgba(255,255,255,.28)');
+}});
+const lerpN = (a: number, b: number, k: number) => a + (b - a) * k;
+
+// ---------------- golf-dents (2026-12-07) ----------------
+/** bowler hat: a tall rounded felt dome sitting on the head + a narrow brim curled up at the sides, a ribbon band */
+export const bowler = (col = '#1e1c1f', band = '#3a3438'): Costume => ({head: k => {
+  const lay = k.p.layer; k.p.layer = 0; try {
+    const u = k.u, y0 = k.crown + .34 * k.Hb, w = k.Ha * 1.22, h = .62 * k.Hb;
+    const dome: P2[] = ellipse(300, y0, .98 * k.Ha, h, 180, 360, 40);
+    fill(k, dome, col, .55);
+    k.p.band([[300 - .97 * k.Ha, y0 - 6 * u], [300 + .97 * k.Ha, y0 - 6 * u]], band, 7 * u, 1.2 * u);
+    const brim: P2[] = ellipse(300, y0 + 3 * u, w, 10 * u, 0, 360, 48).map(([x, y]) => [x, y - 5 * u * ((x - 300) / w) ** 4] as P2);   // a flat brim, the ends curled up a touch
+    fill(k, brim, shade(col, .95), .6, w);
+    gloss(k, 300 - .3 * k.Ha, y0 - .62 * h, .5 * k.Ha, .4 * h, 200, 255);
+  } finally { k.p.layer = lay; } }});
+/** a tweed jacket's check: faint crossing lines over the torso (clipped to it by the torso hook) */
+export const tweed = (line = 'rgba(40,24,12,.22)'): Costume => ({torso: k => {
+  const u = k.u;
+  for (let i = -6; i <= 6; i++) { const x = k.tcx + i * 14 * u; k.p.stroke([[x, k.chin - 10 * u], [x + 2 * u, k.torsoBot + 20 * u]], 1.6 * u, line); }
+  for (let j = 0; j < 14; j++) { const y = k.chin + j * 14 * u; k.p.stroke([[k.tcx - 1.6 * k.Ta, y], [k.tcx + 1.6 * k.Ta, y + 1 * u]], 1.6 * u, line); }
 }});

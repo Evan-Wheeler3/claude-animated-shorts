@@ -138,6 +138,15 @@ Owner asks for the next video (2026-12-07):
 - **A pause before major action:** 0.3-0.6 s of near silence (music and ambience dropped) and stillness or a slow
   push-in before the strike, then the hit. Build the gap into the voice timing (a beat after the line in `beats.py`).
 
+How bat-cup met them (2026-12-07):
+- **The blur bug was the pass order.** golf-dents ran N8AO before the lens blur; the lens then read a corrupted
+  depth, so in-focus cards blurred while the far crowd stayed sharp. `makePost` (template kit) now runs the lens
+  passes first. Each shot can name its subject with `f` (a point) or an anchor, and the lens focuses there.
+- **Background soft, subject sharp** (owner: "you can soften background though"); characters are lit by a key plus
+  a camera-following face light so night scenes never leave a face dark.
+- **Faces never blocked:** the `check` debug flag draws FACE HIT/OK for any bat, prop or set piece over a face;
+  `facecheck.sh` scans a time range before the farm render.
+
 ## How to keep it locked
 - The code defaults are the locked look: `refStyle` turns on `hand` and iris eyes, and `makePost` uses v3. A story that needs
   them off is breaking the lock.

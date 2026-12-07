@@ -7,7 +7,7 @@ import {INK, mix, shade, type Costume, type Kit} from '../../../../../templates/
 type P2 = [number, number];
 const ellipse = (cx: number, cy: number, rx: number, ry: number, a0 = 0, a1 = 360, n = 48): P2[] =>
   Array.from({length: n + 1}, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] as P2; });
-const fill = (k: Kit, pts: P2[], col: string, dark = .72, R?: number) => { k.p.shadedFill(pts, col, shade(col, dark), k.light, R ?? k.Ha, .4); k.p.inkRing(pts, k.ow * .85, k.thick); };
+export const fill = (k: Kit, pts: P2[], col: string, dark = .72, R?: number) => { k.p.shadedFill(pts, col, shade(col, dark), k.light, R ?? k.Ha, .4); k.p.inkRing(pts, k.ow * .85, k.thick); };
 const gloss = (k: Kit, cx: number, cy: number, rx: number, ry: number, a0: number, a1: number) => k.p.arc(cx, cy, rx, ry, a0, a1, 2.2 * k.u, 'rgba(255,255,255,.55)');
 /** points of the head outline above a given height (the crown), in order left -> right */
 const crownArc = (k: Kit, yCut: number, grow = 1.04): P2[] => {

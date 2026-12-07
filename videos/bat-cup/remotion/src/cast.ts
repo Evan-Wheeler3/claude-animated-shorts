@@ -2,7 +2,7 @@
 // helmet / backwards cap, black jersey #44, full beard) and the pitcher (grey road jersey, ball cap). Hands are tracked
 // per card so the 3D bats, drill and cheque sit in the drawn hands.
 import {INK, shade, type Costume, type Kit, type Outfit} from '../../../../templates/bridge/toon';
-import {dress} from './kit/costume';
+import {dress, fill} from './kit/costume';   // fill: the kit's scene-lit costume fill
 import {refStyle} from './kit/world';
 
 type P2 = [number, number];
@@ -14,7 +14,6 @@ const track = (id: string): Costume => ({
 });
 const ellipse = (cx: number, cy: number, rx: number, ry: number, a0 = 0, a1 = 360, n = 48): P2[] =>
   Array.from({length: n + 1}, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] as P2; });
-const fill = (k: Kit, pts: P2[], col: string, dark = .72, R?: number) => { k.p.shadedFill(pts, col, shade(col, dark), k.light, R ?? k.Ha, .4); k.p.inkRing(pts, k.ow * .85, k.thick); };
 const gloss = (k: Kit, cx: number, cy: number, rx: number, ry: number, a0: number, a1: number, w = 2.6) => k.p.arc(cx, cy, rx, ry, a0, a1, w * k.u, 'rgba(255,255,255,.7)');
 const onTop = (k: Kit, f: () => void) => { const lay = k.p.layer; k.p.layer = 0; try { f(); } finally { k.p.layer = lay; } };
 

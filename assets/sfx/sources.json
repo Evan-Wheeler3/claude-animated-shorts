@@ -15,6 +15,14 @@
   "title": "Basketball Swish",
   "url": "https://freesound.org/people/vhschool2019/sounds/716930/"
  },
+ "bat-hit-field": {
+  "author": "bowlingballout",
+  "duration_s": 5.06,
+  "freesound_id": 860786,
+  "license": "CC0-1.0",
+  "title": "Softball/Baseball Hit",
+  "url": "https://freesound.org/people/bowlingballout/sounds/860786/"
+ },
  "birds-morning": {
   "author": "Shankfosho",
   "duration_s": 6.7,
@@ -87,6 +95,30 @@
   "title": "Moo 1 - Moo Moo the Cow",
   "url": "https://freesound.org/people/manofham/sounds/700378/"
  },
+ "crowd-aah": {
+  "author": "deleted_user_2104797",
+  "duration_s": 14.9,
+  "freesound_id": 324896,
+  "license": "CC0-1.0",
+  "title": "Crowd aah.wav",
+  "url": "https://freesound.org/people/deleted_user_2104797/sounds/324896/"
+ },
+ "crowd-cheer-big": {
+  "author": "Krizin",
+  "duration_s": 8.73,
+  "freesound_id": 651644,
+  "license": "CC0-1.0",
+  "title": "Crowd Cheer 7",
+  "url": "https://freesound.org/people/Krizin/sounds/651644/"
+ },
+ "crowd-cheer-mass": {
+  "author": "BerlinGameScene",
+  "duration_s": 7.11,
+  "freesound_id": 267246,
+  "license": "CC0-1.0",
+  "title": "BerlinGameScene.com Crowd Cheer 4",
+  "url": "https://freesound.org/people/BerlinGameScene/sounds/267246/"
+ },
  "crowd-gasp-quick": {
   "author": "ShangusBurger",
   "duration_s": 2.35,
@@ -94,6 +126,14 @@
   "license": "CC0-1.0",
   "title": "CRWDReac_Crowd Gasping In Surprise, Quick 02_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav",
   "url": "https://freesound.org/people/ShangusBurger/sounds/764203/"
+ },
+ "crowd-yells-baseball": {
+  "author": "jasinski",
+  "duration_s": 25.85,
+  "freesound_id": 18365,
+  "license": "CC0-1.0",
+  "title": "yells.mp3",
+  "url": "https://freesound.org/people/jasinski/sounds/18365/"
  },
  "door-slam": {
   "author": "adriann",
@@ -110,6 +150,14 @@
   "license": "CC0-1.0",
   "title": "Downlifter Noise 3s",
   "url": "https://freesound.org/people/Qvantor/sounds/877964/"
+ },
+ "drill-electric": {
+  "author": "Streety",
+  "duration_s": 7.33,
+  "freesound_id": 26344,
+  "license": "CC0-1.0",
+  "title": "drill.flac",
+  "url": "https://freesound.org/people/Streety/sounds/26344/"
  },
  "elevator-ding": {
   "author": "collierhs_colinlib",
@@ -159,6 +207,14 @@
   "title": "fire-whoosh.wav",
   "url": "https://freesound.org/people/hnhnh/sounds/244926/"
  },
+ "fireworks-ballgame": {
+  "author": "pflanigan",
+  "duration_s": 23.05,
+  "freesound_id": 390297,
+  "license": "CC0-1.0",
+  "title": "052116 fireworks at the baseball game.mp3",
+  "url": "https://freesound.org/people/pflanigan/sounds/390297/"
+ },
  "freezing-whoosh": {
   "author": "hz37",
   "duration_s": 3.4,
@@ -182,6 +238,14 @@
   "license": "CC0-1.0",
   "title": "Watermelon_Squelch11.wav",
   "url": "https://freesound.org/people/lolamadeus/sounds/159666/"
+ },
+ "glove-catch": {
+  "author": "martinimeniscus",
+  "duration_s": 0.83,
+  "freesound_id": 164499,
+  "license": "CC0-1.0",
+  "title": "Glove Catch 1 FF014.aif",
+  "url": "https://freesound.org/people/martinimeniscus/sounds/164499/"
  },
  "gulp-hard": {
   "author": "magnuswaker",
@@ -543,6 +607,14 @@
   "title": "Vertical water sweep",
   "url": "https://freesound.org/people/Sadiquecat/sounds/791457/"
  },
+ "stadium-ambience": {
+  "author": "Douglas711",
+  "duration_s": 25.36,
+  "freesound_id": 424295,
+  "license": "CC0-1.0",
+  "title": "Fenway Ambience 1.m4a",
+  "url": "https://freesound.org/people/Douglas711/sounds/424295/"
+ },
  "steam-engine": {
   "author": "SamsterBirdies",
   "duration_s": 7.69,
@@ -574,6 +646,14 @@
   "license": "CC0-1.0",
   "title": "Ticking Stopwatch (dry)",
   "url": "https://freesound.org/people/DavidJGurney/sounds/275802/"
+ },
+ "sub-boom-drop": {
+  "author": "brktkrgll",
+  "duration_s": 4.0,
+  "freesound_id": 856174,
+  "license": "CC0-1.0",
+  "title": "Subterranean Deep Sub-Bass Rumble Drop",
+  "url": "https://freesound.org/people/brktkrgll/sounds/856174/"
  },
  "tape-rewind-short": {
   "author": "LuKaiX",
@@ -702,5 +782,13 @@
   "license": "CC0-1.0",
   "title": "quick woosh",
   "url": "https://freesound.org/people/florianreichelt/sounds/683101/"
+ },
+ "woosh-reverse": {
+  "author": "SlavicMagic",
+  "duration_s": 0.66,
+  "freesound_id": 446010,
+  "license": "CC0-1.0",
+  "title": "Backwards Whoosh",
+  "url": "https://freesound.org/people/SlavicMagic/sounds/446010/"
  }
 }
