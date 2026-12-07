@@ -559,7 +559,7 @@ const SHOTS: Shot[] = [
   // L04: next morning, wind howling: the tee, the gallery, the lake
   {at: T.l4 - .06, keys: [[0, [5.6, 3.2, 6.4], [-.5, .9, -2.5], 52], [1, [4.8, 2.8, 5.6], [-.6, .9, -2.5], 50]]},
   // "The champion swings first": face-on swing
-  {at: T.champSw - .05, keys: [[0, [3.1, 1.0, -.5], [-.45, .78, -.3], 38], [1, [2.8, .95, -.45], [-.45, .78, -.35], 36]]},
+  {at: T.champSw - .05, keys: [[0, [4.6, .95, -1.0], [-.5, 1.02, -.3], 46], [1, [4.1, .9, -.9], [-.5, 1.02, -.3], 44]]},
   // "His smooth ball climbs, wobbles": ride beside it
   {at: T.his4 - .05, keys: [[0, [.42, .07, .3], [0, 0, -.06], 44, {a: 'champ'}], [1, [.36, .05, .26], [0, -.01, -.05], 44, {a: 'champ'}]]},
   // "and drops into the lake": low over the water, slow-motion splash
@@ -647,7 +647,7 @@ const LABELS: Label[] = [
   {a: T.money - .02, b: T.l3 - .05, text: '$100,000', x: .5, y: .22, size: 170, col: '#ffd23a', rot: -.06},
   {a: Math.max(TIN + .35, T.aHole - .05), b: T.l8 - .05, text: 'HOLE IN ONE!', x: .5, y: .2, size: 140, col: '#ffd23a', rot: -.05},
   {a: T.para - .05, b: T.l9 - .06, text: 'PARACHUTE', x: .5, y: .24, size: 120, col: '#ffb28a', rot: -.04},
-  {a: T.nearly - .05, b: T.l10 - .06, text: 'NEARLY 2×', x: .5, y: .2, size: 150, col: '#ffd23a', rot: -.05},
+  {a: T.nearly - .05, b: T.l10 - .06, text: 'NEARLY 2×', x: .5, y: .11, size: 150, col: '#ffd23a', rot: -.05},
   {a: T.three10 - .05, b: T.every10 - .06, text: '300–500 DIMPLES', x: .5, y: .2, size: 104, col: '#ffffff', rot: -.04},
 ];
 const FLASHES = [T.here - .05, T.a9 - .05];
@@ -657,7 +657,7 @@ const SFXW: SfxW[] = [
   {t: IC + .02, d: .5, text: 'PAK!', x: .2, y: -.12, size: 130, rot: -.2, col: '#ffffff', p: B0},
   {t: IH + .27, d: FRZ + .3, text: 'THWACK!!', x: 0, y: -.17, size: 200, rot: -.14, col: '#ffd23a', p: B0},
   {t: TCS, d: .75, text: 'SPLOOSH', x: 0, y: -.15, size: 150, rot: .1, col: '#9fe0ff', p: CS},
-  {t: TIN + .06, d: .8, text: 'PLUNK!', x: .12, y: -.16, size: 160, rot: -.12, col: '#ffd23a', p: V(IN_X, 0, HOLE.z)},
+  {t: TIN + .06, d: .42, text: 'PLUNK!', x: .12, y: -.16, size: 160, rot: -.12, col: '#ffd23a', p: V(IN_X, 0, HOLE.z)},
   {t: T.money, d: .55, text: 'KA-CHING!', x: .5, y: .7, size: 130, rot: .1, col: '#9cf07a'},
   {t: HAM_END + .04, d: .6, text: 'CLANK!', x: .1, y: -.18, size: 150, rot: .16, col: '#ffffff', p: BS},
 ];
