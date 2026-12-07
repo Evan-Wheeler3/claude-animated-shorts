@@ -7,7 +7,7 @@ repo's Releases page (full-size + 720p). Free on this public repo.
 ```json
 {"story": "orange-freeze", "composition": "OrangeShort", "slices": 20}
 ```
-Optional: "width", "height" (default 1440 x 2560). From the phone: GitHub app -> Actions -> "Render a Short" -> Run workflow.
+Optional: "width", "height" (default 1440 x 2560), "timeout_ms" (per-frame limit, default 900000; was a fixed 300000 until 2026-12-07, which heavy frames such as golf-dents' multi-camera manga panels exceeded on the farm's software GL). From the phone: GitHub app -> Actions -> "Render a Short" -> Run workflow.
 
 ## If nothing starts (2026-12-02)
 This repo is a **fork**, and GitHub can switch workflows off on forks: then pushes start no run and a dispatch answers

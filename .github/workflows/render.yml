@@ -33,6 +33,7 @@ jobs:
       comp: ${{ steps.p.outputs.comp }}
       width: ${{ steps.p.outputs.width }}
       height: ${{ steps.p.outputs.height }}
+      timeout: ${{ steps.p.outputs.timeout }}
       matrix: ${{ steps.p.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
@@ -60,6 +61,7 @@ jobs:
           total = max(s['b'] for s in shots); n = max(1, min(20, int(req.get('slices', 20)))); step = math.ceil(total / n)
           ranges = [{'a': a, 'b': min(total, a + step) - 1, 'i': f'{k:02d}'} for k, a in enumerate(range(0, total, step))]
           out = {'story': story, 'comp': req['composition'], 'width': str(req.get('width', 1440)), 'height': str(req.get('height', 2560)),
+                 'timeout': str(int(req.get('timeout_ms', 900000))),
                  'matrix': json.dumps({'include': ranges})}
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               for k, v in out.items(): f.write(f'{k}={v}\n')
@@ -87,7 +89,7 @@ jobs:
         run: |
           npx remotion render src/index.ts ${{ needs.plan.outputs.comp }} "$GITHUB_WORKSPACE/slice-${{ matrix.i }}.mp4" \
             --frames=${{ matrix.a }}-${{ matrix.b }} --width=${{ needs.plan.outputs.width }} --height=${{ needs.plan.outputs.height }} \
-            --codec=h264 --crf=16 --muted --gl=swangle --concurrency=4 --timeout=300000 --log=error
+            --codec=h264 --crf=16 --muted --gl=swangle --concurrency=4 --timeout=${{ needs.plan.outputs.timeout }} --log=error
       - uses: actions/upload-artifact@v4
         with: {name: "slice-${{ matrix.i }}", path: "slice-${{ matrix.i }}.mp4", retention-days: 3}
 
