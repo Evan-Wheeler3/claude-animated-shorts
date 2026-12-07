@@ -5,7 +5,7 @@ story_id: golf-dents
 working_title: Why He Took a Hammer to a Brand-New Golf Ball
 target_duration_seconds: 50-60
 format: 9:16
-script_status: draft      # v3 (owner notes: numbers, $100,000, hole in one, in-story explainer) waiting for owner
+script_status: approved   # owner 2026-12-07: "Yea make it cool" (v3)
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
@@ -60,3 +60,10 @@ Macro on a modern golf ball's dimples: "Every one of those dimples started with 
 - Explainer: blueprint like boot-slits: air lines around a smooth ball with a big swirling wake, then the dented ball
   with a small wake.
 - Water: K17/K22: splashes are short, simple bursts (four of them); the lake is a moving surface, no simulation.
+
+## Direction (owner 2026-12-07, approving v3)
+"Make it cool anime framing and editing and effects but keep our animation style and asset style ... impact frames
+would be cool." So: STYLE-LOCK characters and textured sets stay exactly as they are; the anime layer is in the
+camera (extreme close-ups, smash zooms, Dutch angles, chase cams, freeze frames), the editing (hard cuts on hits,
+speed ramps into slow motion) and 2D effects drawn over the frame (impact frames: a 2-4 frame flash of inverted /
+high-contrast black-and-white with radial ink lines on each hit; speed lines; shock rings; wind streaks).
