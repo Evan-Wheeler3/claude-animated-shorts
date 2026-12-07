@@ -119,6 +119,25 @@ Improvements made in a story go back with `bash tools/kit-sync.sh <story>`. Befo
   sliced open), and words written on things in the scene (road signs, screens, newspapers, boards). No 2D diagram
   boards, magnifier bubbles or floating tags.
 
+## 6. Anime framing and impacts (owner 2026-12-07 on golf-dents: "Love the style! For next video let's continue with this style")
+Kept from golf-dents (code: `videos/golf-dents/remotion/src/anime.ts`, `Golf.tsx` drawOverlay / SHOTS / PANELS):
+- **Impact frames** on each big hit: white flash, inverted ink silhouettes, a red frame, colour with a zoom punch and
+  shake, and an ink starburst. Captions are hidden during them.
+- **Manga sound words** (TINK!, THWACK!!, SPLOOSH, PLUNK!), tapered ink speed lines, focus lines on reaction faces,
+  a sakuga smear on fast swings, Dutch angles on dramatic shots, and a slanted three-panel manga page for a wind-up.
+- Characters, sets and the lit-card look stay as sections 1-5: the anime layer goes over our look, not instead of it.
+
+Owner asks for the next video (2026-12-07):
+- **No blurry subjects, ever.** The lens blur must focus on the shot's subject (the anchored character or object),
+  not on the look point. Every shot gets a check that the subject's blur circle is near zero across the whole shot,
+  run before any farm render.
+- **Longer impact frames:** about 0.4-0.5 s for the big hit (12-14 frames), held two frames per drawing ("on twos")
+  so each frame reads, then a short hold on the final colour frame.
+- **Better impact sound:** a layered hit (sub boom + sharp crack + a reversed whoosh into it), and a ring or
+  high tail through the hold.
+- **A pause before major action:** 0.3-0.6 s of near silence (music and ambience dropped) and stillness or a slow
+  push-in before the strike, then the hit. Build the gap into the voice timing (a beat after the line in `beats.py`).
+
 ## How to keep it locked
 - The code defaults are the locked look: `refStyle` turns on `hand` and iris eyes, and `makePost` uses v3. A story that needs
   them off is breaking the lock.
