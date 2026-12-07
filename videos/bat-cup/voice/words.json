@@ -1,0 +1,1040 @@
+[
+ {
+  "word": "He",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.21
+ },
+ {
+  "word": "drilled",
+  "line": "L01",
+  "start": 0.21,
+  "end": 0.65
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 0.65,
+  "end": 0.81
+ },
+ {
+  "word": "hole",
+  "line": "L01",
+  "start": 0.81,
+  "end": 1.11
+ },
+ {
+  "word": "into",
+  "line": "L01",
+  "start": 1.11,
+  "end": 1.41
+ },
+ {
+  "word": "the",
+  "line": "L01",
+  "start": 1.41,
+  "end": 1.67
+ },
+ {
+  "word": "end",
+  "line": "L01",
+  "start": 1.67,
+  "end": 1.92
+ },
+ {
+  "word": "of",
+  "line": "L01",
+  "start": 1.92,
+  "end": 2.13
+ },
+ {
+  "word": "his",
+  "line": "L01",
+  "start": 2.13,
+  "end": 2.38
+ },
+ {
+  "word": "brand-new",
+  "line": "L01",
+  "start": 2.38,
+  "end": 2.86
+ },
+ {
+  "word": "bat,",
+  "line": "L01",
+  "start": 2.86,
+  "end": 3.12
+ },
+ {
+  "word": "because",
+  "line": "L01",
+  "start": 3.3,
+  "end": 3.73
+ },
+ {
+  "word": "tonight",
+  "line": "L01",
+  "start": 3.73,
+  "end": 4.17
+ },
+ {
+  "word": "he",
+  "line": "L01",
+  "start": 4.17,
+  "end": 4.38
+ },
+ {
+  "word": "has",
+  "line": "L01",
+  "start": 4.38,
+  "end": 4.63
+ },
+ {
+  "word": "to",
+  "line": "L01",
+  "start": 4.63,
+  "end": 4.84
+ },
+ {
+  "word": "hit",
+  "line": "L01",
+  "start": 4.84,
+  "end": 5.1
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 5.1,
+  "end": 5.26
+ },
+ {
+  "word": "ball",
+  "line": "L01",
+  "start": 5.26,
+  "end": 5.56
+ },
+ {
+  "word": "out",
+  "line": "L01",
+  "start": 5.56,
+  "end": 5.82
+ },
+ {
+  "word": "of",
+  "line": "L01",
+  "start": 5.82,
+  "end": 6.03
+ },
+ {
+  "word": "this",
+  "line": "L01",
+  "start": 6.03,
+  "end": 6.33
+ },
+ {
+  "word": "stadium.",
+  "line": "L01",
+  "start": 6.33,
+  "end": 6.76
+ },
+ {
+  "word": "No",
+  "line": "L02",
+  "start": 7.29,
+  "end": 7.5
+ },
+ {
+  "word": "one",
+  "line": "L02",
+  "start": 7.5,
+  "end": 7.76
+ },
+ {
+  "word": "has",
+  "line": "L02",
+  "start": 7.76,
+  "end": 8.01
+ },
+ {
+  "word": "ever",
+  "line": "L02",
+  "start": 8.01,
+  "end": 8.31
+ },
+ {
+  "word": "done",
+  "line": "L02",
+  "start": 8.31,
+  "end": 8.62
+ },
+ {
+  "word": "it.",
+  "line": "L02",
+  "start": 8.62,
+  "end": 8.83
+ },
+ {
+  "word": "Not",
+  "line": "L02",
+  "start": 9.01,
+  "end": 9.26
+ },
+ {
+  "word": "even",
+  "line": "L02",
+  "start": 9.26,
+  "end": 9.56
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 9.56,
+  "end": 9.82
+ },
+ {
+  "word": "champion.",
+  "line": "L02",
+  "start": 9.82,
+  "end": 10.3
+ },
+ {
+  "word": "Hit",
+  "line": "L02",
+  "start": 10.48,
+  "end": 10.73
+ },
+ {
+  "word": "one",
+  "line": "L02",
+  "start": 10.73,
+  "end": 10.99
+ },
+ {
+  "word": "out",
+  "line": "L02",
+  "start": 10.99,
+  "end": 11.24
+ },
+ {
+  "word": "of",
+  "line": "L02",
+  "start": 11.24,
+  "end": 11.45
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 11.45,
+  "end": 11.71
+ },
+ {
+  "word": "park",
+  "line": "L02",
+  "start": 11.71,
+  "end": 12.01
+ },
+ {
+  "word": "tonight,",
+  "line": "L02",
+  "start": 12.01,
+  "end": 12.44
+ },
+ {
+  "word": "and",
+  "line": "L02",
+  "start": 12.62,
+  "end": 12.88
+ },
+ {
+  "word": "you",
+  "line": "L02",
+  "start": 12.88,
+  "end": 13.13
+ },
+ {
+  "word": "win",
+  "line": "L02",
+  "start": 13.13,
+  "end": 13.39
+ },
+ {
+  "word": "fifty",
+  "line": "L02",
+  "start": 13.39,
+  "end": 13.73
+ },
+ {
+  "word": "thousand",
+  "line": "L02",
+  "start": 13.73,
+  "end": 14.21
+ },
+ {
+  "word": "dollars.",
+  "line": "L02",
+  "start": 14.21,
+  "end": 14.65
+ },
+ {
+  "word": "The",
+  "line": "L03",
+  "start": 15.18,
+  "end": 15.43
+ },
+ {
+  "word": "champion",
+  "line": "L03",
+  "start": 15.43,
+  "end": 15.91
+ },
+ {
+  "word": "laughs",
+  "line": "L03",
+  "start": 15.91,
+  "end": 16.3
+ },
+ {
+  "word": "at",
+  "line": "L03",
+  "start": 16.3,
+  "end": 16.51
+ },
+ {
+  "word": "him.",
+  "line": "L03",
+  "start": 16.51,
+  "end": 16.77
+ },
+ {
+  "word": "\"You",
+  "line": "L03",
+  "start": 16.95,
+  "end": 17.2
+ },
+ {
+  "word": "put",
+  "line": "L03",
+  "start": 17.2,
+  "end": 17.46
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 17.46,
+  "end": 17.62
+ },
+ {
+  "word": "hole",
+  "line": "L03",
+  "start": 17.62,
+  "end": 17.92
+ },
+ {
+  "word": "in",
+  "line": "L03",
+  "start": 17.92,
+  "end": 18.13
+ },
+ {
+  "word": "your",
+  "line": "L03",
+  "start": 18.13,
+  "end": 18.43
+ },
+ {
+  "word": "bat!",
+  "line": "L03",
+  "start": 18.43,
+  "end": 18.69
+ },
+ {
+  "word": "Now",
+  "line": "L03",
+  "start": 18.87,
+  "end": 19.12
+ },
+ {
+  "word": "it's",
+  "line": "L03",
+  "start": 19.12,
+  "end": 19.38
+ },
+ {
+  "word": "too",
+  "line": "L03",
+  "start": 19.38,
+  "end": 19.63
+ },
+ {
+  "word": "light",
+  "line": "L03",
+  "start": 19.63,
+  "end": 19.98
+ },
+ {
+  "word": "to",
+  "line": "L03",
+  "start": 19.98,
+  "end": 20.19
+ },
+ {
+  "word": "hit",
+  "line": "L03",
+  "start": 20.19,
+  "end": 20.44
+ },
+ {
+  "word": "anything.\"",
+  "line": "L03",
+  "start": 20.44,
+  "end": 20.92
+ },
+ {
+  "word": "The",
+  "line": "L04",
+  "start": 21.27,
+  "end": 21.53
+ },
+ {
+  "word": "champion",
+  "line": "L04",
+  "start": 21.53,
+  "end": 22.01
+ },
+ {
+  "word": "goes",
+  "line": "L04",
+  "start": 22.01,
+  "end": 22.31
+ },
+ {
+  "word": "first",
+  "line": "L04",
+  "start": 22.31,
+  "end": 22.65
+ },
+ {
+  "word": "with",
+  "line": "L04",
+  "start": 22.65,
+  "end": 22.95
+ },
+ {
+  "word": "his",
+  "line": "L04",
+  "start": 22.95,
+  "end": 23.21
+ },
+ {
+  "word": "big,",
+  "line": "L04",
+  "start": 23.21,
+  "end": 23.46
+ },
+ {
+  "word": "heavy",
+  "line": "L04",
+  "start": 23.64,
+  "end": 23.99
+ },
+ {
+  "word": "bat.",
+  "line": "L04",
+  "start": 23.99,
+  "end": 24.24
+ },
+ {
+  "word": "He",
+  "line": "L04",
+  "start": 24.42,
+  "end": 24.63
+ },
+ {
+  "word": "crushes",
+  "line": "L04",
+  "start": 24.63,
+  "end": 25.07
+ },
+ {
+  "word": "it,",
+  "line": "L04",
+  "start": 25.07,
+  "end": 25.28
+ },
+ {
+  "word": "and",
+  "line": "L04",
+  "start": 25.46,
+  "end": 25.71
+ },
+ {
+  "word": "it",
+  "line": "L04",
+  "start": 25.71,
+  "end": 25.92
+ },
+ {
+  "word": "bangs",
+  "line": "L04",
+  "start": 25.92,
+  "end": 26.27
+ },
+ {
+  "word": "off",
+  "line": "L04",
+  "start": 26.27,
+  "end": 26.52
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 26.52,
+  "end": 26.77
+ },
+ {
+  "word": "top",
+  "line": "L04",
+  "start": 26.77,
+  "end": 27.03
+ },
+ {
+  "word": "of",
+  "line": "L04",
+  "start": 27.03,
+  "end": 27.24
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 27.24,
+  "end": 27.49
+ },
+ {
+  "word": "wall.",
+  "line": "L04",
+  "start": 27.49,
+  "end": 27.79
+ },
+ {
+  "word": "Then",
+  "line": "L05",
+  "start": 28.32,
+  "end": 28.62
+ },
+ {
+  "word": "it's",
+  "line": "L05",
+  "start": 28.62,
+  "end": 28.88
+ },
+ {
+  "word": "his",
+  "line": "L05",
+  "start": 28.88,
+  "end": 29.13
+ },
+ {
+  "word": "turn.",
+  "line": "L05",
+  "start": 29.13,
+  "end": 29.43
+ },
+ {
+  "word": "One",
+  "line": "L05",
+  "start": 29.61,
+  "end": 29.87
+ },
+ {
+  "word": "pitch.",
+  "line": "L05",
+  "start": 29.87,
+  "end": 30.21
+ },
+ {
+  "word": "He",
+  "line": "L06",
+  "start": 31.39,
+  "end": 31.6
+ },
+ {
+  "word": "swings.",
+  "line": "L06",
+  "start": 31.6,
+  "end": 31.99
+ },
+ {
+  "word": "The",
+  "line": "L07",
+  "start": 32.97,
+  "end": 33.23
+ },
+ {
+  "word": "ball",
+  "line": "L07",
+  "start": 33.23,
+  "end": 33.53
+ },
+ {
+  "word": "rips",
+  "line": "L07",
+  "start": 33.53,
+  "end": 33.83
+ },
+ {
+  "word": "over",
+  "line": "L07",
+  "start": 33.83,
+  "end": 34.13
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 34.13,
+  "end": 34.38
+ },
+ {
+  "word": "wall,",
+  "line": "L07",
+  "start": 34.38,
+  "end": 34.68
+ },
+ {
+  "word": "out",
+  "line": "L07",
+  "start": 34.86,
+  "end": 35.12
+ },
+ {
+  "word": "of",
+  "line": "L07",
+  "start": 35.12,
+  "end": 35.33
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 35.33,
+  "end": 35.58
+ },
+ {
+  "word": "stadium,",
+  "line": "L07",
+  "start": 35.58,
+  "end": 36.02
+ },
+ {
+  "word": "over",
+  "line": "L07",
+  "start": 36.2,
+  "end": 36.5
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 36.5,
+  "end": 36.75
+ },
+ {
+  "word": "parking",
+  "line": "L07",
+  "start": 36.75,
+  "end": 37.19
+ },
+ {
+  "word": "lot,",
+  "line": "L07",
+  "start": 37.19,
+  "end": 37.45
+ },
+ {
+  "word": "and",
+  "line": "L07",
+  "start": 37.62,
+  "end": 37.88
+ },
+ {
+  "word": "splashes",
+  "line": "L07",
+  "start": 37.88,
+  "end": 38.36
+ },
+ {
+  "word": "into",
+  "line": "L07",
+  "start": 38.36,
+  "end": 38.66
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 38.66,
+  "end": 38.91
+ },
+ {
+  "word": "lake.",
+  "line": "L07",
+  "start": 38.91,
+  "end": 39.21
+ },
+ {
+  "word": "Fifty",
+  "line": "L08",
+  "start": 39.74,
+  "end": 40.09
+ },
+ {
+  "word": "thousand",
+  "line": "L08",
+  "start": 40.09,
+  "end": 40.57
+ },
+ {
+  "word": "dollars.",
+  "line": "L08",
+  "start": 40.57,
+  "end": 41.0
+ },
+ {
+  "word": "Here's",
+  "line": "L09",
+  "start": 41.53,
+  "end": 41.88
+ },
+ {
+  "word": "why.",
+  "line": "L09",
+  "start": 41.88,
+  "end": 42.13
+ },
+ {
+  "word": "A",
+  "line": "L09",
+  "start": 42.31,
+  "end": 42.48
+ },
+ {
+  "word": "bat",
+  "line": "L09",
+  "start": 42.48,
+  "end": 42.73
+ },
+ {
+  "word": "swings",
+  "line": "L09",
+  "start": 42.73,
+  "end": 43.12
+ },
+ {
+  "word": "around",
+  "line": "L09",
+  "start": 43.12,
+  "end": 43.52
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 43.52,
+  "end": 43.77
+ },
+ {
+  "word": "hands,",
+  "line": "L09",
+  "start": 43.77,
+  "end": 44.12
+ },
+ {
+  "word": "and",
+  "line": "L09",
+  "start": 44.3,
+  "end": 44.55
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 44.55,
+  "end": 44.81
+ },
+ {
+  "word": "heavy",
+  "line": "L09",
+  "start": 44.81,
+  "end": 45.15
+ },
+ {
+  "word": "tip",
+  "line": "L09",
+  "start": 45.15,
+  "end": 45.41
+ },
+ {
+  "word": "is",
+  "line": "L09",
+  "start": 45.41,
+  "end": 45.62
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 45.62,
+  "end": 45.87
+ },
+ {
+  "word": "part",
+  "line": "L09",
+  "start": 45.87,
+  "end": 46.17
+ },
+ {
+  "word": "that",
+  "line": "L09",
+  "start": 46.17,
+  "end": 46.47
+ },
+ {
+  "word": "drags",
+  "line": "L09",
+  "start": 46.47,
+  "end": 46.82
+ },
+ {
+  "word": "behind.",
+  "line": "L09",
+  "start": 46.82,
+  "end": 47.21
+ },
+ {
+  "word": "Hollow",
+  "line": "L10",
+  "start": 47.74,
+  "end": 48.13
+ },
+ {
+  "word": "out",
+  "line": "L10",
+  "start": 48.13,
+  "end": 48.38
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 48.38,
+  "end": 48.64
+ },
+ {
+  "word": "tip,",
+  "line": "L10",
+  "start": 48.64,
+  "end": 48.89
+ },
+ {
+  "word": "and",
+  "line": "L10",
+  "start": 49.07,
+  "end": 49.33
+ },
+ {
+  "word": "he",
+  "line": "L10",
+  "start": 49.33,
+  "end": 49.54
+ },
+ {
+  "word": "can",
+  "line": "L10",
+  "start": 49.54,
+  "end": 49.79
+ },
+ {
+  "word": "whip",
+  "line": "L10",
+  "start": 49.79,
+  "end": 50.09
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 50.09,
+  "end": 50.35
+ },
+ {
+  "word": "bat",
+  "line": "L10",
+  "start": 50.35,
+  "end": 50.6
+ },
+ {
+  "word": "faster.",
+  "line": "L10",
+  "start": 50.6,
+  "end": 50.99
+ },
+ {
+  "word": "And",
+  "line": "L10",
+  "start": 51.17,
+  "end": 51.43
+ },
+ {
+  "word": "a",
+  "line": "L10",
+  "start": 51.43,
+  "end": 51.59
+ },
+ {
+  "word": "faster",
+  "line": "L10",
+  "start": 51.59,
+  "end": 51.98
+ },
+ {
+  "word": "bat",
+  "line": "L10",
+  "start": 51.98,
+  "end": 52.24
+ },
+ {
+  "word": "sends",
+  "line": "L10",
+  "start": 52.24,
+  "end": 52.58
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 52.58,
+  "end": 52.84
+ },
+ {
+  "word": "ball",
+  "line": "L10",
+  "start": 52.84,
+  "end": 53.14
+ },
+ {
+  "word": "farther.",
+  "line": "L10",
+  "start": 53.14,
+  "end": 53.57
+ },
+ {
+  "word": "Look",
+  "line": "L11",
+  "start": 54.1,
+  "end": 54.4
+ },
+ {
+  "word": "at",
+  "line": "L11",
+  "start": 54.4,
+  "end": 54.61
+ },
+ {
+  "word": "the",
+  "line": "L11",
+  "start": 54.61,
+  "end": 54.87
+ },
+ {
+  "word": "end",
+  "line": "L11",
+  "start": 54.87,
+  "end": 55.12
+ },
+ {
+  "word": "of",
+  "line": "L11",
+  "start": 55.12,
+  "end": 55.33
+ },
+ {
+  "word": "a",
+  "line": "L11",
+  "start": 55.33,
+  "end": 55.5
+ },
+ {
+  "word": "wooden",
+  "line": "L11",
+  "start": 55.5,
+  "end": 55.89
+ },
+ {
+  "word": "bat.",
+  "line": "L11",
+  "start": 55.89,
+  "end": 56.14
+ },
+ {
+  "word": "A",
+  "line": "L11",
+  "start": 56.32,
+  "end": 56.49
+ },
+ {
+  "word": "lot",
+  "line": "L11",
+  "start": 56.49,
+  "end": 56.74
+ },
+ {
+  "word": "of",
+  "line": "L11",
+  "start": 56.74,
+  "end": 56.95
+ },
+ {
+  "word": "them",
+  "line": "L11",
+  "start": 56.95,
+  "end": 57.25
+ },
+ {
+  "word": "have",
+  "line": "L11",
+  "start": 57.25,
+  "end": 57.55
+ },
+ {
+  "word": "a",
+  "line": "L11",
+  "start": 57.55,
+  "end": 57.72
+ },
+ {
+  "word": "little",
+  "line": "L11",
+  "start": 57.72,
+  "end": 58.11
+ },
+ {
+  "word": "cup",
+  "line": "L11",
+  "start": 58.11,
+  "end": 58.36
+ },
+ {
+  "word": "drilled",
+  "line": "L11",
+  "start": 58.36,
+  "end": 58.8
+ },
+ {
+  "word": "right",
+  "line": "L11",
+  "start": 58.8,
+  "end": 59.14
+ },
+ {
+  "word": "into",
+  "line": "L11",
+  "start": 59.14,
+  "end": 59.44
+ },
+ {
+  "word": "it.",
+  "line": "L11",
+  "start": 59.44,
+  "end": 59.65
+ }
+]
