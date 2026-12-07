@@ -1,4 +1,4 @@
-# grease-fire: script v2 (draft, for owner review)
+# grease-fire: script v2 (owner-approved 2026-12-07: "Go for it")
 Owner 2026-12-07: hook = "This fire won't put out with water". v1's setup line cut so the fireball lands in seconds 3-6
 (LEARNING-LOG obs. 17: action, not context). ~85 words, ~29 s. Narrator: owner clone.
 

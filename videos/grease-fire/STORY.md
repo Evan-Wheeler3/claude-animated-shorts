@@ -5,7 +5,7 @@ story_id: grease-fire
 title_working: Why You Should Never Throw Water On A Grease Fire
 target_duration_seconds: 30-36
 format: 9:16
-script_status: draft
+script_status: approved   # owner 2026-12-07: "Go for it" (v2)
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
