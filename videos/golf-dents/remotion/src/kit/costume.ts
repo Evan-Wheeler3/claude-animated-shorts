@@ -293,8 +293,7 @@ export const bowler = (col = '#1e1c1f', band = '#3a3438'): Costume => ({head: k 
     const dome: P2[] = ellipse(300, y0, .98 * k.Ha, h, 180, 360, 40);
     fill(k, dome, col, .55);
     k.p.band([[300 - .97 * k.Ha, y0 - 6 * u], [300 + .97 * k.Ha, y0 - 6 * u]], band, 7 * u, 1.2 * u);
-    const brim: P2[] = [[300 - w, y0 - 8 * u], [300 - w * .82, y0 + 2 * u], [300, y0 + 7 * u], [300 + w * .82, y0 + 2 * u], [300 + w, y0 - 8 * u],
-      [300 + w * .86, y0 + 9 * u], [300, y0 + 14 * u], [300 - w * .86, y0 + 9 * u]];
+    const brim: P2[] = ellipse(300, y0 + 3 * u, w, 10 * u, 0, 360, 48).map(([x, y]) => [x, y - 5 * u * ((x - 300) / w) ** 4] as P2);   // a flat brim, the ends curled up a touch
     fill(k, brim, shade(col, .95), .6, w);
     gloss(k, 300 - .3 * k.Ha, y0 - .62 * h, .5 * k.Ha, .4 * h, 200, 255);
   } finally { k.p.layer = lay; } }});
