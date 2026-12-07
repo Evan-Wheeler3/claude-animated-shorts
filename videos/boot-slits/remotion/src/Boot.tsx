@@ -75,10 +75,10 @@ const WATER_Y = -1.45;            // sea level relative to the deck (world: deck
 const MAST = V(0, 0, -3.9), MAST_H = 7.5;
 const CRATE = V(.95, 0, .55);
 const SAIL_SIT = V(.95, 0, .72);
-const SAIL_A = V(1.45, 0, -2.6), SAIL_B = V(-1.5, 0, -2.6);     // L06 walk
-const MATE0 = V(-.25, 0, -3.15), MATE_S = V(-.6, 0, -2.0), MATE_R = V(-2.12, 0, -2.0);
+const SAIL_A = V(1.45, 0, -1.6), SAIL_B = V(-1.3, 0, -2.3);     // L06 walk
+const MATE0 = V(-.25, 0, -3.15), MATE_S = V(-.4, 0, -3.6), MATE_R = V(-2.1, 0, -2.85);
 const CREW0 = [V(-.95, 0, -2.55), V(-1.55, 0, -1.75)];
-const CREW_S = [V(1.85, 0, -3.25), V(-1.95, 0, -4.55)];          // storm: holding the shrouds
+const CREW_S = [V(1.85, 0, -3.25), V(1.95, 0, -4.6)];          // storm: holding the shrouds
 const SLIP0 = V(-1.6, 0, -1.4);                                     // L03: the deckhand who slips
 // the street (L11): its own place, far from the sea
 const STREET = V(0, 0, 420);
@@ -88,40 +88,43 @@ type Key = {t: number; p: number[]; l: number[]; fov: number; thru?: boolean; ro
 const K = (t: number, p: number[], l: number[], fov: number, o: Partial<Key> = {}): Key => ({t, p, l, fov, ...o});
 /** where the held boot is (boat-local), set in buildWorld from the seated pose; {boot} keys are offsets from it */
 const BOOT_L = V(SAIL_SIT.x, .75, SAIL_SIT.z + .14);
-const KEYS: Key[] = [
-  // L01: frame 0 macro on the sole, the knife mid-slit; ease out to the sailor on his crate
-  K(0, [.02, .03, .5], [0, .02, 0], 34, {boot: true}),
-  K(T.boots1, [.12, .12, 1.05], [0, -.02, 0], 38, {boot: true, thru: true}),
-  K(T.purpose + .5, [1.35, 1.05, 2.45], [.85, .75, .6], 42),
-  // L02: slit after slit (closer), then swing left so the laughing crew under the lantern fill the back
-  K(T.soles, [1.12, .95, 1.75], [.88, .78, .6], 40),
-  K(T.laughed + .2, [.55, 1.35, 2.35], [-.5, 1.15, -2.6], 44, {thru: true}),
-  K(T.boots2, [.7, 1.3, 2.15], [-.45, 1.1, -2.7], 42),
-  // L03: crane up and back: the boat in the rain at sea; down low over the soaked deck; a deckhand slips
-  K(T.ship + .25, [2.6, 4.8, 6.4], [-.1, .2, -3.4], 54, {thru: true}),
-  K(T.soaked, [-1.1, .5, 1.9], [-1.5, .12, -1.4], 42, {thru: true}),
-  K(T.day, [-.95, .75, 1.6], [-1.5, .4, -.6], 44),
-  // L04: low along the deck, up over the rail, look down the hull at the black water
-  K(T.slip4, [-1.7, 1.05, -.3], [-2.6, .6, -1.4], 46, {thru: true}),
-  K(T.rail4, [-3.0, 1.9, -.4], [-4.6, -1.5, -3.6], 54),
-  // L05: back and up over the deck: the storm hits, the boat rolls, the crew grab the shrouds
-  K(T.storm + .35, [.7, 3.3, 4.2], [-.2, .9, -3.4], 54, {thru: true}),
-  K(T.ropes, [.9, 2.7, 3.2], [-.1, .9, -3.2], 52),
-  // L06: track the sailor across the deck
-  K(T.l6 + .1, [SAIL_A.x + .9, 1.5, SAIL_A.z + 2.6], [SAIL_A.x - .2, .95, SAIL_A.z - .4], 46, {thru: true}),
-  K(T.it6 + .2, [SAIL_B.x + 1.6, 1.55, SAIL_B.z + 2.7], [SAIL_B.x - .1, .9, SAIL_B.z - .2], 46),
-  // L07: the first mate slides to the rail; push in on the catch
-  K(T.slid7, [.5, 1.7, .4], [-1.7, .75, -2.25], 48, {thru: true}),
-  K(T.collar, [-.25, 1.5, -.55], [-1.8, .85, -2.3], 42),
-  // L08: down to his boots -> blueprint
-  K(T.every, [-1.05, .32, -1.7], [-1.5, .12, -2.55], 38),
-  K(T.l11 - .2, [-1.05, .32, -1.7], [-1.5, .12, -2.55], 38),
-  // L11 (street): start on the tread, pull back to the car in the rain, settle on the tire and the old boot on the curb
-  K(T.l11 - .12, [1.3, .38, 1.35], [1.1, .33, .98], 34, {road: true}),
-  K(T.tires11 + .3, [2.6, 1.0, 3.6], [1.2, .5, .5], 46, {road: true, thru: true}),
-  K(T.tread - .1, [1.75, .55, 2.0], [1.15, .35, .95], 38, {road: true}),
-  K(END, [1.95, .62, 2.35], [1.3, .3, .9], 40, {road: true}),
+/** shots: each starts with a hard cut at .at and moves through its keys until the next shot's cut */
+type Shot = {at: number; road?: boolean; keys: [number, number[], number[], number, Partial<Key>?][]};
+const SB = (x: number, y: number, z: number) => [SAIL_B.x + x, y, SAIL_B.z + z];
+const SHOTS: Shot[] = [
+  // L01: the sailor on his fish box, boot in one hand, knife in the other (lit by his deck lamp); slow push
+  {at: 0, keys: [[0, [.2, .3, 1.2], [0, .24, 0], 40, {boot: true}], [1, [.1, .2, .9], [0, .17, 0], 38, {boot: true}]]},
+  // "On purpose": cut to the macro: the blade going through the brand-new sole, cut after cut
+  {at: T.purpose - .05, keys: [[0, [.07, .05, .56], [0, 0, 0], 34, {boot: true}], [1, [-.04, .02, .44], [0, -.01, 0], 31, {boot: true}]]},
+  // "The crew laughed": the first mate and two deckhands under the mast lantern
+  {at: T.crew - .12, keys: [[0, [.35, 1.55, .95], [-.85, 1.1, -2.45], 44], [1, [.2, 1.45, .45], [-.85, 1.1, -2.5], 41]]},
+  // "He had just ruined...": back to him, pleased with himself
+  {at: T.ruined - .05, keys: [[0, [1.42, 1.05, 2.1], [.93, .8, .72], 40], [1, [1.3, 1.0, 1.85], [.93, .8, .72], 38]]},
+  // L03: "But he worked on a ship": high and wide, the boat alone at sea in the rain
+  {at: T.l3 - .05, keys: [[0, [3.6, 5.8, 8.0], [0, .3, -2.5], 50], [1, [2.6, 4.6, 6.2], [-.1, .2, -3.2], 54]]},
+  // "The deck was always soaked": low over the glossy planks; a deckhand slips. L04: up and over the rail to the sea
+  {at: T.deck3 - .1, keys: [[0, [-.8, .45, 1.7], [-1.55, .25, -1.4], 42], [T.day, [-.95, .6, 1.45], [-1.5, .35, -1.0], 44, {thru: true}],
+    [T.slip4, [-1.7, 1.05, -.3], [-2.6, .6, -1.4], 46, {thru: true}], [T.rail4, [-3.0, 1.9, -.4], [-4.6, -1.5, -3.6], 54], [1, [-3.05, 1.95, -.45], [-4.6, -1.5, -3.8], 54]]},
+  // L05: the storm hits (lightning): high wide over the deck as it rolls
+  {at: T.storm - .05, keys: [[0, [.7, 3.3, 4.2], [-.2, .9, -3.4], 54], [1, [.9, 2.9, 3.4], [-.1, .9, -3.3], 52]]},
+  // "the whole crew grabbed for the ropes": the deckhands clinging to the starboard shrouds
+  {at: T.grabbed - .1, keys: [[0, [-.6, 1.6, -2.2], [1.9, 1.3, -4.0], 46], [1, [-.4, 1.55, -2.45], [1.9, 1.25, -4.0], 43]]},
+  // L06: track the sailor walking straight across the rolling deck
+  {at: T.l6 - .05, keys: [[0, [SAIL_A.x + .9, 1.5, SAIL_A.z + 2.6], [SAIL_A.x - .2, .95, SAIL_A.z - .4], 46], [T.it6 + .2, [SAIL_B.x + 1.6, 1.55, SAIL_B.z + 2.7], [SAIL_B.x - .1, .9, SAIL_B.z - .2], 46], [1, [SAIL_B.x + 1.5, 1.55, SAIL_B.z + 2.6], [SAIL_B.x - .2, .9, SAIL_B.z - .25], 45]]},
+  // L07: "The first mate did not": he loses his feet and slides for the port rail
+  {at: T.not - .05, keys: [[0, [.55, 1.45, -1.2], [-1.1, .85, -3.3], 46], [1, [.3, 1.45, -1.0], [-1.6, .8, -3.0], 46]]},
+  // the catch: push in on the sailor holding him by the collar
+  {at: T.caught - .15, keys: [[0, [-.2, 1.45, -.1], SB(-.4, .95, -.3), 44], [1, [-.45, 1.4, -.55], SB(-.4, .95, -.35), 38]]},
+  // L08: "Watch his boots": down low on his boots -> the blueprint takes over
+  {at: T.watch - .05, keys: [[0, SB(.35, .32, 1.05), SB(0, .16, 0), 38], [1, SB(.25, .26, .8), SB(0, .14, 0), 36]]},
+  // L11 (the street): a parked car in the rain, front wheel turned out; the tread; his old boot on the sidewalk
+  {at: T.l11 - .12, road: true, keys: [[0, [3.5, .95, 4.2], [1.6, .45, 1.6], 44], [1, [2.95, .72, 3.3], [1.65, .38, 1.65], 40]]},
+  {at: T.those - .05, road: true, keys: [[0, [2.38, .34, 2.22], [1.76, .27, 1.72], 30], [1, [2.27, .31, 2.07], [1.76, .27, 1.72], 27]]},
+  {at: T.started - .05, road: true, keys: [[0, [3.15, .52, 2.95], [2.4, .2, 2.05], 36], [1, [2.85, .42, 2.6], [2.35, .2, 2.05], 33]]},
 ];
+/** shots -> keys: a key time of 1 means "the next cut"; each shot starts and ends on a non-thru key */
+const KEYS: Key[] = SHOTS.flatMap((sh, i) => { const nx = i + 1 < SHOTS.length ? SHOTS[i + 1].at - .002 : END + 1;
+  return sh.keys.map(([t, p, l, fov, o], j) => K(j === 0 ? sh.at : t === 1 ? nx : t, p, l, fov, {road: sh.road, ...o})); });
 const KICKS: [number, number, number][] = [[T.storm, .6, .015], [T.slid7 + .3, .5, .01]];
 const shakeAt = (t: number) => KICKS.reduce((m, [t0, d, a]) => m + (t >= t0 && t < t0 + d ? a * (1 - (t - t0) / d) : 0), 0);
 
@@ -385,11 +388,19 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
   // his seat: a low fish box right behind the card
   { const seat = new THREE.Mesh(new THREE.BoxGeometry(.56, .2, .42), new THREE.MeshStandardMaterial({map: woodTex('#7a5a3a'), roughness: .6})); seat.position.set(SAIL_SIT.x, .1, SAIL_SIT.z - .2); seat.rotation.y = .1; ship.add(seat); crates.push(seat); }
   for (const [id, x, z, ry, s] of [['fantasy/crate-wooden', 2.0, 3.1, .4, .7], ['fantasy/crate-wooden', 1.95, 3.75, -.2, .6], ['pirate/prop-barrel', -1.9, 1.55, 0, .9], ['pirate/prop-barrel', -1.65, 2.05, 1, .85],
-    ['fantasy/barrel', 1.95, -5.8, 0, .7], ['fantasy/crate-metal', -1.9, -6.0, .3, .6], ['fantasy/rope-1', -1.6, .1, 0, .9], ['fantasy/rope-2', 1.7, -3.0, 1, .9], ['fantasy/bucket-wooden-1', .2, 1.0, 0, .7],
+    ['fantasy/barrel', 1.95, -5.8, 0, .7], ['fantasy/crate-metal', -1.9, -6.0, .3, .6], ['fantasy/rope-1', -2.0, -1.0, 0, .9], ['fantasy/rope-2', 2.0, -.6, 1, .9], ['fantasy/bucket-wooden-1', .2, 1.0, 0, .7],
     ['pirate/prop-bucket-fishes', -1.1, 2.6, .5, .8], ['fantasy/rope-3', .4, -5.0, 0, .9]] as [string, number, number, number, number][]) { const o = lib(ship, id, x, 0, z, ry, s); if (o && /crate|barrel/.test(id)) crates.push(o); }
   // a fishing net heap + fish boxes (simple shapes)
   for (let i = 0; i < 3; i++) { const fb = new THREE.Mesh(new THREE.BoxGeometry(.6, .22, .4), new THREE.MeshStandardMaterial({color: ['#3a78a8', '#c8a23a', '#3a78a8'][i], roughness: .5})); fb.position.set(-1.8 + .05 * i, .11 + .22 * i, 3.1 - .1 * i); fb.rotation.y = .1 * i; ship.add(fb); }
-  { const net = new THREE.Mesh(new THREE.SphereGeometry(.55, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: '#5a4a3a', roughness: .95, wireframe: false})); net.scale.set(1.2, .3, .9); net.position.set(1.7, 0, -4.6); ship.add(net); }
+  { const net = new THREE.Mesh(new THREE.SphereGeometry(.55, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({color: '#5a4a3a', roughness: .95, wireframe: false})); net.scale.set(1.2, .3, .9); net.position.set(-.8, 0, -5.9); ship.add(net); }
+  // his hurricane lamp on the deck in front of him: the key light on his face and the sole he is cutting
+  const WL = V(.3, 0, 1.3), lampM = new THREE.MeshStandardMaterial({color: '#2b2d30', metalness: .7, roughness: .35});
+  { const base = new THREE.Mesh(new THREE.CylinderGeometry(.07, .075, .05, 20), lampM); base.position.set(WL.x, .025, WL.z); ship.add(base);
+    const gl = new THREE.Mesh(new THREE.SphereGeometry(.06, 20, 14), new THREE.MeshBasicMaterial({color: '#ffcf8a', toneMapped: false})); gl.scale.set(1, 1.25, 1); gl.position.set(WL.x, .13, WL.z); ship.add(gl);
+    for (const a of [0, 1.57, 3.14, 4.71]) { const wr = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .16, 5), lampM); wr.position.set(WL.x + .065 * Math.cos(a), .13, WL.z + .065 * Math.sin(a)); ship.add(wr); }
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(.075, .06, 20), lampM); cap.position.set(WL.x, .24, WL.z); ship.add(cap);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.05, .005, 6, 20, Math.PI), lampM); ring.position.set(WL.x, .29, WL.z); ship.add(ring); }
+  const workL = new THREE.PointLight('#ffb35c', 3.2, 3.5, 1.6); workL.position.set(WL.x, .16, WL.z + .05); ship.add(workL); workL.name = 'workL';
   // ---- the hero boot (held), the knife ----
   const boot = makeBoot(); scene.add(boot.g);
   const knife = makeKnife(); scene.add(knife);
@@ -413,18 +424,18 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
     // houses across the sidewalk: dark shapes with a few lit windows
     for (let i = 0; i < 4; i++) { const hb = new THREE.Mesh(new THREE.BoxGeometry(4.5, 4 + 2 * rnd(i, 1), 4), new THREE.MeshStandardMaterial({color: ['#4a3c34', '#38404a', '#4a4438', '#3a3230'][i], roughness: .8})); hb.position.set(7.5, 2.5, -9 + i * 5); street.add(hb);
       for (let k = 0; k < 2; k++) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(.8, .9), new THREE.MeshBasicMaterial({color: rnd(i * 2 + k, 3) > .4 ? '#ffcf86' : '#20242c', toneMapped: false})); wn.rotation.y = -Math.PI / 2; wn.position.set(5.24, 1.6 + 1.6 * k, -9 + i * 5 + (k ? .8 : -.8)); street.add(wn); } } }
-  const streetL = new THREE.SpotLight('#ffd8a0', 0, 14, .9, .5, 1.4); streetL.position.set(1.5, 4.3, -2.2); streetL.target.position.set(1.2, 0, 0); streetL.castShadow = true; streetL.shadow.mapSize.set(1024, 1024); street.add(streetL, streetL.target);
+  const streetL = new THREE.SpotLight('#ffd8a0', 0, 14, .9, .5, 1.4); streetL.position.set(1.5, 4.3, -2.2); streetL.target.position.set(1.9, 0, 1.8); streetL.castShadow = true; streetL.shadow.mapSize.set(1024, 1024); street.add(streetL, streetL.target);
   const car = lib(street, 'cars/normalcar1', .95, 0, .4, 0, 1);
   const tire = makeTire();
-  if (car) { const wheel = car.getObjectByName('NormalCar1_FrontLeftWheel_Cube.007') ?? car.children.find(c => /FrontLeft/.test(c.name)); car.updateMatrixWorld(true);
+  if (car) { const wheel = car.getObjectByName('NormalCar1_FrontLeftWheel_Cube.007') ?? car.children.find(c => /FrontLeft/.test(c.name)); scene.updateMatrixWorld(true);
     if (wheel) { const b = new THREE.Box3().setFromObject(wheel), c = b.getCenter(V(0, 0, 0)), sz = b.getSize(V(0, 0, 0)); wheel.visible = false; const sc = sz.y / .66;
       tire.scale.setScalar(sc); street.worldToLocal(c); tire.position.copy(c); } }
   else tire.position.set(1.0, .33, 1.2);
-  street.add(tire);
+  tire.rotation.y = -.45; street.add(tire);
   const oldBoot = makeBoot(); street.add(oldBoot.g); oldBoot.g.position.set(1.62, .14, 1.35); oldBoot.g.rotation.set(0, -.5, 0);
   oldBoot.slits.forEach((s, i) => { s.scale.x = 2 * halfW(SLIT_Z[i]) - .006; });
   // the boot on the curb lies on its side so the slit sole faces the camera
-  oldBoot.g.rotation.set(0, -.9, Math.PI / 2 - .15); oldBoot.g.position.set(1.72, .14 + .06, 1.25);
+  oldBoot.g.rotation.set(0, -.9, Math.PI / 2 - .15); oldBoot.g.position.set(2.45, .14 + .058, 2.1);
   // ---- cast ----
   const mk = (p: THREE.Vector3, o: Outfit, c: Costume, seed: number, h = 1.75): Actor => { const k = new Card(h, 1.2); k.light(); k.mesh.position.copy(p); ship.add(k.mesh); return {k, o, c, seed, at: -9}; };
   const sailor = mk(SAIL_SIT, SAILOR, SAILOR_C, 7, 1.78), mate = mk(MATE0, MATE, MATE_C, 13, 1.72), crew = CREW0.map((p, i) => mk(p, CREW[i], CREW_C[i], 21 + i * 5, i ? 1.7 : 1.8));
@@ -466,7 +477,7 @@ const setCast = (w: World, t: number) => {
     c.k.mesh.userData.roll = i === 0 && t > T.slid - .05 && t < T.l5 - .3 ? .95 * ss(T.slid - .05, T.slid + .2, t) * (1 - ss(T.day + .3, T.l4 + .2, t)) : 0; });
   w.sailor.k.mesh.userData.roll = 0;
   // crew in the storm lean against the roll a little
-  if (st > 0) crew.forEach((c, i) => { c.k.mesh.userData.roll = (c.k.mesh.userData.roll || 0) + .25 * rollAt(t) * (i ? -1 : 1); });
+  if (st > 0) crew.forEach((c, i) => { c.k.mesh.userData.roll = (c.k.mesh.userData.roll || 0) + .25 * rollAt(t); });
 };
 
 const drawCast = (w: World, t: number) => {
@@ -490,7 +501,7 @@ const drawCast = (w: World, t: number) => {
       act(c, t, t > T.crew - .1 && t < T.l3 + .8 ? 'laugh' : 'grin', {armPose: t > T.crew - .1 && t < T.l3 + .8 ? (i ? pointAt(1, t) : laughArms(t + 1)) : undefined, look: i ? .6 : .3});
     } else {
       // both hands on the nearest shroud at ~1.7 m
-      const r = w.ropes[i === 0 ? 3 : 0]; const a = r[0], b = r[1]; const kk = (1.75 - b.y) / (a.y - b.y); const lp = b.clone().lerp(a, kk);
+      const r = w.ropes[i === 0 ? 3 : 2]; const a = r[0], b = r[1]; const kk = (1.75 - b.y) / (a.y - b.y); const lp = b.clone().lerp(a, kk);
       const wp = w.ship.localToWorld(lp.clone()); const H = toDesign(c.k.mesh, wp);
       act(c, t, st > .5 ? (i ? 'panic' : 'strain') : 'worried', {armPose: onRope(H), look: i ? .5 : -.4});
     } });
@@ -537,13 +548,13 @@ const setProps = (w: World, t: number, cam: THREE.Vector3) => {
   const lamp = w.lantern.getWorldPosition(V(0, 0, 0));
   w.lantern.intensity = road ? 0 : 9 * (.92 + .05 * Math.sin(t * 13) + .03 * Math.sin(t * 29));
   if (!road) add.push({x: lamp.x, y: lamp.y + .05, z: lamp.z, s: .9, r: 0, c: [1, .62, .28], a: .22, f: CELL.dot});
+  const wl = w.ship.getObjectByName('workL'); if (wl && !road) { const p = wl.getWorldPosition(V(0, 0, 0)); (wl as THREE.PointLight).intensity = 3.2 * (.94 + .04 * Math.sin(t * 11) + .02 * Math.sin(t * 31)); add.push({x: p.x, y: p.y, z: p.z, s: .35, r: 0, c: [1, .62, .3], a: .25, f: CELL.dot}); }
   if (road) { const sl = w.streetL.getWorldPosition(V(0, 0, 0)); add.push({x: sl.x, y: sl.y, z: sl.z, s: 1.6, r: 0, c: [1, .75, .45], a: .3, f: CELL.dot}); }
   w.norm.set(norm, cam); w.add.set(add, cam);
   // crates creep downhill in the storm
   w.crates.forEach((c, i) => { if (i === 0) return; c.userData.x0 ??= c.position.x; c.position.x = c.userData.x0 - st * .12 * Math.sin((t - T.storm) * 1.25 - .3 - .4) * (1 + .3 * rnd(i, 1)); });
   // the street
   w.streetL.intensity = road ? 40 : 0;
-  w.tire.rotation.x = 0;
 };
 
 const lightning = (w: World, t: number) => {

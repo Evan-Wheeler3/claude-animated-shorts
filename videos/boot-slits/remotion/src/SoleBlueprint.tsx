@@ -130,7 +130,7 @@ export const SoleBlueprint: React.FC<{t: number; a: number; T: Times; w: number;
         {/* labels, screen space */}
         <g fontFamily={MONO} fontWeight={700}>
           {(() => { const [sx, sy] = scr(slitX(3) + ox, bottomY(slitX(3)) - 20), o = ss(T.slits8 - .25, T.slits8 + .1, t) * (1 - ss(T.l9 - .3, T.l9, t));
-            return <g opacity={o}><line x1={sx} y1={sy} x2={sx + 80} y2={sy + 230} stroke={LINE} strokeWidth={4} /><circle cx={sx} cy={sy} r={7} fill={LINE} /><text x={sx + 40} y={sy + 290} fontSize={64} fill={GUM}>SLITS</text></g>; })()}
+            return <g opacity={o}><line x1={sx} y1={sy} x2={sx + 80} y2={sy + 230} stroke={LINE} strokeWidth={4} /><circle cx={sx} cy={sy} r={7} fill={LINE} /><text x={sx + 40} y={sy + 290} fontSize={64} fill={GUM}>CUTS</text></g>; })()}
           {(() => { const [sx, sy] = scr(X1 - 60, DECK - FILM / 2), o = ss(T.water9 - .5, T.water9, t) * (1 - ss(T.each - .3, T.each, t));
             return <g opacity={o}><line x1={sx} y1={sy} x2={sx - 60} y2={sy + 220} stroke={LINE} strokeWidth={4} /><circle cx={sx} cy={sy} r={7} fill={LINE} /><text x={sx - 260} y={sy + 280} fontSize={60} fill={WATER}>WATER</text></g>; })()}
           {(() => { const [sx, sy] = scr(slitX(2) + ox + 30, bottomY(slitX(2))), o = ss(T.squeegee - .3, T.squeegee, t) * (1 - ss(T.rubber - .3, T.rubber, t));
@@ -138,7 +138,7 @@ export const SoleBlueprint: React.FC<{t: number; a: number; T: Times; w: number;
           {(() => { const [, sy] = scr(540, DECK + 60), o = grip * (1 - ss(T.l10 - .2, T.l10 + .1, t));
             return <g opacity={o} filter="url(#glow)"><text x={540} y={sy + 70} fontSize={96} fill={GRIP} textAnchor="middle">GRIP</text></g>; })()}
           {(() => { const o = ss(T.tires10 - .3, T.tires10, t);
-            return <g opacity={o}><text x={540} y={1400} fontSize={72} fill={GUM} textAnchor="middle">SAME SLITS</text></g>; })()}
+            return <g opacity={o}><text x={540} y={1400} fontSize={72} fill={GUM} textAnchor="middle">SAME CUTS</text></g>; })()}
         </g>
         {/* inset: a puck sliding on ice (L09) */}
         {(() => { const o = ss(T.puck - .3, T.puck + .05, t) * (1 - ss(T.each - .3, T.each + .05, t)); if (o <= 0) return null; const px = 790 + 90 * Math.sin((t - T.puck) * 2.4);
@@ -156,7 +156,7 @@ export const SoleBlueprint: React.FC<{t: number; a: number; T: Times; w: number;
         {/* figure title */}
         <g fontFamily={MONO} fontWeight={700} opacity={draw}>
           <text x={60} y={250} fontSize={36} fill={DIM}>FIG. {t < T.l9 ? 1 : t < T.each - .1 ? 2 : t < T.l10 ? 3 : 4}</text>
-          <text x={60} y={300} fontSize={50} fill={LINE}>{t < T.l9 ? 'SLIT SOLE, LANDING' : t < T.each - .1 ? 'SMOOTH SOLE' : t < T.l10 ? 'SLIT SOLE' : 'CAR TIRE'}</text>
+          <text x={60} y={300} fontSize={50} fill={LINE}>{t < T.l9 ? 'CUT SOLE, LANDING' : t < T.each - .1 ? 'SMOOTH SOLE' : t < T.l10 ? 'CUT SOLE' : 'CAR TIRE'}</text>
           <line x1={60} y1={322} x2={640} y2={322} stroke={DIM} strokeWidth={2} />
         </g>
       </g>
