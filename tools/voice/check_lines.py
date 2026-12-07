@@ -24,6 +24,7 @@ SAME = {'harbour': 'harbor', 'metres': 'meters', 'metre': 'meter', 'colour': 'co
 
 def norm(text: str):
     t = text.lower().replace('%', ' percent').replace('-', ' ')
+    t = re.sub(r'\$([\d][\d,.]*)', r'\1 dollars', t)   # whisper writes "fifty thousand dollars" as "$50,000"
     toks = []
     for w in re.sub(r"[^a-z0-9' ]", ' ', t).split():
         w = SAME.get(w, w)

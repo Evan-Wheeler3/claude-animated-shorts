@@ -5,6 +5,7 @@
 import json, os, sys
 import numpy as np
 from scipy.signal import resample_poly
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
 import soundfile as sf
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../templates/audio'))
@@ -178,6 +179,9 @@ if os.path.exists(f'{OUT}/sfx.wav'):
     fx = resample_poly(fx, SR, fsr, axis=0).T if fsr != SR else fx.T
     m = min(N, fx.shape[1]); sfx[:, :m] = fx[:, :m] * dbg(-6.0)
     sfx *= dbg(-3.0 * g)[None, :]
+    # the big hit is the loudest moment of the video: +9 dB on the crack and its first ring, no voice duck there
+    hit = np.zeros(N); hit[ns(IH - .06):ns(IH + .7)] = 1.0; hit = uniform_filter1d(hit, ns(.04))
+    sfx *= dbg(9.0 * hit + 3.0 * g * hit)[None, :]
 amb *= dbg(-16.0 - 30.0 - integrated(amb))
 hush = np.ones(N); tt2 = np.arange(N) / SR
 hush[(tt2 >= PAN0) & (tt2 < T0 - .02)] = 0.0
@@ -185,7 +189,6 @@ from scipy.ndimage import uniform_filter1d as _uf  # noqa: E402
 hush = _uf(hush, ns(.15))
 bed *= hush[None, :]; amb *= hush[None, :]
 mix = v + bed + sfx + amb
-from scipy.ndimage import minimum_filter1d, uniform_filter1d  # noqa: E402
 for _ in range(3):
     mix *= dbg(-14.0 - integrated(mix))
     need = np.minimum(1.0, .9 / np.maximum(np.abs(mix).max(0), 1e-9))

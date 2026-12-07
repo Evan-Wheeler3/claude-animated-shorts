@@ -1,0 +1,130 @@
+[
+ {
+  "line": "L01",
+  "text": "He drilled a hole into the end of his brand-new bat, because tonight he has to hit a ball out of this stadium.",
+  "emph": [
+   9,
+   22
+  ],
+  "start": 0.0,
+  "end": 5.119,
+  "take": "L01_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "No one has ever done it. Not even the champion. Hit one out of the park tonight, and you win fifty thousand dollars.",
+  "emph": [
+   3,
+   9,
+   20
+  ],
+  "start": 5.439,
+  "end": 10.27,
+  "take": "L02_t5.wav",
+  "heard_miss": 3
+ },
+ {
+  "line": "L03",
+  "text": "The champion laughs at him. \"You put a hole in your bat! Now it's too light to hit anything.\"",
+  "emph": [
+   8,
+   15
+  ],
+  "start": 10.69,
+  "end": 14.781,
+  "take": "L03_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "The champion goes first with his big, heavy bat. He crushes it, and it bangs off the top of the wall.",
+  "emph": [
+   7,
+   20
+  ],
+  "start": 15.151,
+  "end": 20.02,
+  "take": "L04_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Then it's his turn. One pitch.",
+  "emph": [
+   2,
+   5
+  ],
+  "start": 20.59,
+  "end": 22.21,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "He swings.",
+  "emph": [
+   1
+  ],
+  "start": 23.93,
+  "end": 24.631,
+  "take": "L06_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "The ball rips over the wall, out of the stadium, over the parking lot, and splashes into the lake.",
+  "emph": [
+   18
+  ],
+  "start": 26.051,
+  "end": 30.929,
+  "take": "L07_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "Fifty thousand dollars.",
+  "emph": [
+   0
+  ],
+  "start": 31.549,
+  "end": 32.669,
+  "take": "L08_t1.wav",
+  "heard_miss": 3
+ },
+ {
+  "line": "L09",
+  "text": "Here's why. A bat swings around the hands, and the heavy tip is the part that drags behind.",
+  "emph": [
+   16
+  ],
+  "start": 33.089,
+  "end": 37.93,
+  "take": "L09_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "Hollow out the tip, and he can whip the bat faster. And a faster bat sends the ball farther.",
+  "emph": [
+   10,
+   18
+  ],
+  "start": 38.3,
+  "end": 42.5,
+  "take": "L10_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "Look at the end of a wooden bat. A lot of them have a little cup drilled right into it.",
+  "emph": [
+   15
+  ],
+  "start": 42.92,
+  "end": 46.553,
+  "take": "L11_t5.wav",
+  "heard_miss": 0
+ }
+]
