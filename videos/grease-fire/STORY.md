@@ -19,7 +19,7 @@ useful fix. Owner asks for: rich detail and particles (flames, smoke, oil drople
 breakdowns** of the science.
 
 ## Premise / hook
-Frame 0: the fireball already erupting out of the pan, hitting the ceiling, in slow motion; then a rewind.
+Frame 0: a pan of oil on fire, a hand with a cup of water ("This fire won't go out with water"); the fireball by ~4 s.
 
 ## Arc
 Claim (one cup of water does this) -> rewind: a guy frying, distracted, the oil catches fire -> he throws a cup of
