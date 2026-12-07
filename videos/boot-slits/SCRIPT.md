@@ -1,4 +1,4 @@
-# boot-slits: script v2 (draft, 2026-12-07)
+# boot-slits: script v2 (owner-approved 2026-12-07: "Go for it")
 Owner 2026-12-07: no name, no "the story goes", no history beats; just tell the story. ~160 words, ~58-62 s at ~3.0 words/s (K23). Narrator: owner clone. Dramatised scenes are marked in STORY.md.
 
 L01 He took a knife to his brand-new boots. On purpose.

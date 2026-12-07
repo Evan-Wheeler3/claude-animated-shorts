@@ -5,7 +5,7 @@ story_id: boot-slits
 working_title: Why He Sliced Up His Brand-New Boots
 target_duration_seconds: 55-62
 format: 9:16
-script_status: draft      # v2 (no name/hedges) written 2026-12-07, waiting for owner
+script_status: approved   # owner 2026-12-07: "Go for it" (v2) 2026-12-07, waiting for owner
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
