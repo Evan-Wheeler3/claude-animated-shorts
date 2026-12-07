@@ -67,6 +67,7 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
+- **2026-12-07: boot-slits at ~4 h:** **73.8 % stayed (best yet**, prior best manhole 70.6 %), AVD 0:34 on 45 s (~76 %), 1.3K views and still stepping up ("216 more than usual"). Hook = a person deliberately damaging a new thing, said plainly ("On purpose."), plus a mocker and a vindication: more support for K3/K13. Hold is average, not better: the middle (storm) is the place to look when the curve arrives. -> `videos/LEARNING-LOG.md`
 - **2026-12-03: look v3.** Owner wanted more life and less clinical characters; procedural lit cards, hand-drawn ink, iris eyes, outfits and v3 post built into the shared kit -> K25.
 - **2026-12-03: stats for orange, cow, hex (16-23 h).** Stayed 62.9 / 62.6 / **70.2 %**, AVD 0:30 / 0:45 / 0:35, views 1.0K / 998 / 1.2K. Hex is the best stayed yet; still one test batch each -> K24, observation 15.
 - **2026-12-02: hex-pencil rendered; owner: "this sucks, almost great"** -> K23 (pacing, ending, prop scale, stakes).
