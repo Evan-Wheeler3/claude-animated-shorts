@@ -76,9 +76,9 @@ const STOVE_Z = -3.4 + .31, STOVE_FRONT = STOVE_Z + .31;
 const PAN = V(-.13, COUNTER_Y + .012, STOVE_Z + .16);        // pan base centre (on the front-left grate)
 const PAN_R = .13, PAN_H = .05, OIL = V(PAN.x, PAN.y + .014, PAN.z);
 const KNOB = V(-.19, .8, STOVE_FRONT + .02);
-const GUY0 = V(-.64, 0, -2.5);
+const GUY0 = V(-.76, 0, -2.52);
 const LID0 = V(-.47, COUNTER_Y, -2.98);
-const GLASS_DOWN = V(-.66, COUNTER_Y, -3.05);
+const GLASS_DOWN = V(-1.0, COUNTER_Y, -3.12);
 const CEIL = 2.6;
 const ALARM = V(-.35, CEIL - .02, -2.25);
 const FOG0 = new THREE.Fog('#000', 100, 200);
@@ -91,7 +91,7 @@ const WIDE_P = [.32, 1.34, -.62], WIDE_L = [-.22, 1.6, -2.95];
 const KEYS: Key[] = [
   // L01: frame 0 inside the flames; ease back to show the pan, the stove, and the cook lifting the glass
   K(0, P(.1, .26, .72), P(0, .2, 0), 40),
-  K(T.water1 - .3, P(.6, .36, 1.05), P(-.15, .16, 0), 44, {thru: true}),
+  K(T.water1 - .3, P(.42, .4, 1.25), P(-.2, .16, 0), 46, {thru: true}),
   // L02: medium on the cook as he winds up; wide (floor to ceiling) for the fireball
   K(T.cup, [-.04, 1.5, -.62], [-.4, 1.2, -2.85], 50),
   K(T.hit + .15, WIDE_P, WIDE_L, 56),
@@ -109,7 +109,7 @@ const KEYS: Key[] = [
   K(T.on6 + .2, [.06, 1.3, -2.0], [-.16, .98, -2.92], 42),
   K(T.nofire + .3, [.08, 1.27, -1.92], [-.15, .98, -2.93], 40),
   // L07: ease out to the cook leaning on the counter
-  K(END, [-.02, 1.45, -.9], [-.4, 1.12, -2.9], 48),
+  K(END, [-.1, 1.45, -1.2], [-.38, 1.08, -2.9], 50),
 ];
 type Run = {a: number; b: number};
 const RUNS: Run[] = (() => { const r: Run[] = []; let a = 0; for (let i = 1; i < KEYS.length; i++) if (!KEYS[i].thru) { r.push({a, b: i}); a = i; } return r; })();
@@ -319,7 +319,7 @@ const setCast = (w: World, t: number) => {
   if (!FIX(t)) {
     if (L.e > .05) { const k = ss(0, .25, L.e); ex = 'shock'; o = {armPose: shield(k), look: .4}; back = .12 * k; }
     else if (L.throwK > 0) { ex = 'strain'; o = {armPose: throwArm(L.throwK), look: .6}; }
-    else { ex = L.raise > .5 ? 'stern' : 'nervous'; o = {armPose: holdGlass(L.raise), look: .7}; }
+    else { ex = L.raise > .5 ? 'smile' : 'nervous'; o = {armPose: holdGlass(L.raise), look: .7}; }
   } else {
     const putK = ss(T.rw2 + RW + .1, T.turn - .1, t), reach = ss(T.turn - .15, T.off + .1, t) * (1 - ss(T.heat, T.and6, t));
     const lidK = ss(T.and6 - .1, T.on6, t), done = t > T.on6 + .2;
@@ -350,10 +350,10 @@ const setProps = (w: World, t: number, cam: THREE.Vector3) => {
     w.water.children.forEach(c => { if (c.name === 'blob') { c.position.set(0, 0, 0); c.quaternion.setFromUnitVectors(V(0, 1, 0), vel); c.scale.set(1, 1.6, 1); return; }
       const i = c.userData.i as number, back = .03 + .12 * rnd(i, 2) * (.3 + k); c.position.copy(vel).multiplyScalar(-back).add(V((rnd(i, 3) - .5) * .05, (rnd(i, 4) - .5) * .05, (rnd(i, 5) - .5) * .05)); }); }
   // ---- fire state ----
-  const fixFire = fix ? 1 - ss(T.on6 - .05, T.on6 + .45, t) : 1;
+  const fixFire = fix ? 1 - ss(T.on6 - .12, T.on6 + .25, t) : 1;
   const flare = !fix && L.e >= 0 ? 1 + .5 * Math.exp(-L.e * 1.2) : 1;
   const on = fixFire;
-  panFire(add, t, Math.min(1.4, on * flare), OIL, PAN_R * .88, .46, 0);
+  panFire(add, t, Math.min(1.4, on * flare), OIL, PAN_R * .88, .52, 0);
   const burner = fix ? 1 - ss(T.off, T.heat + .2, t) : 1;
   gasRing(add, t, burner, V(PAN.x, COUNTER_Y + .002, PAN.z), .052);
   if (!fix && L.e >= 0) fireball(add, norm, L.e, OIL, CEIL, 3);

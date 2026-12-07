@@ -103,6 +103,14 @@
   "title": "Elevator Ding",
   "url": "https://freesound.org/people/collierhs_colinlib/sounds/588718/"
  },
+ "explosion-large": {
+  "author": "SamsterBirdies",
+  "duration_s": 3.88,
+  "freesound_id": 587886,
+  "license": "CC0-1.0",
+  "title": "Explosion large",
+  "url": "https://freesound.org/people/SamsterBirdies/sounds/587886/"
+ },
  "faucet-squeak": {
   "author": "hkesslerAtstevens",
   "duration_s": 4.32,
@@ -110,6 +118,30 @@
   "license": "CC0-1.0",
   "title": "Metal Faucet squeak",
   "url": "https://freesound.org/people/hkesslerAtstevens/sounds/876087/"
+ },
+ "fire-crackle-loop": {
+  "author": "soundofsong",
+  "duration_s": 5.03,
+  "freesound_id": 650574,
+  "license": "CC0-1.0",
+  "title": "fire crackling loop.wav",
+  "url": "https://freesound.org/people/soundofsong/sounds/650574/"
+ },
+ "fire-lighting": {
+  "author": "plasterbrain",
+  "duration_s": 5.63,
+  "freesound_id": 534702,
+  "license": "CC0-1.0",
+  "title": "Lighting a Fire",
+  "url": "https://freesound.org/people/plasterbrain/sounds/534702/"
+ },
+ "fire-whoosh": {
+  "author": "hnhnh",
+  "duration_s": 3.86,
+  "freesound_id": 244926,
+  "license": "CC0-1.0",
+  "title": "fire-whoosh.wav",
+  "url": "https://freesound.org/people/hnhnh/sounds/244926/"
  },
  "freezing-whoosh": {
   "author": "hz37",
@@ -287,6 +319,22 @@
   "title": "Nails_Drop_Many001.wav",
   "url": "https://freesound.org/people/Cerp7/sounds/188356/"
  },
+ "oil-frying": {
+  "author": "karinalarasart",
+  "duration_s": 8.71,
+  "freesound_id": 440757,
+  "license": "CC0-1.0",
+  "title": "Frying",
+  "url": "https://freesound.org/people/karinalarasart/sounds/440757/"
+ },
+ "oil-sizzle": {
+  "author": "magnuswaker",
+  "duration_s": 2.55,
+  "freesound_id": 540080,
+  "license": "CC0-1.0",
+  "title": "Sizzler",
+  "url": "https://freesound.org/people/magnuswaker/sounds/540080/"
+ },
  "orange-peel-rip": {
   "author": "AKkingStudio",
   "duration_s": 5.06,
@@ -294,6 +342,14 @@
   "license": "CC0-1.0",
   "title": "Orange Peel Ripping",
   "url": "https://freesound.org/people/AKkingStudio/sounds/582105/"
+ },
+ "pan-lid-on": {
+  "author": "SieuAmThanh",
+  "duration_s": 0.72,
+  "freesound_id": 822747,
+  "license": "CC0-1.0",
+  "title": "\u0110\u1ea7y N\u1eafp Ch\u1ea3o - Put Lid On Pan",
+  "url": "https://freesound.org/people/SieuAmThanh/sounds/822747/"
  },
  "pencil-drop": {
   "author": "radioscoopfi",
@@ -382,6 +438,14 @@
   "license": "CC0-1.0",
   "title": "Sipping coffee",
   "url": "https://freesound.org/people/aldenroth2/sounds/272037/"
+ },
+ "smoke-alarm-beep": {
+  "author": "loganzsound",
+  "duration_s": 1.21,
+  "freesound_id": 856778,
+  "license": "CC0-1.0",
+  "title": "First Alert Smoke Detector Test Beep 02",
+  "url": "https://freesound.org/people/loganzsound/sounds/856778/"
  },
  "sparkle-burst": {
   "author": "Qvantor",

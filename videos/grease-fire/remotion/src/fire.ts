@@ -78,7 +78,7 @@ export const panFire = (add: Spr[], t: number, on: number, c: V3, R: number, H: 
     const pull = 1 - .55 * u, sway = (.03 * Math.sin(t * 5.3 + i * 1.7) + .015 * Math.sin(t * 13 + i)) * u * (.5 + on);
     const y = c.y + h * Math.pow(u, 1.15);
     const sz = (R * .65 + h * .45) * (1 - .5 * u) * (.6 + .5 * rnd(j, seed + 6)) * (.4 + .6 * on);
-    const al = Math.min(1, u / .08) * Math.pow(1 - u, 1.2) * .22;
+    const al = Math.min(1, u / .08) * Math.pow(1 - u, 1.2) * .27;
     add.push({x: c.x + Math.cos(a) * rr * pull + sway, y: y + sz * .3, z: c.z + Math.sin(a) * rr * pull, s: sz, r: .25 * Math.sin(t * 3 + i), c: ramp(FLAME, u * (1.05 - .25 * on) + .05), a: al, f: i % 2, st: 1.7});
   }
   // hot core at the oil surface
