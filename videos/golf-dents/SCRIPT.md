@@ -1,28 +1,32 @@
-# golf-dents: script v1 (draft, waiting for owner)
+# golf-dents: script v2 (draft, waiting for owner)
 
-Rules: K32 (no names, dates, hedges), K19 (short sentences, "his friends" never a bare "they" mid-scene), K13 arc.
-~175 words, about 55 s at ~3.1 words/s.
+Owner 2026-12-07: "More stakes": strange action + "because tomorrow he has to [impossible thing]" + nobody has ever
+done it, not even the champion + a prize. Present tense through the story, like the owner's reference.
+Rules: K32 (no names, dates, hedges), K19 (short sentences; "the champion" never a bare "he"), K13 arc.
 
 ```
-L01 He took a hammer to a brand-new golf ball. On purpose.
-L02 He beat dent after dent into its smooth white skin. His friends laughed. He had just ruined a perfect ball.
-L03 But he had noticed something. Old balls, all scuffed and dented, flew farther than new ones.
-L04 A perfect new ball would wobble in the air, and drop out of the sky early.
-L05 So he set the dented ball on the tee. His friends hit first. Their smooth balls climbed, then fell short.
-L06 He swung. His ball flew straight past theirs, and kept going.
-L07 The next morning, his friends were hammering their own balls.
+L01 He is hammering dents into a brand-new golf ball, because tomorrow he has to hit it over this lake.
+L02 No one has ever made it over the lake. Not even the champion. And tomorrow, whoever hits the farthest wins the silver cup and the prize money.
+L03 The champion sees the dented ball and laughs. The whole club laughs. To them, that perfect ball is ruined.
+L04 The next morning, the wind blows hard off the water. The champion hits first. His smooth ball climbs, wobbles, and drops into the lake.
+L05 One by one, every other ball splashes short.
+L06 Then he steps up with his dented ball. He swings.
+L07 It flies straight over the lake, and keeps going. The champion has to hand him the cup.
 L08 Watch the air. A smooth ball drags a big pocket of swirling air behind it, like a parachute.
 L09 Each dent stirs the air right at the surface. The air hugs the ball longer, and the pocket shrinks. A dented ball can fly nearly twice as far.
-L10 Today the dents are made in the factory. Look at any golf ball. Every one of those dimples started with a hammer.
+L10 Today every golf ball is made with dents. Look at one. Every one of those dimples started with a hammer.
 ```
 
-## Pictures (one continuous place, camera moves; see STORY.md)
-- L01: macro, the hammer comes down on the gleaming ball on a flat stone; pull out to the golfer kneeling at the tee.
-- L02: dents appearing hit by hit; the two friends laughing, pointing; the golfer's smug face.
-- L03: a basket of old, battered balls; one flies past a new one (memory, quick).
-- L04: a smooth ball wobbling in the wind and dropping.
-- L05: friends tee off; their balls climb and fall short on the fairway.
-- L06: his swing; his ball sails past theirs toward the flag (tracer), keeps going.
-- L07: friends kneeling, hammering their own balls; the golfer leaning on his club.
-- L08-L09: blueprint: air lines around a smooth ball, big swirling wake ("PARACHUTE"); then the dented ball, air hugs it, small wake; "NEARLY 2x".
+## Pictures (one place: a tee box on the near shore of a wide lake, the far green beyond; the camera keeps moving)
+- L01: frame 0 macro, the hammer coming down on a gleaming white ball on a flat stone; pull out over the golfer's
+  shoulder to the wide lake and the tiny far flag ("this lake").
+- L02: low over the water to the far shore (it is far); the champion polishing a big silver cup, a prize purse on a table.
+- L03: the champion looms over the dented ball, laughing; the crowd behind laughs and points; the golfer's calm face.
+- L04: next morning, flags snapping in the wind; the champion's swing; his ball climbs, wobbles, splash mid-lake.
+- L05: three more balls, three splashes, each a bit short; the crowd groans.
+- L06: the golfer sets the dented ball, swings.
+- L07: the ball sails over the lake (tracer), lands on the far green and rolls; the crowd erupts; the champion,
+  jaw dropped, hands over the cup.
+- L08-L09: blueprint: air lines around a smooth ball with a big swirling wake ("PARACHUTE"); the dented ball, air
+  hugging it, small wake; "NEARLY 2x".
 - L10: a modern golf ball macro on a tee, the dimples; end.

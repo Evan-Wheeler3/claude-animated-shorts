@@ -1,10 +1,10 @@
-L01 He took a *hammer* to a brand-new golf ball. On *purpose*.
-L02 He beat dent after dent into its smooth white skin. His friends *laughed*. He had just *ruined* a perfect ball.
-L03 But he had noticed something. Old balls, all scuffed and dented, flew *farther* than new ones.
-L04 A perfect new ball would *wobble* in the air, and drop out of the sky early.
-L05 So he set the dented ball on the tee. His friends hit first. Their smooth balls climbed, then fell *short*.
-L06 He swung. His ball flew *straight past* theirs, and kept going.
-L07 The next morning, his friends were hammering their *own* balls.
+L01 He is *hammering* dents into a brand-new golf ball, because tomorrow he has to hit it over this *lake*.
+L02 No one has *ever* made it over the lake. Not even the *champion*. And tomorrow, whoever hits the farthest wins the silver cup and the prize money.
+L03 The champion sees the dented ball and *laughs*. The whole club *laughs*. To them, that perfect ball is ruined.
+L04 The next morning, the wind blows hard off the water. The champion hits first. His smooth ball climbs, wobbles, and drops into the *lake*.
+L05 One by one, every other ball splashes *short*.
+L06 Then he steps up with his dented ball. He *swings*.
+L07 It flies straight *over* the lake, and keeps going. The champion has to hand him the *cup*.
 L08 Watch the air. A smooth ball drags a big pocket of swirling air behind it, like a *parachute*.
 L09 Each dent stirs the air right at the surface. The air *hugs* the ball longer, and the pocket shrinks. A dented ball can fly nearly *twice* as far.
-L10 Today the dents are made in the factory. Look at any golf ball. Every one of those dimples started with a *hammer*.
+L10 Today every golf ball is made with dents. Look at one. Every one of those dimples started with a *hammer*.

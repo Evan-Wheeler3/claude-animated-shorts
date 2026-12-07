@@ -5,7 +5,7 @@ story_id: golf-dents
 working_title: Why He Took a Hammer to a Brand-New Golf Ball
 target_duration_seconds: 50-60
 format: 9:16
-script_status: draft      # v1 waiting for owner
+script_status: draft      # v2 (more stakes) waiting for owner
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
@@ -19,15 +19,16 @@ K13 (mocker -> proved right -> show, then explain), K22/K31 (one object, one pla
 K32 (no names, no dates, no "the story goes").
 
 ## Premise / hook
-Frame 0: a windy seaside golf course at dawn. A golfer kneels by the tee, a gleaming smooth white ball on a flat stone,
-hammer already coming down. Tap sound from sample 0. "He took a hammer to a brand-new golf ball. On purpose."
+Frame 0: a tee box on the shore of a wide lake at dusk; the golfer kneels, a gleaming smooth ball on a flat stone,
+the hammer coming down (tap from sample 0). "He is hammering dents into a brand-new golf ball, because tomorrow he has
+to hit it over this lake."
 
 ## Stakes and arc
-Dent after dent; his friends laugh -> he had noticed old, beaten-up balls fly farther -> a smooth new ball wobbles and
-drops early -> the match: the friends' smooth balls climb and fall short -> his dented ball flies straight past and
-keeps going -> the friends stop laughing and hammer their own -> show the air: a big swirling pocket behind the smooth
-ball (a parachute), the dents make the air hug the ball and the pocket shrinks -> nearly twice as far -> every golf
-ball's dimples.
+Owner 2026-12-07 ("more stakes"; the structure of the owner's reference Short): strange action + "because tomorrow"
+-> no one has ever cleared the lake, not even the champion, and the longest drive wins the cup and the prize money ->
+the champion and the whole club laugh at the ruined ball -> next morning, wind: the champion's smooth ball wobbles
+into the lake; every other ball splashes short -> he swings: over the lake and still going -> the champion hands him
+the cup -> show the air (parachute wake, dents make the air hug the ball) -> every golf ball's dimples.
 
 ## Payoff
 Macro on a modern golf ball's dimples: "Every one of those dimples started with a hammer."
@@ -41,12 +42,12 @@ Macro on a modern golf ball's dimples: "Every one of those dimples started with 
 | Dimples trip the boundary layer to turbulent; air stays attached longer; smaller wake, less pressure drag | https://phys.org/news101660458.html | confirmed (simplified) | "the air hugs the ball longer, the pocket behind it shrinks" |
 | A dimpled ball can fly nearly twice as far as a smooth one | https://phys.org/news101660458.html | confirmed as "nearly twice" (no hard data) | say "nearly twice as far", never "twice" |
 | Modern balls are made with dimples in the factory | any golf ball | confirmed | |
-| The friends laughing, the match, the friends hammering their own | none | dramatisation | never presented as documented; no invented quotes |
+| The lake contest, the champion, the cup and prize money, the laughing | none | dramatisation | never presented as documented; no invented quotes |
 
 ## Characters, places, period
 - Lead: the golfer: flat cap, tweed jacket, waistcoat, moustache; calm, sly.
-- Supporting: two friends (the mockers): one tall in a bowler hat, one stout in a checked cap; a small caddie optional.
-- Place: one seaside links course: a tee box, a flag far down the fairway, dunes, a stone wall, sea behind. Dawn, wind.
+- Supporting: the champion (the mocker): tall, bowler hat, waxed moustache, checked plus-fours; a small crowd of club members.
+- Place: one tee box on the near shore of a wide lake, the far green and flag across the water; a club tent with the silver cup. Dusk (L01-L03), windy morning (L04-L07).
   Payoff: a modern golf ball macro (blueprint or a modern tee).
 - Period: late-1800s look in costume only; never said in the narration.
 - Key props: hero ball (smooth -> dented, dents appear one per hammer hit), hammer, clubs (wooden), tee (a pinch of
@@ -57,4 +58,4 @@ Macro on a modern golf ball's dimples: "Every one of those dimples started with 
 - The flight shot: three balls in the sky, one keeps going (tracer trails help read it at phone size).
 - Explainer: blueprint like boot-slits: air lines around a smooth ball with a big swirling wake, then the dented ball
   with a small wake.
-- Open: hold the friends' "hammering their own" beat or cut it if the script runs long.
+- Water: K17/K22: splashes are short, simple bursts (four of them); the lake is a moving surface, no simulation.
