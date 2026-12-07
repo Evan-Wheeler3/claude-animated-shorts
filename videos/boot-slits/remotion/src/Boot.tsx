@@ -167,7 +167,7 @@ const STORM_FS = `uniform float flash, time, storm; uniform vec3 fdir; varying v
   float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
   float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 6; i++){ s += a * n(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.1; a *= .5; } return s; }
   void main(){ vec3 d = normalize(vP); float el = max(d.y, 0.);
-    vec2 uv = d.xz / (d.y + .18) * .7 + vec2(time * (.02 + .05 * storm), time * .01);
+    vec2 uv = d.xz / max(d.y + .18, .05) * .7 + vec2(time * (.02 + .05 * storm), time * .01);
     float b = fbm(uv), det = fbm(uv * 3.1 + 4.);
     float den = clamp(b * 1.3 + det * .35 - .25 + .2 * storm, 0., 1.);
     vec3 base = mix(vec3(.07, .09, .15), vec3(.02, .025, .05), smoothstep(0., .6, el));
@@ -443,6 +443,11 @@ const buildWorld = (renderer: THREE.WebGLRenderer, env: THREE.DataTexture, LIB: 
   HOLD.mPerU = sailor.k.mesh.scale.y / 1000;
   act(sailor, 0, 'neutral', {mode: 'sit', armPose: holdBoot(0), armFront: true}); sailor.cur = undefined; sailor.from = undefined;
   BOOT_L.set(SAIL_SIT.x + (HOLD.bd[0] - 300) * HOLD.mPerU, (975 - HOLD.bd[1]) * HOLD.mPerU, SAIL_SIT.z + .14);
+  // degenerate triangles (the sole's pointed toe, lathe axes) give NaN / zero normals -> NaN pixels -> the blur passes black out the frame
+  const fixed = new Set<THREE.BufferGeometry>();
+  scene.traverse(o => { const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; const n = g?.attributes?.normal; if (!g || !n || fixed.has(g)) return; fixed.add(g);
+    for (let k = 0; k < n.count; k++) { const x = n.getX(k), y = n.getY(k), z = n.getZ(k); if (!Number.isFinite(x + y + z) || x * x + y * y + z * z < 1e-8) n.setXYZ(k, 0, 1, 0); }
+    n.needsUpdate = true; });
   scene.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !m.layers.isEnabled(NOINK) && !(m.material instanceof THREE.ShaderMaterial) && !o.userData.card && !(m.material as THREE.Material).transparent) { m.castShadow = m !== deck; m.receiveShadow = true; } });
   return {scene, rig, ship, sky, skyU, sea, seaU, sailor, mate, crew, boot, knife, rain, bolts, lantern, lampGlass, norm, add, crates, street, tire, oldBoot, streetL, ropes};
 };
@@ -589,7 +594,7 @@ const IDS: [string, string][] = [['fantasy/crate-wooden', 'fantasy-props-megakit
   ['fantasy/rope-1', 'fantasy-props-megakit/rope-1'], ['fantasy/rope-2', 'fantasy-props-megakit/rope-2'], ['fantasy/rope-3', 'fantasy-props-megakit/rope-3'], ['fantasy/bucket-wooden-1', 'fantasy-props-megakit/bucket-wooden-1'],
   ['pirate/prop-barrel', 'pirate-kit/prop-barrel'], ['pirate/prop-bucket-fishes', 'pirate-kit/prop-bucket-fishes'], ['cars/normalcar1', 'cars/normalcar1']];
 let LIB: Record<string, THREE.Object3D> = {};
-export type DebugCam = {t: number; p: number[]; l: number[]; fov: number; road?: boolean; nolens?: boolean; probe?: boolean};
+export type DebugCam = {t: number; p: number[]; l: number[]; fov: number; road?: boolean; nolens?: boolean; probe?: boolean; off?: string[]};
 export const BootShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) => {
   const canvas = useRef<HTMLCanvasElement>(null), frame0 = useCurrentFrame(), frame = cam ? Math.round(cam.t * FPS) : frame0, {width, height} = useVideoConfig();
   const [st, setSt] = useState<{env: THREE.DataTexture; atlas: THREE.Texture} | null>(null), [handle] = useState(() => delayRender('assets', {timeoutInMilliseconds: 240000}));
@@ -619,6 +624,8 @@ export const BootShort: React.FC<{cam?: DebugCam}> = ({cam}: {cam?: DebugCam}) =
     w.seaU.lampP.value.copy(w.lantern.getWorldPosition(V(0, 0, 0)));
     lightning(w, t);
     setProps(w, t, c.p);
+    if (cam?.off) { const off = cam.off; w.norm.mesh.visible = !off.includes('norm'); w.add.mesh.visible = !off.includes('add'); w.rain.visible = !off.includes('rain'); w.sky.visible = !off.includes('sky');
+      w.scene.traverse(o => { if (o.userData.card) o.visible = !off.includes('cards'); }); if (off.includes('lights')) w.scene.traverse(o => { if ((o as THREE.Light).isLight) (o as THREE.Light).intensity = 0; }); }
     R.lens!.focus = dist; R.lens!.cInf = cam?.nolens ? 0 : dist < .8 ? 7 : 3.0 * (1 - ss(2, 6, dist));
     R.composer!.render();
   }, [frame, width, height, st, cam]);

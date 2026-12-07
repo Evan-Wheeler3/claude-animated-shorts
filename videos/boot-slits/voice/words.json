@@ -1,1010 +1,1010 @@
 [
-{
-"word": "He",
-"line": "L01",
-"start": 0.0,
-"end": 0.205
-},
-{
-"word": "took",
-"line": "L01",
-"start": 0.243,
-"end": 0.517
-},
-{
-"word": "a",
-"line": "L01",
-"start": 0.555,
-"end": 0.726
-},
-{
-"word": "knife",
-"line": "L01",
-"start": 0.764,
-"end": 1.072
-},
-{
-"word": "to",
-"line": "L01",
-"start": 1.11,
-"end": 1.315
-},
-{
-"word": "his",
-"line": "L01",
-"start": 1.353,
-"end": 1.592
-},
-{
-"word": "brand-new",
-"line": "L01",
-"start": 1.63,
-"end": 2.041
-},
-{
-"word": "boots.",
-"line": "L01",
-"start": 2.079,
-"end": 2.386
-},
-{
-"word": "On",
-"line": "L01",
-"start": 2.614,
-"end": 2.82
-},
-{
-"word": "purpose.",
-"line": "L01",
-"start": 2.858,
-"end": 3.234
-},
-{
-"word": "He",
-"line": "L02",
-"start": 3.804,
-"end": 4.009
-},
-{
-"word": "cut",
-"line": "L02",
-"start": 4.047,
-"end": 4.286
-},
-{
-"word": "slit",
-"line": "L02",
-"start": 4.324,
-"end": 4.598
-},
-{
-"word": "after",
-"line": "L02",
-"start": 4.636,
-"end": 4.944
-},
-{
-"word": "slit,",
-"line": "L02",
-"start": 4.982,
-"end": 5.255
-},
-{
-"word": "right",
-"line": "L02",
-"start": 5.483,
-"end": 5.791
-},
-{
-"word": "across",
-"line": "L02",
-"start": 5.829,
-"end": 6.171
-},
-{
-"word": "the",
-"line": "L02",
-"start": 6.209,
-"end": 6.449
-},
-{
-"word": "soles.",
-"line": "L02",
-"start": 6.487,
-"end": 6.794
-},
-{
-"word": "The",
-"line": "L02",
-"start": 7.022,
-"end": 7.262
-},
-{
-"word": "crew",
-"line": "L02",
-"start": 7.3,
-"end": 7.573
-},
-{
-"word": "laughed.",
-"line": "L02",
-"start": 7.611,
-"end": 7.988
-},
-{
-"word": "He",
-"line": "L02",
-"start": 8.216,
-"end": 8.421
-},
-{
-"word": "had",
-"line": "L02",
-"start": 8.459,
-"end": 8.698
-},
-{
-"word": "just",
-"line": "L02",
-"start": 8.736,
-"end": 9.01
-},
-{
-"word": "ruined",
-"line": "L02",
-"start": 9.048,
-"end": 9.39
-},
-{
-"word": "a",
-"line": "L02",
-"start": 9.428,
-"end": 9.599
-},
-{
-"word": "good",
-"line": "L02",
-"start": 9.637,
-"end": 9.91
-},
-{
-"word": "pair",
-"line": "L02",
-"start": 9.948,
-"end": 10.222
-},
-{
-"word": "of",
-"line": "L02",
-"start": 10.26,
-"end": 10.465
-},
-{
-"word": "boots.",
-"line": "L02",
-"start": 10.503,
-"end": 10.811
-},
-{
-"word": "But",
-"line": "L03",
-"start": 11.381,
-"end": 11.62
-},
-{
-"word": "he",
-"line": "L03",
-"start": 11.658,
-"end": 11.864
-},
-{
-"word": "worked",
-"line": "L03",
-"start": 11.902,
-"end": 12.244
-},
-{
-"word": "on",
-"line": "L03",
-"start": 12.282,
-"end": 12.487
-},
-{
-"word": "a",
-"line": "L03",
-"start": 12.525,
-"end": 12.696
-},
-{
-"word": "ship.",
-"line": "L03",
-"start": 12.734,
-"end": 13.007
-},
-{
-"word": "The",
-"line": "L03",
-"start": 13.235,
-"end": 13.475
-},
-{
-"word": "deck",
-"line": "L03",
-"start": 13.513,
-"end": 13.786
-},
-{
-"word": "was",
-"line": "L03",
-"start": 13.824,
-"end": 14.064
-},
-{
-"word": "always",
-"line": "L03",
-"start": 14.102,
-"end": 14.444
-},
-{
-"word": "soaked,",
-"line": "L03",
-"start": 14.482,
-"end": 14.824
-},
-{
-"word": "and",
-"line": "L03",
-"start": 15.052,
-"end": 15.291
-},
-{
-"word": "his",
-"line": "L03",
-"start": 15.329,
-"end": 15.569
-},
-{
-"word": "boots",
-"line": "L03",
-"start": 15.607,
-"end": 15.914
-},
-{
-"word": "slid",
-"line": "L03",
-"start": 15.952,
-"end": 16.226
-},
-{
-"word": "on",
-"line": "L03",
-"start": 16.264,
-"end": 16.469
-},
-{
-"word": "it",
-"line": "L03",
-"start": 16.507,
-"end": 16.712
-},
-{
-"word": "every",
-"line": "L03",
-"start": 16.75,
-"end": 17.058
-},
-{
-"word": "day.",
-"line": "L03",
-"start": 17.096,
-"end": 17.336
-},
-{
-"word": "On",
-"line": "L04",
-"start": 17.906,
-"end": 18.111
-},
-{
-"word": "a",
-"line": "L04",
-"start": 18.149,
-"end": 18.32
-},
-{
-"word": "wet",
-"line": "L04",
-"start": 18.358,
-"end": 18.597
-},
-{
-"word": "deck,",
-"line": "L04",
-"start": 18.635,
-"end": 18.909
-},
-{
-"word": "one",
-"line": "L04",
-"start": 19.137,
-"end": 19.376
-},
-{
-"word": "slip",
-"line": "L04",
-"start": 19.414,
-"end": 19.688
-},
-{
-"word": "can",
-"line": "L04",
-"start": 19.726,
-"end": 19.965
-},
-{
-"word": "send",
-"line": "L04",
-"start": 20.003,
-"end": 20.277
-},
-{
-"word": "you",
-"line": "L04",
-"start": 20.315,
-"end": 20.554
-},
-{
-"word": "over",
-"line": "L04",
-"start": 20.592,
-"end": 20.866
-},
-{
-"word": "the",
-"line": "L04",
-"start": 20.904,
-"end": 21.143
-},
-{
-"word": "rail.",
-"line": "L04",
-"start": 21.181,
-"end": 21.455
-},
-{
-"word": "Then",
-"line": "L05",
-"start": 22.025,
-"end": 22.298
-},
-{
-"word": "a",
-"line": "L05",
-"start": 22.336,
-"end": 22.507
-},
-{
-"word": "storm",
-"line": "L05",
-"start": 22.545,
-"end": 22.853
-},
-{
-"word": "hit.",
-"line": "L05",
-"start": 22.891,
-"end": 23.131
-},
-{
-"word": "The",
-"line": "L05",
-"start": 23.359,
-"end": 23.598
-},
-{
-"word": "deck",
-"line": "L05",
-"start": 23.636,
-"end": 23.91
-},
-{
-"word": "rolled,",
-"line": "L05",
-"start": 23.948,
-"end": 24.29
-},
-{
-"word": "and",
-"line": "L05",
-"start": 24.518,
-"end": 24.757
-},
-{
-"word": "the",
-"line": "L05",
-"start": 24.795,
-"end": 25.034
-},
-{
-"word": "whole",
-"line": "L05",
-"start": 25.072,
-"end": 25.38
-},
-{
-"word": "crew",
-"line": "L05",
-"start": 25.418,
-"end": 25.692
-},
-{
-"word": "grabbed",
-"line": "L05",
-"start": 25.73,
-"end": 26.106
-},
-{
-"word": "for",
-"line": "L05",
-"start": 26.144,
-"end": 26.383
-},
-{
-"word": "the",
-"line": "L05",
-"start": 26.421,
-"end": 26.661
-},
-{
-"word": "ropes.",
-"line": "L05",
-"start": 26.699,
-"end": 27.007
-},
-{
-"word": "The",
-"line": "L06",
-"start": 27.577,
-"end": 27.816
-},
-{
-"word": "sailor",
-"line": "L06",
-"start": 27.854,
-"end": 28.196
-},
-{
-"word": "walked",
-"line": "L06",
-"start": 28.234,
-"end": 28.576
-},
-{
-"word": "straight",
-"line": "L06",
-"start": 28.614,
-"end": 29.024
-},
-{
-"word": "across",
-"line": "L06",
-"start": 29.062,
-"end": 29.404
-},
-{
-"word": "it.",
-"line": "L06",
-"start": 29.442,
-"end": 29.648
-},
-{
-"word": "The",
-"line": "L07",
-"start": 30.218,
-"end": 30.457
-},
-{
-"word": "first",
-"line": "L07",
-"start": 30.495,
-"end": 30.803
-},
-{
-"word": "mate",
-"line": "L07",
-"start": 30.841,
-"end": 31.114
-},
-{
-"word": "did",
-"line": "L07",
-"start": 31.152,
-"end": 31.392
-},
-{
-"word": "not.",
-"line": "L07",
-"start": 31.43,
-"end": 31.669
-},
-{
-"word": "He",
-"line": "L07",
-"start": 31.897,
-"end": 32.102
-},
-{
-"word": "slid",
-"line": "L07",
-"start": 32.14,
-"end": 32.414
-},
-{
-"word": "toward",
-"line": "L07",
-"start": 32.452,
-"end": 32.794
-},
-{
-"word": "the",
-"line": "L07",
-"start": 32.832,
-"end": 33.071
-},
-{
-"word": "rail,",
-"line": "L07",
-"start": 33.109,
-"end": 33.383
-},
-{
-"word": "and",
-"line": "L07",
-"start": 33.611,
-"end": 33.85
-},
-{
-"word": "the",
-"line": "L07",
-"start": 33.888,
-"end": 34.128
-},
-{
-"word": "sailor",
-"line": "L07",
-"start": 34.166,
-"end": 34.508
-},
-{
-"word": "caught",
-"line": "L07",
-"start": 34.546,
-"end": 34.888
-},
-{
-"word": "him",
-"line": "L07",
-"start": 34.926,
-"end": 35.165
-},
-{
-"word": "by",
-"line": "L07",
-"start": 35.203,
-"end": 35.408
-},
-{
-"word": "the",
-"line": "L07",
-"start": 35.446,
-"end": 35.686
-},
-{
-"word": "collar.",
-"line": "L07",
-"start": 35.724,
-"end": 36.066
-},
-{
-"word": "Watch",
-"line": "L08",
-"start": 36.636,
-"end": 36.944
-},
-{
-"word": "his",
-"line": "L08",
-"start": 36.982,
-"end": 37.221
-},
-{
-"word": "boots.",
-"line": "L08",
-"start": 37.259,
-"end": 37.567
-},
-{
-"word": "Every",
-"line": "L08",
-"start": 37.795,
-"end": 38.103
-},
-{
-"word": "time",
-"line": "L08",
-"start": 38.141,
-"end": 38.414
-},
-{
-"word": "one",
-"line": "L08",
-"start": 38.452,
-"end": 38.692
-},
-{
-"word": "lands,",
-"line": "L08",
-"start": 38.73,
-"end": 39.037
-},
-{
-"word": "the",
-"line": "L08",
-"start": 39.265,
-"end": 39.505
-},
-{
-"word": "slits",
-"line": "L08",
-"start": 39.543,
-"end": 39.851
-},
-{
-"word": "spread",
-"line": "L08",
-"start": 39.889,
-"end": 40.231
-},
-{
-"word": "open.",
-"line": "L08",
-"start": 40.269,
-"end": 40.542
-},
-{
-"word": "A",
-"line": "L09",
-"start": 41.112,
-"end": 41.283
-},
-{
-"word": "smooth",
-"line": "L09",
-"start": 41.321,
-"end": 41.663
-},
-{
-"word": "sole",
-"line": "L09",
-"start": 41.701,
-"end": 41.975
-},
-{
-"word": "floats",
-"line": "L09",
-"start": 42.013,
-"end": 42.355
-},
-{
-"word": "on",
-"line": "L09",
-"start": 42.393,
-"end": 42.598
-},
-{
-"word": "a",
-"line": "L09",
-"start": 42.636,
-"end": 42.807
-},
-{
-"word": "thin",
-"line": "L09",
-"start": 42.845,
-"end": 43.119
-},
-{
-"word": "layer",
-"line": "L09",
-"start": 43.157,
-"end": 43.464
-},
-{
-"word": "of",
-"line": "L09",
-"start": 43.502,
-"end": 43.708
-},
-{
-"word": "water,",
-"line": "L09",
-"start": 43.746,
-"end": 44.053
-},
-{
-"word": "like",
-"line": "L09",
-"start": 44.281,
-"end": 44.555
-},
-{
-"word": "a",
-"line": "L09",
-"start": 44.593,
-"end": 44.764
-},
-{
-"word": "puck",
-"line": "L09",
-"start": 44.802,
-"end": 45.076
-},
-{
-"word": "on",
-"line": "L09",
-"start": 45.114,
-"end": 45.319
-},
-{
-"word": "ice.",
-"line": "L09",
-"start": 45.357,
-"end": 45.596
-},
-{
-"word": "Each",
-"line": "L09",
-"start": 45.824,
-"end": 46.098
-},
-{
-"word": "slit",
-"line": "L09",
-"start": 46.136,
-"end": 46.409
-},
-{
-"word": "is",
-"line": "L09",
-"start": 46.447,
-"end": 46.653
-},
-{
-"word": "a",
-"line": "L09",
-"start": 46.691,
-"end": 46.862
-},
-{
-"word": "tiny",
-"line": "L09",
-"start": 46.9,
-"end": 47.173
-},
-{
-"word": "squeegee.",
-"line": "L09",
-"start": 47.211,
-"end": 47.622
-},
-{
-"word": "It",
-"line": "L09",
-"start": 47.85,
-"end": 48.055
-},
-{
-"word": "wipes",
-"line": "L09",
-"start": 48.093,
-"end": 48.401
-},
-{
-"word": "the",
-"line": "L09",
-"start": 48.439,
-"end": 48.678
-},
-{
-"word": "water",
-"line": "L09",
-"start": 48.716,
-"end": 49.024
-},
-{
-"word": "away,",
-"line": "L09",
-"start": 49.062,
-"end": 49.335
-},
-{
-"word": "so",
-"line": "L09",
-"start": 49.563,
-"end": 49.769
-},
-{
-"word": "the",
-"line": "L09",
-"start": 49.807,
-"end": 50.046
-},
-{
-"word": "rubber",
-"line": "L09",
-"start": 50.084,
-"end": 50.426
-},
-{
-"word": "grips",
-"line": "L09",
-"start": 50.464,
-"end": 50.772
-},
-{
-"word": "the",
-"line": "L09",
-"start": 50.81,
-"end": 51.049
-},
-{
-"word": "deck.",
-"line": "L09",
-"start": 51.087,
-"end": 51.361
-},
-{
-"word": "Years",
-"line": "L10",
-"start": 51.931,
-"end": 52.239
-},
-{
-"word": "later,",
-"line": "L10",
-"start": 52.277,
-"end": 52.584
-},
-{
-"word": "he",
-"line": "L10",
-"start": 52.812,
-"end": 53.018
-},
-{
-"word": "put",
-"line": "L10",
-"start": 53.056,
-"end": 53.295
-},
-{
-"word": "the",
-"line": "L10",
-"start": 53.333,
-"end": 53.572
-},
-{
-"word": "same",
-"line": "L10",
-"start": 53.61,
-"end": 53.884
-},
-{
-"word": "slits",
-"line": "L10",
-"start": 53.922,
-"end": 54.23
-},
-{
-"word": "on",
-"line": "L10",
-"start": 54.268,
-"end": 54.473
-},
-{
-"word": "tires.",
-"line": "L10",
-"start": 54.511,
-"end": 54.819
-},
-{
-"word": "Look",
-"line": "L11",
-"start": 55.389,
-"end": 55.662
-},
-{
-"word": "at",
-"line": "L11",
-"start": 55.7,
-"end": 55.906
-},
-{
-"word": "your",
-"line": "L11",
-"start": 55.944,
-"end": 56.217
-},
-{
-"word": "car",
-"line": "L11",
-"start": 56.255,
-"end": 56.495
-},
-{
-"word": "tires.",
-"line": "L11",
-"start": 56.533,
-"end": 56.84
-},
-{
-"word": "Those",
-"line": "L11",
-"start": 57.068,
-"end": 57.376
-},
-{
-"word": "tiny",
-"line": "L11",
-"start": 57.414,
-"end": 57.688
-},
-{
-"word": "slits",
-"line": "L11",
-"start": 57.726,
-"end": 58.034
-},
-{
-"word": "in",
-"line": "L11",
-"start": 58.072,
-"end": 58.277
-},
-{
-"word": "the",
-"line": "L11",
-"start": 58.315,
-"end": 58.554
-},
-{
-"word": "tread",
-"line": "L11",
-"start": 58.592,
-"end": 58.9
-},
-{
-"word": "started",
-"line": "L11",
-"start": 58.938,
-"end": 59.314
-},
-{
-"word": "with",
-"line": "L11",
-"start": 59.352,
-"end": 59.626
-},
-{
-"word": "his",
-"line": "L11",
-"start": 59.664,
-"end": 59.903
-},
-{
-"word": "boots.",
-"line": "L11",
-"start": 59.941,
-"end": 60.249
-}
+ {
+  "word": "He",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.12
+ },
+ {
+  "word": "took",
+  "line": "L01",
+  "start": 0.12,
+  "end": 0.24
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 0.24,
+  "end": 0.38
+ },
+ {
+  "word": "knife",
+  "line": "L01",
+  "start": 0.38,
+  "end": 0.5
+ },
+ {
+  "word": "to",
+  "line": "L01",
+  "start": 0.5,
+  "end": 0.64
+ },
+ {
+  "word": "his",
+  "line": "L01",
+  "start": 0.64,
+  "end": 0.78
+ },
+ {
+  "word": "brand-new",
+  "line": "L01",
+  "start": 0.78,
+  "end": 1.14
+ },
+ {
+  "word": "boots.",
+  "line": "L01",
+  "start": 1.14,
+  "end": 1.38
+ },
+ {
+  "word": "On",
+  "line": "L01",
+  "start": 1.5,
+  "end": 1.62
+ },
+ {
+  "word": "purpose.",
+  "line": "L01",
+  "start": 1.62,
+  "end": 2.04
+ },
+ {
+  "word": "He",
+  "line": "L02",
+  "start": 2.66,
+  "end": 2.76
+ },
+ {
+  "word": "made",
+  "line": "L02",
+  "start": 2.76,
+  "end": 2.96
+ },
+ {
+  "word": "cut",
+  "line": "L02",
+  "start": 2.96,
+  "end": 3.24
+ },
+ {
+  "word": "after",
+  "line": "L02",
+  "start": 3.24,
+  "end": 3.46
+ },
+ {
+  "word": "cut,",
+  "line": "L02",
+  "start": 3.46,
+  "end": 3.74
+ },
+ {
+  "word": "right",
+  "line": "L02",
+  "start": 3.82,
+  "end": 3.94
+ },
+ {
+  "word": "across",
+  "line": "L02",
+  "start": 3.94,
+  "end": 4.2
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 4.2,
+  "end": 4.42
+ },
+ {
+  "word": "soles.",
+  "line": "L02",
+  "start": 4.42,
+  "end": 4.7
+ },
+ {
+  "word": "The",
+  "line": "L02",
+  "start": 4.92,
+  "end": 5.02
+ },
+ {
+  "word": "crew",
+  "line": "L02",
+  "start": 5.02,
+  "end": 5.22
+ },
+ {
+  "word": "laughed.",
+  "line": "L02",
+  "start": 5.22,
+  "end": 5.58
+ },
+ {
+  "word": "He",
+  "line": "L02",
+  "start": 5.88,
+  "end": 6.0
+ },
+ {
+  "word": "had",
+  "line": "L02",
+  "start": 6.0,
+  "end": 6.14
+ },
+ {
+  "word": "just",
+  "line": "L02",
+  "start": 6.14,
+  "end": 6.32
+ },
+ {
+  "word": "ruined",
+  "line": "L02",
+  "start": 6.32,
+  "end": 6.58
+ },
+ {
+  "word": "a",
+  "line": "L02",
+  "start": 6.58,
+  "end": 6.74
+ },
+ {
+  "word": "good",
+  "line": "L02",
+  "start": 6.74,
+  "end": 6.86
+ },
+ {
+  "word": "pair",
+  "line": "L02",
+  "start": 6.86,
+  "end": 7.04
+ },
+ {
+  "word": "of",
+  "line": "L02",
+  "start": 7.04,
+  "end": 7.26
+ },
+ {
+  "word": "boots.",
+  "line": "L02",
+  "start": 7.26,
+  "end": 7.5
+ },
+ {
+  "word": "But",
+  "line": "L03",
+  "start": 8.3,
+  "end": 8.38
+ },
+ {
+  "word": "he",
+  "line": "L03",
+  "start": 8.38,
+  "end": 8.52
+ },
+ {
+  "word": "worked",
+  "line": "L03",
+  "start": 8.52,
+  "end": 8.74
+ },
+ {
+  "word": "on",
+  "line": "L03",
+  "start": 8.74,
+  "end": 8.88
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 8.88,
+  "end": 9.0
+ },
+ {
+  "word": "ship.",
+  "line": "L03",
+  "start": 9.0,
+  "end": 9.22
+ },
+ {
+  "word": "The",
+  "line": "L03",
+  "start": 9.52,
+  "end": 9.64
+ },
+ {
+  "word": "deck",
+  "line": "L03",
+  "start": 9.64,
+  "end": 9.8
+ },
+ {
+  "word": "was",
+  "line": "L03",
+  "start": 9.8,
+  "end": 9.98
+ },
+ {
+  "word": "always",
+  "line": "L03",
+  "start": 9.98,
+  "end": 10.36
+ },
+ {
+  "word": "soaked,",
+  "line": "L03",
+  "start": 10.36,
+  "end": 10.7
+ },
+ {
+  "word": "and",
+  "line": "L03",
+  "start": 10.84,
+  "end": 10.92
+ },
+ {
+  "word": "his",
+  "line": "L03",
+  "start": 10.92,
+  "end": 11.08
+ },
+ {
+  "word": "boots",
+  "line": "L03",
+  "start": 11.08,
+  "end": 11.28
+ },
+ {
+  "word": "slid",
+  "line": "L03",
+  "start": 11.28,
+  "end": 11.56
+ },
+ {
+  "word": "on",
+  "line": "L03",
+  "start": 11.56,
+  "end": 11.72
+ },
+ {
+  "word": "it",
+  "line": "L03",
+  "start": 11.72,
+  "end": 11.86
+ },
+ {
+  "word": "every",
+  "line": "L03",
+  "start": 11.86,
+  "end": 12.1
+ },
+ {
+  "word": "day.",
+  "line": "L03",
+  "start": 12.1,
+  "end": 12.4
+ },
+ {
+  "word": "On",
+  "line": "L04",
+  "start": 12.7,
+  "end": 12.82
+ },
+ {
+  "word": "a",
+  "line": "L04",
+  "start": 12.82,
+  "end": 12.98
+ },
+ {
+  "word": "wet",
+  "line": "L04",
+  "start": 12.98,
+  "end": 13.1
+ },
+ {
+  "word": "deck,",
+  "line": "L04",
+  "start": 13.1,
+  "end": 13.38
+ },
+ {
+  "word": "one",
+  "line": "L04",
+  "start": 13.58,
+  "end": 13.68
+ },
+ {
+  "word": "slip",
+  "line": "L04",
+  "start": 13.68,
+  "end": 13.94
+ },
+ {
+  "word": "can",
+  "line": "L04",
+  "start": 13.94,
+  "end": 14.16
+ },
+ {
+  "word": "send",
+  "line": "L04",
+  "start": 14.16,
+  "end": 14.3
+ },
+ {
+  "word": "you",
+  "line": "L04",
+  "start": 14.3,
+  "end": 14.42
+ },
+ {
+  "word": "over",
+  "line": "L04",
+  "start": 14.42,
+  "end": 14.64
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 14.64,
+  "end": 14.82
+ },
+ {
+  "word": "rail.",
+  "line": "L04",
+  "start": 14.82,
+  "end": 14.96
+ },
+ {
+  "word": "Then",
+  "line": "L05",
+  "start": 15.7,
+  "end": 15.92
+ },
+ {
+  "word": "a",
+  "line": "L05",
+  "start": 16.12,
+  "end": 16.2
+ },
+ {
+  "word": "storm",
+  "line": "L05",
+  "start": 16.2,
+  "end": 16.44
+ },
+ {
+  "word": "hit.",
+  "line": "L05",
+  "start": 16.44,
+  "end": 16.64
+ },
+ {
+  "word": "The",
+  "line": "L05",
+  "start": 16.78,
+  "end": 16.94
+ },
+ {
+  "word": "deck",
+  "line": "L05",
+  "start": 16.94,
+  "end": 17.1
+ },
+ {
+  "word": "rolled,",
+  "line": "L05",
+  "start": 17.1,
+  "end": 17.38
+ },
+ {
+  "word": "and",
+  "line": "L05",
+  "start": 17.5,
+  "end": 17.58
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 17.58,
+  "end": 17.68
+ },
+ {
+  "word": "whole",
+  "line": "L05",
+  "start": 17.68,
+  "end": 17.82
+ },
+ {
+  "word": "crew",
+  "line": "L05",
+  "start": 17.82,
+  "end": 18.02
+ },
+ {
+  "word": "grabbed",
+  "line": "L05",
+  "start": 18.02,
+  "end": 18.3
+ },
+ {
+  "word": "for",
+  "line": "L05",
+  "start": 18.3,
+  "end": 18.48
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 18.48,
+  "end": 18.62
+ },
+ {
+  "word": "ropes.",
+  "line": "L05",
+  "start": 18.62,
+  "end": 18.86
+ },
+ {
+  "word": "The",
+  "line": "L06",
+  "start": 19.54,
+  "end": 19.72
+ },
+ {
+  "word": "sailor",
+  "line": "L06",
+  "start": 19.72,
+  "end": 19.94
+ },
+ {
+  "word": "walked",
+  "line": "L06",
+  "start": 19.94,
+  "end": 20.24
+ },
+ {
+  "word": "straight",
+  "line": "L06",
+  "start": 20.24,
+  "end": 20.5
+ },
+ {
+  "word": "across",
+  "line": "L06",
+  "start": 20.5,
+  "end": 20.76
+ },
+ {
+  "word": "it.",
+  "line": "L06",
+  "start": 20.76,
+  "end": 21.04
+ },
+ {
+  "word": "The",
+  "line": "L07",
+  "start": 21.34,
+  "end": 21.48
+ },
+ {
+  "word": "first",
+  "line": "L07",
+  "start": 21.48,
+  "end": 21.7
+ },
+ {
+  "word": "mate",
+  "line": "L07",
+  "start": 21.7,
+  "end": 21.88
+ },
+ {
+  "word": "did",
+  "line": "L07",
+  "start": 21.88,
+  "end": 22.12
+ },
+ {
+  "word": "not.",
+  "line": "L07",
+  "start": 22.12,
+  "end": 22.4
+ },
+ {
+  "word": "He",
+  "line": "L07",
+  "start": 22.6,
+  "end": 22.68
+ },
+ {
+  "word": "slid",
+  "line": "L07",
+  "start": 22.68,
+  "end": 22.94
+ },
+ {
+  "word": "toward",
+  "line": "L07",
+  "start": 22.94,
+  "end": 23.14
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 23.14,
+  "end": 23.32
+ },
+ {
+  "word": "rail,",
+  "line": "L07",
+  "start": 23.32,
+  "end": 23.52
+ },
+ {
+  "word": "and",
+  "line": "L07",
+  "start": 23.6,
+  "end": 23.84
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 23.84,
+  "end": 24.0
+ },
+ {
+  "word": "sailor",
+  "line": "L07",
+  "start": 24.0,
+  "end": 24.2
+ },
+ {
+  "word": "caught",
+  "line": "L07",
+  "start": 24.2,
+  "end": 24.5
+ },
+ {
+  "word": "him",
+  "line": "L07",
+  "start": 24.5,
+  "end": 24.62
+ },
+ {
+  "word": "by",
+  "line": "L07",
+  "start": 24.62,
+  "end": 24.76
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 24.76,
+  "end": 24.92
+ },
+ {
+  "word": "collar.",
+  "line": "L07",
+  "start": 24.92,
+  "end": 25.16
+ },
+ {
+  "word": "Watch",
+  "line": "L08",
+  "start": 25.74,
+  "end": 25.98
+ },
+ {
+  "word": "his",
+  "line": "L08",
+  "start": 25.98,
+  "end": 26.16
+ },
+ {
+  "word": "boots.",
+  "line": "L08",
+  "start": 26.16,
+  "end": 26.36
+ },
+ {
+  "word": "Every",
+  "line": "L08",
+  "start": 26.56,
+  "end": 26.76
+ },
+ {
+  "word": "time",
+  "line": "L08",
+  "start": 26.76,
+  "end": 26.96
+ },
+ {
+  "word": "one",
+  "line": "L08",
+  "start": 26.96,
+  "end": 27.14
+ },
+ {
+  "word": "lands,",
+  "line": "L08",
+  "start": 27.14,
+  "end": 27.42
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 27.54,
+  "end": 27.62
+ },
+ {
+  "word": "cuts",
+  "line": "L08",
+  "start": 27.62,
+  "end": 27.76
+ },
+ {
+  "word": "spread",
+  "line": "L08",
+  "start": 27.76,
+  "end": 28.04
+ },
+ {
+  "word": "open.",
+  "line": "L08",
+  "start": 28.04,
+  "end": 28.36
+ },
+ {
+  "word": "A",
+  "line": "L09",
+  "start": 28.821,
+  "end": 28.94
+ },
+ {
+  "word": "smooth",
+  "line": "L09",
+  "start": 28.94,
+  "end": 29.28
+ },
+ {
+  "word": "sole",
+  "line": "L09",
+  "start": 29.28,
+  "end": 29.54
+ },
+ {
+  "word": "floats",
+  "line": "L09",
+  "start": 29.54,
+  "end": 29.88
+ },
+ {
+  "word": "on",
+  "line": "L09",
+  "start": 29.88,
+  "end": 30.02
+ },
+ {
+  "word": "a",
+  "line": "L09",
+  "start": 30.02,
+  "end": 30.16
+ },
+ {
+  "word": "thin",
+  "line": "L09",
+  "start": 30.16,
+  "end": 30.3
+ },
+ {
+  "word": "layer",
+  "line": "L09",
+  "start": 30.3,
+  "end": 30.5
+ },
+ {
+  "word": "of",
+  "line": "L09",
+  "start": 30.5,
+  "end": 30.72
+ },
+ {
+  "word": "water,",
+  "line": "L09",
+  "start": 30.72,
+  "end": 30.96
+ },
+ {
+  "word": "like",
+  "line": "L09",
+  "start": 31.1,
+  "end": 31.22
+ },
+ {
+  "word": "a",
+  "line": "L09",
+  "start": 31.22,
+  "end": 31.32
+ },
+ {
+  "word": "puck",
+  "line": "L09",
+  "start": 31.32,
+  "end": 31.52
+ },
+ {
+  "word": "on",
+  "line": "L09",
+  "start": 31.52,
+  "end": 31.72
+ },
+ {
+  "word": "ice.",
+  "line": "L09",
+  "start": 31.72,
+  "end": 31.98
+ },
+ {
+  "word": "Each",
+  "line": "L09",
+  "start": 32.22,
+  "end": 32.42
+ },
+ {
+  "word": "cut",
+  "line": "L09",
+  "start": 32.42,
+  "end": 32.68
+ },
+ {
+  "word": "is",
+  "line": "L09",
+  "start": 32.68,
+  "end": 32.84
+ },
+ {
+  "word": "a",
+  "line": "L09",
+  "start": 32.84,
+  "end": 33.06
+ },
+ {
+  "word": "tiny",
+  "line": "L09",
+  "start": 33.06,
+  "end": 33.26
+ },
+ {
+  "word": "squeegee.",
+  "line": "L09",
+  "start": 33.26,
+  "end": 33.76
+ },
+ {
+  "word": "It",
+  "line": "L09",
+  "start": 34.0,
+  "end": 34.0
+ },
+ {
+  "word": "wipes",
+  "line": "L09",
+  "start": 34.0,
+  "end": 34.22
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 34.22,
+  "end": 34.42
+ },
+ {
+  "word": "water",
+  "line": "L09",
+  "start": 34.42,
+  "end": 34.6
+ },
+ {
+  "word": "away,",
+  "line": "L09",
+  "start": 34.6,
+  "end": 34.92
+ },
+ {
+  "word": "so",
+  "line": "L09",
+  "start": 35.08,
+  "end": 35.2
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 35.2,
+  "end": 35.32
+ },
+ {
+  "word": "rubber",
+  "line": "L09",
+  "start": 35.32,
+  "end": 35.5
+ },
+ {
+  "word": "grips",
+  "line": "L09",
+  "start": 35.5,
+  "end": 35.78
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 35.78,
+  "end": 35.98
+ },
+ {
+  "word": "deck.",
+  "line": "L09",
+  "start": 35.98,
+  "end": 36.18
+ },
+ {
+  "word": "Years",
+  "line": "L10",
+  "start": 36.72,
+  "end": 36.92
+ },
+ {
+  "word": "later,",
+  "line": "L10",
+  "start": 36.92,
+  "end": 37.2
+ },
+ {
+  "word": "he",
+  "line": "L10",
+  "start": 37.34,
+  "end": 37.38
+ },
+ {
+  "word": "put",
+  "line": "L10",
+  "start": 37.38,
+  "end": 37.52
+ },
+ {
+  "word": "the",
+  "line": "L10",
+  "start": 37.52,
+  "end": 37.66
+ },
+ {
+  "word": "same",
+  "line": "L10",
+  "start": 37.66,
+  "end": 37.86
+ },
+ {
+  "word": "cuts",
+  "line": "L10",
+  "start": 37.86,
+  "end": 38.06
+ },
+ {
+  "word": "on",
+  "line": "L10",
+  "start": 38.06,
+  "end": 38.26
+ },
+ {
+  "word": "tires.",
+  "line": "L10",
+  "start": 38.26,
+  "end": 38.56
+ },
+ {
+  "word": "Look",
+  "line": "L11",
+  "start": 39.2,
+  "end": 39.3
+ },
+ {
+  "word": "at",
+  "line": "L11",
+  "start": 39.3,
+  "end": 39.44
+ },
+ {
+  "word": "your",
+  "line": "L11",
+  "start": 39.44,
+  "end": 39.56
+ },
+ {
+  "word": "car",
+  "line": "L11",
+  "start": 39.56,
+  "end": 39.74
+ },
+ {
+  "word": "tires.",
+  "line": "L11",
+  "start": 39.74,
+  "end": 40.16
+ },
+ {
+  "word": "Those",
+  "line": "L11",
+  "start": 40.48,
+  "end": 40.66
+ },
+ {
+  "word": "tiny",
+  "line": "L11",
+  "start": 40.66,
+  "end": 40.98
+ },
+ {
+  "word": "cuts",
+  "line": "L11",
+  "start": 40.98,
+  "end": 41.24
+ },
+ {
+  "word": "in",
+  "line": "L11",
+  "start": 41.24,
+  "end": 41.4
+ },
+ {
+  "word": "the",
+  "line": "L11",
+  "start": 41.4,
+  "end": 41.5
+ },
+ {
+  "word": "tread",
+  "line": "L11",
+  "start": 41.5,
+  "end": 41.74
+ },
+ {
+  "word": "started",
+  "line": "L11",
+  "start": 41.74,
+  "end": 42.16
+ },
+ {
+  "word": "with",
+  "line": "L11",
+  "start": 42.16,
+  "end": 42.36
+ },
+ {
+  "word": "his",
+  "line": "L11",
+  "start": 42.36,
+  "end": 42.52
+ },
+ {
+  "word": "boots.",
+  "line": "L11",
+  "start": 42.52,
+  "end": 42.82
+ }
 ]
