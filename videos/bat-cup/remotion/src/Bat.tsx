@@ -560,10 +560,10 @@ const drawOverlay = (g: CanvasRenderingContext2D, Wd: number, Hd: number, t: num
 
 /** which faces have a bat crossing them in front (screen space, from the camera) */
 const faceHits = (w: World, camera: THREE.PerspectiveCamera) => { const out: string[] = [];
-  const scr = (p: V3) => { const q = p.clone().project(camera); return V(q.x, q.y * camera.aspect, q.z); };
+  const scr = (p: V3) => { const q = p.clone().project(camera); return V(q.x, q.y / camera.aspect, q.z); };   // equal x/y units
   for (const [id, a] of [['hero', w.hero], ['champ', w.champ], ['pitch', w.pitch]] as const) { if (!a.k.mesh.visible) continue;
     const hc = cardPt(a.k.mesh, 300, 230).p, rim = cardPt(a.k.mesh, 390, 230).p, c = scr(hc), r = scr(rim).distanceTo(c) * .85, dc = hc.distanceTo(camera.position);
-    if (c.z > 1) continue;
+    if (c.z > 1 || Math.abs(c.x) > 1.02 || Math.abs(c.y * camera.aspect) > 1.02) continue;   // only faces in frame
     for (const b of [w.heroBat.g, w.champBat.g]) { if (!b.visible) continue; const y = V(0, 1, 0).applyQuaternion(b.quaternion);
       for (let k = 0; k <= 20; k++) { const p = b.position.clone().addScaledVector(y, -.07 + (BAT_END + .07) * k / 20), q = scr(p);
         if (q.z < 1 && Math.hypot(q.x - c.x, q.y - c.y) < r && p.distanceTo(camera.position) < dc - .02) { out.push(id); break; } } } }
