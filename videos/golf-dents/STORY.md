@@ -5,7 +5,7 @@ story_id: golf-dents
 working_title: Why He Took a Hammer to a Brand-New Golf Ball
 target_duration_seconds: 50-60
 format: 9:16
-script_status: draft      # v2 (more stakes) waiting for owner
+script_status: draft      # v3 (owner notes: numbers, $100,000, hole in one, in-story explainer) waiting for owner
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
@@ -41,7 +41,8 @@ Macro on a modern golf ball's dimples: "Every one of those dimples started with 
 | Players and ball-makers hammered/chiselled patterns into new balls on purpose | same | confirmed | "hammer" is accurate |
 | Dimples trip the boundary layer to turbulent; air stays attached longer; smaller wake, less pressure drag | https://phys.org/news101660458.html | confirmed (simplified) | "the air hugs the ball longer, the pocket behind it shrinks" |
 | A dimpled ball can fly nearly twice as far as a smooth one | https://phys.org/news101660458.html | confirmed as "nearly twice" (no hard data) | say "nearly twice as far", never "twice" |
-| Modern balls are made with dimples in the factory | any golf ball | confirmed | |
+| Modern golf balls have about 300-500 dimples | https://en.wikipedia.org/wiki/Golf_ball | confirmed | "between 300 and 500 dimples" |
+| 336 dents, 250 yards of water, $100,000, the hole in one | none | invented (owner 2026-12-07: "just make it up") | story numbers, never presented as history |
 | The lake contest, the champion, the cup and prize money, the laughing | none | dramatisation | never presented as documented; no invented quotes |
 
 ## Characters, places, period
