@@ -5,7 +5,7 @@ story_id: boot-slits
 working_title: Why He Sliced Up His Brand-New Boots
 target_duration_seconds: 55-62
 format: 9:16
-script_status: draft      # v1 written 2026-12-07, waiting for owner
+script_status: draft      # v2 (no name/hedges) written 2026-12-07, waiting for owner
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
@@ -52,4 +52,4 @@ boots."
 ## Constraints and open questions
 - K22: hand work kept minimal: the knife slides in a straight line; the action is the deck rolling and bodies sliding.
 - Effects: rain streaks, wet sheen, spray over the rail (no big ocean simulation; sea is a dark moving surface).
-- Open creative: hold "the story goes" in L03 (honest) vs. drop it (stronger) -> kept, owner decides.
+- Owner rule 2026-12-07: no names, no "the story goes", no dates or history bits in the narration ("people care less about the name ... that drops attention"). Just tell the story; sourcing stays in this file.
