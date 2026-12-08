@@ -68,6 +68,12 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
+- **2026-12-08: boot-slits at ~13 h vs golf-dents at ~5 h** (owner's Studio screenshots).
+  - boot-slits ("Why He Cut Up His Brand-New B..."): **2.1K views, +81 % on typical**, still climbing at 13 h (no flattening). **77.0 % stayed** (best yet), AVD 0:35 on 44.6 s (~78 %).
+  - golf-dents ("He Hammered His Balls!"): 1,139 views at 5 h, i.e. typical. Boot-slits had 1,528 at the same age. **66.0 % stayed**, AVD 0:37 on 61.6 s (~60 %); the AVD line dips at the end of the window.
+  - Both start with someone deliberately damaging something new. The differences: boot-slits has a plain "Why he..." curiosity title, is short (45 s) and keeps the mechanism tight. golf-dents has a pun title, runs 62 s, and is the first anime-style video (impact frames, panels).
+  - The swipe-away gap (23 % vs 34 %) is decided in the first seconds, before any of the anime style shows. So the title/first frame and the premise are the likely cause, not the new look.
+  - Next: keep the "Why He [damaged] His Brand-New [thing]" title shape. Stay near 45 s: bat-cup is 48 s. Compare the retention curves when they arrive (up to 2 days). Check both at 24 h.
 - **2026-12-07: boot-slits at ~5 h:** 1,528 views (typical 800-1.1K), 74.9 % stayed, AVD 0:34. After four batch steps the line keeps climbing instead of flattening: the first sign of moving past the seed stage since manhole. Check at 24 h.
 - **2026-12-07: boot-slits at ~4 h:** **73.8 % stayed (best yet**, prior best manhole 70.6 %), AVD 0:34 on 45 s (~76 %), 1.3K views and still stepping up ("216 more than usual"). Hook = a person deliberately damaging a new thing, said plainly ("On purpose."), plus a mocker and a vindication: more support for K3/K13. Hold is average, not better: the middle (storm) is the place to look when the curve arrives. -> `videos/LEARNING-LOG.md`
 - **2026-12-03: look v3.** Owner wanted more life and less clinical characters; procedural lit cards, hand-drawn ink, iris eyes, outfits and v3 post built into the shared kit -> K25.
