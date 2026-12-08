@@ -68,6 +68,12 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
+- **2026-12-08: Ricks Clips public stats, 5 Shorts** (owner's Mac analysis) -> `research/ricksclips/2026-12-08-public-stats.md`.
+  - All 61-66 s, no metadata, plain titles.
+  - Titles, likes and metadata don't explain the reach. That agrees with the 12-01 hits/misses study: the difference is the opening and the story engine.
+  - Open tests:
+    1. One Short at 60-65 s, only if the story needs the time (never padded).
+    2. One people/culture topic, to see if comments and subscribers rise.
 - **2026-12-08: boot-slits at ~13 h vs golf-dents at ~5 h** (owner's Studio screenshots).
   - boot-slits ("Why He Cut Up His Brand-New B..."): **2.1K views, +81 % on typical**, still climbing at 13 h (no flattening). **77.0 % stayed** (best yet), AVD 0:35 on 44.6 s (~78 %).
   - golf-dents ("He Hammered His Balls!"): 1,139 views at 5 h, i.e. typical. Boot-slits had 1,528 at the same age. **66.0 % stayed**, AVD 0:37 on 61.6 s (~60 %); the AVD line dips at the end of the window.
