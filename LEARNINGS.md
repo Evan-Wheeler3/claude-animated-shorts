@@ -68,15 +68,13 @@ Owner rule (2026-12-01): everything we learn or study gets saved here, every tim
 | Do dubbed audio tracks widen distribution? (GrubWick has them) | Enable YouTube's auto-dubbing on one upload | Not started |
 
 ## Study log (newest first)
-- **2026-12-08: bat-cup at ~13 h vs golf-dents at ~5 h** (owner's Studio screenshots; bat-cup was uploaded as "Why He Cut Up His Brand-New B[at]...").
-  - **bat-cup: 2.1K views, +81 % on typical**, still climbing at 13 h. **77.0 % stayed** (best yet, above boot-slits' 74.9 %). AVD 0:35 on 48.3 s (~72 %).
-  - golf-dents ("He Hammered His Balls!"): 1,139 views at 5 h, i.e. typical. **66.0 % stayed**, AVD 0:37 on 61.6 s (~60 %).
-  - **The anime look is not the problem:** both videos have it, and bat-cup is the best yet. What differs is the opening and the length.
-    - Titles: bat-cup has a plain "Why He [damaged] His Brand-New [thing]" title (as boot-slits did). golf-dents has a pun title.
-    - Length: 48 s vs 62 s.
-    - Look changes in bat-cup: subjects sharp (lens before AO), faces lit, a silent beat before the hit, layered hit sound, longer impact frames.
-  - The swipe-away gap (23 % vs 34 %) is decided in the first seconds. So the title, first frame and premise wording are the likely cause.
-  - Rule going forward: "Why He [did a damaging thing to] His Brand-New [thing]" titles, about 45-50 s, and keep the bat-cup look. Compare the retention curves when they arrive. Check both at 24 h.
+- **2026-12-08: boot-slits at ~13 h vs golf-dents at ~5 h** (owner's Studio screenshots).
+  - boot-slits ("Why He Cut Up His Brand-New B..."): **2.1K views, +81 % on typical**, still climbing at 13 h (no flattening). **77.0 % stayed** (best yet), AVD 0:35 on 44.6 s (~78 %).
+  - golf-dents ("He Hammered His Balls!"): 1,139 views at 5 h, i.e. typical. Boot-slits had 1,528 at the same age. **66.0 % stayed**, AVD 0:37 on 61.6 s (~60 %); the AVD line dips at the end of the window.
+  - Both start with someone deliberately damaging something new. The differences: boot-slits has a plain "Why he..." curiosity title, is short (45 s) and keeps the mechanism tight. golf-dents has a pun title, runs 62 s, and is the first anime-style video (impact frames, panels).
+  - The swipe-away gap (23 % vs 34 %) is decided in the first seconds, before any of the anime style shows. So the title/first frame and the premise are the likely cause, not the new look.
+  - bat-cup (the same premise shape, 48 s, the anime look with the fixes) was uploaded 2026-12-08; log its numbers when the owner shares them.
+  - Next: keep the "Why He [damaged] His Brand-New [thing]" title shape. Stay near 45 s: bat-cup is 48 s. Compare the retention curves when they arrive (up to 2 days). Check both at 24 h.
 - **2026-12-07: boot-slits at ~5 h:** 1,528 views (typical 800-1.1K), 74.9 % stayed, AVD 0:34. After four batch steps the line keeps climbing instead of flattening: the first sign of moving past the seed stage since manhole. Check at 24 h.
 - **2026-12-07: boot-slits at ~4 h:** **73.8 % stayed (best yet**, prior best manhole 70.6 %), AVD 0:34 on 45 s (~76 %), 1.3K views and still stepping up ("216 more than usual"). Hook = a person deliberately damaging a new thing, said plainly ("On purpose."), plus a mocker and a vindication: more support for K3/K13. Hold is average, not better: the middle (storm) is the place to look when the curve arrives. -> `videos/LEARNING-LOG.md`
 - **2026-12-03: look v3.** Owner wanted more life and less clinical characters; procedural lit cards, hand-drawn ink, iris eyes, outfits and v3 post built into the shared kit -> K25.
