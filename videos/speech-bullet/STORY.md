@@ -5,7 +5,7 @@ story_id: speech-bullet
 working_title: The Speech That Stopped a Bullet
 target_duration_seconds: 34-40
 format: 9:16
-script_status: draft      # v1 2026-12-08, waiting for the owner
+script_status: approved   # owner 2026-12-08: "Go for it. More anime drama style opportunities"
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
