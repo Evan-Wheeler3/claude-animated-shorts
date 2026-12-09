@@ -19,7 +19,7 @@ import {bodyFront, type Costume, type Expr, type FrontOpts, type Outfit, type Pe
 import type {LensBlur} from '../../../../templates/bridge/lensblur';
 import {Card, faceCards} from './kit/cards';
 import {lightRig, loadCaptionFont, makePost, type Rig} from './kit/world';
-import {AIDE1, AIDE1_C, AIDE2, AIDE2_C, EXTRA, EXTRA_C, GUNMAN, GUNMAN_C, HERO, HERO_BARE, HERO_HAT, SPOT} from './cast';
+import {AIDE1, AIDE1_C, AIDE2, AIDE2_C, EXTRA, EXTRA_C, GUNMAN, GUNMAN_C, HERO, HERO_BARE, HERO_HAT, HERO_STAGE, SPOT} from './cast';
 import {CELL, loadAtlas, makeSprites, type Spr, type Sprites} from './fire';
 import {CAR_FLOOR, HOLE, MUZZLE, SP_H, SP_T, makeBullet, makeCase, makeLayers, makePistol, makeSpeech} from './props';
 import {CAR, HX, LECTERN, RAIL, STAGE_DOOR, STAGE_Y, VX, XRAY, buildSets, type Sets} from './sets';
@@ -188,7 +188,7 @@ const setCast = (w: World, t: number) => {
   const {hero: h, gun: g, aide1: a1, aide2: a2, ex} = w;
   // hero: in the car (L01-L04), on the street (L05), on the stage (L06-)
   let hp = H_CAR; if (t >= T.l5 - .06) hp = walkPos(t); if (t >= T.l6 - .06) hp = H_STAGE;
-  h.k.mesh.position.copy(hp); h.k.mesh.visible = true; h.c = t >= T.l6 - .06 ? HERO_BARE : HERO_HAT;
+  h.k.mesh.position.copy(hp); h.k.mesh.visible = true; h.c = t >= T.l6 - .06 ? HERO_BARE : HERO_HAT; h.o = t >= T.l6 - .06 ? HERO_STAGE : HERO;
   SPOT.k = t > HIT ? ss(HIT + .3, T.wasnt + .5, t) : 0;
   // the gunman steps out, then is tackled; gone by L05
   const gs = ss(T.man - .1, T.crowd, tv(t)); g.k.mesh.position.copy(GUN0.clone().lerp(GUN, gs)); g.k.mesh.visible = t < T.l5 - .06;
@@ -249,7 +249,7 @@ const setProps = (w: World, t: number, camera: THREE.PerspectiveCamera) => {
   const sp = w.speech; sp.g.visible = false; sp.setGlow(0);
   if (t >= T.pulled - .1 && t < T.speech + .3) { const k = ss(T.pulled - .1, T.speech - .05, t), a = cardPt(hm, SPEECH_DES[0], SPEECH_DES[1], -.02), b = cardPt(hm, 150, 330, .3);
     sp.g.visible = true; sp.g.position.copy(a.p.clone().lerp(b.p, k)); sp.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a.R, a.U, a.F)); sp.g.rotateZ(.4 * (1 - k) - .1); }
-  if (t >= T.l6 - .06 && t < T.l7 - .06) { const lift = ss(T.l6 - .06, T.l6 + .5, t), a = cardPt(hm, 95, 150 + 120 * (1 - lift), .22);
+  if (t >= T.l6 - .06 && t < T.l7 - .06) { const lift = ss(T.l6 - .06, T.l6 + .5, t), a = cardPt(hm, 70, 300 + 120 * (1 - lift), .22);
     sp.g.visible = true; sp.g.position.copy(a.p).add(V(0, .015 * Math.sin(t * 6), 0)); sp.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(a.R, a.U, a.F)); sp.g.rotateZ(.12); sp.setGlow(.6); }
   // the void: a slow spin in the spotlight, light streaming through the hole
   const sv = w.speechV; { const k = t - T.speech; sv.g.rotation.set(.15 * Math.sin(t * .7), Math.PI * .1 + k * .9, .08); sv.g.position.y = 1.5 + .01 * Math.sin(t * 2); sv.setGlow(clamp01(k * 2));
@@ -318,7 +318,7 @@ const SHOTS: Shot[] = [
   {at: T.but6 - .05, keys: [[0, [HX + .4, 1.35, 2.6], a3(H_STAGE, 0, 1.42, 0), 38, {f: HEAD_ST.toArray()}], [1, [HX + .25, 1.55, 1.75], a3(H_STAGE, 0, 1.45, 0), 34]]},
   // MOOSE: the impact (same frame, held), then the ROAR from the back of the house
   {at: T.moose - .02, keys: [[0, [HX + .3, 1.5, 1.9], a3(H_STAGE, 0, 1.45, 0), 36, {f: HEAD_ST.toArray()}], [1, [HX + .3, 1.5, 1.9], a3(H_STAGE, 0, 1.45, 0), 36]]},
-  {at: T.moose + .47, keys: [[0, [HX + 2.2, 4.6, 15], [HX, 1.8, 0], 44, {f: a3(H_STAGE, 0, 1.4, 0)}], [1, [HX + 1.8, 4.2, 13], [HX, 1.9, 0], 42]]},
+  {at: T.moose + .47, keys: [[0, [HX + 2.4, 3.4, 9.5], a3(H_STAGE, 0, 1.2, 0), 40, {f: a3(H_STAGE, 0, 1.4, 0)}], [1, [HX + 2.0, 3.2, 8.4], a3(H_STAGE, 0, 1.25, 0), 38]]},
   // L07 "He spoke for fifty minutes": the time-lapse wide
   {at: T.l7 - .05, keys: [[0, [HX - 3.2, 3.3, 9.2], a3(H_STAGE, 0, 1.2, 0), 40, {f: a3(H_STAGE, 0, 1.4, 0)}], [1, [HX - 2.4, 3.0, 8.0], a3(H_STAGE, 0, 1.2, 0), 38]]},
   // "And the bullet stayed in his chest for the rest of his life": the slow push-in; end on the line

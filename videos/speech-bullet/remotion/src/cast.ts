@@ -47,6 +47,8 @@ export const HERO = refStyle({jacket: '#2e2a28', pants: '#2a2622', boots: '#1212
 const HERO_BASE = [waistcoat('#4a3a2a', '#c8a040'), collar('#f4f1ea'), tie('#2a2030', '#5a4a6a'), spot, overcoat('#2e2a28'), glasses('#3a3a40')];
 export const HERO_HAT: Costume = dress(...HERO_BASE, feltHat(), track('hero'));
 export const HERO_BARE: Costume = dress(...HERO_BASE, track('hero'));
+/** on stage, hat off: slicked short hair (the 'short' locks read spiky without the hat) */
+export const HERO_STAGE: Outfit = {...HERO, hairStyle: 'slick'};
 // a silhouette: near-black skin tone + clothes, so he reads as a dark shape against the lit crowd (non-graphic, no face)
 export const GUNMAN = {...refStyle({jacket: '#121216', pants: '#101014', boots: '#0a0a0c', hat: 'hair', hair: '#0c0c0e', hairStyle: 'short', brows: '#0c0c0e', build: 'adult', iris: '#0c0c0e', hand: true} as Outfit), skin: '#26262e'};
 export const GUNMAN_C: Costume = dress(flatCap('#1e1e22'), track('gun'));

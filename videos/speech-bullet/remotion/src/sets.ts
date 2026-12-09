@@ -179,7 +179,9 @@ export const buildSets = (scene: THREE.Scene, font: string): Sets => {
     for (const k of [0, .5, 1]) { const p = r0.clone().lerp(r1, k), post = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.0, 8), brass); post.position.copy(p).add(V(0, -.5, 0)); hall.add(post); }
     const wing = new THREE.Mesh(new THREE.PlaneGeometry(8, 10), new THREE.MeshStandardMaterial({color: '#18120e', roughness: .9})); wing.position.set(RAIL.x - HX + 1, 5, RAIL.z - 1.4); hall.add(wing);
     // the house: a raked floor, rows of seated listeners, side walls with gas sconces, a balcony front
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 34), new THREE.MeshStandardMaterial({color: '#2a1a14', roughness: .8})); floor.rotation.x = -Math.PI / 2 + .07; floor.position.set(0, 1.0, 19); hall.add(floor);
+    const floorM = new THREE.MeshStandardMaterial({color: '#2a1a14', roughness: .8});
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 34), floorM); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 19); hall.add(floor);
+    for (let r = 0; r < 22; r++) { const z = 3.6 + r * .95, h = .25 + (z - 3.6) * .07; const st = new THREE.Mesh(new THREE.BoxGeometry(26, h, .95), floorM); st.position.set(0, h / 2, z); st.receiveShadow = true; hall.add(st); }   // raked risers
     const seats: {p: THREE.Vector3; ry: number; s: number}[] = [];
     for (let r = 0; r < 22; r++) for (let c = 0; c < 26; c++) { if (rnd(r * 40 + c, 7) > .93) continue; const x = -11 + c * .86 + (r % 2) * .3, z = 3.6 + r * .95; if (Math.abs(x) < .7) continue;
       seats.push({p: V(x, .25 + (z - 3.6) * .07, z), ry: Math.PI + (rnd(r * 40 + c, 8) - .5) * .25, s: .95 + .1 * rnd(r + c, 9)}); }

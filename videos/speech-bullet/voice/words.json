@@ -1,680 +1,680 @@
 [
-{
-"word": "A",
-"line": "L01",
-"start": 0.3,
-"end": 0.495
-},
-{
-"word": "man",
-"line": "L01",
-"start": 0.545,
-"end": 0.79
-},
-{
-"word": "stepped",
-"line": "L01",
-"start": 0.84,
-"end": 1.185
-},
-{
-"word": "out",
-"line": "L01",
-"start": 1.235,
-"end": 1.48
-},
-{
-"word": "of",
-"line": "L01",
-"start": 1.53,
-"end": 1.75
-},
-{
-"word": "the",
-"line": "L01",
-"start": 1.8,
-"end": 2.045
-},
-{
-"word": "crowd,",
-"line": "L01",
-"start": 2.095,
-"end": 2.39
-},
-{
-"word": "and",
-"line": "L01",
-"start": 2.62,
-"end": 2.865
-},
-{
-"word": "shot",
-"line": "L01",
-"start": 2.915,
-"end": 3.185
-},
-{
-"word": "him",
-"line": "L01",
-"start": 3.235,
-"end": 3.48
-},
-{
-"word": "in",
-"line": "L01",
-"start": 3.53,
-"end": 3.75
-},
-{
-"word": "the",
-"line": "L01",
-"start": 3.8,
-"end": 4.045
-},
-{
-"word": "chest.",
-"line": "L01",
-"start": 4.095,
-"end": 4.39
-},
-{
-"word": "He",
-"line": "L02",
-"start": 6.57,
-"end": 6.79
-},
-{
-"word": "didn't",
-"line": "L02",
-"start": 6.84,
-"end": 7.135
-},
-{
-"word": "fall.",
-"line": "L02",
-"start": 7.185,
-"end": 7.455
-},
-{
-"word": "He",
-"line": "L02",
-"start": 7.685,
-"end": 7.905
-},
-{
-"word": "wasn't",
-"line": "L02",
-"start": 7.955,
-"end": 8.25
-},
-{
-"word": "coughing",
-"line": "L02",
-"start": 8.3,
-"end": 8.67
-},
-{
-"word": "blood,",
-"line": "L02",
-"start": 8.72,
-"end": 9.015
-},
-{
-"word": "so",
-"line": "L02",
-"start": 9.245,
-"end": 9.465
-},
-{
-"word": "the",
-"line": "L02",
-"start": 9.515,
-"end": 9.76
-},
-{
-"word": "bullet",
-"line": "L02",
-"start": 9.81,
-"end": 10.13
-},
-{
-"word": "hadn't",
-"line": "L02",
-"start": 10.18,
-"end": 10.475
-},
-{
-"word": "reached",
-"line": "L02",
-"start": 10.525,
-"end": 10.87
-},
-{
-"word": "his",
-"line": "L02",
-"start": 10.92,
-"end": 11.165
-},
-{
-"word": "lungs.",
-"line": "L02",
-"start": 11.215,
-"end": 11.51
-},
-{
-"word": "He",
-"line": "L03",
-"start": 12.39,
-"end": 12.61
-},
-{
-"word": "reached",
-"line": "L03",
-"start": 12.66,
-"end": 13.005
-},
-{
-"word": "into",
-"line": "L03",
-"start": 13.055,
-"end": 13.325
-},
-{
-"word": "his",
-"line": "L03",
-"start": 13.375,
-"end": 13.62
-},
-{
-"word": "coat,",
-"line": "L03",
-"start": 13.67,
-"end": 13.94
-},
-{
-"word": "and",
-"line": "L03",
-"start": 14.17,
-"end": 14.415
-},
-{
-"word": "pulled",
-"line": "L03",
-"start": 14.465,
-"end": 14.785
-},
-{
-"word": "out",
-"line": "L03",
-"start": 14.835,
-"end": 15.08
-},
-{
-"word": "his",
-"line": "L03",
-"start": 15.13,
-"end": 15.375
-},
-{
-"word": "speech.",
-"line": "L03",
-"start": 15.425,
-"end": 15.745
-},
-{
-"word": "Fifty",
-"line": "L04",
-"start": 17.025,
-"end": 17.32
-},
-{
-"word": "pages,",
-"line": "L04",
-"start": 17.37,
-"end": 17.665
-},
-{
-"word": "folded",
-"line": "L04",
-"start": 17.895,
-"end": 18.215
-},
-{
-"word": "in",
-"line": "L04",
-"start": 18.265,
-"end": 18.485
-},
-{
-"word": "half.",
-"line": "L04",
-"start": 18.535,
-"end": 18.805
-},
-{
-"word": "The",
-"line": "L04",
-"start": 19.035,
-"end": 19.28
-},
-{
-"word": "bullet",
-"line": "L04",
-"start": 19.33,
-"end": 19.65
-},
-{
-"word": "had",
-"line": "L04",
-"start": 19.7,
-"end": 19.945
-},
-{
-"word": "punched",
-"line": "L04",
-"start": 19.995,
-"end": 20.34
-},
-{
-"word": "straight",
-"line": "L04",
-"start": 20.39,
-"end": 20.76
-},
-{
-"word": "through",
-"line": "L04",
-"start": 20.81,
-"end": 21.155
-},
-{
-"word": "it,",
-"line": "L04",
-"start": 21.205,
-"end": 21.425
-},
-{
-"word": "and",
-"line": "L04",
-"start": 21.655,
-"end": 21.9
-},
-{
-"word": "through",
-"line": "L04",
-"start": 21.95,
-"end": 22.295
-},
-{
-"word": "the",
-"line": "L04",
-"start": 22.345,
-"end": 22.59
-},
-{
-"word": "steel",
-"line": "L04",
-"start": 22.64,
-"end": 22.935
-},
-{
-"word": "glasses",
-"line": "L04",
-"start": 22.985,
-"end": 23.33
-},
-{
-"word": "case",
-"line": "L04",
-"start": 23.38,
-"end": 23.65
-},
-{
-"word": "behind",
-"line": "L04",
-"start": 23.7,
-"end": 24.02
-},
-{
-"word": "it.",
-"line": "L04",
-"start": 24.07,
-"end": 24.29
-},
-{
-"word": "They",
-"line": "L05",
-"start": 25.77,
-"end": 26.04
-},
-{
-"word": "told",
-"line": "L05",
-"start": 26.09,
-"end": 26.36
-},
-{
-"word": "him",
-"line": "L05",
-"start": 26.41,
-"end": 26.655
-},
-{
-"word": "to",
-"line": "L05",
-"start": 26.705,
-"end": 26.925
-},
-{
-"word": "go",
-"line": "L05",
-"start": 26.975,
-"end": 27.195
-},
-{
-"word": "to",
-"line": "L05",
-"start": 27.245,
-"end": 27.465
-},
-{
-"word": "the",
-"line": "L05",
-"start": 27.515,
-"end": 27.76
-},
-{
-"word": "hospital.",
-"line": "L05",
-"start": 27.81,
-"end": 28.18
-},
-{
-"word": "He",
-"line": "L05",
-"start": 28.41,
-"end": 28.63
-},
-{
-"word": "went",
-"line": "L05",
-"start": 28.68,
-"end": 28.95
-},
-{
-"word": "to",
-"line": "L05",
-"start": 29.0,
-"end": 29.22
-},
-{
-"word": "the",
-"line": "L05",
-"start": 29.27,
-"end": 29.515
-},
-{
-"word": "stage",
-"line": "L05",
-"start": 29.565,
-"end": 29.86
-},
-{
-"word": "instead.",
-"line": "L05",
-"start": 29.91,
-"end": 30.255
-},
-{
-"word": "\"I",
-"line": "L06",
-"start": 32.435,
-"end": 32.63
-},
-{
-"word": "don't",
-"line": "L06",
-"start": 32.68,
-"end": 32.95
-},
-{
-"word": "know",
-"line": "L06",
-"start": 33.0,
-"end": 33.27
-},
-{
-"word": "whether",
-"line": "L06",
-"start": 33.32,
-"end": 33.665
-},
-{
-"word": "you",
-"line": "L06",
-"start": 33.715,
-"end": 33.96
-},
-{
-"word": "fully",
-"line": "L06",
-"start": 34.01,
-"end": 34.305
-},
-{
-"word": "understand",
-"line": "L06",
-"start": 34.355,
-"end": 34.775
-},
-{
-"word": "that",
-"line": "L06",
-"start": 34.825,
-"end": 35.095
-},
-{
-"word": "I",
-"line": "L06",
-"start": 35.145,
-"end": 35.34
-},
-{
-"word": "have",
-"line": "L06",
-"start": 35.39,
-"end": 35.66
-},
-{
-"word": "just",
-"line": "L06",
-"start": 35.71,
-"end": 35.98
-},
-{
-"word": "been",
-"line": "L06",
-"start": 36.03,
-"end": 36.3
-},
-{
-"word": "shot.",
-"line": "L06",
-"start": 36.35,
-"end": 36.62
-},
-{
-"word": "But",
-"line": "L06",
-"start": 36.85,
-"end": 37.095
-},
-{
-"word": "it",
-"line": "L06",
-"start": 37.145,
-"end": 37.365
-},
-{
-"word": "takes",
-"line": "L06",
-"start": 37.415,
-"end": 37.71
-},
-{
-"word": "more",
-"line": "L06",
-"start": 37.76,
-"end": 38.03
-},
-{
-"word": "than",
-"line": "L06",
-"start": 38.08,
-"end": 38.35
-},
-{
-"word": "that",
-"line": "L06",
-"start": 38.4,
-"end": 38.67
-},
-{
-"word": "to",
-"line": "L06",
-"start": 38.72,
-"end": 38.94
-},
-{
-"word": "kill",
-"line": "L06",
-"start": 38.99,
-"end": 39.26
-},
-{
-"word": "a",
-"line": "L06",
-"start": 39.31,
-"end": 39.505
-},
-{
-"word": "bull",
-"line": "L06",
-"start": 39.555,
-"end": 39.825
-},
-{
-"word": "moose.\"",
-"line": "L06",
-"start": 39.875,
-"end": 40.17
-},
-{
-"word": "He",
-"line": "L07",
-"start": 41.17,
-"end": 41.39
-},
-{
-"word": "spoke",
-"line": "L07",
-"start": 41.44,
-"end": 41.735
-},
-{
-"word": "for",
-"line": "L07",
-"start": 41.785,
-"end": 42.03
-},
-{
-"word": "fifty",
-"line": "L07",
-"start": 42.08,
-"end": 42.375
-},
-{
-"word": "minutes.",
-"line": "L07",
-"start": 42.425,
-"end": 42.77
-},
-{
-"word": "And",
-"line": "L07",
-"start": 43.0,
-"end": 43.245
-},
-{
-"word": "the",
-"line": "L07",
-"start": 43.295,
-"end": 43.54
-},
-{
-"word": "bullet",
-"line": "L07",
-"start": 43.59,
-"end": 43.91
-},
-{
-"word": "stayed",
-"line": "L07",
-"start": 43.96,
-"end": 44.28
-},
-{
-"word": "in",
-"line": "L07",
-"start": 44.33,
-"end": 44.55
-},
-{
-"word": "his",
-"line": "L07",
-"start": 44.6,
-"end": 44.845
-},
-{
-"word": "chest",
-"line": "L07",
-"start": 44.895,
-"end": 45.19
-},
-{
-"word": "for",
-"line": "L07",
-"start": 45.24,
-"end": 45.485
-},
-{
-"word": "the",
-"line": "L07",
-"start": 45.535,
-"end": 45.78
-},
-{
-"word": "rest",
-"line": "L07",
-"start": 45.83,
-"end": 46.1
-},
-{
-"word": "of",
-"line": "L07",
-"start": 46.15,
-"end": 46.37
-},
-{
-"word": "his",
-"line": "L07",
-"start": 46.42,
-"end": 46.665
-},
-{
-"word": "life.",
-"line": "L07",
-"start": 46.715,
-"end": 46.985
-}
+ {
+  "word": "A",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "man",
+  "line": "L01",
+  "start": 0.16,
+  "end": 0.46
+ },
+ {
+  "word": "stepped",
+  "line": "L01",
+  "start": 0.46,
+  "end": 0.8
+ },
+ {
+  "word": "out",
+  "line": "L01",
+  "start": 0.8,
+  "end": 1.06
+ },
+ {
+  "word": "of",
+  "line": "L01",
+  "start": 1.06,
+  "end": 1.16
+ },
+ {
+  "word": "the",
+  "line": "L01",
+  "start": 1.16,
+  "end": 1.3
+ },
+ {
+  "word": "crowd,",
+  "line": "L01",
+  "start": 1.3,
+  "end": 1.56
+ },
+ {
+  "word": "and",
+  "line": "L01",
+  "start": 1.56,
+  "end": 1.8
+ },
+ {
+  "word": "shot",
+  "line": "L01",
+  "start": 2.22,
+  "end": 2.48
+ },
+ {
+  "word": "him",
+  "line": "L01",
+  "start": 2.48,
+  "end": 2.7
+ },
+ {
+  "word": "in",
+  "line": "L01",
+  "start": 2.7,
+  "end": 2.86
+ },
+ {
+  "word": "the",
+  "line": "L01",
+  "start": 2.86,
+  "end": 3.12
+ },
+ {
+  "word": "chest.",
+  "line": "L01",
+  "start": 3.12,
+  "end": 3.54
+ },
+ {
+  "word": "He",
+  "line": "L02",
+  "start": 5.3,
+  "end": 5.4
+ },
+ {
+  "word": "didn't",
+  "line": "L02",
+  "start": 5.4,
+  "end": 5.62
+ },
+ {
+  "word": "fall.",
+  "line": "L02",
+  "start": 5.62,
+  "end": 5.98
+ },
+ {
+  "word": "He",
+  "line": "L02",
+  "start": 6.14,
+  "end": 6.24
+ },
+ {
+  "word": "wasn't",
+  "line": "L02",
+  "start": 6.24,
+  "end": 6.5
+ },
+ {
+  "word": "coughing",
+  "line": "L02",
+  "start": 6.5,
+  "end": 6.82
+ },
+ {
+  "word": "blood,",
+  "line": "L02",
+  "start": 6.82,
+  "end": 7.24
+ },
+ {
+  "word": "so",
+  "line": "L02",
+  "start": 7.36,
+  "end": 7.56
+ },
+ {
+  "word": "the",
+  "line": "L02",
+  "start": 7.56,
+  "end": 7.74
+ },
+ {
+  "word": "bullet",
+  "line": "L02",
+  "start": 7.74,
+  "end": 7.94
+ },
+ {
+  "word": "hadn't",
+  "line": "L02",
+  "start": 7.94,
+  "end": 8.26
+ },
+ {
+  "word": "reached",
+  "line": "L02",
+  "start": 8.26,
+  "end": 8.48
+ },
+ {
+  "word": "his",
+  "line": "L02",
+  "start": 8.48,
+  "end": 8.7
+ },
+ {
+  "word": "lungs.",
+  "line": "L02",
+  "start": 8.7,
+  "end": 9.04
+ },
+ {
+  "word": "He",
+  "line": "L03",
+  "start": 9.7,
+  "end": 9.82
+ },
+ {
+  "word": "reached",
+  "line": "L03",
+  "start": 9.82,
+  "end": 10.14
+ },
+ {
+  "word": "into",
+  "line": "L03",
+  "start": 10.14,
+  "end": 10.42
+ },
+ {
+  "word": "his",
+  "line": "L03",
+  "start": 10.42,
+  "end": 10.6
+ },
+ {
+  "word": "coat,",
+  "line": "L03",
+  "start": 10.6,
+  "end": 10.92
+ },
+ {
+  "word": "and",
+  "line": "L03",
+  "start": 10.92,
+  "end": 11.14
+ },
+ {
+  "word": "pulled",
+  "line": "L03",
+  "start": 11.14,
+  "end": 11.44
+ },
+ {
+  "word": "out",
+  "line": "L03",
+  "start": 11.44,
+  "end": 11.66
+ },
+ {
+  "word": "his",
+  "line": "L03",
+  "start": 11.66,
+  "end": 11.82
+ },
+ {
+  "word": "speech.",
+  "line": "L03",
+  "start": 11.82,
+  "end": 12.28
+ },
+ {
+  "word": "Fifty",
+  "line": "L04",
+  "start": 13.56,
+  "end": 13.78
+ },
+ {
+  "word": "pages,",
+  "line": "L04",
+  "start": 13.78,
+  "end": 14.18
+ },
+ {
+  "word": "folded",
+  "line": "L04",
+  "start": 14.18,
+  "end": 14.58
+ },
+ {
+  "word": "in",
+  "line": "L04",
+  "start": 14.58,
+  "end": 14.82
+ },
+ {
+  "word": "half.",
+  "line": "L04",
+  "start": 14.82,
+  "end": 15.08
+ },
+ {
+  "word": "The",
+  "line": "L04",
+  "start": 15.34,
+  "end": 15.54
+ },
+ {
+  "word": "bullet",
+  "line": "L04",
+  "start": 15.54,
+  "end": 15.74
+ },
+ {
+  "word": "had",
+  "line": "L04",
+  "start": 15.74,
+  "end": 16.0
+ },
+ {
+  "word": "punched",
+  "line": "L04",
+  "start": 16.0,
+  "end": 16.32
+ },
+ {
+  "word": "straight",
+  "line": "L04",
+  "start": 16.32,
+  "end": 16.74
+ },
+ {
+  "word": "through",
+  "line": "L04",
+  "start": 16.74,
+  "end": 16.96
+ },
+ {
+  "word": "it,",
+  "line": "L04",
+  "start": 16.96,
+  "end": 17.18
+ },
+ {
+  "word": "and",
+  "line": "L04",
+  "start": 17.18,
+  "end": 17.46
+ },
+ {
+  "word": "through",
+  "line": "L04",
+  "start": 17.46,
+  "end": 17.6
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 17.6,
+  "end": 17.8
+ },
+ {
+  "word": "steel",
+  "line": "L04",
+  "start": 17.8,
+  "end": 18.02
+ },
+ {
+  "word": "glasses",
+  "line": "L04",
+  "start": 18.02,
+  "end": 18.4
+ },
+ {
+  "word": "case",
+  "line": "L04",
+  "start": 18.4,
+  "end": 18.72
+ },
+ {
+  "word": "behind",
+  "line": "L04",
+  "start": 18.72,
+  "end": 19.06
+ },
+ {
+  "word": "it.",
+  "line": "L04",
+  "start": 19.06,
+  "end": 19.36
+ },
+ {
+  "word": "They",
+  "line": "L05",
+  "start": 20.32,
+  "end": 20.56
+ },
+ {
+  "word": "told",
+  "line": "L05",
+  "start": 20.56,
+  "end": 20.82
+ },
+ {
+  "word": "him",
+  "line": "L05",
+  "start": 20.82,
+  "end": 21.0
+ },
+ {
+  "word": "to",
+  "line": "L05",
+  "start": 21.0,
+  "end": 21.12
+ },
+ {
+  "word": "go",
+  "line": "L05",
+  "start": 21.12,
+  "end": 21.26
+ },
+ {
+  "word": "to",
+  "line": "L05",
+  "start": 21.26,
+  "end": 21.4
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 21.4,
+  "end": 21.56
+ },
+ {
+  "word": "hospital.",
+  "line": "L05",
+  "start": 21.56,
+  "end": 22.0
+ },
+ {
+  "word": "He",
+  "line": "L05",
+  "start": 22.28,
+  "end": 22.34
+ },
+ {
+  "word": "went",
+  "line": "L05",
+  "start": 22.34,
+  "end": 22.5
+ },
+ {
+  "word": "to",
+  "line": "L05",
+  "start": 22.5,
+  "end": 22.7
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 22.7,
+  "end": 22.86
+ },
+ {
+  "word": "stage",
+  "line": "L05",
+  "start": 22.86,
+  "end": 23.24
+ },
+ {
+  "word": "instead.",
+  "line": "L05",
+  "start": 23.24,
+  "end": 23.9
+ },
+ {
+  "word": "\"I",
+  "line": "L06",
+  "start": 25.761,
+  "end": 25.92
+ },
+ {
+  "word": "don't",
+  "line": "L06",
+  "start": 25.92,
+  "end": 26.2
+ },
+ {
+  "word": "know",
+  "line": "L06",
+  "start": 26.2,
+  "end": 26.34
+ },
+ {
+  "word": "whether",
+  "line": "L06",
+  "start": 26.34,
+  "end": 26.62
+ },
+ {
+  "word": "you",
+  "line": "L06",
+  "start": 26.62,
+  "end": 26.94
+ },
+ {
+  "word": "fully",
+  "line": "L06",
+  "start": 26.94,
+  "end": 27.2
+ },
+ {
+  "word": "understand",
+  "line": "L06",
+  "start": 27.2,
+  "end": 27.78
+ },
+ {
+  "word": "that",
+  "line": "L06",
+  "start": 27.78,
+  "end": 28.04
+ },
+ {
+  "word": "I",
+  "line": "L06",
+  "start": 28.04,
+  "end": 28.18
+ },
+ {
+  "word": "have",
+  "line": "L06",
+  "start": 28.18,
+  "end": 28.34
+ },
+ {
+  "word": "just",
+  "line": "L06",
+  "start": 28.34,
+  "end": 28.62
+ },
+ {
+  "word": "been",
+  "line": "L06",
+  "start": 28.62,
+  "end": 28.86
+ },
+ {
+  "word": "shot.",
+  "line": "L06",
+  "start": 28.86,
+  "end": 29.32
+ },
+ {
+  "word": "But",
+  "line": "L06",
+  "start": 29.62,
+  "end": 29.72
+ },
+ {
+  "word": "it",
+  "line": "L06",
+  "start": 29.72,
+  "end": 29.88
+ },
+ {
+  "word": "takes",
+  "line": "L06",
+  "start": 29.88,
+  "end": 30.14
+ },
+ {
+  "word": "more",
+  "line": "L06",
+  "start": 30.14,
+  "end": 30.48
+ },
+ {
+  "word": "than",
+  "line": "L06",
+  "start": 30.48,
+  "end": 30.7
+ },
+ {
+  "word": "that",
+  "line": "L06",
+  "start": 30.7,
+  "end": 30.94
+ },
+ {
+  "word": "to",
+  "line": "L06",
+  "start": 30.94,
+  "end": 31.12
+ },
+ {
+  "word": "kill",
+  "line": "L06",
+  "start": 31.12,
+  "end": 31.34
+ },
+ {
+  "word": "a",
+  "line": "L06",
+  "start": 31.34,
+  "end": 31.56
+ },
+ {
+  "word": "bull",
+  "line": "L06",
+  "start": 31.56,
+  "end": 31.78
+ },
+ {
+  "word": "moose.\"",
+  "line": "L06",
+  "start": 31.78,
+  "end": 32.3
+ },
+ {
+  "word": "He",
+  "line": "L07",
+  "start": 33.32,
+  "end": 33.46
+ },
+ {
+  "word": "spoke",
+  "line": "L07",
+  "start": 33.46,
+  "end": 33.76
+ },
+ {
+  "word": "for",
+  "line": "L07",
+  "start": 33.76,
+  "end": 34.02
+ },
+ {
+  "word": "fifty",
+  "line": "L07",
+  "start": 34.02,
+  "end": 34.48
+ },
+ {
+  "word": "minutes.",
+  "line": "L07",
+  "start": 34.48,
+  "end": 34.88
+ },
+ {
+  "word": "And",
+  "line": "L07",
+  "start": 34.88,
+  "end": 35.22
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 35.22,
+  "end": 35.42
+ },
+ {
+  "word": "bullet",
+  "line": "L07",
+  "start": 35.42,
+  "end": 35.62
+ },
+ {
+  "word": "stayed",
+  "line": "L07",
+  "start": 35.62,
+  "end": 36.12
+ },
+ {
+  "word": "in",
+  "line": "L07",
+  "start": 36.12,
+  "end": 36.3
+ },
+ {
+  "word": "his",
+  "line": "L07",
+  "start": 36.3,
+  "end": 36.48
+ },
+ {
+  "word": "chest",
+  "line": "L07",
+  "start": 36.48,
+  "end": 36.8
+ },
+ {
+  "word": "for",
+  "line": "L07",
+  "start": 36.8,
+  "end": 37.06
+ },
+ {
+  "word": "the",
+  "line": "L07",
+  "start": 37.06,
+  "end": 37.18
+ },
+ {
+  "word": "rest",
+  "line": "L07",
+  "start": 37.18,
+  "end": 37.48
+ },
+ {
+  "word": "of",
+  "line": "L07",
+  "start": 37.48,
+  "end": 37.62
+ },
+ {
+  "word": "his",
+  "line": "L07",
+  "start": 37.62,
+  "end": 37.78
+ },
+ {
+  "word": "life.",
+  "line": "L07",
+  "start": 37.78,
+  "end": 38.14
+ }
 ]
