@@ -144,7 +144,8 @@ export const buildSets = (scene: THREE.Scene, font: string): Sets => {
   for (let i = 0; i < 420; i++) { const x = -16 + 32 * rnd(i, 1), z = -2.6 + 9.8 * rnd(i, 2);
     if (Math.abs(x - CAR.x - 1) < 3.3 && Math.abs(z) < 1.7) continue; if (Math.hypot(x - 1.8, z - 3.6) < 1.3) continue; if (z < KERB_Z + .3 && Math.abs(x) < 3) continue;
     if (Math.hypot(x - STAGE_DOOR.x, z - STAGE_DOOR.z) < 4) continue;
-    if (z > 4.6 && x > -3 && x < 6) continue; if (x > 1.2 && x < 5 && z > 2.8) continue;                                    // the camera zone in front + the gunman's lane if (x < -1 && x > -10 && z > -1 && z < 2.5) continue;     // the walk to the stage door
+    if (z > 4.6 && x > -3 && x < 6) continue; if (x > 1.2 && x < 5 && z > 2.0) continue; if (x > -2.5 && x < 2 && z > 1.5 && z < 4.6) continue;   // the camera zone in front, the gunman's lane, the aides' spot (L05)
+    if (x < -1 && x > -10 && z > -1 && z < 2.5) continue;     // the walk to the stage door
     pts.push({p: V(x, z < KERB_Z ? .16 : 0, z), ry: Math.atan2(-x, -z) + (rnd(i, 3) - .5) * .8, s: .95 + .12 * rnd(i, 4)}); }
   const crowdArm = figures(street, crowdU, pts, {key: 'street'});
 

@@ -56,7 +56,7 @@ bed(l5 - .05, PAN0, 'stadium-ambience', -30, 8.0, .4, rate=.92, start=10)
 C += [dict(t=l5 - .05, name='woosh', db=-19, rate=.8), dict(t=he5 - .05, name='wind-gust', db=-20, dur=1.8, fade=.5, rate=1.1),
       dict(t=PAN0 + .02, name='door-slam', db=-22, rate=.8), dict(t=PAN0 + .35, name='heartbeat-thump', db=-15), dict(t=PAN0 + .62, name='crowd-aah', db=-28, dur=1.0, fade=.4, rate=.8)]
 # L06: the hall: a murmur; a gasp at "shot"; the moose: impact layers then the ROAR (cheers + yells)
-bed(l6 - .05, moose, 'stadium-ambience', -32, 8.0, .4, rate=.85, start=20)
+bed(l6 - .05, moose, 'stadium-ambience', -32, 8.0, .4, rate=.85, start=14)
 C += [dict(t=l6 - .06, name='woosh', db=-18, rate=.7), dict(t=shot6 + .2, name='crowd-gasp-quick', db=-15),
       dict(t=but6 - .05, name='woosh-reverse', db=-22, rate=.7),
       dict(t=moose, name='sub-boom-drop', db=-9), dict(t=moose, name='impact-heavy-slam', db=-10, rate=.9), dict(t=moose + .02, name='whip-crack', db=-16, rate=.9),
@@ -64,5 +64,5 @@ C += [dict(t=l6 - .06, name='woosh', db=-18, rate=.7), dict(t=shot6 + .2, name='
 # L07: the time-lapse (a clock ticking fast), then quiet; a low heartbeat on "the bullet"; the end
 C += [dict(t=l7 - .05, name='woosh', db=-20, rate=.8), dict(t=l7, name='stopwatch-ticking', db=-18, dur=and7 - l7, fade=.3, rate=2.0),
       dict(t=and7 - .05, name='woosh-reverse', db=-24, rate=.8), dict(t=bullet7, name='heartbeat-thump', db=-14), dict(t=bullet7 + .7, name='heartbeat-thump', db=-16)]
-bed(l7, END, 'stadium-ambience', -34, 8.0, .6, rate=.85, start=30)
+bed(l7, END, 'stadium-ambience', -34, 8.0, .6, rate=.85, start=6)
 json.dump(sorted(C, key=lambda c: c['t']), open(sys.argv[2], 'w'), indent=1); print(len(C), 'cues')

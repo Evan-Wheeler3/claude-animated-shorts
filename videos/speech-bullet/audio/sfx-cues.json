@@ -1,0 +1,443 @@
+[
+ {
+  "t": 0,
+  "name": "stadium-ambience",
+  "db": -22,
+  "dur": 1.9200000000000002,
+  "fade": 0.3,
+  "rate": 0.92,
+  "start": 4
+ },
+ {
+  "t": 0,
+  "name": "crowd-cheer-mass",
+  "db": -24,
+  "dur": 1.62,
+  "fade": 0.4,
+  "rate": 0.95
+ },
+ {
+  "t": 0.11,
+  "name": "woosh-quick",
+  "db": -20,
+  "rate": 0.8
+ },
+ {
+  "t": 0.15,
+  "name": "camera-flash-old",
+  "db": -17,
+  "rate": 1.0
+ },
+ {
+  "t": 0.55,
+  "name": "camera-flash-old",
+  "db": -17,
+  "rate": 1.0
+ },
+ {
+  "t": 1.0,
+  "name": "camera-flash-old",
+  "db": -17,
+  "rate": 1.0
+ },
+ {
+  "t": 1.24,
+  "name": "metal-click-quick",
+  "db": -14,
+  "rate": 0.8
+ },
+ {
+  "t": 1.26,
+  "name": "heartbeat-thump",
+  "db": -14
+ },
+ {
+  "t": 1.35,
+  "name": "camera-flash-old",
+  "db": -17,
+  "rate": 1.0
+ },
+ {
+  "t": 2.22,
+  "name": "woosh-reverse",
+  "db": -12,
+  "align": "peak"
+ },
+ {
+  "t": 2.22,
+  "name": "sub-boom-drop",
+  "db": -5
+ },
+ {
+  "t": 2.22,
+  "name": "whip-crack",
+  "db": -6,
+  "rate": 0.7
+ },
+ {
+  "t": 2.22,
+  "name": "impact-heavy-slam",
+  "db": -8,
+  "rate": 1.2
+ },
+ {
+  "t": 2.22,
+  "name": "wood-crack-burst",
+  "db": -10,
+  "rate": 1.4
+ },
+ {
+  "t": 2.27,
+  "name": "thunder",
+  "db": -14,
+  "dur": 2.0,
+  "fade": 1.0,
+  "rate": 1.3
+ },
+ {
+  "t": 2.3200000000000003,
+  "name": "tinnitus-ring",
+  "db": -22
+ },
+ {
+  "t": 2.686666666666667,
+  "name": "freezing-whoosh",
+  "db": -15,
+  "rate": 0.45
+ },
+ {
+  "t": 2.786666666666667,
+  "name": "woosh-reverse",
+  "db": -20,
+  "rate": 0.35
+ },
+ {
+  "t": 4.8,
+  "name": "woosh-quick",
+  "db": -14,
+  "rate": 0.7
+ },
+ {
+  "t": 4.85,
+  "name": "impact-heavy-slam",
+  "db": -10,
+  "rate": 0.8
+ },
+ {
+  "t": 4.85,
+  "name": "knife-slice-paper",
+  "db": -12,
+  "rate": 0.6
+ },
+ {
+  "t": 5.199999999999999,
+  "name": "crowd-gasp-quick",
+  "db": -13
+ },
+ {
+  "t": 5.35,
+  "name": "crowd-yells-baseball",
+  "db": -22,
+  "dur": 2.8,
+  "fade": 1.0,
+  "start": 1,
+  "rate": 0.9
+ },
+ {
+  "t": 5.35,
+  "name": "heartbeat-thump",
+  "db": -9
+ },
+ {
+  "t": 5.75,
+  "name": "body-fall-bench",
+  "db": -16
+ },
+ {
+  "t": 6.0,
+  "name": "heartbeat-thump",
+  "db": -10
+ },
+ {
+  "t": 7.3100000000000005,
+  "name": "freezing-whoosh",
+  "db": -22,
+  "rate": 1.4
+ },
+ {
+  "t": 7.36,
+  "name": "sparkle-wink",
+  "db": -20,
+  "rate": 0.7
+ },
+ {
+  "t": 9.799999999999999,
+  "name": "woosh-quick",
+  "db": -22,
+  "rate": 0.8
+ },
+ {
+  "t": 11.14,
+  "name": "knife-slice-paper",
+  "db": -16,
+  "rate": 0.5
+ },
+ {
+  "t": 11.77,
+  "name": "woosh",
+  "db": -12,
+  "rate": 0.8
+ },
+ {
+  "t": 11.82,
+  "name": "sparkle-burst",
+  "db": -16,
+  "rate": 0.8
+ },
+ {
+  "t": 14.18,
+  "name": "knife-slice-paper",
+  "db": -18,
+  "rate": 0.8
+ },
+ {
+  "t": 15.29,
+  "name": "woosh-reverse",
+  "db": -18,
+  "rate": 0.6
+ },
+ {
+  "t": 15.965622753593179,
+  "name": "knife-slice-paper",
+  "db": -19.0,
+  "rate": 1.6
+ },
+ {
+  "t": 16.100173669780823,
+  "name": "knife-slice-paper",
+  "db": -19.3,
+  "rate": 1.54
+ },
+ {
+  "t": 16.239625794699858,
+  "name": "knife-slice-paper",
+  "db": -19.6,
+  "rate": 1.48
+ },
+ {
+  "t": 16.38470531988011,
+  "name": "knife-slice-paper",
+  "db": -19.9,
+  "rate": 1.4200000000000002
+ },
+ {
+  "t": 16.53634714264371,
+  "name": "knife-slice-paper",
+  "db": -20.2,
+  "rate": 1.36
+ },
+ {
+  "t": 16.695792085832874,
+  "name": "knife-slice-paper",
+  "db": -20.5,
+  "rate": 1.3
+ },
+ {
+  "t": 16.86475245765955,
+  "name": "knife-slice-paper",
+  "db": -20.8,
+  "rate": 1.2400000000000002
+ },
+ {
+  "t": 17.045716613011376,
+  "name": "knife-slice-paper",
+  "db": -21.1,
+  "rate": 1.1800000000000002
+ },
+ {
+  "t": 17.24257127192379,
+  "name": "knife-slice-paper",
+  "db": -21.4,
+  "rate": 1.12
+ },
+ {
+  "t": 17.46208337215623,
+  "name": "knife-slice-paper",
+  "db": -21.7,
+  "rate": 1.06
+ },
+ {
+  "t": 17.718432667084212,
+  "name": "knife-slice-paper",
+  "db": -22.0,
+  "rate": 1.0
+ },
+ {
+  "t": 18.05698905136031,
+  "name": "knife-slice-paper",
+  "db": -22.3,
+  "rate": 0.9400000000000002
+ },
+ {
+  "t": 18.4,
+  "name": "metal-clang-light",
+  "db": -10,
+  "rate": 0.8
+ },
+ {
+  "t": 18.4,
+  "name": "impact-stone-heavy",
+  "db": -16,
+  "rate": 1.3
+ },
+ {
+  "t": 18.419999999999998,
+  "name": "metal-hollow-impact-squeak",
+  "db": -18,
+  "rate": 1.2
+ },
+ {
+  "t": 19.049999999999997,
+  "name": "heartbeat-thump",
+  "db": -14
+ },
+ {
+  "t": 20.27,
+  "name": "stadium-ambience",
+  "db": -30,
+  "dur": 4.130000000000001,
+  "fade": 0.4,
+  "rate": 0.92,
+  "start": 10
+ },
+ {
+  "t": 20.27,
+  "name": "woosh",
+  "db": -19,
+  "rate": 0.8
+ },
+ {
+  "t": 22.23,
+  "name": "wind-gust",
+  "db": -20,
+  "dur": 1.8,
+  "fade": 0.5,
+  "rate": 1.1
+ },
+ {
+  "t": 24.02,
+  "name": "door-slam",
+  "db": -22,
+  "rate": 0.8
+ },
+ {
+  "t": 24.35,
+  "name": "heartbeat-thump",
+  "db": -15
+ },
+ {
+  "t": 24.62,
+  "name": "crowd-aah",
+  "db": -28,
+  "dur": 1.0,
+  "fade": 0.4,
+  "rate": 0.8
+ },
+ {
+  "t": 25.701,
+  "name": "woosh",
+  "db": -18,
+  "rate": 0.7
+ },
+ {
+  "t": 25.711,
+  "name": "stadium-ambience",
+  "db": -32,
+  "dur": 6.469000000000003,
+  "fade": 0.4,
+  "rate": 0.85,
+  "start": 14
+ },
+ {
+  "t": 29.06,
+  "name": "crowd-gasp-quick",
+  "db": -15
+ },
+ {
+  "t": 29.57,
+  "name": "woosh-reverse",
+  "db": -22,
+  "rate": 0.7
+ },
+ {
+  "t": 31.78,
+  "name": "sub-boom-drop",
+  "db": -9
+ },
+ {
+  "t": 31.78,
+  "name": "impact-heavy-slam",
+  "db": -10,
+  "rate": 0.9
+ },
+ {
+  "t": 31.8,
+  "name": "whip-crack",
+  "db": -16,
+  "rate": 0.9
+ },
+ {
+  "t": 32.230000000000004,
+  "name": "crowd-cheer-big",
+  "db": -10,
+  "dur": 4.5,
+  "fade": 1.5
+ },
+ {
+  "t": 32.28,
+  "name": "crowd-yells-baseball",
+  "db": -16,
+  "dur": 4.0,
+  "fade": 1.5,
+  "start": 2
+ },
+ {
+  "t": 33.27,
+  "name": "woosh",
+  "db": -20,
+  "rate": 0.8
+ },
+ {
+  "t": 33.32,
+  "name": "stopwatch-ticking",
+  "db": -18,
+  "dur": 1.5600000000000023,
+  "fade": 0.3,
+  "rate": 2.0
+ },
+ {
+  "t": 33.32,
+  "name": "stadium-ambience",
+  "db": -34,
+  "dur": 7.219999999999997,
+  "fade": 0.6,
+  "rate": 0.85,
+  "start": 6
+ },
+ {
+  "t": 34.830000000000005,
+  "name": "woosh-reverse",
+  "db": -24,
+  "rate": 0.8
+ },
+ {
+  "t": 35.42,
+  "name": "heartbeat-thump",
+  "db": -14
+ },
+ {
+  "t": 36.120000000000005,
+  "name": "heartbeat-thump",
+  "db": -16
+ }
+]
