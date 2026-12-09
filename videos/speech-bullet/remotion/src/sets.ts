@@ -143,7 +143,8 @@ export const buildSets = (scene: THREE.Scene, font: string): Sets => {
   const pts: {p: THREE.Vector3; ry: number; s: number}[] = [];
   for (let i = 0; i < 420; i++) { const x = -16 + 32 * rnd(i, 1), z = -2.6 + 9.8 * rnd(i, 2);
     if (Math.abs(x - CAR.x - 1) < 3.3 && Math.abs(z) < 1.7) continue; if (Math.hypot(x - 1.8, z - 3.6) < 1.3) continue; if (z < KERB_Z + .3 && Math.abs(x) < 3) continue;
-    if (Math.hypot(x - STAGE_DOOR.x, z - STAGE_DOOR.z) < 4) continue; if (x < -1 && x > -10 && z > -1 && z < 2.5) continue;     // the walk to the stage door
+    if (Math.hypot(x - STAGE_DOOR.x, z - STAGE_DOOR.z) < 4) continue;
+    if (z > 4.6 && x > -3 && x < 6) continue; if (x > 1.2 && x < 5 && z > 2.8) continue;                                    // the camera zone in front + the gunman's lane if (x < -1 && x > -10 && z > -1 && z < 2.5) continue;     // the walk to the stage door
     pts.push({p: V(x, z < KERB_Z ? .16 : 0, z), ry: Math.atan2(-x, -z) + (rnd(i, 3) - .5) * .8, s: .95 + .12 * rnd(i, 4)}); }
   const crowdArm = figures(street, crowdU, pts, {key: 'street'});
 
@@ -169,7 +170,7 @@ export const buildSets = (scene: THREE.Scene, font: string): Sets => {
       const g = new THREE.Mesh(new THREE.PlaneGeometry(.34, .08), new THREE.MeshBasicMaterial({color: new THREE.Color('#ffe2a8').multiplyScalar(4), toneMapped: false})); g.position.set(x, STAGE_Y + .07, STAGE_FRONT - .31); g.rotation.y = Math.PI; hall.add(g); foot.push(g); }
     (hall.userData as {foot?: THREE.Mesh[]}).foot = foot;
     // the lectern
-    const lec = makeLectern(); lec.position.set(0, STAGE_Y, LECTERN.z); hall.add(lec);
+    const lec = makeLectern(); lec.position.set(-.35, STAGE_Y, LECTERN.z); hall.add(lec);
     // backstage: steps up to the stage wing with a brass rail
     for (let i = 0; i < 6; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(.4, (i + 1) * STAGE_Y / 6, 1.2), new THREE.MeshStandardMaterial({map: wood, roughness: .6})); st.position.set(RAIL.x - HX + 1.4 - i * .4, (i + 1) * STAGE_Y / 12, RAIL.z); hall.add(st); }
     const brass = new THREE.MeshStandardMaterial({color: '#d8a640', metalness: 1, roughness: .22});

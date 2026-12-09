@@ -679,6 +679,13 @@
   "title": "Thunder 1",
   "url": "https://freesound.org/people/RandomFun32123/sounds/696642/"
  },
+ "tinnitus-ring": {
+  "author": "synthesized (Hold Up pipeline)",
+  "duration_s": 2.2,
+  "license": "original",
+  "title": "3.65 kHz ear-ring tone, exponential decay",
+  "url": ""
+ },
  "train-chuff": {
   "author": "birdOfTheNorth",
   "duration_s": 0.69,

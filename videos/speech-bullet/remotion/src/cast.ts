@@ -47,7 +47,8 @@ export const HERO = refStyle({jacket: '#2e2a28', pants: '#2a2622', boots: '#1212
 const HERO_BASE = [waistcoat('#4a3a2a', '#c8a040'), collar('#f4f1ea'), tie('#2a2030', '#5a4a6a'), spot, overcoat('#2e2a28'), glasses('#3a3a40')];
 export const HERO_HAT: Costume = dress(...HERO_BASE, feltHat(), track('hero'));
 export const HERO_BARE: Costume = dress(...HERO_BASE, track('hero'));
-export const GUNMAN = refStyle({jacket: '#1a1a20', pants: '#16161a', boots: '#0c0c0e', hat: 'hair', hair: '#1a1410', hairStyle: 'short', brows: '#1a1410', build: 'adult', iris: '#2a2a2a', hand: true} as Outfit);
+// a silhouette: near-black skin tone + clothes, so he reads as a dark shape against the lit crowd (non-graphic, no face)
+export const GUNMAN = {...refStyle({jacket: '#121216', pants: '#101014', boots: '#0a0a0c', hat: 'hair', hair: '#0c0c0e', hairStyle: 'short', brows: '#0c0c0e', build: 'adult', iris: '#0c0c0e', hand: true} as Outfit), skin: '#26262e'};
 export const GUNMAN_C: Costume = dress(flatCap('#1e1e22'), track('gun'));
 export const AIDE1 = refStyle({jacket: '#22242c', pants: '#22242c', boots: '#121214', hat: 'hair', hair: '#3a2a1c', hairStyle: 'short', brows: '#3a2a1c', stache: 'handlebar', build: 'adult', iris: '#3a5a3a', hand: true} as Outfit);
 export const AIDE1_C: Costume = dress(collar('#f4f1ea'), tie('#5a1a1a', '#8a3a3a'), bowler(), track('aide1'));

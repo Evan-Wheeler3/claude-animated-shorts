@@ -69,14 +69,14 @@ const H_CAR = V(CAR.x - .3, CAR_FLOOR, .05);                  // he stands in th
 const GUN0 = V(2.4, 0, 4.7), GUN = V(1.8, 0, 3.6);             // the gunman steps out of the crowd
 const H_ST = V(-1.3, 0, 1.6);                                  // L05: on the street, beside the car
 const WALK = [H_ST, V(-5.5, 0, 1.2), V(-9.4, 0, .6)];          // toward the stage door
-const H_STAGE = V(HX, STAGE_Y, .05);
+const H_STAGE = V(HX + .8, STAGE_Y, .3);                       // beside the lectern (never hidden behind it)
 const AIDE1_P = V(.1, 0, 2.3), AIDE2_P = V(-.4, 0, 3.0);
 const EX_P = [V(3.1, 0, 4.6), V(.8, 0, 4.9), V(3.4, 0, 2.6)];
 const HERO_H = 1.9;
 /** a point on the hero's card at the fixed-height layout (for camera keys): y fraction of the card above the feet */
 // measured on the card (probe): head centre 1.69 m, chest 1.21 m above the feet
 const heroAt = (base: V3, fy: number, dx = 0, dz = 0) => base.clone().add(V(dx, fy * 2.27, dz));
-const CHEST = heroAt(H_CAR, .53, -.12, .05);                     // his right chest (screen left from the crowd)
+const CHEST = heroAt(H_CAR, .46, -.12, .05);                     // his right chest (screen left from the crowd)
 const G_SH = GUN.clone().add(V(0, 1.42, 0));                    // the gunman's shoulder
 const DIR = CHEST.clone().sub(G_SH).normalize();
 const G_HAND = G_SH.clone().addScaledVector(DIR, .55);
@@ -182,7 +182,7 @@ const setLook = (w: World, t: number, camP: V3, look: V3) => {
 };
 
 // ---------------- per frame: the cast ----------------
-const SPEECH_DES: P2 = [210, 430];      // where the speech rides in his coat (design coords: his right breast = screen left)
+const SPEECH_DES: P2 = [215, 520];      // where the speech rides in his coat (design coords: his right breast = screen left)
 const walkPos = (t: number) => { const k = ss(T.he5 - .1, PAN0 + 2.4, t) * 2, i = Math.min(1, Math.floor(k)), f = k - i; return WALK[i].clone().lerp(WALK[Math.min(2, i + 1)], Math.min(1, f)); };
 const setCast = (w: World, t: number) => {
   const {hero: h, gun: g, aide1: a1, aide2: a2, ex} = w;
@@ -234,7 +234,7 @@ const setProps = (w: World, t: number, camera: THREE.PerspectiveCamera) => {
   w.pistol.visible = t < HIT + .1 && locOf(cam) === 'street'; w.pistol.position.copy(down.lerp(aim, up)); orient(w.pistol, DIR.clone().add(V(0, .3 * rec + .8 * (1 - up), 0)).normalize());
   // the bullet (bullet time) + its wake: a cone of rippled air, sparks
   const bp = bulletAt(t); w.bullet.visible = !!bp && t < HIT + .05; if (bp) { w.bullet.position.copy(bp); orient(w.bullet, BDIR); w.bullet.scale.setScalar(t < BT0 ? 1 : 2.2); }
-  if (bp && t > BT0 && t < HIT) { for (let j = 1; j < 18; j++) { const q = bp.clone().addScaledVector(BDIR, -j * .03); add.push({x: q.x, y: q.y, z: q.z, s: .012 + .004 * j, r: 0, c: [1.4, 1.2, .9], a: .5 * (1 - j / 18), f: CELL.dot}); }
+  if (bp && t > BT0 && t < HIT) { for (let j = 1; j < 40; j++) { const q = bp.clone().addScaledVector(BDIR, -j * .006); add.push({x: q.x, y: q.y, z: q.z, s: .004 + .0004 * j, r: 0, c: [1.4, 1.2, .9], a: .5 * (1 - j / 18), f: CELL.dot}); }
     for (let r = 0; r < 3; r++) { const ph = ((t * 1.6 + r / 3) % 1), q = bp.clone().addScaledVector(BDIR, -ph * .35); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, rr = .01 + .05 * ph;
       const ax = V(0, 1, 0).cross(BDIR).normalize(), ay = BDIR.clone().cross(ax); const p = q.clone().addScaledVector(ax, Math.cos(a) * rr).addScaledVector(ay, Math.sin(a) * rr);
       add.push({x: p.x, y: p.y, z: p.z, s: .006, r: 0, c: [.9, 1, 1.3], a: .5 * (1 - ph), f: CELL.dot}); } } }
@@ -254,7 +254,7 @@ const setProps = (w: World, t: number, camera: THREE.PerspectiveCamera) => {
   // the void: a slow spin in the spotlight, light streaming through the hole
   const sv = w.speechV; { const k = t - T.speech; sv.g.rotation.set(.15 * Math.sin(t * .7), Math.PI * .1 + k * .9, .08); sv.g.position.y = 1.5 + .01 * Math.sin(t * 2); sv.setGlow(clamp01(k * 2));
     if (locOf(cam) === 'void') { const hole = sv.g.localToWorld(V(HOLE[0], HOLE[1], 0)), back = V(0, 9, .5).add(V(VX, 0, 0)), d = hole.clone().sub(back).normalize();
-      for (let j = 0; j < 40; j++) { const q = hole.clone().addScaledVector(d, j * .02); add.push({x: q.x, y: q.y, z: q.z, s: .006 + j * .0016, r: 0, c: [1.6, 1.4, 1.0], a: .5 * (1 - j / 40), f: CELL.dot}); }
+      for (let j = 0; j < 160; j++) { const q = hole.clone().addScaledVector(d, j * .004); add.push({x: q.x, y: q.y, z: q.z, s: .004 + j * .00012, r: 0, c: [1.2, 1.05, .8], a: .25 * (1 - j / 160), f: CELL.dot}); }
       for (let i = 0; i < 40; i++) { const p = V(VX + (rnd(i, 1) - .5) * 1.4, 1 + 1.4 * ((rnd(i, 2) + t * .03) % 1), (rnd(i, 3) - .5) * 1.4); add.push({x: p.x, y: p.y, z: p.z, s: .006, r: 0, c: [1, .95, .8], a: .5, f: CELL.dot}); } }
     // "folded in half": the stack fans open a little and closes again
     const fan = ss(T.folded - .05, T.folded + .35, t) * (1 - ss(T.bullet4 - .5, T.bullet4 - .1, t)); sv.g.scale.set(1, 1, 1 + 2.5 * fan); }
@@ -281,7 +281,7 @@ const anchorAt = (a: Anchor | undefined, t: number) => !a ? V(0, 0, 0) : a === '
 type Shot = {at: number; keys: [number, number[], number[], number, Partial<Key>?][]};
 const a3 = (a: V3, x: number, y: number, z: number) => [a.x + x, a.y + y, a.z + z];
 const HEAD_CAR = heroAt(H_CAR, .745), HEAD_ST = heroAt(H_STAGE, .745);
-const BEH = BDIR.clone().multiplyScalar(-.22).add(V(0, .035, 0)).add(V(0, 1, 0).cross(BDIR).normalize().multiplyScalar(.05));
+const BEH = BDIR.clone().multiplyScalar(-.2).add(V(0, .045, 0)).add(V(0, 1, 0).cross(BDIR).normalize().multiplyScalar(.012));
 const SHOTS: Shot[] = [
   // L01 cold open: a Dutch-angle wide over the crowd's heads at the big man waving from the open car, flashes popping
   {at: 0, keys: [[0, [3.6, 2.4, 8.2], a3(H_CAR, 0, 1.4, 0), 40, {f: HEAD_CAR.toArray()}], [1, [3.1, 2.25, 7.2], a3(H_CAR, 0, 1.4, 0), 38]]},
@@ -298,7 +298,7 @@ const SHOTS: Shot[] = [
   // "so the bullet hadn't reached his lungs": push to the chest (the X-ray lungs)
   {at: Math.max(PA1 + .6, T.so2 - .05), keys: [[0, a3(CHEST, .15, .3, 2.2), a3(CHEST, 0, .2, 0), 40], [1, a3(CHEST, .1, .28, 1.9), a3(CHEST, 0, .2, 0), 40]]},
   // L03: his hand in the coat; the speech comes out
-  {at: T.l3 - .05, keys: [[0, a3(CHEST, .35, .2, .95), a3(CHEST, 0, .05, 0), 38], [1, a3(CHEST, .3, .25, .8), a3(CHEST, -.05, .1, 0), 38]]},
+  {at: T.l3 - .05, keys: [[0, a3(CHEST, .35, .15, 1.25), a3(CHEST, 0, 0, 0), 38], [1, a3(CHEST, .3, .2, 1.05), a3(CHEST, -.05, .05, 0), 38]]},
   // "his speech": the reveal: the speech spinning alone in a spotlight
   {at: T.speech - .02, keys: [[0, [VX, 1.56, .62], [VX, 1.5, 0], 34, {f: [VX, 1.5, 0]}], [1, [VX + .22, 1.6, .5], [VX, 1.5, 0], 32]]},
   {at: T.folded - .05, keys: [[0, [VX + .34, 1.53, .32], [VX, 1.5, 0], 34, {f: [VX, 1.5, 0]}], [1, [VX + .3, 1.55, .26], [VX, 1.5, 0], 32]]},
@@ -307,7 +307,7 @@ const SHOTS: Shot[] = [
   // the case: close as it punches through and stops
   {at: TC - .25, keys: [[0, XB(CASE_X).add(V(-.05, .07, .34)).toArray(), XB(CASE_X + .04).toArray(), 36, {f: XB(CASE_X).toArray()}], [1, XB(CASE_X).add(V(-.02, .06, .28)).toArray(), XB(CASE_X + .05).toArray(), 34]]},
   // L05: the aides point at the car, he looks the other way
-  {at: T.l5 - .06, keys: [[0, [-.6, 1.55, 6.0], [-.5, 1.3, 1.8], 44, {f: a3(H_ST, 0, 1.5, 0)}], [1, [-.7, 1.5, 5.4], [-.5, 1.3, 1.8], 42]]},
+  {at: T.l5 - .06, keys: [[0, [-.4, 1.6, 5.6], [-.5, 1.45, 1.8], 42, {f: a3(H_ST, 0, 1.6, 0)}], [1, [-.5, 1.55, 5.1], [-.5, 1.45, 1.8], 40]]},
   // "He went to the stage instead": Dutch-angle tracking walk, coat flapping, the stage door ahead
   {at: T.he5 - .05, keys: [[0, [1.6, 1.0, 2.2], [-1.6, 1.4, -.8], 42, {a: 'hero', f: [0, 1.5, 0]}], [1, [1.3, 1.0, 1.8], [-1.8, 1.5, -1.2], 40, {a: 'hero', f: [0, 1.5, 0]}]]},
   // L06: the low-angle hero shot under the stage lights, the holed speech held high
@@ -375,7 +375,7 @@ type Panel = {poly: number[][]; p: V3; l: V3; fov: number; at: number; from: num
 const POLYS = [[[0, 0], [1, 0], [1, .29], [0, .36]], [[0, .38], [1, .31], [1, .64], [0, .71]], [[0, .73], [1, .66], [1, 1], [0, 1]]];
 /** page A (L02): his eyes snapping wide / his hand pressing the coat / the gunman tackled */
 const PANELS_A: Panel[] = [
-  {poly: POLYS[0], p: HEAD_CAR.clone().add(V(.05, -.02, .75)), l: HEAD_CAR.clone(), fov: 30, at: PA0, from: -1},
+  {poly: POLYS[0], p: HEAD_CAR.clone().add(V(.05, -.1, 1.05)), l: HEAD_CAR.clone().add(V(0, -.1, 0)), fov: 30, at: PA0, from: -1},
   {poly: POLYS[1], p: CHEST.clone().add(V(.25, .1, .8)), l: CHEST.clone(), fov: 36, at: PA0 + .25, from: 1},
   {poly: POLYS[2], p: GUN.clone().add(V(1.6, 1.4, 2.6)), l: GUN.clone().add(V(0, .6, 0)), fov: 40, at: PA0 + .5, from: -1}];
 /** page B (the silent beat): the stage door / his hand on the rail / the faces in the dark */
@@ -417,11 +417,11 @@ const drawOverlay = (g: CanvasRenderingContext2D, Wd: number, Hd: number, t: num
   if (t > T.speech - .02 && t < T.speech + .6) drawSpeedLines(g, Wd, Hd, Wd / 2, Hd * .5, 1 - (t - T.speech) / .6, t, '#ffffff', .32);
   if (t > T.bullet4 - .05 && t < TC) { const [x, y] = scr(XB(xBulletX(t))); drawSpeedLines(g, Wd, Hd, x, y, .45, t, '#bfe6ff', .22); }
   // the X-ray page counter
-  if (t > T.bullet4 && t < T.l5 - .06) { const n = Math.min(50, Math.max(0, Math.round(50 * clamp01((xBulletX(t) - L0) / (NS * GAP))))); drawLabel(g, Wd, Hd, n >= 50 ? 'ALL 50 PAGES' : `PAGE ${n}`, .5, .17, 120, '#bfe6ff', -.04, 1); }
+  if (t > T.bullet4 && t < T.l5 - .06 && xBulletX(t) > L0) { const n = Math.min(50, Math.max(0, Math.round(50 * clamp01((xBulletX(t) - L0) / (NS * GAP))))); drawLabel(g, Wd, Hd, n >= 50 ? 'ALL 50 PAGES' : `PAGE ${n}`, .5, .17, 120, '#bfe6ff', -.04, 1); }
   if (t > TSTOP - .2 && t < T.l5 - .06) { const [x, y] = scr(XB(STOP_X)), k = ss(TSTOP - .2, TSTOP + .1, t), sc = Wd / 1080; g.save(); g.strokeStyle = '#ff5a3a'; g.lineWidth = 10 * sc; g.globalAlpha = k; g.beginPath(); g.arc(x, y, 90 * sc * (1.5 - .5 * k), 0, 6.3); g.stroke(); g.restore(); }
   // the X-ray chest: L02 (the lungs) and L07 (the bullet stays)
   { const a = (t > Math.max(PA1 + .6, T.so2 - .05) + .15 && t < T.l3 - .06) ? ss(T.so2, T.so2 + .3, t) : t > T.bullet7 - .1 ? ss(T.bullet7 - .1, T.bullet7 + .3, t) * .9 : 0;
-    if (a > 0) { const c = cardPt(w.hero.k.mesh, 300, 440).p, [x, y] = scr(c), r = scr(cardPt(w.hero.k.mesh, 420, 440).p)[0] - x; drawXrayChest(g, Wd, x, y, .6 * Math.abs(r) / (300 * Wd / 1080), a, t < T.l3, t); } }
+    if (a > 0) { const c = cardPt(w.hero.k.mesh, 300, 540).p, [x, y] = scr(c), r = scr(cardPt(w.hero.k.mesh, 420, 540).p)[0] - x; drawXrayChest(g, Wd, x, y, .6 * Math.abs(r) / (300 * Wd / 1080), a, t < T.l3, t); } }
   // the time-lapse clock (L07): a dial with a sweeping hand
   if (t > T.l7 && t < T.and7 - .05) { const sc = Wd / 1080, x = Wd * .5, y = Hd * .36, k = clamp01((t - T.l7) / (T.and7 - T.l7));
     g.save(); g.fillStyle = 'rgba(250,245,230,.92)'; g.strokeStyle = '#111'; g.lineWidth = 14 * sc; g.beginPath(); g.arc(x, y, 120 * sc, 0, 6.3); g.fill(); g.stroke();

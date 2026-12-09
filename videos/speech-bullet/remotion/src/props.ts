@@ -64,7 +64,7 @@ export const makeLayers = (n: number, gap: number) => {
 export const makeCase = () => {
   const g = new THREE.Group();
   const geo = new THREE.CapsuleGeometry(.03, .1, 8, 24); geo.rotateZ(Math.PI / 2); geo.scale(1, 1, .5);
-  const steel = new THREE.MeshPhysicalMaterial({color: '#b8bcc4', metalness: 1, roughness: .28, clearcoat: .4});
+  const steel = new THREE.MeshPhysicalMaterial({color: '#d8dce4', metalness: .55, roughness: .3, clearcoat: .6});
   const body = new THREE.Mesh(geo, steel); body.castShadow = true; g.add(body);
   const seam = new THREE.Mesh(new THREE.TorusGeometry(.0302, .0012, 6, 40), new THREE.MeshStandardMaterial({color: '#5a5e66', metalness: 1, roughness: .4})); seam.scale.set(2.6, 1, .5); seam.rotation.x = Math.PI / 2; g.add(seam);
   const dent = new THREE.Mesh(new THREE.CircleGeometry(.009, 20), new THREE.MeshStandardMaterial({color: '#3a3c40', metalness: 1, roughness: .5, transparent: true, opacity: 0}));
