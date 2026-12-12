@@ -5,7 +5,7 @@ story_id: jet-glider
 working_title: This Jet Ran Out of Fuel at 41,000 Feet
 target_duration_seconds: 62-70
 format: 9:16
-script_status: draft   # v2 2026-12-12 after owner: "just stating facts in order" -> scenes, dialogue, a planted clue
+script_status: approved   # owner 2026-12-12: "Build it" (v3 = hook A: "ran out of fuel at 41,000 ft. Because of a stick.")
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
