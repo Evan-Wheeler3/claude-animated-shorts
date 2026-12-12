@@ -1,0 +1,147 @@
+[
+ {
+  "line": "L01",
+  "text": "This jet ran out of fuel at forty-one thousand feet. Because of a stick.",
+  "emph": [
+   13
+  ],
+  "start": 0.0,
+  "end": 3.589,
+  "take": "L01_t1.wav",
+  "heard_miss": 8
+ },
+ {
+  "line": "L02",
+  "text": "The fuel gauge was broken, so before takeoff a mechanic checked the tank by poking a stick up into the wing. He did the math. Plenty of fuel. The pilots did it again. Plenty of fuel.",
+  "emph": [
+   33
+  ],
+  "start": 3.909,
+  "end": 13.138,
+  "take": "L02_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "Forty-one thousand feet later, the cockpit goes ding. Then the left engine goes quiet. Then the right.",
+  "emph": [
+   7,
+   16
+  ],
+  "start": 13.358,
+  "end": 18.445,
+  "take": "L03_t0.wav",
+  "heard_miss": 18
+ },
+ {
+  "line": "L04",
+  "text": "The co-pilot looks at the captain. The captain looks at the screens. And the screens go black.",
+  "emph": [
+   16
+  ],
+  "start": 18.915,
+  "end": 23.276,
+  "take": "L04_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Good news: the captain flies gliders on weekends. Bad news: this glider weighs a hundred tons.",
+  "emph": [
+   15
+  ],
+  "start": 23.946,
+  "end": 29.139,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "Then the co-pilot says, \"I know a runway. I used to land there in the air force.\"",
+  "emph": [
+   16
+  ],
+  "start": 29.409,
+  "end": 33.766,
+  "take": "L06_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "What he doesn't know is that the base closed years ago. It's a racetrack now. And today is race day.",
+  "emph": [
+   19
+  ],
+  "start": 34.086,
+  "end": 39.213,
+  "take": "L07_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "So picture you're a dad at the drag strip, eating a hot dog, and a jet comes at you. Silently. Sideways.",
+  "emph": [
+   20
+  ],
+  "start": 39.683,
+  "end": 45.069,
+  "take": "L08_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "Sideways, because they're way too high, and a plane flying sideways drops like a brick.",
+  "emph": [
+   14
+  ],
+  "start": 45.489,
+  "end": 49.413,
+  "take": "L09_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L10",
+  "text": "The nose wheel snaps, the nose drags down the runway in a shower of sparks, and the jet stops just short of the crowd.",
+  "emph": [
+   23
+  ],
+  "start": 50.083,
+  "end": 56.236,
+  "take": "L10_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L11",
+  "text": "Then the racers run over with their own fire extinguishers and hose down the nose.",
+  "emph": [
+   14
+  ],
+  "start": 56.756,
+  "end": 60.658,
+  "take": "L11_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L12",
+  "text": "And that mechanic with the stick? He did the math in pounds. This jet ran on kilograms. They took off with half the fuel they thought.",
+  "emph": [
+   11,
+   16
+  ],
+  "start": 61.078,
+  "end": 67.747,
+  "take": "L12_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L13",
+  "text": "Nobody died. And that jet flew for another twenty-five years.",
+  "emph": [
+   8
+  ],
+  "start": 68.317,
+  "end": 71.181,
+  "take": "L13_t0.wav",
+  "heard_miss": 3
+ }
+]

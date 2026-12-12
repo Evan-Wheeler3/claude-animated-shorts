@@ -1,0 +1,451 @@
+[
+ {
+  "t": 0,
+  "name": "cabin-drone",
+  "db": -22,
+  "dur": 2.97,
+  "fade": 0.4,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 0,
+  "name": "airplane-ding",
+  "db": -12
+ },
+ {
+  "t": 0.05,
+  "name": "turbine-spooldown",
+  "db": -15
+ },
+ {
+  "t": 0.6,
+  "name": "airplane-ding",
+  "db": -17
+ },
+ {
+  "t": 2.54,
+  "name": "woosh-quick",
+  "db": -16,
+  "rate": 0.9
+ },
+ {
+  "t": 2.62,
+  "name": "machine-whir",
+  "db": -36,
+  "dur": 6,
+  "fade": 0.5,
+  "rate": 0.5,
+  "start": 0
+ },
+ {
+  "t": 3.24,
+  "name": "metal-click-quick",
+  "db": -16
+ },
+ {
+  "t": 3.95,
+  "name": "woosh-quick",
+  "db": -20
+ },
+ {
+  "t": 6.01,
+  "name": "woosh",
+  "db": -22
+ },
+ {
+  "t": 7.54,
+  "name": "ratchet-click",
+  "db": -20,
+  "rate": 1.2
+ },
+ {
+  "t": 7.94,
+  "name": "metal-clink-ping",
+  "db": -22,
+  "rate": 0.8
+ },
+ {
+  "t": 8.120000000000001,
+  "name": "machine-whir",
+  "db": -36,
+  "dur": 5.76,
+  "fade": 0.5,
+  "rate": 0.5,
+  "start": 0
+ },
+ {
+  "t": 9.18,
+  "name": "pencil-drop",
+  "db": -24,
+  "rate": 1.4
+ },
+ {
+  "t": 10.44,
+  "name": "sparkle-wink",
+  "db": -18
+ },
+ {
+  "t": 12.58,
+  "name": "sparkle-wink",
+  "db": -18,
+  "rate": 1.1
+ },
+ {
+  "t": 13.38,
+  "name": "jet-passby",
+  "db": -17,
+  "dur": 3.2,
+  "fade": 0.6
+ },
+ {
+  "t": 15.700000000000001,
+  "name": "airplane-ding",
+  "db": -10
+ },
+ {
+  "t": 15.770000000000001,
+  "name": "smoke-alarm-beep",
+  "db": -30,
+  "rate": 0.8
+ },
+ {
+  "t": 15.98,
+  "name": "cabin-drone",
+  "db": -26,
+  "dur": 2.6100000000000008,
+  "fade": 0.4,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 16.919999999999998,
+  "name": "turbine-spooldown",
+  "db": -12
+ },
+ {
+  "t": 18.19,
+  "name": "turbine-spooldown",
+  "db": -12,
+  "rate": 0.9
+ },
+ {
+  "t": 18.96,
+  "name": "heartbeat-thump",
+  "db": -20
+ },
+ {
+  "t": 19.69,
+  "name": "wind-gust",
+  "db": -28,
+  "dur": 6,
+  "fade": 0.8,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 20.62,
+  "name": "heartbeat-thump",
+  "db": -18
+ },
+ {
+  "t": 22.61,
+  "name": "power-down",
+  "db": -12,
+  "rate": 1.6
+ },
+ {
+  "t": 22.86,
+  "name": "sub-boom-drop",
+  "db": -10
+ },
+ {
+  "t": 22.86,
+  "name": "metal-box-close",
+  "db": -16,
+  "rate": 0.7
+ },
+ {
+  "t": 23.93,
+  "name": "woosh",
+  "db": -18,
+  "rate": 1.1
+ },
+ {
+  "t": 23.98,
+  "name": "birds-morning",
+  "db": -26,
+  "dur": 2.8000000000000007,
+  "fade": 0.3
+ },
+ {
+  "t": 24.89,
+  "name": "wind-gust",
+  "db": -28,
+  "dur": 6,
+  "fade": 0.8,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 26.73,
+  "name": "woosh-reverse",
+  "db": -20
+ },
+ {
+  "t": 28.55,
+  "name": "metal-clang-heavy",
+  "db": -13,
+  "rate": 0.7
+ },
+ {
+  "t": 30.09,
+  "name": "wind-gust",
+  "db": -28,
+  "dur": 4.8699999999999966,
+  "fade": 0.8,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 32.339999999999996,
+  "name": "woosh",
+  "db": -18,
+  "rate": 0.7
+ },
+ {
+  "t": 34.11,
+  "name": "wind-cold",
+  "db": -24,
+  "dur": 2.9600000000000035,
+  "fade": 0.4
+ },
+ {
+  "t": 36.42,
+  "name": "race-car-launch",
+  "db": -12
+ },
+ {
+  "t": 36.82,
+  "name": "tire-skid",
+  "db": -20,
+  "rate": 0.8
+ },
+ {
+  "t": 37.74,
+  "name": "crowd-cheer-big",
+  "db": -20,
+  "dur": 3,
+  "fade": 0.6
+ },
+ {
+  "t": 37.84,
+  "name": "stadium-ambience",
+  "db": -30,
+  "dur": 6,
+  "fade": 0.6,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 41.56,
+  "name": "chewing-crunchy",
+  "db": -20,
+  "dur": 1.4,
+  "fade": 0.3
+ },
+ {
+  "t": 42.3,
+  "name": "wind-gust",
+  "db": -22,
+  "rate": 0.8
+ },
+ {
+  "t": 43.24,
+  "name": "stadium-ambience",
+  "db": -30,
+  "dur": 6,
+  "fade": 0.6,
+  "rate": 1,
+  "start": 0
+ },
+ {
+  "t": 44.4,
+  "name": "woosh-reverse",
+  "db": -14,
+  "rate": 0.8
+ },
+ {
+  "t": 48.4,
+  "name": "downlifter",
+  "db": -16
+ },
+ {
+  "t": 49.44,
+  "name": "impact-stone-heavy",
+  "db": -18,
+  "rate": 0.9
+ },
+ {
+  "t": 49.73,
+  "name": "tire-skid",
+  "db": -10
+ },
+ {
+  "t": 49.779999999999994,
+  "name": "impact-heavy-slam",
+  "db": -18,
+  "rate": 0.7
+ },
+ {
+  "t": 50.53,
+  "name": "woosh-reverse",
+  "db": -12,
+  "align": "peak"
+ },
+ {
+  "t": 50.83,
+  "name": "sub-boom-drop",
+  "db": -7
+ },
+ {
+  "t": 50.83,
+  "name": "metal-crash-large",
+  "db": -8,
+  "rate": 0.85
+ },
+ {
+  "t": 50.83,
+  "name": "wood-crack-burst",
+  "db": -12,
+  "rate": 0.7
+ },
+ {
+  "t": 50.85,
+  "name": "impact-heavy-slam",
+  "db": -10,
+  "rate": 0.8
+ },
+ {
+  "t": 50.93,
+  "name": "crowd-scream",
+  "db": -20,
+  "dur": 2.2,
+  "fade": 0.5
+ },
+ {
+  "t": 50.98,
+  "name": "metal-scrape-long",
+  "db": -11,
+  "dur": 4.190000000000005,
+  "fade": 0.4
+ },
+ {
+  "t": 51.03,
+  "name": "sparks-long",
+  "db": -14,
+  "dur": 4.190000000000005,
+  "fade": 0.4
+ },
+ {
+  "t": 51.92,
+  "name": "metal-scrape",
+  "db": -14,
+  "rate": 0.7
+ },
+ {
+  "t": 54.92,
+  "name": "metal-hollow-impact-squeak",
+  "db": -14,
+  "rate": 0.8
+ },
+ {
+  "t": 55.02,
+  "name": "impact-heavy-slam",
+  "db": -16,
+  "rate": 1.1
+ },
+ {
+  "t": 55.42,
+  "name": "crowd-gasp-quick",
+  "db": -16
+ },
+ {
+  "t": 56.71,
+  "name": "shoe-squeak",
+  "db": -20,
+  "rate": 1.2
+ },
+ {
+  "t": 59.63,
+  "name": "extinguisher-blast",
+  "db": -11
+ },
+ {
+  "t": 59.88,
+  "name": "steam-hiss",
+  "db": -20,
+  "dur": 1.6,
+  "fade": 0.4
+ },
+ {
+  "t": 60.48,
+  "name": "extinguisher-blast",
+  "db": -15,
+  "rate": 0.9
+ },
+ {
+  "t": 61.06,
+  "name": "woosh",
+  "db": -18,
+  "rate": 0.9
+ },
+ {
+  "t": 62.48,
+  "name": "woosh-reverse",
+  "db": -18,
+  "rate": 0.8
+ },
+ {
+  "t": 63.5,
+  "name": "metal-clink-ping",
+  "db": -16
+ },
+ {
+  "t": 65.1,
+  "name": "metal-clang-light",
+  "db": -14
+ },
+ {
+  "t": 66.36,
+  "name": "water-trickle",
+  "db": -16,
+  "dur": 1.4,
+  "fade": 0.3
+ },
+ {
+  "t": 66.56,
+  "name": "downlifter",
+  "db": -18,
+  "rate": 1.2
+ },
+ {
+  "t": 67.42,
+  "name": "gulp-hard",
+  "db": -16
+ },
+ {
+  "t": 68.3,
+  "name": "crowd-cheer-mass",
+  "db": -18,
+  "dur": 2.4,
+  "fade": 0.6
+ },
+ {
+  "t": 68.98,
+  "name": "jet-passby",
+  "db": -16,
+  "dur": 3.6799999999999984,
+  "fade": 1.0
+ }
+]
