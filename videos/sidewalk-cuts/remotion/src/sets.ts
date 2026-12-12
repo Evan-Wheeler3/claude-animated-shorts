@@ -143,7 +143,7 @@ export const buildSets = (scene: THREE.Scene): Sets => {
   [[-10.5, -1.25, 5.5], [10.8, -1.25, 6], [-1.6, 8.8, 4.2], [13.5, 7, 5], [-14, 6.5, 5.5], [-22, -1.25, 6], [22, -1.25, 5.5], [-6, -14.6, 5], [8, -14.6, 6]].forEach(([x, z, h], i) => { const t = makeTree(i + 3, h, leafTree); t.position.set(x, 0, z); street.add(t); });
   { const red = std('#c8282a', {roughness: .4}); const hy = new THREE.Mesh(new THREE.CylinderGeometry(.11, .13, .6, 12), red); hy.position.set(-8.8, .3, -1.3); hy.castShadow = true; street.add(hy);
     const cap = new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 8, 0, 6.3, 0, 1.6), red); cap.position.set(-8.8, .6, -1.3); street.add(cap); }
-  for (const [x, c] of [[-3.3, '#2a2a30'], [4.2, '#3a5a8a']] as [number, string][]) { const post = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.05, .08), std('#5a4030')); post.position.set(x, .52, 1.05); street.add(post);
+  for (const [x, c] of [[-5.3, '#2a2a30'], [4.2, '#3a5a8a']] as [number, string][]) { const post = new THREE.Mesh(new THREE.BoxGeometry(.08, 1.05, .08), std('#5a4030')); post.position.set(x, .52, 1.05); street.add(post);
     const box = new THREE.Mesh(new THREE.CapsuleGeometry(.12, .3, 4, 10), std(c, {roughness: .35, metalness: .3})); box.rotation.x = Math.PI / 2; box.position.set(x, 1.12, 1.05); box.castShadow = true; street.add(box); }
   { const fm = std('#f2f0ea', {roughness: .6}); for (let i = 0; i < 26; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(.07, .8, .03), fm); p.position.set(.1, .4, 1.3 + i * .32); p.castShadow = true; street.add(p); }
     const rail = new THREE.Mesh(new THREE.BoxGeometry(.04, .06, 8.3), fm); rail.position.set(.1, .6, 5.45); street.add(rail); }

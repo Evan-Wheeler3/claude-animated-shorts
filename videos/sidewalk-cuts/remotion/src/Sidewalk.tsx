@@ -246,9 +246,9 @@ const SHOTS: Shot[] = [
   // "And a slab that can't shrink tears itself apart": push down onto the strain line (it flashes, holds)
   {at: T.and3 - .05, keys: [[0, a3(CRACK, .9, 1.1, -1.9), a3(CRACK, 0, 0, .1), 40, {f: CRACK.toArray()}], [1, a3(CRACK, .55, .85, -1.3), a3(CRACK, 0, 0, .1), 38]]},
   // L04 "Three weeks later": the neighbour sipping on his slab, the crack-to-be between us
-  {at: T.l4 - .05, keys: [[0, [-2.5, .55, -2.3], [-2.85, 1.0, .1], 44, {f: NB_HEAD.toArray()}], [1, [-2.55, .5, -2.0], [-2.85, 1.02, .1], 42]]},
+  {at: T.l4 - .05, keys: [[0, [-2.75, .6, -2.9], [-2.65, 1.0, .1], 44, {f: NB_HEAD.toArray()}], [1, [-2.75, .55, -2.6], [-2.65, 1.02, .1], 42]]},
   // SPLIT: the crack rips across between us and him (impact frames held), then his face
-  {at: SPLIT - .02, keys: [[0, [-2.75, .7, -2.6], [-2.9, .8, .1], 46, {f: CRACK.toArray()}], [1, [-2.75, .7, -2.6], [-2.9, .8, .1], 46]]},
+  {at: SPLIT - .02, keys: [[0, [-2.85, .75, -3.0], [-2.8, .85, .1], 46, {f: CRACK.toArray()}], [1, [-2.85, .75, -3.0], [-2.8, .85, .1], 46]]},
   {at: T.middle - .05, keys: [[0, a3(NB_HEAD, .1, -.05, -1.25), a3(NB_HEAD, 0, -.12, 0), 34, {f: NB_HEAD.toArray()}], [1, a3(NB_HEAD, .08, -.05, -1.05), a3(NB_HEAD, 0, -.12, 0), 32]]},
   // L05 "Then came the frost": the wide of both yards going white (time-lapse)
   {at: T.l5 - .05, keys: [[0, [-1.5, 2.6, -7.5], [-1.5, 1.2, 3], 40, {f: [-1.5, 1, 1]}], [1, [-1.6, 2.5, -6.8], [-1.6, 1.1, 3], 40]]},
@@ -263,9 +263,9 @@ const SHOTS: Shot[] = [
   // L07 "The worker caught him.": the two-shot, the catch (impact), deadpan
   {at: T.l7 - .05, keys: [[0, [.3, 1.35, -2.8], [.15, 1.1, .2], 40, {f: [.2, 1.3, .2]}], [1, [.3, 1.35, -2.55], [.15, 1.12, .2], 38]]},
   // L08 the cut-away: the section with its grooves; push to a groove; the crack forms under it
-  {at: T.l8 - .05, keys: [[0, [VX, .45, 3.4], [VX, .15, 0], 40, {f: [VX, .2, 0]}], [1, [VX + .3, .45, 2.6], [VX + .3, .15, 0], 38]]},
+  {at: T.l8 - .05, keys: [[0, [VX + .45, .45, 4.0], [VX + .45, .2, 0], 40, {f: [VX + .45, .2, 0]}], [1, [VX + .7, .42, 3.0], [VX + .7, .2, 0], 38]]},
   {at: T.thinnest - .1, keys: [[0, [VX + .9, .4, 1.25], [VX + .9, .3, 0], 38, {f: [VX + .9, .3, 0]}], [1, [VX + .9, .38, 1.1], [VX + .9, .3, 0], 36]]},
-  {at: T.so8 - .05, keys: [[0, [VX + .5, .35, 2.4], [VX + .5, .18, 0], 40, {f: [VX + .5, .2, 0]}], [1, [VX + .75, .3, 1.4], [VX + .85, .2, 0], 36]]},
+  {at: T.so8 - .05, keys: [[0, [VX + .9, .35, 2.2], [VX + .9, .2, 0], 40, {f: [VX + .9, .2, 0]}], [1, [VX + .9, .32, 1.6], [VX + .9, .2, 0], 38]]},
   // L09 "Look down on your next walk": both of them on the cut sidewalk in the frost; then straight down onto a line
   {at: T.l9 - .05, keys: [[0, [1.2, 1.5, -3.0], [.9, 1.0, .2], 40, {f: [.6, 1.2, .2]}], [1, [1.3, 1.6, -2.6], [1.1, .7, .3], 40]]},
   {at: T.those - .05, keys: [[0, [GROOVES_X[0] + .05, 1.4, -.6], [GROOVES_X[0], SLAB_T, .05], 40, {f: [GROOVES_X[0], SLAB_T, 0]}], [1, [GROOVES_X[0] + .02, .55, -.15], [GROOVES_X[0], SLAB_T, .05], 36]]},
@@ -310,7 +310,7 @@ type SfxW = {t: number; d: number; text: string; x: number; y: number; size: num
 const SFXW: SfxW[] = [
   {t: 0, d: 1.2, text: 'VRRRMM!', x: .7, y: .58, size: 140, rot: -.14, col: '#ffd23a'},
   {t: T.laughed, d: 1.0, text: 'HA HA!', x: .72, y: .2, size: 130, rot: .12, col: '#ffffff'},
-  {t: SPLIT + .47, d: 1.0, text: 'KRAK!!', x: .5, y: .24, size: 240, rot: -.12, col: '#ffffff'},
+  {t: SPLIT + .47, d: 1.0, text: 'KRAK!!', x: .62, y: .62, size: 170, rot: -.12, col: '#ffffff'},
   {t: HEAVE0 + .05, d: .8, text: 'CRUNCH', x: .5, y: .22, size: 130, rot: .1, col: '#cfeaff'},
   {t: CATCH + .27, d: .8, text: 'GRAB!', x: .3, y: .22, size: 140, rot: -.1, col: '#ffd23a'},
 ];
