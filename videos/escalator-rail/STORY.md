@@ -5,7 +5,7 @@ story_id: escalator-rail
 working_title: Why Your Hand Creeps Ahead on an Escalator
 target_duration_seconds: 62-72
 format: 9:16
-script_status: approved   # owner 2026-12-12: "research real viral shorts ... then based on that make a viral video"
+script_status: rejected   # owner 2026-12-12: "the most boring story ever" (no goal, no surprise, tiny stakes)
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
