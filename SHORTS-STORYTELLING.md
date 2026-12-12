@@ -30,6 +30,16 @@ lines or beats of someone else's video. Pattern:
 - A strong final image that reinforces the ending
 - Accurate, accessible language
 
+## Scenes, not facts (owner, 2026-12-12: three scripts rejected as "boring", "just stating facts in order")
+- Tell the story as **scenes with people in them**: who is in the room, what they say (a line of dialogue with a joke),
+  what they do. Not "X happened, then Y happened".
+- Keep the viewer **one step behind**: let them puzzle ("why would a stick matter?") before the answer lands.
+- **Plant a clue early that pays off in the reveal** (jet-glider: the mechanic's stick in line 1-2 -> pounds, not
+  kilograms, in line 12). The reveal should make the viewer re-see the opening.
+- **The hook carries danger/stakes plus strangeness in ~2 s** ("This jet ran out of fuel at 41,000 feet. Because of a
+  stick."). Trivia with no stakes ("why escalator rails...") was rejected even when well researched.
+- Give the audience a **stand-in** in the danger ("So picture you're a dad at the drag strip, eating a hot dog...").
+
 ## Avoid
 - Generic setup: 'Have you ever wondered...'
 - Clickbait promises the story cannot support
