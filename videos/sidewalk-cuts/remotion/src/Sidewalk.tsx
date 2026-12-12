@@ -246,7 +246,7 @@ const SHOTS: Shot[] = [
   // "And a slab that can't shrink tears itself apart": push down onto the strain line (it flashes, holds)
   {at: T.and3 - .05, keys: [[0, a3(CRACK, .9, 1.1, -1.9), a3(CRACK, 0, 0, .1), 40, {f: CRACK.toArray()}], [1, a3(CRACK, .55, .85, -1.3), a3(CRACK, 0, 0, .1), 38]]},
   // L04 "Three weeks later": the neighbour sipping on his slab, the crack-to-be between us
-  {at: T.l4 - .05, keys: [[0, [-2.75, .6, -2.9], [-2.65, 1.0, .1], 44, {f: NB_HEAD.toArray()}], [1, [-2.75, .55, -2.6], [-2.65, 1.02, .1], 42]]},
+  {at: T.l4 - .05, keys: [[0, [-2.55, .6, -2.9], [-2.6, 1.0, .1], 44, {f: NB_HEAD.toArray()}], [1, [-2.55, .55, -2.6], [-2.6, 1.02, .1], 42]]},
   // SPLIT: the crack rips across between us and him (impact frames held), then his face
   {at: SPLIT - .02, keys: [[0, [-2.85, .75, -3.0], [-2.8, .85, .1], 46, {f: CRACK.toArray()}], [1, [-2.85, .75, -3.0], [-2.8, .85, .1], 46]]},
   {at: T.middle - .05, keys: [[0, a3(NB_HEAD, .1, -.05, -1.25), a3(NB_HEAD, 0, -.12, 0), 34, {f: NB_HEAD.toArray()}], [1, a3(NB_HEAD, .08, -.05, -1.05), a3(NB_HEAD, 0, -.12, 0), 32]]},
