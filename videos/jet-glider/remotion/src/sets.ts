@@ -135,7 +135,7 @@ export const buildSets = (scene: THREE.Scene, lib: Lib): Sets => {
       const door = new THREE.Mesh(new THREE.PlaneGeometry(36, 11), std('#3a3a3e')); door.position.set(0, 5.5, 60.05); h.add(door); }
     const tw = new THREE.Group(); tw.position.set(95, 0, 40); strip.add(tw); const tb = new THREE.Mesh(new THREE.BoxGeometry(5, 16, 5), std('#c8c0b0', {roughness: .9})); tb.position.y = 8; tw.add(tb);
     const cab = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4, 3.4, 8), std('#2a3038', {roughness: .2})); cab.position.y = 17.7; tw.add(cab); const ct2 = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, .5, 8), std('#c8c0b0')); ct2.position.y = 19.6; tw.add(ct2);
-    const treeM = std('#3a5a2a', {roughness: .9}); for (let i = 0; i < 160; i++) { const a = rnd(i, 7) * Math.PI * 2, r = 900 + 300 * rnd(i, 8); const t = new THREE.Mesh(new THREE.IcosahedronGeometry(14 + 12 * rnd(i, 9), 0), treeM); t.position.set(Math.cos(a) * r, 8, Math.sin(a) * r); t.scale.y = .8; strip.add(t); }
+    const treeM = std('#3a5a2a', {roughness: .9}); for (let i = 0; i < 160; i++) { const a = rnd(i, 7) * Math.PI * 2, r = 900 + 300 * rnd(i, 8); if (Math.abs(Math.cos(a) * r) < 120) continue; const t = new THREE.Mesh(new THREE.IcosahedronGeometry(14 + 12 * rnd(i, 9), 0), treeM); t.position.set(Math.cos(a) * r, 8, Math.sin(a) * r); t.scale.y = .8; strip.add(t); }
     // the lake glinting beyond the far end (the town by the lake)
     const lake = new THREE.Mesh(new THREE.PlaneGeometry(4000, 1200), new THREE.MeshPhysicalMaterial({color: '#4a7aa8', roughness: .08, metalness: .1})); lake.rotation.x = -Math.PI / 2; lake.position.set(0, -.03, -1400); strip.add(lake); }
 

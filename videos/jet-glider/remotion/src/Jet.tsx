@@ -170,7 +170,7 @@ const setLook = (w: World, t: number, camP: V3, look: V3) => {
   R.fill.color.set('#a8c0ff'); R.fill.intensity = .4;
   R.hemi.color.set(pal.hor); R.hemi.groundColor.set(loc === 'sky' ? '#e8dcd0' : '#c8b8a0'); R.hemi.intensity = loc === 'cockpit' ? .35 : 1.1;
   w.scene.environmentIntensity = loc === 'cockpit' ? .25 : .55;
-  w.scene.fog = loc === 'strip' || loc === 'gate' ? new THREE.Fog(pal.fog, 200, 2600) : null;
+  w.scene.fog = loc === 'strip' || loc === 'gate' ? new THREE.Fog(pal.fog, 200 + 4 * camP.y, 2600 + 12 * camP.y) : null;
   w.scene.background = new THREE.Color(loc === 'xray' ? '#0d2a52' : pal.hor);
   // shadow box: bigger round the jet
   const big = loc === 'strip' || loc === 'gate' || loc === 'sky'; Object.assign(R.sun.shadow.camera, big ? {left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 200} : {left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 40}); R.sun.shadow.camera.updateProjectionMatrix();
@@ -202,7 +202,7 @@ const setJet = (w: World, t: number, loc: Loc) => {
   J.noseGear.rotation.x = 0; g.rotation.set(0, 0, 0);
   if (loc === 'gate') { g.position.set(0, 0, 0); J.gear(true); return; }
   if (loc === 'sky') { g.position.copy(SKYP); J.gear(false);
-    if (t >= END_DAY) { const k = t - END_DAY; g.position.add(V(-2 * k, 1.5 * k, 30 * k)); g.rotation.set(-.06, .1 * k, -.25 * ss(END_DAY, END_DAY + 2, t)); }
+    if (t >= END_DAY) { g.rotation.set(-.06, 0, -.25 * ss(END_DAY, END_DAY + 2, t)); }
     else g.rotation.set(t > ENG_R ? .03 : 0, 0, .02 * Math.sin(t * .6)); return; }
   // strip: the approach + slip + touchdown + the slide
   const P = jetPath(t), sk = slipK(t); g.position.copy(STRIP).add(P.p); J.gear(t > APP0 + 3);
@@ -276,7 +276,7 @@ const setProps = (w: World, t: number, camera: THREE.PerspectiveCamera, loc: Loc
   // the stick: up into the wing (L01 end-L02); held in the mechanic's hands in L12
   const mm = w.mech.k.mesh; w.stick.visible = loc === 'gate' && (t < T.math - .1 || (t > T.l12 - .1 && t < T.he12));
   if (w.stick.visible) { const push = t < T.l2 ? .25 : 1 - .25 * Math.max(0, Math.sin((t - T.poking) * 3)) * (t > T.poking && t < T.wing + .5 ? 1 : 0);
-    w.stick.position.copy(cardPt(mm, 520, 975, .22).p).add(V(0, .35 + push * .55, 0)); }
+    w.stick.position.copy(cardPt(mm, 520, 975, .22).p).add(V(0, t > T.l12 - .1 ? .05 : .35 + push * .55, 0)); }
   w.clip.visible = loc === 'gate' && t > T.math - .1 && t < T.plenty1 - .05; if (w.clip.visible) { w.clip.position.copy(cardPt(mm, 300, 560, .16).p); w.clip.rotation.set(-.5, 0, 0); w.clip.lookAt(cam); w.clip.rotateX(-.4); }
   const fm = w.fo.k.mesh; w.clip2.visible = loc === 'gate' && w.fo.k.mesh.visible; if (w.clip2.visible) { w.clip2.position.copy(cardPt(fm, 300, 560, .16).p); w.clip2.lookAt(cam); w.clip2.rotateX(-.4); }
   // the hot dog in the dad's hands (bites taken: shorter); dropped on the stop
@@ -346,11 +346,11 @@ const SHOTS: Shot[] = [
   // L03 "Forty-one thousand feet later": the jet over the cloud sea at dusk, tracking alongside from the -x side, a bit ahead
   {at: T.l3 - .05, keys: [[0, a3(SK, -46, 6, 30), a3(SK, 0, 3, 2), 34], [1, a3(SK, -40, 4, 18), a3(SK, 0, 3, 0), 34]]},
   // "the cockpit goes ding": the two pilots from the panel, the amber flash
-  {at: T.ding - .1, keys: [[0, [CX, 1.3, CP.panelZ - .2], [CX, 1.1, CP.seatZ], 54, {f: [CX, 1.2, CP.seatZ]}], [1, [CX, 1.28, CP.panelZ - .3], [CX, 1.1, CP.seatZ], 52]]},
+  {at: T.ding - .1, keys: [[0, [CX - 1.3, 1.38, CP.panelZ - .2], [CX + .25, 1.0, CP.seatZ], 60, {f: [CX - .2, 1.1, CP.seatZ]}], [1, [CX - 1.25, 1.36, CP.panelZ - .28], [CX + .25, 1.0, CP.seatZ], 58]]},
   // "Then the left engine goes quiet": the +x engine close, its fan spinning down, the contrail cutting off
   {at: T.left - .1, keys: [[0, [ENGL.x + 4.5, ENGL.y + .8, ENGL.z + 8.5], [ENGL.x, ENGL.y, ENGL.z - 1], 40, {f: ENGL.toArray()}], [1, [ENGL.x + 3.6, ENGL.y + .6, ENGL.z + 7.2], [ENGL.x, ENGL.y, ENGL.z - 1], 38]]},
   // "Then the right": head-on, both intakes, the second fan winds down
-  {at: T.right - .25, keys: [[0, a3(SK, 0, 3.2, 42), a3(SK, 0, 2.6, 0), 36, {f: [SK.x, 3, 6]}], [1, a3(SK, 0, 3.4, 36), a3(SK, 0, 2.6, 0), 36]]},
+  {at: T.right - .25, keys: [[0, [KX - JET.eng - 4.5, JET.engY + .8, ENGL.z + 8.5], [KX - JET.eng, JET.engY, ENGL.z - 1], 40, {f: [KX - JET.eng, JET.engY, ENGL.z]}], [1, [KX - JET.eng - 3.6, JET.engY + .6, ENGL.z + 7.2], [KX - JET.eng, JET.engY, ENGL.z - 1], 38]]},
   // L04 "The co-pilot looks at the captain"
   {at: T.l4 - .05, keys: [[0, a3(FOH, .3, .08, .86), a3(FOH, .02, -.06, 0), 52, {f: FOH.toArray()}], [1, a3(FOH, .24, .06, .74), a3(FOH, .02, -.06, 0), 48]]},
   // "The captain looks at the screens"
@@ -358,7 +358,7 @@ const SHOTS: Shot[] = [
   // "And the screens go black": over their shoulders onto the panel (all six screens), they snap off
   {at: T.and4 - .05, keys: [[0, [CX, 1.75, CP.seatZ - .75], [CX, 1.0, CP.panelZ], 56, {f: [CX, 1.0, CP.panelZ]}], [1, [CX, 1.7, CP.seatZ - .6], [CX, 1.0, CP.panelZ], 54]]},
   // ... and their two faces in the dark (the silent beat)
-  {at: T.black + .45, keys: [[0, [CX, 1.25, CP.panelZ - .25], [CX, 1.15, CP.seatZ], 54, {f: [CX, 1.2, CP.seatZ]}], [1, [CX, 1.25, CP.panelZ - .35], [CX, 1.15, CP.seatZ], 52]]},
+  {at: T.black + .45, keys: [[0, [CX - 1.3, 1.34, CP.panelZ - .22], [CX + .25, 1.0, CP.seatZ], 58, {f: [CX - .2, 1.1, CP.seatZ]}], [1, [CX - 1.26, 1.32, CP.panelZ - .3], [CX + .25, 1.0, CP.seatZ], 56]]},
   // L05 "Good news: the captain flies gliders on weekends": the sailplane in a summer sky, him waving
   {at: GLIDE0, keys: [[0, [SK.x - 4.5, 1.2, SK.z + 404.5], [SK.x, .2, SK.z + 399.5], 44, {f: [SK.x, .3, SK.z + 400]}], [1, [SK.x - 3.8, 1.0, SK.z + 403.8], [SK.x, .2, SK.z + 399.5], 42]]},
   // "Bad news: this glider weighs a hundred tons": the jet gliding silent, from below + ahead, the RAT spinning
@@ -376,7 +376,7 @@ const SHOTS: Shot[] = [
   // L08 "So picture you're a dad at the drag strip, eating a hot dog": the dad close
   {at: T.l8 - .05, keys: [[0, a3(DADH, .25, -.1, -1.7), a3(DADH, 0, -.25, 0), 40, {f: DADH.toArray()}], [1, a3(DADH, .2, -.1, -1.45), a3(DADH, 0, -.25, 0), 38]]},
   // "and a jet comes at you. Silently.": low in front of him, looking up the runway past him: the jet growing behind
-  {at: T.comes - .05, keys: [[0, a3(DADH, .9, -.9, -3.2), a3(DADH, 1.6, 1.6, 60), 46, {f: DADH.toArray()}], [1, a3(DADH, .85, -.95, -2.9), a3(DADH, 2.2, 3, 60), 44]]},
+  {at: T.comes - .05, keys: [[0, a3(DADH, .5, -.85, -3.3), a3(DADH, 1.4, 2.4, 60), 50, {f: DADH.toArray()}], [1, a3(DADH, .45, -.9, -3.0), a3(DADH, 1.6, 3.4, 60), 48]]},
   // "Sideways.": the jet head-on in the slip, filling the frame
   {at: T.sideways - .05, keys: [[0, [-8, 6, -95], [0, 2, 0], 40, {a: 'jet'}], [1, [-8, 5, -80], [0, 2, 0], 40, {a: 'jet'}]]},
   // L09 "because they're way too high, and a plane flying sideways drops like a brick": the side view, dropping
@@ -392,15 +392,15 @@ const SHOTS: Shot[] = [
   // "and hose down the nose": the spray clouds over the scraped nose
   {at: T.hose - .1, keys: [[0, [SX - 2.5, 2.2, NOSE_STOP - 6], [SX + 6, 1.8, NOSE_STOP + 3], 50, {f: [SX + 4.5, 1.6, NOSE_STOP]}], [1, [SX - 2, 2.1, NOSE_STOP - 5.4], [SX + 6, 1.8, NOSE_STOP + 3], 48]]},
   // L12 "And that mechanic with the stick?": back at the gate, him close with the stick, smug
-  {at: T.l12 - .05, keys: [[0, a3(MECHH, -.25, -.1, 2.0), a3(MECHH, 0, -.15, 0), 40, {f: MECHH.toArray()}], [1, a3(MECHH, -.2, -.1, 1.7), a3(MECHH, 0, -.15, 0), 38]]},
+  {at: T.l12 - .05, keys: [[0, a3(MECHH, -.35, -.05, 2.9), a3(MECHH, .15, -.2, 0), 44, {f: MECHH.toArray()}], [1, a3(MECHH, -.3, -.05, 2.5), a3(MECHH, .15, -.2, 0), 42]]},
   // "He did the math in pounds. This jet ran on kilograms. They took off with half the fuel they thought.": the cut-away tank
-  {at: T.he12 - .05, keys: [[0, [XX + .4, 1.0, 4.3], [XX, .45, 0], 42, {f: [XX, .45, 0]}], [1, [XX + .3, .95, 3.7], [XX, .45, 0], 40]]},
+  {at: T.he12 - .05, keys: [[0, [XX + .3, 1.6, 9.0], [XX, .4, 0], 40, {f: [XX, .45, 0]}], [1, [XX + .25, 1.5, 8.0], [XX, .4, 0], 40]]},
   // "...they thought.": the mechanic, sheepish
   {at: T.thought - .15, keys: [[0, a3(MECHH, -.2, -.1, 1.7), a3(MECHH, 0, -.12, 0), 38, {f: MECHH.toArray()}], [1, a3(MECHH, -.18, -.1, 1.5), a3(MECHH, 0, -.12, 0), 36]]},
   // L13 "Nobody died.": the pilots by the nose with the crowd around, cheering
   {at: T.l13 - .05, keys: [[0, [SX + 6.5, 1.7, NOSE_STOP - 9.5], [SX + 12, 1.5, NOSE_STOP + 3], 50, {f: [SX + 13, 1.6, NOSE_STOP + 2.5]}], [1, [SX + 6.8, 1.75, NOSE_STOP - 8.6], [SX + 12, 1.5, NOSE_STOP + 3], 48]]},
   // "And that jet flew for another twenty-five years.": the jet flying again in a bright sky, banking away
-  {at: END_DAY, keys: [[0, a3(SK, -38, 8, 50), a3(SK, 0, 3, 8), 38], [1, a3(SK, -30, 4, 10), a3(SK, -4, 5, 60), 40]]},
+  {at: END_DAY, keys: [[0, a3(SK, -42, 10, 62), a3(SK, 0, 3, 2), 38], [1, a3(SK, -58, 2, 18), a3(SK, 0, 4, 0), 40]]},
 ];
 const KEYS: Key[] = SHOTS.flatMap((sh, i) => { const nx = i + 1 < SHOTS.length ? SHOTS[i + 1].at - .002 : END + 1;
   return sh.keys.map(([t, p, l, fov, o], j) => K(j === 0 ? sh.at : t === 1 ? nx : t, p, l, fov, {...o})); });
