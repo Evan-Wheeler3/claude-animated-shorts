@@ -240,7 +240,7 @@ const SHOTS: Shot[] = [
   // "smooth as glass": skimming low along his glossy slab toward him, the sun glinting on it
   {at: T.smooth2 - .3, keys: [[0, [NB0 + .7, .22, -.25], a3(NB_MUG, 0, 1.0, 0), 34, {f: NB_HEAD.toArray()}], [1, [NB0 + 1.9, .2, -.2], a3(NB_MUG, 0, 1.05, 0), 32]]},
   // "and he wasn't cutting anything": the two-shot across the lot line: his smooth slab vs the worker's grooves
-  {at: T.wasnt - .05, keys: [[0, [-.35, 2.4, -9.4], [-.35, .9, .3], 40, {f: [-.35, 1.2, .3]}], [1, [-.35, 2.3, -8.6], [-.35, .9, .3], 40]]},
+  {at: T.wasnt - .05, keys: [[0, [-4.6, 1.5, -.35], [2.5, .5, .4], 46, {f: NB_HEAD.toArray()}], [1, [-4.4, 1.45, -.3], [2.5, .5, .4], 44]]},
   // L03 "But concrete shrinks as it dries": low on the neighbour's slab, him sipping on it (the strain overlay over the slab)
   {at: T.l3 - .05, keys: [[0, [-3.7, .95, -4.0], [-2.85, .75, .1], 40, {f: [-2.6, 1.0, .15]}], [1, [-3.6, .9, -3.6], [-2.85, .75, .1], 38]]},
   // "And a slab that can't shrink tears itself apart": push down onto the strain line (it flashes, holds)
@@ -257,7 +257,7 @@ const SHOTS: Shot[] = [
   // L06 "The neighbor stepped out with his groceries": tracking alongside him on his slab
   {at: T.l6 - .05, keys: [[0, [.6, 1.25, -2.8], [-.1, 1.05, .1], 40, {a: 'nb', f: [0, 1.3, 0]}], [1, [.4, 1.2, -2.5], [-.2, 1.0, .1], 38, {a: 'nb', f: [0, 1.3, 0]}]]},
   // "caught his toe": low on the heaved lip, his foot hitting it (Dutch)
-  {at: TOE - .12, keys: [[0, a3(CRACK, .3, .25, -1.25), a3(CRACK, -.15, .35, .1), 40, {f: CRACK.toArray()}], [1, a3(CRACK, .3, .27, -1.2), a3(CRACK, 0, .55, .1), 42]]},
+  {at: TOE - .12, keys: [[0, [-2.6, .2, -1.2], [-3.4, .22, .1], 50, {f: CRACK.toArray()}], [1, [-2.6, .22, -1.15], [-3.4, .3, .1], 50]]},
   // "and went flying": the side wide, slow-mo, oranges in the air, the worker waiting at right
   {at: FLY - .08, keys: [[0, [-1.4, 1.1, -4.6], [-1.6, 1.0, .2], 40, {f: [-1.6, 1.0, .2]}], [1, [-1.2, 1.15, -4.3], [-1.0, 1.0, .2], 40]]},
   // L07 "The worker caught him.": the two-shot, the catch (impact), deadpan
@@ -310,7 +310,7 @@ type SfxW = {t: number; d: number; text: string; x: number; y: number; size: num
 const SFXW: SfxW[] = [
   {t: 0, d: 1.2, text: 'VRRRMM!', x: .7, y: .58, size: 140, rot: -.14, col: '#ffd23a'},
   {t: T.laughed, d: 1.0, text: 'HA HA!', x: .72, y: .2, size: 130, rot: .12, col: '#ffffff'},
-  {t: SPLIT + .47, d: 1.0, text: 'KRAK!!', x: .62, y: .62, size: 170, rot: -.12, col: '#ffffff'},
+  {t: SPLIT + .47, d: 1.0, text: 'KRAK!!', x: .5, y: .13, size: 150, rot: -.12, col: '#ffffff'},
   {t: HEAVE0 + .05, d: .8, text: 'CRUNCH', x: .5, y: .22, size: 130, rot: .1, col: '#cfeaff'},
   {t: CATCH + .27, d: .8, text: 'GRAB!', x: .3, y: .22, size: 140, rot: -.1, col: '#ffd23a'},
 ];
