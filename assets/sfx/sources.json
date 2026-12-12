@@ -1,4 +1,12 @@
 {
+ "airplane-ding": {
+  "author": "Sadiquecat",
+  "duration_s": 1.68,
+  "freesound_id": 845147,
+  "license": "CC0-1.0",
+  "title": "Airplane ding",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/845147/"
+ },
  "axe-chop": {
   "author": "kyles",
   "duration_s": 0.6,
@@ -46,6 +54,14 @@
   "license": "CC0-1.0",
   "title": "Body fall.wav",
   "url": "https://freesound.org/people/DylanTheFish/sounds/417994/"
+ },
+ "cabin-drone": {
+  "author": "macdaddyno1",
+  "duration_s": 10.88,
+  "freesound_id": 361498,
+  "license": "CC0-1.0",
+  "title": "On board all Nippon Airways (2).MP3",
+  "url": "https://freesound.org/people/macdaddyno1/sounds/361498/"
  },
  "camera-flash-old": {
   "author": "MichelleGrobler",
@@ -127,6 +143,14 @@
   "title": "CRWDReac_Crowd Gasping In Surprise, Quick 02_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav",
   "url": "https://freesound.org/people/ShangusBurger/sounds/764203/"
  },
+ "crowd-scream": {
+  "author": "Mastersoundboy2005",
+  "duration_s": 5.57,
+  "freesound_id": 730129,
+  "license": "CC0-1.0",
+  "title": "Crowd Scream sound effect",
+  "url": "https://freesound.org/people/Mastersoundboy2005/sounds/730129/"
+ },
  "crowd-yells-baseball": {
   "author": "jasinski",
   "duration_s": 25.85,
@@ -167,6 +191,14 @@
   "title": "Elevator Ding",
   "url": "https://freesound.org/people/collierhs_colinlib/sounds/588718/"
  },
+ "engine-stop": {
+  "author": "ReadeOnly",
+  "duration_s": 3.32,
+  "freesound_id": 186966,
+  "license": "CC0-1.0",
+  "title": "engine_stop.wav",
+  "url": "https://freesound.org/people/ReadeOnly/sounds/186966/"
+ },
  "explosion-large": {
   "author": "SamsterBirdies",
   "duration_s": 3.88,
@@ -174,6 +206,14 @@
   "license": "CC0-1.0",
   "title": "Explosion large",
   "url": "https://freesound.org/people/SamsterBirdies/sounds/587886/"
+ },
+ "extinguisher-blast": {
+  "author": "tranzfusion",
+  "duration_s": 2.6,
+  "freesound_id": 642961,
+  "license": "CC0-1.0",
+  "title": "Fire Extinguisher",
+  "url": "https://freesound.org/people/tranzfusion/sounds/642961/"
  },
  "faucet-squeak": {
   "author": "hkesslerAtstevens",
@@ -311,6 +351,14 @@
   "title": "impact-stone-heavy.wav",
   "url": "https://freesound.org/people/kasparsj/sounds/513694/"
  },
+ "jet-passby": {
+  "author": "Nox_Sound",
+  "duration_s": 8.31,
+  "freesound_id": 623015,
+  "license": "CC0-1.0",
+  "title": "Whoosh_Passby_Jet_Long_Stereo.wav",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/623015/"
+ },
  "knife-cut-click": {
   "author": "bassoonrckr",
   "duration_s": 0.19,
@@ -407,6 +455,22 @@
   "title": "Old_Truck_Metal_Squeaks-Creaks-Rattle-Impact_Hollow_Impact_Stress.wav",
   "url": "https://freesound.org/people/dilsun/sounds/508272/"
  },
+ "metal-scrape": {
+  "author": "dslrguide",
+  "duration_s": 1.41,
+  "freesound_id": 321480,
+  "license": "CC0-1.0",
+  "title": "Metal Scrape",
+  "url": "https://freesound.org/people/dslrguide/sounds/321480/"
+ },
+ "metal-scrape-long": {
+  "author": "newagesoup",
+  "duration_s": 4.09,
+  "freesound_id": 337830,
+  "license": "CC0-1.0",
+  "title": "long-metal-scrape-02.wav",
+  "url": "https://freesound.org/people/newagesoup/sounds/337830/"
+ },
  "metallic-clink": {
   "author": "HenKonen",
   "duration_s": 1.62,
@@ -478,6 +542,22 @@
   "license": "CC0-1.0",
   "title": "Pencils Falling on the Floor",
   "url": "https://freesound.org/people/VithorMoraes/sounds/391348/"
+ },
+ "power-down": {
+  "author": "newagesoup",
+  "duration_s": 3.92,
+  "freesound_id": 348249,
+  "license": "CC0-1.0",
+  "title": "power-down-01.wav",
+  "url": "https://freesound.org/people/newagesoup/sounds/348249/"
+ },
+ "race-car-launch": {
+  "author": "SieuAmThanh",
+  "duration_s": 3.3,
+  "freesound_id": 676074,
+  "license": "CC0-1.0",
+  "title": "Cha\u0323y Xe \u0110ua",
+  "url": "https://freesound.org/people/SieuAmThanh/sounds/676074/"
  },
  "rain-heavy": {
   "author": "inframatico",
@@ -686,6 +766,14 @@
   "title": "3.65 kHz ear-ring tone, exponential decay",
   "url": ""
  },
+ "tire-skid": {
+  "author": "craigsmith",
+  "duration_s": 1.18,
+  "freesound_id": 479498,
+  "license": "CC0-1.0",
+  "title": "R02-24-Airplane Tire Skid.wav",
+  "url": "https://freesound.org/people/craigsmith/sounds/479498/"
+ },
  "train-chuff": {
   "author": "birdOfTheNorth",
   "duration_s": 0.69,
@@ -693,6 +781,13 @@
   "license": "CC0-1.0",
   "title": "single steam train chuff",
   "url": "https://freesound.org/people/birdOfTheNorth/sounds/623817/"
+ },
+ "turbine-spooldown": {
+  "author": "original (synthesised in this repo)",
+  "duration_s": 4.5,
+  "license": "CC0-1.0",
+  "title": "turbine whine + roar falling",
+  "url": ""
  },
  "water-spray-long": {
   "author": "SamuelGremaud",
