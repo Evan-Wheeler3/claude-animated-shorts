@@ -167,6 +167,38 @@ Engaged ÷ views across the 17 Shorts with data: median **53%**, range 27-68%. V
     what has moved Stayed above 70 %.** Test: the next 2-3 uploads all "why is this everyday object shaped like that",
     with the wrong shape failing on screen, plain question titles.
 
+20. **boot-slits (3,677 views, 65 % engaged, 119 likes = 3x any other upload; 30-day pull 2026-12-12).** Retention curves
+    lined up against each script line (YouTube audience-watch ratio, at the end of each line):
+
+    | | 2 s | ~8 s | ~15 s | ~25 s | end of explainer | last frame |
+    |---|---|---|---|---|---|---|
+    | boot | 1.18 | 0.99 | 0.91 | 0.84 | 0.76 | 0.49 |
+    | manhole | 1.15 (3.3 s) | 0.96 | 0.83 | 0.75 | 0.67 | 0.40 |
+    | bat (anime) | 1.06 (5 s) | 0.81 | 0.71 | 0.69 | 0.51 | 0.42 |
+    | golf (anime) | 1.02 (5.6 s) | 0.70 | 0.61 | 0.58 | 0.42 | 0.26 |
+    | speech (anime) | 1.11 (3.5 s) | 0.81 | 0.72 | 0.65 | 0.42 | 0.41 |
+
+    - **All the difference is made in 0-15 s.** From ~15 s on, every video loses viewers at about the same slow rate
+      (0.2-1.2 points/s). The anime set pieces (bat, golf and speech, 20-35 s) land in that flat stretch: they neither
+      lift nor sink the curve, because the viewers who would leave have already left during the setup.
+    - **Hook length:** boot's hook is 11 words / 2.0 s, one image, no clause. bat and golf hooks are 5-5.6 s single
+      sentences carrying a "because tomorrow he has to..." stakes clause.
+    - **What follows the hook decides it.** Boot's L02-L04 answer "why would he?" with a *danger the viewer feels*
+      (soaked deck, "one slip can send you over the rail") by 15 s. golf's L02 spends 7.5 s on contest rules (yards,
+      "no one has ever", champion, $100,000) and lost 27 points, the worst stretch measured on any video. bat's L02 (rules
+      and prize) lost 13; speech's L02 (medical reasoning: coughing blood, lungs) lost 15.
+    - **Pictures in the first 15 s:** boot holds 6 shots, each with a face or the hero's hands acting (a deadpan face
+      looking at the lens on frame 0, a giant sole filling the frame as the knife cuts, the crew laughing); the wide
+      establishing shot of the ship comes only at 8.5 s, after the hook. golf cuts 12 times, and 4-10 s are empty lake
+      landscapes, a "250 YARDS" graphic and money stacks: no character on screen, in exactly the stretch that lost most.
+    - **Colour:** boot's hero is one saturated yellow slicker against a dark blue rainy night. golf is pastel dusk.
+    - **Pace:** the two best uploads (boot, manhole) are both read at 3.9 words/s; speech was slowed to ~3.0.
+    - **Likes (hypothesis):** the stakes resolve as a rescue: the mocker slides toward the rail and the hero catches him
+      by the collar. That's a warm, generous win, not a prize. Boot's explainer is shown on the boots ("Watch his boots")
+      with two everyday similes (puck on ice, squeegee) and lost only 0.7 points/s.
+    - **End:** boot drops sharply in its last 4 s ("Look at your car tires"), as viewers swipe once the answer lands.
+      Fine, but it suggests ending one beat sooner.
+
 ## Hypotheses (not shown by the data)
 - **(after lottery-couple) "Simple" was copied as "plain", and that read as cheap.** The references are simple per shot
   but their sets are rich (painted desert office, real 3D grocery aisles); ours were flat colour walls. The playbook 1b
