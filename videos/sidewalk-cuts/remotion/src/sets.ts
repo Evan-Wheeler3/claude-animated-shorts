@@ -168,7 +168,7 @@ export const buildSets = (scene: THREE.Scene): Sets => {
   for (const x of [-.9, .9]) { const n = new THREE.Mesh(new THREE.BoxGeometry(.05, .1, .61), std('#16304e', {roughness: 1})); n.position.set(x, .355, 0); secGrooves.add(n); }
   // cracks in the section face: A = a jagged tear through the middle (the uncut slab); B = a straight hairline under each groove
   const secCrackA = makeCrack(91, .012, .5); secCrackA.m.rotation.x = -Math.PI / 2; secCrackA.m.rotation.z = Math.PI / 2; secCrackA.m.scale.set(1, 1, .4 / SLAB_W); secCrackA.m.position.set(.05, .4, .305); xray.add(secCrackA.m); secCrackA.set(0);
-  const secCrackB = [-.9, .9].map((x, i) => { const c = makeCrack(95 + i, .016, .08); c.m.rotation.x = Math.PI / 2; c.m.scale.set(1, 1, .305 / SLAB_W); c.m.position.set(x, .305, .306);   // grows down from the groove bottom, facing the camera xray.add(c.m); c.set(0); return c; });
+  const secCrackB = [-.9, .9].map((x, i) => { const c = makeCrack(95 + i, .016, .08); c.m.rotation.x = Math.PI / 2; c.m.scale.set(1, 1, .305 / SLAB_W); c.m.position.set(x, .305, .306); xray.add(c.m); c.set(0); return c; });
   const xl = new THREE.PointLight('#cfe6ff', 6, 12, 1.2); xl.position.set(1, 2.5, 3); xray.add(xl);
 
   // ---------------- winter ----------------
