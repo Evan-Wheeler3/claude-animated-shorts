@@ -5,7 +5,7 @@ story_id: sidewalk-cuts
 working_title: Why He Cut Cracks Into a Brand-New Sidewalk
 target_duration_seconds: 38-44
 format: 9:16
-script_status: draft   # awaiting owner approval
+script_status: approved   # owner 2026-12-12: "Go for it" (v1)
 look_status: not_started
 assets_status: not_started
 animatic_status: not_started
