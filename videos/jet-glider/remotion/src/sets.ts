@@ -98,7 +98,7 @@ export const buildSets = (scene: THREE.Scene, lib: Lib): Sets => {
   const racers: THREE.Object3D[] = [], flags: THREE.Mesh[] = [];
   const tree = makeTree();
   { // prairie: a huge field, worn runway, the infield grass
-    const gt = grassTex(5, 1); gt.repeat.set(200, 200); const fld = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({map: gt, roughness: 1})); fld.rotation.x = -Math.PI / 2; fld.position.y = -.05; fld.receiveShadow = true; strip.add(fld);
+    const gt = grassTex(5, 1); gt.repeat.set(660, 660); const fld = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.MeshStandardMaterial({map: gt, roughness: 1})); fld.rotation.x = -Math.PI / 2; fld.position.y = -.05; fld.receiveShadow = true; strip.add(fld);
     const at = asphaltTex('#56565a', 77, 40); at.repeat.set(6, 120); const rw = new THREE.Mesh(new THREE.PlaneGeometry(RW.w, RW.z1 - RW.z0), new THREE.MeshStandardMaterial({map: at, roughness: .9})); rw.rotation.x = -Math.PI / 2; rw.position.set(0, .01, (RW.z0 + RW.z1) / 2); rw.receiveShadow = true; strip.add(rw);
     // faded runway paint: the centreline dashes + threshold bars (old air-force paint), plus fresh drag-strip lanes near the crowd
     const faded = new THREE.MeshBasicMaterial({color: '#d8d4c8', transparent: true, opacity: .55});

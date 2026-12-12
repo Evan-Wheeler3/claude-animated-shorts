@@ -80,7 +80,7 @@ const jetPath = (t: number) => {
   // the slip: from L08 "comes" (y 120) down to the touchdown; before that, a long straight glide from far out
   const tc = T.comes, zc = Z_TD + 85 * (MAIN_TD - tc);
   if (t >= tc) { const k = (t - tc) / (MAIN_TD - tc), z = lerp(zc, Z_TD, k), y = 120 * Math.pow(1 - k, 1.35); return {p: V(8 + 10 * Math.sin(k * 3) * (1 - k), y, z), v: 85}; }
-  const k = clamp01((t - APP0) / (tc - APP0)); return {p: V(lerp(400, 8, k), lerp(900, 120, k), lerp(zc + 2600, zc, k)), v: 120}; };
+  const k = clamp01((t - APP0) / (tc - APP0)); return {p: V(lerp(300, 8, k), lerp(420, 120, k), lerp(zc + 2200, zc, k)), v: 120}; };
 const slipK = (t: number) => ss(T.comes - .5, T.comes + .8, t) * (1 - ss(MAIN_TD - 1.6, MAIN_TD - .4, t));
 const nosePitch = (t: number) => t < SNAP ? -.035 * (1 - ss(MAIN_TD, SNAP, t)) : .1 * ss(SNAP, SNAP + .25, t);   // + = nose down
 
@@ -253,7 +253,7 @@ const drawCast = (w: World, t: number, cam: V3, loc: Loc) => {
     else act(a, t, t < T.l13 ? 'dazed' : 'relief', {armPose: armsDown, look: -.2}); }
   // the mechanic: the stick up into the wing; the math; the thumbs up; (L12) the smug look, then sheepish
   if (w.mech.k.mesh.visible) { const a = w.mech, m = a.k.mesh;
-    if (t < T.math - .1 || (t > T.l12 - .1 && t < T.he12)) { const sb = w.stick.position, top = sb.clone().add(V(0, 1.2, 0));
+    if (t < T.math - .1 || (t > T.l12 - .1 && t < T.he12)) { const sb = w.stick.position, top = sb.clone().add(V(0, t > T.l12 - .1 ? .9 : 1.2, 0));
       act(a, t, t > T.l12 - .1 ? 'smug' : t < T.mech ? 'neutral' : 'determined', {armPose: handsTo(viewDesign(m, sb.clone().add(V(0, .55, 0)), cam), viewDesign(m, top, cam)), armFront: true, look: t > T.l12 - .1 ? .1 : -.25}); }
     else if (t < T.plenty1 - .05) { const cp = w.clip.position; act(a, t, 'suspicious', {armPose: handsTo(viewDesign(m, cp.clone().add(V(.1, 0, 0)), cam), viewDesign(m, cp.clone().add(V(-.1, 0, 0)), cam)), armFront: true, look: .15}); }
     else act(a, t, t > T.thought - .2 ? 'sheepish' : 'proud', {armPose: t > T.l12 ? armsDown : thumbsUp(1), look: 0}); }
@@ -336,7 +336,7 @@ const SHOTS: Shot[] = [
   // "Because of a stick": low under the wing, the mechanic, the stick rising into the wing above him
   {at: T.because - .05, keys: [[0, a3(MECHH, -.9, -.55, 1.9), a3(MECHH, .15, .5, 0), 48, {f: MECHH.toArray()}], [1, a3(MECHH, -.8, -.6, 1.65), a3(MECHH, .15, .6, 0), 46]]},
   // L02 "The fuel gauge was broken": the dead fuel screen (centre lower)
-  {at: T.l2 - .05, keys: [[0, [CX + .08, .95, CP.panelZ - .55], [CX, .88, CP.panelZ], 40, {f: [CX, .86, CP.panelZ]}], [1, [CX + .06, .92, CP.panelZ - .42], [CX, .87, CP.panelZ], 38]]},
+  {at: T.l2 - .05, keys: [[0, [CX + .12, 1.2, CP.panelZ - .42], [CX, .9, CP.panelZ], 46, {f: [CX, .9, CP.panelZ]}], [1, [CX + .1, 1.16, CP.panelZ - .34], [CX, .9, CP.panelZ], 44]]},
   // "a mechanic checked the tank by poking a stick up into the wing": wide under the wing, the engine beside him
   {at: T.mech - .05, keys: [[0, [MECH_P.x + 4.6, 1.0, MECH_P.z + 7.4], a3(MECH_P, -.3, 2.2, 0), 46, {f: MECHH.toArray()}], [1, [MECH_P.x + 3.9, .95, MECH_P.z + 6.4], a3(MECH_P, -.3, 2.4, 0), 44]]},
   // "He did the math. Plenty of fuel.": the mechanic close, the clipboard, then the thumbs up
@@ -348,9 +348,9 @@ const SHOTS: Shot[] = [
   // "the cockpit goes ding": the two pilots from the panel, the amber flash
   {at: T.ding - .1, keys: [[0, [CX - 1.3, 1.38, CP.panelZ - .2], [CX + .25, 1.0, CP.seatZ], 60, {f: [CX - .2, 1.1, CP.seatZ]}], [1, [CX - 1.25, 1.36, CP.panelZ - .28], [CX + .25, 1.0, CP.seatZ], 58]]},
   // "Then the left engine goes quiet": the +x engine close, its fan spinning down, the contrail cutting off
-  {at: T.left - .1, keys: [[0, [ENGL.x + 4.5, ENGL.y + .8, ENGL.z + 8.5], [ENGL.x, ENGL.y, ENGL.z - 1], 40, {f: ENGL.toArray()}], [1, [ENGL.x + 3.6, ENGL.y + .6, ENGL.z + 7.2], [ENGL.x, ENGL.y, ENGL.z - 1], 38]]},
+  {at: T.left - .1, keys: [[0, [ENGL.x + 2.6, ENGL.y + .9, ENGL.z + 15], [ENGL.x, ENGL.y, ENGL.z - 1], 34, {f: ENGL.toArray()}], [1, [ENGL.x + 2.2, ENGL.y + .7, ENGL.z + 12.5], [ENGL.x, ENGL.y, ENGL.z - 1], 32]]},
   // "Then the right": head-on, both intakes, the second fan winds down
-  {at: T.right - .25, keys: [[0, [KX - JET.eng - 4.5, JET.engY + .8, ENGL.z + 8.5], [KX - JET.eng, JET.engY, ENGL.z - 1], 40, {f: [KX - JET.eng, JET.engY, ENGL.z]}], [1, [KX - JET.eng - 3.6, JET.engY + .6, ENGL.z + 7.2], [KX - JET.eng, JET.engY, ENGL.z - 1], 38]]},
+  {at: T.right - .25, keys: [[0, [KX - JET.eng - 2.6, JET.engY + .9, ENGL.z + 15], [KX - JET.eng, JET.engY, ENGL.z - 1], 34, {f: [KX - JET.eng, JET.engY, ENGL.z]}], [1, [KX - JET.eng - 2.2, JET.engY + .7, ENGL.z + 12.5], [KX - JET.eng, JET.engY, ENGL.z - 1], 32]]},
   // L04 "The co-pilot looks at the captain"
   {at: T.l4 - .05, keys: [[0, a3(FOH, .3, .08, .86), a3(FOH, .02, -.06, 0), 52, {f: FOH.toArray()}], [1, a3(FOH, .24, .06, .74), a3(FOH, .02, -.06, 0), 48]]},
   // "The captain looks at the screens"
@@ -366,7 +366,7 @@ const SHOTS: Shot[] = [
   // L06 "Then the co-pilot says, 'I know a runway...'": him close, pointing out the window
   {at: T.l6 - .05, keys: [[0, a3(FOH, .32, .1, .88), a3(FOH, -.02, .08, 0), 56, {f: FOH.toArray()}], [1, a3(FOH, .26, .08, .76), a3(FOH, -.02, .08, 0), 52]]},
   // "I used to land there in the air force": high over the prairie, the jet gliding down toward a distant runway
-  {at: T.land - .05, keys: [[0, [0, 60, -110], [0, 0, 260], 42, {a: 'jet'}], [1, [0, 50, -95], [0, -40, 600], 42, {a: 'jet'}]]},
+  {at: T.land - .05, keys: [[0, [-28, 40, 105], [0, -260, -1200], 44, {a: 'jet'}], [1, [-24, 34, 92], [0, -300, -1200], 44, {a: 'jet'}]]},
   // L07 "the base closed years ago": the old base from above: hangars, the dead tower, the runway
   {at: T.l7 - .05, keys: [[0, [SX + 220, 120, -160], [SX + 60, 0, 120], 44], [1, [SX + 180, 90, -130], [SX + 40, 0, 110], 44]]},
   // "It's a racetrack now": low beside the drag lanes, the cars launching
@@ -394,7 +394,7 @@ const SHOTS: Shot[] = [
   // L12 "And that mechanic with the stick?": back at the gate, him close with the stick, smug
   {at: T.l12 - .05, keys: [[0, a3(MECHH, -.35, -.05, 2.9), a3(MECHH, .15, -.2, 0), 44, {f: MECHH.toArray()}], [1, a3(MECHH, -.3, -.05, 2.5), a3(MECHH, .15, -.2, 0), 42]]},
   // "He did the math in pounds. This jet ran on kilograms. They took off with half the fuel they thought.": the cut-away tank
-  {at: T.he12 - .05, keys: [[0, [XX + .3, 1.6, 9.0], [XX, .4, 0], 40, {f: [XX, .45, 0]}], [1, [XX + .25, 1.5, 8.0], [XX, .4, 0], 40]]},
+  {at: T.he12 - .05, keys: [[0, [XX + .3, 1.9, 7.6], [XX, .3, 0], 54, {f: [XX, .45, 0]}], [1, [XX + .25, 1.8, 7.0], [XX, .3, 0], 54]]},
   // "...they thought.": the mechanic, sheepish
   {at: T.thought - .15, keys: [[0, a3(MECHH, -.2, -.1, 1.7), a3(MECHH, 0, -.12, 0), 38, {f: MECHH.toArray()}], [1, a3(MECHH, -.18, -.1, 1.5), a3(MECHH, 0, -.12, 0), 36]]},
   // L13 "Nobody died.": the pilots by the nose with the crowd around, cheering
