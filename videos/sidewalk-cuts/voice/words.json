@@ -1,770 +1,770 @@
 [
-{
-"word": "He",
-"line": "L01",
-"start": 0.0,
-"end": 0.22
-},
-{
-"word": "cut",
-"line": "L01",
-"start": 0.26,
-"end": 0.47
-},
-{
-"word": "cracks",
-"line": "L01",
-"start": 0.51,
-"end": 0.77
-},
-{
-"word": "into",
-"line": "L01",
-"start": 0.82,
-"end": 1.04
-},
-{
-"word": "a",
-"line": "L01",
-"start": 1.08,
-"end": 1.29
-},
-{
-"word": "brand-new",
-"line": "L01",
-"start": 1.33,
-"end": 1.72
-},
-{
-"word": "sidewalk.",
-"line": "L01",
-"start": 1.79,
-"end": 2.18
-},
-{
-"word": "On",
-"line": "L01",
-"start": 2.25,
-"end": 2.47
-},
-{
-"word": "purpose.",
-"line": "L01",
-"start": 2.51,
-"end": 2.86
-},
-{
-"word": "His",
-"line": "L02",
-"start": 3.42,
-"end": 3.64
-},
-{
-"word": "neighbor",
-"line": "L02",
-"start": 3.67,
-"end": 4.02
-},
-{
-"word": "laughed.",
-"line": "L02",
-"start": 4.08,
-"end": 4.43
-},
-{
-"word": "He'd",
-"line": "L02",
-"start": 4.49,
-"end": 4.71
-},
-{
-"word": "just",
-"line": "L02",
-"start": 4.75,
-"end": 4.97
-},
-{
-"word": "poured",
-"line": "L02",
-"start": 5.01,
-"end": 5.27
-},
-{
-"word": "his",
-"line": "L02",
-"start": 5.31,
-"end": 5.53
-},
-{
-"word": "own,",
-"line": "L02",
-"start": 5.57,
-"end": 5.79
-},
-{
-"word": "smooth",
-"line": "L02",
-"start": 5.82,
-"end": 6.09
-},
-{
-"word": "as",
-"line": "L02",
-"start": 6.13,
-"end": 6.35
-},
-{
-"word": "glass,",
-"line": "L02",
-"start": 6.39,
-"end": 6.65
-},
-{
-"word": "and",
-"line": "L02",
-"start": 6.7,
-"end": 6.91
-},
-{
-"word": "he",
-"line": "L02",
-"start": 6.95,
-"end": 7.17
-},
-{
-"word": "wasn't",
-"line": "L02",
-"start": 7.21,
-"end": 7.47
-},
-{
-"word": "cutting",
-"line": "L02",
-"start": 7.51,
-"end": 7.82
-},
-{
-"word": "anything.",
-"line": "L02",
-"start": 7.87,
-"end": 8.26
-},
-{
-"word": "But",
-"line": "L03",
-"start": 8.83,
-"end": 9.05
-},
-{
-"word": "concrete",
-"line": "L03",
-"start": 9.09,
-"end": 9.44
-},
-{
-"word": "shrinks",
-"line": "L03",
-"start": 9.5,
-"end": 9.8
-},
-{
-"word": "as",
-"line": "L03",
-"start": 9.86,
-"end": 10.08
-},
-{
-"word": "it",
-"line": "L03",
-"start": 10.11,
-"end": 10.33
-},
-{
-"word": "dries.",
-"line": "L03",
-"start": 10.37,
-"end": 10.63
-},
-{
-"word": "And",
-"line": "L03",
-"start": 10.68,
-"end": 10.89
-},
-{
-"word": "a",
-"line": "L03",
-"start": 10.93,
-"end": 11.15
-},
-{
-"word": "slab",
-"line": "L03",
-"start": 11.19,
-"end": 11.41
-},
-{
-"word": "that",
-"line": "L03",
-"start": 11.44,
-"end": 11.66
-},
-{
-"word": "can't",
-"line": "L03",
-"start": 11.7,
-"end": 11.92
-},
-{
-"word": "shrink",
-"line": "L03",
-"start": 11.96,
-"end": 12.22
-},
-{
-"word": "tears",
-"line": "L03",
-"start": 12.26,
-"end": 12.48
-},
-{
-"word": "itself",
-"line": "L03",
-"start": 12.52,
-"end": 12.78
-},
-{
-"word": "apart.",
-"line": "L03",
-"start": 12.83,
-"end": 13.09
-},
-{
-"word": "Three",
-"line": "L04",
-"start": 13.63,
-"end": 13.85
-},
-{
-"word": "weeks",
-"line": "L04",
-"start": 13.89,
-"end": 14.11
-},
-{
-"word": "later,",
-"line": "L04",
-"start": 14.15,
-"end": 14.41
-},
-{
-"word": "the",
-"line": "L04",
-"start": 14.45,
-"end": 14.67
-},
-{
-"word": "neighbor's",
-"line": "L04",
-"start": 14.71,
-"end": 15.14
-},
-{
-"word": "split",
-"line": "L04",
-"start": 15.22,
-"end": 15.44
-},
-{
-"word": "right",
-"line": "L04",
-"start": 15.48,
-"end": 15.7
-},
-{
-"word": "across",
-"line": "L04",
-"start": 15.73,
-"end": 15.99
-},
-{
-"word": "the",
-"line": "L04",
-"start": 16.04,
-"end": 16.26
-},
-{
-"word": "middle.",
-"line": "L04",
-"start": 16.3,
-"end": 16.6
-},
-{
-"word": "Then",
-"line": "L05",
-"start": 17.16,
-"end": 17.37
-},
-{
-"word": "came",
-"line": "L05",
-"start": 17.41,
-"end": 17.63
-},
-{
-"word": "the",
-"line": "L05",
-"start": 17.67,
-"end": 17.88
-},
-{
-"word": "frost.",
-"line": "L05",
-"start": 17.92,
-"end": 18.18
-},
-{
-"word": "Water",
-"line": "L05",
-"start": 18.23,
-"end": 18.45
-},
-{
-"word": "got",
-"line": "L05",
-"start": 18.49,
-"end": 18.7
-},
-{
-"word": "into",
-"line": "L05",
-"start": 18.74,
-"end": 18.96
-},
-{
-"word": "the",
-"line": "L05",
-"start": 19.0,
-"end": 19.22
-},
-{
-"word": "crack,",
-"line": "L05",
-"start": 19.25,
-"end": 19.52
-},
-{
-"word": "froze,",
-"line": "L05",
-"start": 19.56,
-"end": 19.82
-},
-{
-"word": "and",
-"line": "L05",
-"start": 19.87,
-"end": 20.09
-},
-{
-"word": "shoved",
-"line": "L05",
-"start": 20.12,
-"end": 20.39
-},
-{
-"word": "one",
-"line": "L05",
-"start": 20.43,
-"end": 20.65
-},
-{
-"word": "edge",
-"line": "L05",
-"start": 20.69,
-"end": 20.91
-},
-{
-"word": "up.",
-"line": "L05",
-"start": 20.94,
-"end": 21.16
-},
-{
-"word": "The",
-"line": "L06",
-"start": 21.7,
-"end": 21.92
-},
-{
-"word": "neighbor",
-"line": "L06",
-"start": 21.96,
-"end": 22.3
-},
-{
-"word": "stepped",
-"line": "L06",
-"start": 22.37,
-"end": 22.67
-},
-{
-"word": "out",
-"line": "L06",
-"start": 22.72,
-"end": 22.94
-},
-{
-"word": "with",
-"line": "L06",
-"start": 22.98,
-"end": 23.2
-},
-{
-"word": "his",
-"line": "L06",
-"start": 23.24,
-"end": 23.45
-},
-{
-"word": "groceries,",
-"line": "L06",
-"start": 23.49,
-"end": 23.93
-},
-{
-"word": "caught",
-"line": "L06",
-"start": 24.0,
-"end": 24.27
-},
-{
-"word": "his",
-"line": "L06",
-"start": 24.31,
-"end": 24.53
-},
-{
-"word": "toe,",
-"line": "L06",
-"start": 24.57,
-"end": 24.78
-},
-{
-"word": "and",
-"line": "L06",
-"start": 24.82,
-"end": 25.04
-},
-{
-"word": "went",
-"line": "L06",
-"start": 25.08,
-"end": 25.3
-},
-{
-"word": "flying.",
-"line": "L06",
-"start": 25.34,
-"end": 25.64
-},
-{
-"word": "The",
-"line": "L07",
-"start": 26.19,
-"end": 26.41
-},
-{
-"word": "worker",
-"line": "L07",
-"start": 26.45,
-"end": 26.71
-},
-{
-"word": "caught",
-"line": "L07",
-"start": 26.76,
-"end": 27.02
-},
-{
-"word": "him.",
-"line": "L07",
-"start": 27.06,
-"end": 27.28
-},
-{
-"word": "Watch",
-"line": "L08",
-"start": 27.82,
-"end": 28.04
-},
-{
-"word": "under",
-"line": "L08",
-"start": 28.08,
-"end": 28.29
-},
-{
-"word": "the",
-"line": "L08",
-"start": 28.33,
-"end": 28.55
-},
-{
-"word": "cuts.",
-"line": "L08",
-"start": 28.59,
-"end": 28.81
-},
-{
-"word": "Each",
-"line": "L08",
-"start": 28.84,
-"end": 29.06
-},
-{
-"word": "groove",
-"line": "L08",
-"start": 29.1,
-"end": 29.36
-},
-{
-"word": "makes",
-"line": "L08",
-"start": 29.41,
-"end": 29.62
-},
-{
-"word": "the",
-"line": "L08",
-"start": 29.66,
-"end": 29.88
-},
-{
-"word": "slab",
-"line": "L08",
-"start": 29.92,
-"end": 30.14
-},
-{
-"word": "thinnest",
-"line": "L08",
-"start": 30.18,
-"end": 30.52
-},
-{
-"word": "right",
-"line": "L08",
-"start": 30.58,
-"end": 30.8
-},
-{
-"word": "there,",
-"line": "L08",
-"start": 30.84,
-"end": 31.1
-},
-{
-"word": "like",
-"line": "L08",
-"start": 31.15,
-"end": 31.37
-},
-{
-"word": "the",
-"line": "L08",
-"start": 31.4,
-"end": 31.62
-},
-{
-"word": "holes",
-"line": "L08",
-"start": 31.66,
-"end": 31.88
-},
-{
-"word": "in",
-"line": "L08",
-"start": 31.92,
-"end": 32.13
-},
-{
-"word": "a",
-"line": "L08",
-"start": 32.17,
-"end": 32.39
-},
-{
-"word": "paper",
-"line": "L08",
-"start": 32.43,
-"end": 32.65
-},
-{
-"word": "towel.",
-"line": "L08",
-"start": 32.68,
-"end": 32.95
-},
-{
-"word": "So",
-"line": "L08",
-"start": 32.99,
-"end": 33.21
-},
-{
-"word": "it",
-"line": "L08",
-"start": 33.25,
-"end": 33.46
-},
-{
-"word": "still",
-"line": "L08",
-"start": 33.5,
-"end": 33.72
-},
-{
-"word": "cracks,",
-"line": "L08",
-"start": 33.76,
-"end": 34.06
-},
-{
-"word": "but",
-"line": "L08",
-"start": 34.12,
-"end": 34.34
-},
-{
-"word": "only",
-"line": "L08",
-"start": 34.37,
-"end": 34.59
-},
-{
-"word": "under",
-"line": "L08",
-"start": 34.63,
-"end": 34.85
-},
-{
-"word": "the",
-"line": "L08",
-"start": 34.89,
-"end": 35.1
-},
-{
-"word": "line.",
-"line": "L08",
-"start": 35.14,
-"end": 35.36
-},
-{
-"word": "Look",
-"line": "L09",
-"start": 35.9,
-"end": 36.12
-},
-{
-"word": "down",
-"line": "L09",
-"start": 36.15,
-"end": 36.37
-},
-{
-"word": "on",
-"line": "L09",
-"start": 36.41,
-"end": 36.63
-},
-{
-"word": "your",
-"line": "L09",
-"start": 36.67,
-"end": 36.88
-},
-{
-"word": "next",
-"line": "L09",
-"start": 36.92,
-"end": 37.14
-},
-{
-"word": "walk.",
-"line": "L09",
-"start": 37.18,
-"end": 37.4
-},
-{
-"word": "Those",
-"line": "L09",
-"start": 37.43,
-"end": 37.65
-},
-{
-"word": "lines",
-"line": "L09",
-"start": 37.69,
-"end": 37.91
-},
-{
-"word": "are",
-"line": "L09",
-"start": 37.95,
-"end": 38.16
-},
-{
-"word": "the",
-"line": "L09",
-"start": 38.2,
-"end": 38.42
-},
-{
-"word": "cracks.",
-"line": "L09",
-"start": 38.46,
-"end": 38.76
-},
-{
-"word": "Someone",
-"line": "L09",
-"start": 38.82,
-"end": 39.12
-},
-{
-"word": "just",
-"line": "L09",
-"start": 39.17,
-"end": 39.39
-},
-{
-"word": "told",
-"line": "L09",
-"start": 39.43,
-"end": 39.65
-},
-{
-"word": "them",
-"line": "L09",
-"start": 39.69,
-"end": 39.9
-},
-{
-"word": "where",
-"line": "L09",
-"start": 39.94,
-"end": 40.16
-},
-{
-"word": "to",
-"line": "L09",
-"start": 40.2,
-"end": 40.42
-},
-{
-"word": "go.",
-"line": "L09",
-"start": 40.45,
-"end": 40.67
-}
+ {
+  "word": "He",
+  "line": "L01",
+  "start": 0.0,
+  "end": 0.2
+ },
+ {
+  "word": "cut",
+  "line": "L01",
+  "start": 0.2,
+  "end": 0.44
+ },
+ {
+  "word": "cracks",
+  "line": "L01",
+  "start": 0.44,
+  "end": 0.72
+ },
+ {
+  "word": "into",
+  "line": "L01",
+  "start": 0.72,
+  "end": 0.96
+ },
+ {
+  "word": "a",
+  "line": "L01",
+  "start": 0.96,
+  "end": 1.2
+ },
+ {
+  "word": "brand-new",
+  "line": "L01",
+  "start": 1.2,
+  "end": 1.6
+ },
+ {
+  "word": "sidewalk.",
+  "line": "L01",
+  "start": 1.6,
+  "end": 2.02
+ },
+ {
+  "word": "On",
+  "line": "L01",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "purpose.",
+  "line": "L01",
+  "start": 2.32,
+  "end": 2.72
+ },
+ {
+  "word": "His",
+  "line": "L02",
+  "start": 3.24,
+  "end": 3.42
+ },
+ {
+  "word": "neighbor",
+  "line": "L02",
+  "start": 3.42,
+  "end": 3.62
+ },
+ {
+  "word": "laughed.",
+  "line": "L02",
+  "start": 3.62,
+  "end": 4.02
+ },
+ {
+  "word": "He'd",
+  "line": "L02",
+  "start": 4.2,
+  "end": 4.4
+ },
+ {
+  "word": "just",
+  "line": "L02",
+  "start": 4.4,
+  "end": 4.52
+ },
+ {
+  "word": "poured",
+  "line": "L02",
+  "start": 4.52,
+  "end": 4.74
+ },
+ {
+  "word": "his",
+  "line": "L02",
+  "start": 4.74,
+  "end": 4.9
+ },
+ {
+  "word": "own,",
+  "line": "L02",
+  "start": 4.9,
+  "end": 5.16
+ },
+ {
+  "word": "smooth",
+  "line": "L02",
+  "start": 5.42,
+  "end": 5.66
+ },
+ {
+  "word": "as",
+  "line": "L02",
+  "start": 5.66,
+  "end": 5.86
+ },
+ {
+  "word": "glass,",
+  "line": "L02",
+  "start": 5.86,
+  "end": 6.2
+ },
+ {
+  "word": "and",
+  "line": "L02",
+  "start": 6.3,
+  "end": 6.5
+ },
+ {
+  "word": "he",
+  "line": "L02",
+  "start": 6.5,
+  "end": 6.6
+ },
+ {
+  "word": "wasn't",
+  "line": "L02",
+  "start": 6.6,
+  "end": 6.86
+ },
+ {
+  "word": "cutting",
+  "line": "L02",
+  "start": 6.86,
+  "end": 7.1
+ },
+ {
+  "word": "anything.",
+  "line": "L02",
+  "start": 7.1,
+  "end": 7.5
+ },
+ {
+  "word": "But",
+  "line": "L03",
+  "start": 8.0,
+  "end": 8.2
+ },
+ {
+  "word": "concrete",
+  "line": "L03",
+  "start": 8.2,
+  "end": 8.58
+ },
+ {
+  "word": "shrinks",
+  "line": "L03",
+  "start": 8.58,
+  "end": 8.94
+ },
+ {
+  "word": "as",
+  "line": "L03",
+  "start": 8.94,
+  "end": 9.1
+ },
+ {
+  "word": "it",
+  "line": "L03",
+  "start": 9.1,
+  "end": 9.26
+ },
+ {
+  "word": "dries.",
+  "line": "L03",
+  "start": 9.26,
+  "end": 9.54
+ },
+ {
+  "word": "And",
+  "line": "L03",
+  "start": 9.62,
+  "end": 9.72
+ },
+ {
+  "word": "a",
+  "line": "L03",
+  "start": 9.72,
+  "end": 9.94
+ },
+ {
+  "word": "slab",
+  "line": "L03",
+  "start": 9.94,
+  "end": 10.1
+ },
+ {
+  "word": "that",
+  "line": "L03",
+  "start": 10.1,
+  "end": 10.28
+ },
+ {
+  "word": "can't",
+  "line": "L03",
+  "start": 10.28,
+  "end": 10.52
+ },
+ {
+  "word": "shrink",
+  "line": "L03",
+  "start": 10.52,
+  "end": 10.74
+ },
+ {
+  "word": "tears",
+  "line": "L03",
+  "start": 10.74,
+  "end": 11.0
+ },
+ {
+  "word": "itself",
+  "line": "L03",
+  "start": 11.0,
+  "end": 11.3
+ },
+ {
+  "word": "apart.",
+  "line": "L03",
+  "start": 11.3,
+  "end": 11.7
+ },
+ {
+  "word": "Three",
+  "line": "L04",
+  "start": 12.16,
+  "end": 12.32
+ },
+ {
+  "word": "weeks",
+  "line": "L04",
+  "start": 12.32,
+  "end": 12.5
+ },
+ {
+  "word": "later,",
+  "line": "L04",
+  "start": 12.5,
+  "end": 12.8
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 12.94,
+  "end": 13.04
+ },
+ {
+  "word": "neighbor's",
+  "line": "L04",
+  "start": 13.04,
+  "end": 13.24
+ },
+ {
+  "word": "split",
+  "line": "L04",
+  "start": 13.24,
+  "end": 13.58
+ },
+ {
+  "word": "right",
+  "line": "L04",
+  "start": 13.58,
+  "end": 13.9
+ },
+ {
+  "word": "across",
+  "line": "L04",
+  "start": 13.9,
+  "end": 14.2
+ },
+ {
+  "word": "the",
+  "line": "L04",
+  "start": 14.2,
+  "end": 14.38
+ },
+ {
+  "word": "middle.",
+  "line": "L04",
+  "start": 14.38,
+  "end": 14.6
+ },
+ {
+  "word": "Then",
+  "line": "L05",
+  "start": 15.32,
+  "end": 15.5
+ },
+ {
+  "word": "came",
+  "line": "L05",
+  "start": 15.5,
+  "end": 15.68
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 15.68,
+  "end": 15.86
+ },
+ {
+  "word": "frost.",
+  "line": "L05",
+  "start": 15.86,
+  "end": 16.16
+ },
+ {
+  "word": "Water",
+  "line": "L05",
+  "start": 16.44,
+  "end": 16.66
+ },
+ {
+  "word": "got",
+  "line": "L05",
+  "start": 16.66,
+  "end": 16.84
+ },
+ {
+  "word": "into",
+  "line": "L05",
+  "start": 16.84,
+  "end": 17.04
+ },
+ {
+  "word": "the",
+  "line": "L05",
+  "start": 17.04,
+  "end": 17.22
+ },
+ {
+  "word": "crack,",
+  "line": "L05",
+  "start": 17.22,
+  "end": 17.46
+ },
+ {
+  "word": "froze,",
+  "line": "L05",
+  "start": 17.7,
+  "end": 17.94
+ },
+ {
+  "word": "and",
+  "line": "L05",
+  "start": 18.1,
+  "end": 18.3
+ },
+ {
+  "word": "shoved",
+  "line": "L05",
+  "start": 18.3,
+  "end": 18.44
+ },
+ {
+  "word": "one",
+  "line": "L05",
+  "start": 18.44,
+  "end": 18.72
+ },
+ {
+  "word": "edge",
+  "line": "L05",
+  "start": 18.72,
+  "end": 18.92
+ },
+ {
+  "word": "up.",
+  "line": "L05",
+  "start": 18.92,
+  "end": 19.14
+ },
+ {
+  "word": "The",
+  "line": "L06",
+  "start": 19.56,
+  "end": 19.76
+ },
+ {
+  "word": "neighbor",
+  "line": "L06",
+  "start": 19.76,
+  "end": 19.96
+ },
+ {
+  "word": "stepped",
+  "line": "L06",
+  "start": 19.96,
+  "end": 20.24
+ },
+ {
+  "word": "out",
+  "line": "L06",
+  "start": 20.24,
+  "end": 20.44
+ },
+ {
+  "word": "with",
+  "line": "L06",
+  "start": 20.44,
+  "end": 20.56
+ },
+ {
+  "word": "his",
+  "line": "L06",
+  "start": 20.56,
+  "end": 20.72
+ },
+ {
+  "word": "groceries,",
+  "line": "L06",
+  "start": 20.72,
+  "end": 21.12
+ },
+ {
+  "word": "caught",
+  "line": "L06",
+  "start": 21.3,
+  "end": 21.48
+ },
+ {
+  "word": "his",
+  "line": "L06",
+  "start": 21.48,
+  "end": 21.64
+ },
+ {
+  "word": "toe,",
+  "line": "L06",
+  "start": 21.64,
+  "end": 21.88
+ },
+ {
+  "word": "and",
+  "line": "L06",
+  "start": 21.96,
+  "end": 22.14
+ },
+ {
+  "word": "went",
+  "line": "L06",
+  "start": 22.14,
+  "end": 22.3
+ },
+ {
+  "word": "flying.",
+  "line": "L06",
+  "start": 22.3,
+  "end": 22.78
+ },
+ {
+  "word": "The",
+  "line": "L07",
+  "start": 23.46,
+  "end": 23.66
+ },
+ {
+  "word": "worker",
+  "line": "L07",
+  "start": 23.66,
+  "end": 23.92
+ },
+ {
+  "word": "caught",
+  "line": "L07",
+  "start": 23.92,
+  "end": 24.26
+ },
+ {
+  "word": "him.",
+  "line": "L07",
+  "start": 24.26,
+  "end": 24.48
+ },
+ {
+  "word": "Watch",
+  "line": "L08",
+  "start": 24.98,
+  "end": 25.22
+ },
+ {
+  "word": "under",
+  "line": "L08",
+  "start": 25.22,
+  "end": 25.44
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 25.44,
+  "end": 25.62
+ },
+ {
+  "word": "cuts.",
+  "line": "L08",
+  "start": 25.62,
+  "end": 25.84
+ },
+ {
+  "word": "Each",
+  "line": "L08",
+  "start": 26.12,
+  "end": 26.4
+ },
+ {
+  "word": "groove",
+  "line": "L08",
+  "start": 26.4,
+  "end": 26.72
+ },
+ {
+  "word": "makes",
+  "line": "L08",
+  "start": 26.72,
+  "end": 27.0
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 27.0,
+  "end": 27.22
+ },
+ {
+  "word": "slab",
+  "line": "L08",
+  "start": 27.22,
+  "end": 27.48
+ },
+ {
+  "word": "thinnest",
+  "line": "L08",
+  "start": 27.48,
+  "end": 27.86
+ },
+ {
+  "word": "right",
+  "line": "L08",
+  "start": 27.86,
+  "end": 28.12
+ },
+ {
+  "word": "there,",
+  "line": "L08",
+  "start": 28.12,
+  "end": 28.46
+ },
+ {
+  "word": "like",
+  "line": "L08",
+  "start": 28.46,
+  "end": 28.7
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 28.7,
+  "end": 28.86
+ },
+ {
+  "word": "holes",
+  "line": "L08",
+  "start": 28.86,
+  "end": 29.04
+ },
+ {
+  "word": "in",
+  "line": "L08",
+  "start": 29.04,
+  "end": 29.2
+ },
+ {
+  "word": "a",
+  "line": "L08",
+  "start": 29.2,
+  "end": 29.34
+ },
+ {
+  "word": "paper",
+  "line": "L08",
+  "start": 29.34,
+  "end": 29.52
+ },
+ {
+  "word": "towel.",
+  "line": "L08",
+  "start": 29.52,
+  "end": 29.84
+ },
+ {
+  "word": "So",
+  "line": "L08",
+  "start": 29.84,
+  "end": 30.1
+ },
+ {
+  "word": "it",
+  "line": "L08",
+  "start": 30.1,
+  "end": 30.24
+ },
+ {
+  "word": "still",
+  "line": "L08",
+  "start": 30.24,
+  "end": 30.44
+ },
+ {
+  "word": "cracks,",
+  "line": "L08",
+  "start": 30.44,
+  "end": 30.86
+ },
+ {
+  "word": "but",
+  "line": "L08",
+  "start": 31.02,
+  "end": 31.14
+ },
+ {
+  "word": "only",
+  "line": "L08",
+  "start": 31.14,
+  "end": 31.4
+ },
+ {
+  "word": "under",
+  "line": "L08",
+  "start": 31.4,
+  "end": 31.62
+ },
+ {
+  "word": "the",
+  "line": "L08",
+  "start": 31.62,
+  "end": 31.8
+ },
+ {
+  "word": "line.",
+  "line": "L08",
+  "start": 31.8,
+  "end": 32.1
+ },
+ {
+  "word": "Look",
+  "line": "L09",
+  "start": 32.92,
+  "end": 33.02
+ },
+ {
+  "word": "down",
+  "line": "L09",
+  "start": 33.02,
+  "end": 33.26
+ },
+ {
+  "word": "on",
+  "line": "L09",
+  "start": 33.26,
+  "end": 33.42
+ },
+ {
+  "word": "your",
+  "line": "L09",
+  "start": 33.42,
+  "end": 33.52
+ },
+ {
+  "word": "next",
+  "line": "L09",
+  "start": 33.52,
+  "end": 33.72
+ },
+ {
+  "word": "walk.",
+  "line": "L09",
+  "start": 33.72,
+  "end": 34.1
+ },
+ {
+  "word": "Those",
+  "line": "L09",
+  "start": 34.36,
+  "end": 34.52
+ },
+ {
+  "word": "lines",
+  "line": "L09",
+  "start": 34.52,
+  "end": 34.86
+ },
+ {
+  "word": "are",
+  "line": "L09",
+  "start": 34.86,
+  "end": 34.98
+ },
+ {
+  "word": "the",
+  "line": "L09",
+  "start": 34.98,
+  "end": 35.12
+ },
+ {
+  "word": "cracks.",
+  "line": "L09",
+  "start": 35.12,
+  "end": 35.5
+ },
+ {
+  "word": "Someone",
+  "line": "L09",
+  "start": 35.94,
+  "end": 36.08
+ },
+ {
+  "word": "just",
+  "line": "L09",
+  "start": 36.08,
+  "end": 36.28
+ },
+ {
+  "word": "told",
+  "line": "L09",
+  "start": 36.28,
+  "end": 36.48
+ },
+ {
+  "word": "them",
+  "line": "L09",
+  "start": 36.48,
+  "end": 36.64
+ },
+ {
+  "word": "where",
+  "line": "L09",
+  "start": 36.64,
+  "end": 36.76
+ },
+ {
+  "word": "to",
+  "line": "L09",
+  "start": 36.76,
+  "end": 36.88
+ },
+ {
+  "word": "go.",
+  "line": "L09",
+  "start": 36.88,
+  "end": 37.12
+ }
 ]

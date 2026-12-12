@@ -1,0 +1,107 @@
+[
+ {
+  "line": "L01",
+  "text": "He cut cracks into a brand-new sidewalk. On purpose.",
+  "emph": [
+   5,
+   8
+  ],
+  "start": 0.0,
+  "end": 2.919,
+  "take": "L01_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L02",
+  "text": "His neighbor laughed. He'd just poured his own, smooth as glass, and he wasn't cutting anything.",
+  "emph": [
+   2,
+   10,
+   15
+  ],
+  "start": 3.189,
+  "end": 7.56,
+  "take": "L02_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L03",
+  "text": "But concrete shrinks as it dries. And a slab that can't shrink tears itself apart.",
+  "emph": [
+   2,
+   14
+  ],
+  "start": 7.78,
+  "end": 11.783,
+  "take": "L03_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L04",
+  "text": "Three weeks later, the neighbor's split right across the middle.",
+  "emph": [
+   9
+  ],
+  "start": 12.103,
+  "end": 14.667,
+  "take": "L04_t3.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L05",
+  "text": "Then came the frost. Water got into the crack, froze, and shoved one edge up.",
+  "emph": [
+   3,
+   14
+  ],
+  "start": 15.287,
+  "end": 19.133,
+  "take": "L05_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L06",
+  "text": "The neighbor stepped out with his groceries, caught his toe, and went flying.",
+  "emph": [
+   12
+  ],
+  "start": 19.553,
+  "end": 22.888,
+  "take": "L06_t1.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L07",
+  "text": "The worker caught him.",
+  "emph": [
+   2
+  ],
+  "start": 23.458,
+  "end": 24.495,
+  "take": "L07_t2.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L08",
+  "text": "Watch under the cuts. Each groove makes the slab thinnest right there, like the holes in a paper towel. So it still cracks, but only under the line.",
+  "emph": [
+   9,
+   25
+  ],
+  "start": 24.965,
+  "end": 32.142,
+  "take": "L08_t0.wav",
+  "heard_miss": 0
+ },
+ {
+  "line": "L09",
+  "text": "Look down on your next walk. Those lines are the cracks. Someone just told them where to go.",
+  "emph": [
+   8
+  ],
+  "start": 32.562,
+  "end": 37.18,
+  "take": "L09_t3.wav",
+  "heard_miss": 0
+ }
+]
