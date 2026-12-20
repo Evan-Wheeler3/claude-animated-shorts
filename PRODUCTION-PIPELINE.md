@@ -27,6 +27,9 @@ Four owner **GATES**. Each is a stop: nothing after it starts until the owner sa
 ### 0. Preflight (Claude, before any work)
 - The environment can fetch a source page (e.g. the museum or Wikipedia). If not, ask for network access first.
 - The story's Remotion project is copied from `templates/holdup/` (look kit, cards, effects, music, voice tools).
+- **Read `videos/LEARNING-LOG.md` → "Guidance for the next video"** (updated every morning from the channel's own
+  YouTube data). Apply it when pitching, writing and pacing; when the story tests one of its points, record that as
+  `test_variable` in `STORY.md`. Guidance never overrides this file or an owner decision; if they conflict, say so.
 - **Hold Up Studio** (the owner's platform, MCP server `holdup`): call `start_production` and follow the rules,
   experiments and findings it returns (if they conflict with this file, flag it to the owner; don't pick silently).
   Then `register_video` with `story_dir: videos/<story-id>` (re-run it after the script changes).
@@ -81,6 +84,8 @@ code; only an APPROVE reply publishes. Claude never uploads to YouTube directly 
 
 ### 7. Retrospective (Claude)
 `videos/<story-id>/RETRO.md`. Every lesson becomes a rule, template field or check in this repo, not just prose.
+Fill the story's row in `videos/LEARNING-LOG.md` → "Per-video production notes" (hook line, voice, captions, what was
+tested). The data table and findings in that file update themselves daily; don't edit the generated table.
 Once the video has been live ~48 h, read its numbers from Hold Up Studio (`get_analytics`, `get_retention`) and note
 in the RETRO where viewers left relative to the shot list. Record findings with `record_observation`; rule changes
 go through `propose_rule_change` (the owner approves them).
